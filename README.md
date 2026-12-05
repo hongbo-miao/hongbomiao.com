@@ -43,12 +43,7 @@
 
 # 👩‍🚀 Introduction
 
-<a href="https://ossinsight.io/analyze/hongbo-miao/hongbomiao.com">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://next.ossinsight.io/widgets/official/compose-last-28-days-stats/thumbnail.png?repo_id=172822195&image_size=auto&color_scheme=dark">
-    <img align="right" width="50%" src="https://next.ossinsight.io/widgets/official/compose-last-28-days-stats/thumbnail.png?repo_id=172822195&image_size=auto&color_scheme=light" alt="OSS Insight repository performance statistics">
-  </picture>
-</a>
+<img align="right" width="50%" src="https://repobeats.axiom.co/api/embed/5ea3f5ccba6439bdc337ee75ade22bc3525e3d9c.svg" alt="Repobeats" title="Repobeats" />
 
 A personal research and development (R&D) lab that facilitates the sharing of knowledge.
 
