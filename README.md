@@ -415,6 +415,7 @@ The diagram illustrates the repository's architecture, which is considered overl
 - **Apache Cassandra** - Distributed wide-column NoSQL database
 - **Faiss** - Vector search and similarity library
 - **LanceDB** - Embedded vector database
+- **Relate** - Embedded graph database with vector search
 - **Qdrant** - Distributed vector database
 - **Chroma** - Embedded and distributed vector database
 - **Dgraph** - Distributed graph database

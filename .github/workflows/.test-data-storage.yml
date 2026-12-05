@@ -48,6 +48,9 @@ name: . Test Data Storage
       prometheus:
         required: true
         type: boolean
+      relate:
+        required: true
+        type: boolean
       turso:
         required: true
         type: boolean
@@ -493,3 +496,25 @@ jobs:
       - name: Test
         run: |
           docker build --file=data-storage/prometheus/Dockerfile.test .
+
+  relate-test:
+    name: Relate | Test
+    if: ${{ inputs.workflow || inputs.relate }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@46268bd060767258de96ed93c1251119784f2ab6 # v1.16.1
+        with:
+          cache: true
+          rust-src-dir: data-storage/relate
+      - name: Install dependencies
+        working-directory: data-storage/relate
+        run: |
+          cargo build --locked
+      - name: Test
+        working-directory: data-storage/relate
+        run: |
+          cargo test --all-features

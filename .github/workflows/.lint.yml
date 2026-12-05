@@ -175,6 +175,9 @@ name: . Lint
       real-time-ai-agent:
         required: true
         type: boolean
+      relate:
+        required: true
+        type: boolean
       temporal-api-server:
         required: true
         type: boolean
@@ -1511,6 +1514,32 @@ jobs:
           cargo fmt --all -- --check
       - name: Lint Rust (Clippy)
         working-directory: api/real-time-ai-agent/agent
+        run: |
+          cargo clippy
+
+  lint-rust-relate:
+    name: Rust (relate)
+    if: ${{ inputs.workflow || inputs.relate }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@46268bd060767258de96ed93c1251119784f2ab6 # v1.16.1
+        with:
+          cache: true
+          rust-src-dir: data-storage/relate
+      - name: Install dependencies
+        working-directory: data-storage/relate
+        run: |
+          cargo build --locked
+      - name: Lint Rust (rustfmt)
+        working-directory: data-storage/relate
+        run: |
+          cargo fmt --all -- --check
+      - name: Lint Rust (Clippy)
+        working-directory: data-storage/relate
         run: |
           cargo clippy
 

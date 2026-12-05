@@ -771,6 +771,8 @@ jobs:
               - 'wireless/software-defined-radio/radio-streamer/**'
             real-time-ai-agent:
               - 'api/real-time-ai-agent/**'
+            relate:
+              - 'data-storage/relate/**'
             rnnoise-vad:
               - 'audio/voice-activity-detection/rnnoise-vad/**'
             robot-operating-system:
@@ -1123,6 +1125,7 @@ jobs:
       qwen3: ${{ steps.filter.outputs.qwen3 }}
       radio-streamer: ${{ steps.filter.outputs.radio-streamer }}
       real-time-ai-agent: ${{ steps.filter.outputs.real-time-ai-agent }}
+      relate: ${{ steps.filter.outputs.relate }}
       rnnoise-vad: ${{ steps.filter.outputs.rnnoise-vad }}
       robot-operating-system: ${{ steps.filter.outputs.robot-operating-system }}
       speculative-decoding: ${{ steps.filter.outputs.speculative-decoding }}
@@ -1215,6 +1218,7 @@ jobs:
       pulsar-audio-stream-pulsar-livekit-bridge: ${{ needs.detect-changes.outputs.pulsar-audio-stream-pulsar-livekit-bridge == 'true' }}
       radio-streamer: ${{ needs.detect-changes.outputs.radio-streamer == 'true' }}
       real-time-ai-agent: ${{ needs.detect-changes.outputs.real-time-ai-agent == 'true' }}
+      relate: ${{ needs.detect-changes.outputs.relate == 'true' }}
       temporal-api-server: ${{ needs.detect-changes.outputs.temporal-api-server == 'true' }}
       udp-receiver: ${{ needs.detect-changes.outputs.udp-receiver == 'true' }}
       udp-sender: ${{ needs.detect-changes.outputs.udp-sender == 'true' }}
@@ -1410,6 +1414,7 @@ jobs:
       hm-vortex: ${{ needs.detect-changes.outputs.hm-vortex == 'true' }}
       lance: ${{ needs.detect-changes.outputs.lance == 'true' }}
       prometheus: ${{ needs.detect-changes.outputs.prometheus == 'true' }}
+      relate: ${{ needs.detect-changes.outputs.relate == 'true' }}
       turso: ${{ needs.detect-changes.outputs.turso == 'true' }}
 
   test-data-analytics:
