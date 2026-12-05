@@ -1,4 +1,4 @@
-FROM docker.io/confluentinc/cp-schema-registry:8.3.2
+FROM docker.io/confluentinc/cp-schema-registry:8.3.3
 
 USER root
 
