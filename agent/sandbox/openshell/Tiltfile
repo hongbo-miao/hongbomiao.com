@@ -1,0 +1,38 @@
+load("ext://namespace", "namespace_create")
+load("ext://helm_resource", "helm_resource")
+
+update_settings(k8s_upsert_timeout_secs=300)
+
+# Required by the OpenShell chart, which does not install it
+k8s_yaml(kustomize("kubernetes/agent-sandbox"))
+k8s_resource(
+    "agent-sandbox-controller",
+    labels=["agent-sandbox"],
+    objects=[
+        "agent-sandbox-system:namespace",
+        "sandboxes.agents.x-k8s.io:customresourcedefinition",
+        "agent-sandbox-controller:serviceaccount",
+        "agent-sandbox-controller:clusterrole",
+        "agent-sandbox-controller:clusterrolebinding",
+    ],
+)
+
+namespace_create("openshell")
+helm_resource(
+    "openshell",
+    "oci://quay.io/ai-openshell/charts/openshell",
+    namespace="openshell",
+    flags=["--version=0.1.11", "--values=kubernetes/openshell/helm-chart/values.yaml"],
+    port_forwards=["8080:8080"],
+    labels=["openshell"],
+    resource_deps=["agent-sandbox-controller"],
+    deps=["kubernetes/openshell/helm-chart/values.yaml"],
+)
+
+# Used by `openshell sandbox create --from`, not by a manifest, so docker_build cannot inject it
+local_resource(
+    "sandbox-image",
+    cmd="docker build --tag=hm-openshell-sandbox:local sandbox-image && kind load docker-image hm-openshell-sandbox:local --name=hm-openshell",
+    deps=["sandbox-image"],
+    labels=["openshell"],
+)
