@@ -652,6 +652,9 @@ The diagram illustrates the repository's architecture, which is considered overl
   - **PydanticAI** - Large language model (LLM) agent framework
   - **LangGraph** - Large language model (LLM) workflow library
   - **LlamaIndex** - Large language model (LLM) data framework
+- AI Agent Sandbox
+  - **Agent Sandbox** - Kubernetes-native controller for managing isolated, stateful workloads for AI agents and reinforcement learning
+  - **OpenShell** - Secure runtime for AI agents with sandboxing and policy-enforced access to network and filesystem resources
 - AI Chat Interface
   - **Open WebUI** - AI chat interface
     - **Open WebUI Pipelines** - OpenAI API plugin framework
