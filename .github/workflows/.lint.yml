@@ -969,7 +969,7 @@ jobs:
           cache: true
           rust-src-dir: autonomy/camera-radar-lidar-fusion
       - name: Install system dependencies
-        uses: awalsh128/cache-apt-pkgs-action@553a35bb8ebd9fcabcb1c9451aa4c98e1b4ca8a9 # v1.6.3
+        uses: awalsh128/cache-apt-pkgs-action@e229f87d784465340debff6031d8a0debd72b2ee # v2.0.3
         with:
           packages: build-essential clang cmake libavcodec-dev libavformat-dev libclang-dev libjpeg-dev libpng-dev libswscale-dev libtbb-dev libtiff-dev pkg-config
           version: 1.0
@@ -1286,7 +1286,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
       - name: Install system dependencies
-        uses: awalsh128/cache-apt-pkgs-action@553a35bb8ebd9fcabcb1c9451aa4c98e1b4ca8a9 # v1.6.3
+        uses: awalsh128/cache-apt-pkgs-action@e229f87d784465340debff6031d8a0debd72b2ee # v2.0.3
         with:
           # libglib2.0-dev is for livekit
           packages: libglib2.0-dev
@@ -1388,7 +1388,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
       - name: Install system dependencies
-        uses: awalsh128/cache-apt-pkgs-action@553a35bb8ebd9fcabcb1c9451aa4c98e1b4ca8a9 # v1.6.3
+        uses: awalsh128/cache-apt-pkgs-action@e229f87d784465340debff6031d8a0debd72b2ee # v2.0.3
         with:
           # libglib2.0-dev is for livekit
           packages: libglib2.0-dev
@@ -1426,7 +1426,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
       - name: Install system dependencies
-        uses: awalsh128/cache-apt-pkgs-action@553a35bb8ebd9fcabcb1c9451aa4c98e1b4ca8a9 # v1.6.3
+        uses: awalsh128/cache-apt-pkgs-action@e229f87d784465340debff6031d8a0debd72b2ee # v2.0.3
         with:
           # libglib2.0-dev is for livekit
           packages: libglib2.0-dev
@@ -1503,17 +1503,17 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@46268bd060767258de96ed93c1251119784f2ab6 # v1.16.1
         with:
           cache: true
-          rust-src-dir: api/real-time-ai-agent/agent
+          rust-src-dir: agent/real-time-ai-agent/agent
       - name: Install dependencies
-        working-directory: api/real-time-ai-agent/agent
+        working-directory: agent/real-time-ai-agent/agent
         run: |
           cargo build --locked
       - name: Lint Rust (rustfmt)
-        working-directory: api/real-time-ai-agent/agent
+        working-directory: agent/real-time-ai-agent/agent
         run: |
           cargo fmt --all -- --check
       - name: Lint Rust (Clippy)
-        working-directory: api/real-time-ai-agent/agent
+        working-directory: agent/real-time-ai-agent/agent
         run: |
           cargo clippy
 
