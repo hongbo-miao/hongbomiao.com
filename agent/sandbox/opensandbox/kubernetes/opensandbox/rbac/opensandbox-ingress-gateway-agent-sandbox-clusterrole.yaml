@@ -1,0 +1,23 @@
+# The ingress-gateway chart only grants access to BatchSandbox, so --provider-type=agent-sandbox needs this
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opensandbox-ingress-gateway-agent-sandbox
+rules:
+  - apiGroups: ["agents.x-k8s.io"]
+    resources: ["sandboxes", "sandboxes/status"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opensandbox-ingress-gateway-agent-sandbox
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opensandbox-ingress-gateway-agent-sandbox
+subjects:
+  - kind: ServiceAccount
+    name: opensandbox-ingress-gateway
+    namespace: opensandbox-system
