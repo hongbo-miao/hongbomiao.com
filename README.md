@@ -655,6 +655,7 @@ The diagram illustrates the repository's architecture, which is considered overl
 - AI Agent Sandbox
   - **Agent Sandbox** - Kubernetes-native controller for managing isolated, stateful workloads for AI agents and reinforcement learning
   - **OpenShell** - Secure runtime for AI agents with sandboxing and policy-enforced access to network and filesystem resources
+  - **OpenSandbox** - Sandbox platform for AI agents with a unified API across Docker and Kubernetes, supporting isolated code, browser, and desktop environments
 - AI Chat Interface
   - **Open WebUI** - AI chat interface
     - **Open WebUI Pipelines** - OpenAI API plugin framework
