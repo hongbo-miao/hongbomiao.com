@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = "==3.13.15"
 resolution-markers = [
     "sys_platform == 'win32'",
@@ -29,11 +29,13 @@ wheels = [
 
 [[package]]
 name = "ai-edge-litert"
-version = "2.1.6"
+version = "2.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "backports-strenum" },
     { name = "flatbuffers" },
+    { name = "ml-dtypes", version = "0.5.3", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 's390x' or sys_platform == 'linux'" },
+    { name = "ml-dtypes", version = "0.5.4", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 's390x' and sys_platform != 'linux'" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'linux'" },
     { name = "numpy", version = "2.3.5", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'linux'" },
     { name = "protobuf" },
@@ -41,21 +43,19 @@ dependencies = [
     { name = "typing-extensions", version = "4.12.2", source = { registry = "https://pypi.org/simple" } },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ad/92/578b31c4c05afa9081a664cd86afe33c304fecd70de1c2a4d3a3b9ca51c9/ai_edge_litert-2.1.6-cp313-cp313-macosx_12_0_arm64.whl", hash = "sha256:2e8a3f92fa407690189533bea8b64d49bb1b8a9e96f707ba27e1a64a9c3cc8cf", size = 10032950, upload-time = "2026-07-01T21:42:55.102Z" },
-    { url = "https://files.pythonhosted.org/packages/b3/8e/9264ce26ca8735f716b5f1ac6e76e37370e271da1010bf1a9a46c2a9771b/ai_edge_litert-2.1.6-cp313-cp313-manylinux_2_27_x86_64.whl", hash = "sha256:c7c93fb0dc2a1d45750443731d0193974737f9f1ffb36eb6c1889bdfb61bf091", size = 17332407, upload-time = "2026-07-01T20:59:28.161Z" },
+    { url = "https://files.pythonhosted.org/packages/8b/75/193315cb2b09d5a477cd2166304dc1dd174b71a3ad5f7da63e3c003a66d2/ai_edge_litert-2.3.0-cp313-cp313-macosx_12_0_arm64.whl", hash = "sha256:b4c4fa67442c5add9a5a2b672ee885e3be38a8f517d3ec33efb49c3ec57d5261", size = 12825925, upload-time = "2026-10-06T23:09:59.047Z" },
+    { url = "https://files.pythonhosted.org/packages/81/5f/24ee5e5f52c2fbf02801b557c4a29043b0070eb75cb32569ffe1d4bbb48a/ai_edge_litert-2.3.0-cp313-cp313-manylinux_2_27_x86_64.whl", hash = "sha256:985ac3823fe1d5d6a04cf5f613cc2adf98a9c8a456af0b5efa8d9ac6b118ea14", size = 21781769, upload-time = "2026-10-06T23:36:27.737Z" },
 ]
 
 [package.optional-dependencies]
 model-utils = [
     { name = "lark" },
-    { name = "ml-dtypes", version = "0.5.3", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 's390x' or sys_platform == 'linux'" },
-    { name = "ml-dtypes", version = "0.5.4", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 's390x' and sys_platform != 'linux'" },
     { name = "xdsl" },
 ]
 
 [[package]]
 name = "ai-edge-quantizer"
-version = "0.8.0"
+version = "0.10.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "absl-py" },
@@ -68,9 +68,9 @@ dependencies = [
     { name = "numpy", version = "2.3.5", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'linux'" },
     { name = "scipy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1a/33/23a5a1c62c980d3234b1d10ad3f82b6559ebbc968ae6ff30d4b71d9f9837/ai_edge_quantizer-0.8.0.tar.gz", hash = "sha256:b9cef6fc13c5460a29f8ac2be1a640e6a5bcf4289811eda8120686cb25772650", size = 239264, upload-time = "2026-07-13T07:27:50.488Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/80/d5/3a63a0c0cf47f758674a2257bf8480f34129b5fce4941409cc2b4a626621/ai_edge_quantizer-0.10.1.tar.gz", hash = "sha256:2c266350fb09035bad86f2a21577b981191bf9314502b32d5a1674b78a149881", size = 270029, upload-time = "2026-11-02T18:42:30.433Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a4/cc/6591c6da0657601d594f81c05e525064a5dd3f24c499dbc65f1d740af539/ai_edge_quantizer-0.8.0-py3-none-any.whl", hash = "sha256:0d27cb1b076f3dfc153509c43b5b4ba237434dccb963304c169ad8c61296c0e2", size = 448208, upload-time = "2026-07-13T07:27:49.122Z" },
+    { url = "https://files.pythonhosted.org/packages/51/b1/95b8adfad59bb78a43e7aa02e75ce027fed6305873af39e82c721a1b9db6/ai_edge_quantizer-0.10.1-py3-none-any.whl", hash = "sha256:7226286561d32f41b26ca055549c379bc0197e8dd0833bb868183f31dcf14858", size = 483445, upload-time = "2026-11-02T18:42:29.245Z" },
 ]
 
 [[package]]
@@ -790,7 +790,7 @@ wheels = [
 
 [[package]]
 name = "litert-converter"
-version = "0.3.0"
+version = "0.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "backports-strenum" },
@@ -806,27 +806,29 @@ dependencies = [
     { name = "xdsl" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c8/d9/906e1747e12914b0c902dfb05e55d4ba56ff3097b0cb67e1f0733aab6d7b/litert_converter-0.3.0-cp313-cp313-macosx_12_0_arm64.whl", hash = "sha256:2b6f3d88c81617d71f4d8e169f0586ae3e0bcdea087f0099172be014d7f349c8", size = 102362250, upload-time = "2026-07-16T21:28:52.317Z" },
-    { url = "https://files.pythonhosted.org/packages/75/ef/57665651054bb9fa0d82f5c59ec86c0113cb1a366fad660fc300c1281603/litert_converter-0.3.0-cp313-cp313-manylinux_2_27_x86_64.whl", hash = "sha256:b02fc5ad4f01d983ab93dd90d5e04e7c5dc3937a4ebe5cd84ca0a016ab56c935", size = 113802672, upload-time = "2026-07-16T17:15:37.943Z" },
+    { url = "https://files.pythonhosted.org/packages/09/93/9842591587bd1e52d4cc0dca7333df878e42223ad3974d152ca804134ca2/litert_converter-0.5.0-cp313-cp313-macosx_12_0_arm64.whl", hash = "sha256:d1f4ea6a5133d27c5bef4de09739041f6dcafdfc6005ba46c9fe42924223bc31", size = 63034461, upload-time = "2026-10-12T20:31:25.758Z" },
+    { url = "https://files.pythonhosted.org/packages/97/eb/b9cbc19fbf61b98b083c41777f1ac831c439011baab864e1ff2efb812f51/litert_converter-0.5.0-cp313-cp313-manylinux_2_27_x86_64.whl", hash = "sha256:e2cb4617276ecf697f23155a0fc18c23b664424929a108a85b9eba7aebbd5c79", size = 70402209, upload-time = "2026-10-12T18:15:48.161Z" },
 ]
 
 [[package]]
 name = "litert-lm-builder"
-version = "0.15.0"
+version = "0.20.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "absl-py" },
     { name = "flatbuffers" },
+    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'linux'" },
+    { name = "numpy", version = "2.3.5", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'linux'" },
     { name = "protobuf" },
     { name = "tomli" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ec/26/2052a765419d88e23a55bc1861c47b794d6bb6d852b7aa569cc6606e0922/litert_lm_builder-0.15.0-py3-none-any.whl", hash = "sha256:7b23c711dcbcfc3f26767937cf5250b565a74ee3cfcc6965bf4f797f4d356a7b", size = 36361, upload-time = "2026-07-31T22:15:06.41Z" },
+    { url = "https://files.pythonhosted.org/packages/5d/96/57e534a7b0d4d08e301cc57ee4597135f83b9f4d7a8a349a4946800828ee/litert_lm_builder-0.20.1-py3-none-any.whl", hash = "sha256:94f8eae6aa9f9468b7b9d050e05ee8f90ca723fc131d55a66d321f355ba134b3", size = 123770, upload-time = "2026-12-03T02:57:53.614Z" },
 ]
 
 [[package]]
 name = "litert-torch"
-version = "0.9.2"
+version = "0.10.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "absl-py" },
@@ -841,6 +843,7 @@ dependencies = [
     { name = "multipledispatch" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'linux'" },
     { name = "numpy", version = "2.3.5", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'linux'" },
+    { name = "pillow" },
     { name = "rich" },
     { name = "safetensors" },
     { name = "scipy" },
@@ -851,7 +854,7 @@ dependencies = [
     { name = "transformers" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5c/3d/407e16e03d043206c8c4352ce5a1ae12f0a0d45807904cf7e34bbc8de90c/litert_torch-0.9.2-py3-none-any.whl", hash = "sha256:e6688f08ded25dc4b8d7018260f3722b03cabc4a022c3f02cdfd9dadf500e3b3", size = 671006, upload-time = "2026-07-27T23:09:31.153Z" },
+    { url = "https://files.pythonhosted.org/packages/25/88/f84a494308395af76e4f23ea08ea28680501694d70eb627cb9bf4165fdd0/litert_torch-0.10.0-py3-none-any.whl", hash = "sha256:431d49a2d003d4f6b8617402a84da7ecc193b1fc376a94cb415c08eed5e0540c", size = 977120, upload-time = "2026-10-20T07:24:13.939Z" },
 ]
 
 [[package]]
@@ -2172,14 +2175,13 @@ name = "tensorstore"
 version = "0.1.79"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ml-dtypes", version = "0.5.3", source = { registry = "https://pypi.org/simple" } },
+    { name = "ml-dtypes", version = "0.5.3", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'darwin'" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'darwin'" },
-    { name = "numpy", version = "2.3.5", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/26/2c/50ab489a0862ca88d2d766130a6fec45ccd5174f0e04081d8b7b07a8aedd/tensorstore-0.1.79.tar.gz", hash = "sha256:8dad44a8a7f2952a5d0030a8bd868b3cfdff048bd40ab53e7226f3d8b0881c5e", size = 7075782, upload-time = "2025-11-11T22:05:23.824Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/04/59/cadb9a45896d480882476df4759cda1659c70669aff87a4d5a4a07ded084/tensorstore-0.1.79-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:29cf4336153af136ac8ac528e2ed46df19367edae7e14e37bca1a8b7c4848ef2", size = 14508277, upload-time = "2025-11-11T22:04:50.775Z" },
     { url = "https://files.pythonhosted.org/packages/e6/cb/3647bdd03c7692882ebc10c19df9ede49f290c216b2906f785edbdb53ef1/tensorstore-0.1.79-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:94d8fc9df1721b0287046aca7209fd5040889cad4202e7b73a1fdb77cd9b71c6", size = 18949307, upload-time = "2025-11-11T22:04:53.145Z" },
+    { url = "https://files.pythonhosted.org/packages/69/a6/752fd11747eb9fead715b02d389da7fb180a56172b885de0b48b20237d1e/tensorstore-0.1.79-cp313-cp313-win_amd64.whl", hash = "sha256:0fd6165f3df49abc7c9de029b2b72d74bebd2ff2481a5ced003607eb61c56d3e", size = 13212196, upload-time = "2025-11-11T22:05:00.451Z" },
 ]
 
 [[package]]
@@ -2390,10 +2392,9 @@ wheels = [
 
 [[package]]
 name = "ultralytics"
-version = "8.4.132"
+version = "8.4.226"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "filelock" },
     { name = "matplotlib" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'darwin'" },
     { name = "numpy", version = "2.3.5", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin'" },
@@ -2402,16 +2403,15 @@ dependencies = [
     { name = "pillow" },
     { name = "polars" },
     { name = "psutil" },
-    { name = "pyyaml" },
     { name = "requests" },
     { name = "torch" },
     { name = "torchvision" },
     { name = "ultralytics-platform" },
     { name = "ultralytics-thop" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/63/27/75a9da6dda0c05fffa4c284fba4ca7ec0e891febe97a06a826ad96aaab51/ultralytics-8.4.132.tar.gz", hash = "sha256:9022cb78a75b0af1962bd308f611791cbea80478e50deaa1886682ee455a2abb", size = 1218817, upload-time = "2026-08-28T18:06:11.098Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/df/73/cfa467c61f91a6d6a9a5797b0f50f4eefdd9ce30a1b00ece127d706d3764/ultralytics-8.4.226.tar.gz", hash = "sha256:6c8b13679c534dd533836644277025ed6899a5d3410eedfe883c9cf5a614fb23", size = 1338801, upload-time = "2026-12-02T23:52:11.755Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6d/a3/d8991e140947592d8167d2a2026146f5753e0f242af11a049f06e6848ad5/ultralytics-8.4.132-py3-none-any.whl", hash = "sha256:3e25e22287ae69b9be51f1dcf31497261ce599eb692f8ce49d2accfc3ca4833e", size = 1436055, upload-time = "2026-08-28T18:06:07.159Z" },
+    { url = "https://files.pythonhosted.org/packages/c5/d6/84dbad7220daf28bdec20f1be47b457d9586fa2f96574daa1b60b74fc5d3/ultralytics-8.4.226-py3-none-any.whl", hash = "sha256:3007feb964ff755c7bcd76584d4595be6badaa9245498d9f24128bf15bce5f31", size = 1477179, upload-time = "2026-12-02T23:52:07.182Z" },
 ]
 
 [package.optional-dependencies]
@@ -2439,28 +2439,28 @@ export = [
 
 [[package]]
 name = "ultralytics-platform"
-version = "0.1.21"
+version = "0.1.145"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/65/61/881fdc4bbe5fe7277278d814531aff51dec9431388c6fd7b8a753b1b5def/ultralytics_platform-0.1.21.tar.gz", hash = "sha256:d408a2274800b51cca543aef21e96f6405c022df3d6c81dc4559375980c4eed1", size = 54878, upload-time = "2026-09-01T00:46:18.25Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/08/7a/585828dec5e454fee0e2e20b30878f00dc131dd1d8d178a4444fa4f42361/ultralytics_platform-0.1.145.tar.gz", hash = "sha256:99b80b21160d817218ffbac2556481beb20abdc40d0015ba363bf30ce689841c", size = 98518, upload-time = "2026-12-09T00:26:10.838Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fb/a8/11a454efdf6a326d735cef2e01e0f86e4b9732d583b5e5c95d1ea057b934/ultralytics_platform-0.1.21-py3-none-any.whl", hash = "sha256:f1c8a0ccfef543c0cc573b264e0bdd29605d3b67a21aee56ffe02ea611099c8d", size = 66181, upload-time = "2026-09-01T00:46:16.614Z" },
+    { url = "https://files.pythonhosted.org/packages/68/6f/9356120036fd8845e0b5c660b477732729c825c276b21bfe594b0ad20586/ultralytics_platform-0.1.145-py3-none-any.whl", hash = "sha256:0d7c112b6b4cbb66ecca2aa469d23d951c8e68a13299045fe6ec3ffb01ed8818", size = 107770, upload-time = "2026-12-09T00:26:09.607Z" },
 ]
 
 [[package]]
 name = "ultralytics-thop"
-version = "2.1.6"
+version = "2.2.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'darwin'" },
     { name = "numpy", version = "2.3.5", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin'" },
     { name = "torch" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/45/20/d6b6aaa8ecf7dbdeaf0c05f73bdcd04cf8ce468d936bc48dbcd368e75baf/ultralytics_thop-2.1.6.tar.gz", hash = "sha256:0ec2df8ebd3db35795e1f80cdc8bce6734446dbe989bca1b0c89396353f0f08c", size = 36364, upload-time = "2026-07-30T22:31:28.143Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/af/36/d7fdbcd8b19a78fc7f8d8c5398af9c7049d3faa1a0a7c08c377f5af2fdfa/ultralytics_thop-2.2.5.tar.gz", hash = "sha256:ad2ed5b829497b541cdf3b1aaa0dc82c468ad5eb77ba8a999f84e31da1b70984", size = 40247, upload-time = "2026-11-04T09:49:45.809Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/53/98/f1fa3d40d548c8a2a3eec33b7f856063bb6c7d51e16d5198b1f390b2c79d/ultralytics_thop-2.1.6-py3-none-any.whl", hash = "sha256:23f7b8ad124fa3432c1a7de9279102c4fdda699216032a7dff49f87ec3d1a3af", size = 30479, upload-time = "2026-07-30T22:31:26.874Z" },
+    { url = "https://files.pythonhosted.org/packages/c6/6b/4c47d97cc649ca0e04f2a30f099e9a7d28e9f2145c8e11dcac5e16f2cd46/ultralytics_thop-2.2.5-py3-none-any.whl", hash = "sha256:a698003b42de578731ba51c747031914bba8775f47fe675dbbf28510f0c2654d", size = 32859, upload-time = "2026-11-04T09:49:44.237Z" },
 ]
 
 [[package]]
@@ -2565,7 +2565,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "ultralytics", extras = ["export"], specifier = "==8.4.132" }]
+requires-dist = [{ name = "ultralytics", extras = ["export"], specifier = "==8.4.226" }]
 
 [package.metadata.requires-dev]
 dev = [
