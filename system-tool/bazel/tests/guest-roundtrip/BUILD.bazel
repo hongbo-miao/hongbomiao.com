@@ -1,0 +1,17 @@
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+
+# Pipes the Python app into the Rust app.
+sh_test(
+    name = "guest-roundtrip",
+    size = "small",
+    srcs = ["guest_roundtrip_test.sh"],
+    # $(rootpath) is each binary's path in the test's runfiles.
+    args = [
+        "$(rootpath //apps/guest-list)",
+        "$(rootpath //apps/guest-greeter)",
+    ],
+    data = [
+        "//apps/guest-greeter",
+        "//apps/guest-list",
+    ],
+)

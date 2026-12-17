@@ -1,0 +1,41 @@
+load("@rules_python//python:py_library.bzl", "py_library")
+load("@rules_rust//cargo:defs.bzl", "cargo_build_script")
+load("@rules_rust//rust:defs.bzl", "rust_library")
+
+# One schema, two bindings.
+
+# Python: pycapnp reads the schema at runtime, so it is a data file.
+py_library(
+    name = "guest_schema_py",
+    srcs = ["python/src/guest_schema/__init__.py"],
+    data = ["guest.capnp"],
+    imports = ["python/src"],
+    visibility = ["//apps:__subpackages__"],
+    deps = ["@pypi_deps//pycapnp"],
+)
+
+# Rust: build.rs generates code at build time, using the capnp compiler Bazel built from source.
+cargo_build_script(
+    name = "guest_schema_build_script",
+    srcs = ["rust/build.rs"],
+    build_script_env = {
+        "CAPNP": "$(execpath @capnp-cpp//src/capnp:capnp_tool)",
+        "GUEST_CAPNP": "$(execpath guest.capnp)",
+    },
+    data = ["guest.capnp"],
+    tools = ["@capnp-cpp//src/capnp:capnp_tool"],
+    deps = ["@crates//:capnpc"],
+)
+
+rust_library(
+    name = "guest_schema_rs",
+    srcs = ["rust/src/lib.rs"],
+    crate_name = "guest_schema",
+    visibility = ["//apps:__subpackages__"],
+    deps = [
+        ":guest_schema_build_script",
+        "@crates//:capnp",
+    ],
+)
+
+exports_files(["rust/Cargo.toml"])

@@ -158,6 +158,7 @@ export default [
       'robotics/robot-operating-system/install/**/*',
       'robotics/robot-operating-system/log/**/*',
       'security/sops/age-key.txt',
+      'system-tool/bazel/bazel-*',
       'web-playwright/test-results/**/*',
       'web-playwright/playwright-report/**/*',
       'web/.lighthouseci/**/*',
