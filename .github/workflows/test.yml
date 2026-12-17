@@ -65,8 +65,8 @@ jobs:
               - '.github/workflows/.test-mobile.yml'
             workflow-test-network:
               - '.github/workflows/.test-network.yml'
-            workflow-test-operating-system:
-              - '.github/workflows/.test-operating-system.yml'
+            workflow-test-other:
+              - '.github/workflows/.test-other.yml'
             workflow-test-web:
               - '.github/workflows/.test-web.yml'
             # Languages
@@ -340,6 +340,8 @@ jobs:
               - 'data-transport/arrow-flight/arrow-flight-server/**'
             automatic-mixed-precision:
               - 'large-language-model-pre-training/training-optimization/automatic-mixed-precision/**'
+            bazel:
+              - 'system-tool/bazel/**'
             bert:
               - 'named-entity-recognition/bert/**'
             bluesky:
@@ -770,7 +772,7 @@ jobs:
             radio-streamer:
               - 'wireless/software-defined-radio/radio-streamer/**'
             real-time-ai-agent:
-              - 'api/real-time-ai-agent/**'
+              - 'agent/real-time-ai-agent/**'
             relate:
               - 'data-storage/relate/**'
             rnnoise-vad:
@@ -845,7 +847,7 @@ jobs:
       workflow-test-machine-learning: ${{ steps.filter.outputs.workflow-test-machine-learning }}
       workflow-test-mobile: ${{ steps.filter.outputs.workflow-test-mobile }}
       workflow-test-network: ${{ steps.filter.outputs.workflow-test-network }}
-      workflow-test-operating-system: ${{ steps.filter.outputs.workflow-test-operating-system }}
+      workflow-test-other: ${{ steps.filter.outputs.workflow-test-other }}
       workflow-test-web: ${{ steps.filter.outputs.workflow-test-web }}
       workflow: ${{ steps.filter.outputs.workflow }}
       # Languages
@@ -911,6 +913,7 @@ jobs:
       arrow-flight-client: ${{ steps.filter.outputs.arrow-flight-client }}
       arrow-flight-server: ${{ steps.filter.outputs.arrow-flight-server }}
       automatic-mixed-precision: ${{ steps.filter.outputs.automatic-mixed-precision }}
+      bazel: ${{ steps.filter.outputs.bazel }}
       bert: ${{ steps.filter.outputs.bert }}
       bluesky: ${{ steps.filter.outputs.bluesky }}
       byte-pair-encoding: ${{ steps.filter.outputs.byte-pair-encoding }}
@@ -1194,6 +1197,7 @@ jobs:
       api-go: ${{ needs.detect-changes.outputs.api-go == 'true' }}
       api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
       api-rust: ${{ needs.detect-changes.outputs.api-rust == 'true' }}
+      bazel: ${{ needs.detect-changes.outputs.bazel == 'true' }}
       camera-radar-lidar-fusion: ${{ needs.detect-changes.outputs.camera-radar-lidar-fusion == 'true' }}
       embassy-stm32: ${{ needs.detect-changes.outputs.embassy-stm32 == 'true' }}
       ethereum: ${{ needs.detect-changes.outputs.ethereum == 'true' }}
@@ -1646,15 +1650,16 @@ jobs:
       udp-receiver: ${{ needs.detect-changes.outputs.udp-receiver == 'true' }}
       udp-sender: ${{ needs.detect-changes.outputs.udp-sender == 'true' }}
 
-  test-operating-system:
-    name: Test Operating System
-    uses: ./.github/workflows/.test-operating-system.yml
+  test-other:
+    name: Test Other
+    uses: ./.github/workflows/.test-other.yml
     secrets: inherit
     needs: detect-changes
     with:
       # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-operating-system == 'true' }}
+      workflow: ${{ needs.detect-changes.outputs.workflow-test-other == 'true' }}
       # Applications
+      bazel: ${{ needs.detect-changes.outputs.bazel == 'true' }}
       windows-calculator: ${{ needs.detect-changes.outputs.windows-calculator == 'true' }}
 
   test-embedded-system:
