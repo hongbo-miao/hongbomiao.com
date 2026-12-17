@@ -1,0 +1,39 @@
+bazel-install:
+    brew install bazelisk
+
+build:
+    bazel build //...
+
+test:
+    bazel test //...
+
+run:
+    bazel build //apps/...
+    bazel-bin/apps/guest-list/guest-list Alice Bob | bazel-bin/apps/guest-greeter/guest-greeter
+
+query-schema-dependents:
+    bazel query "rdeps(//..., //libs/guest-schema:guest.capnp)"
+
+query-graph:
+    bazel query "deps(//tests/...)" --noimplicit_deps --output=graph
+
+uv-update-lock-file:
+    uv lock
+
+uv-install-dependencies:
+    uv sync --dev
+
+lint-rust-clippy:
+    bazel build --config=clippy //...
+
+lint-rust-rustfmt:
+    bazel build --config=rustfmt //...
+
+lint-rust-rustfmt-fix:
+    bazel run @rules_rust//:rustfmt
+
+cargo-update-lock-file:
+    bazel run @rules_rust//tools/upstream_wrapper:cargo -- update --manifest-path "$PWD/Cargo.toml"
+
+clean:
+    bazel clean --expunge

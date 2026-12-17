@@ -103,6 +103,9 @@ name: . Lint
       api-rust:
         required: true
         type: boolean
+      bazel:
+        required: true
+        type: boolean
       camera-radar-lidar-fusion:
         required: true
         type: boolean
@@ -902,6 +905,29 @@ jobs:
         working-directory: api/api-rust
         run: |
           cargo clippy
+
+  lint-rust-bazel:
+    name: Rust (bazel)
+    if: ${{ inputs.workflow || inputs.bazel }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - name: Set up Bazel
+        uses: bazel-contrib/setup-bazel@f34d6a05eae3c24acab7fa54587492daeaeffdab # 0.19.2
+        with:
+          bazelisk-cache: true
+          disk-cache: ${{ github.workflow }}-bazel
+          repository-cache: true
+      - name: Lint Rust (rustfmt)
+        working-directory: system-tool/bazel
+        run: |
+          bazel build --config=rustfmt //...
+      - name: Lint Rust (Clippy)
+        working-directory: system-tool/bazel
+        run: |
+          bazel build --config=clippy //...
 
   lint-rust-ffi-rust-calculator:
     name: Rust (ffi-rust-calculator)

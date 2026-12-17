@@ -1,0 +1,56 @@
+# https://bazel.build/external/module
+module(name = "hm_bazel")
+
+bazel_dep(name = "rules_python", version = "2.5.2")
+bazel_dep(name = "rules_rust", version = "0.75.0")
+bazel_dep(name = "rules_shell", version = "0.10.0")
+
+# Cap'n Proto's C++ source is a Bazel module but not in the Bazel Central Registry, so fetch it from GitHub.
+# Bazel builds the capnp compiler from source.
+bazel_dep(name = "capnp-cpp")
+archive_override(
+    module_name = "capnp-cpp",
+    integrity = "sha256-spOzBCawy3z1KKJMEYukhKr5++2Ie3I63tAs5PNpv6I=",
+    strip_prefix = "capnproto-1.6.1/c++",
+    urls = ["https://github.com/capnproto/capnproto/archive/refs/tags/v1.6.1.tar.gz"],
+)
+
+# Python: hermetic interpreter, and packages from uv.lock (e.g. @pypi_deps//pycapnp).
+# Versions come from uv's own files: the interpreter from .python-version, and pip.parse
+# from requires-python in pyproject.toml. uv keeps the two consistent.
+python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+python.defaults(python_version_file = "//:.python-version")
+
+pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
+pip.parse(
+    hub_name = "pypi_deps",
+    pyproject_toml = "//:pyproject.toml",
+    uv_lock = "//:uv.lock",
+)
+use_repo(pip, "pypi_deps")
+
+config = use_extension("@rules_python//python/extensions:config.bzl", "config")
+config.explicit_init_py(default = True)
+
+# Rust: hermetic toolchain, and crates from Cargo.lock (e.g. @crates//:capnp).
+# rules_rust cannot read rust-toolchain.toml, so the Rust version and edition live only here.
+rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
+rust.toolchain(
+    edition = "2024",
+    versions = ["1.99.1"],
+)
+use_repo(rust, "rust_toolchains")
+
+register_toolchains("@rust_toolchains//:all")
+
+crate = use_extension("@rules_rust//crate_universe:extensions.bzl", "crate")
+crate.from_cargo(
+    name = "crates",
+    cargo_lockfile = "//:Cargo.lock",
+    manifests = [
+        "//:Cargo.toml",
+        "//apps/guest-greeter:Cargo.toml",
+        "//libs/guest-schema:rust/Cargo.toml",
+    ],
+)
+use_repo(crate, "crates")

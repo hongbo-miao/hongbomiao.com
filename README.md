@@ -927,6 +927,7 @@ The diagram illustrates the repository's architecture, which is considered overl
 - **Just** - Command runner for managing project-specific tasks
 - **xxHash** - Hash algorithm
 - **Valgrind** - Memory debugging and profiling
+- **Bazel** - Multi-language build system
 
 ## Reverse Engineering
 
