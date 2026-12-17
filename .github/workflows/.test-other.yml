@@ -42,8 +42,12 @@ jobs:
   robot-use-agent-fast-rua-test:
     name: Robot Use Agent (Fast-RUA) | Test
     if: ${{ inputs.workflow || inputs.robot-use-agent-fast-rua }}
-    runs-on: macos-26
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 30
+    env:
+      # Render MuJoCo in software, because the runner has no GPU
+      MUJOCO_GL: osmesa
+      PYOPENGL_PLATFORM: osmesa
     steps:
       - name: Checkout
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
@@ -57,6 +61,10 @@ jobs:
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
         with:
           python-version-file: agent/robot-use-agent/hm-fast-rua/.python-version
+      - name: Install OSMesa
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libosmesa6
       - name: Install dependencies
         working-directory: agent/robot-use-agent/hm-fast-rua
         run: |
