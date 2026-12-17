@@ -12,6 +12,9 @@ name: . Test Other
       bazel:
         required: true
         type: boolean
+      robot-use-agent-fast-rua:
+        required: true
+        type: boolean
       windows-calculator:
         required: true
         type: boolean
@@ -35,6 +38,39 @@ jobs:
         working-directory: system-tool/bazel
         run: |
           bazel test //...
+
+  robot-use-agent-fast-rua-test:
+    name: Robot Use Agent (Fast-RUA) | Test
+    if: ${{ inputs.workflow || inputs.robot-use-agent-fast-rua }}
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - name: Install uv
+        uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0
+        with:
+          version: 0.11.33
+          enable-cache: true
+          cache-dependency-glob: agent/robot-use-agent/hm-fast-rua/uv.lock
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version-file: agent/robot-use-agent/hm-fast-rua/.python-version
+      - name: Install dependencies
+        working-directory: agent/robot-use-agent/hm-fast-rua
+        run: |
+          uv sync --dev
+      - name: Test
+        working-directory: agent/robot-use-agent/hm-fast-rua
+        run: |
+          uv run poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f # v7.0.0
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/hongbomiao.com
+          directory: agent/robot-use-agent/hm-fast-rua
 
   windows-calculator-test:
     name: Windows (calculator) | Test
