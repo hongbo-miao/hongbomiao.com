@@ -45,6 +45,7 @@ export default [
       '**/.venv/**/*',
       '**/.vscode/**/*',
       '**/AGENTS.md',
+      '**/MUJOCO_LOG.TXT',
       '**/__pycache__/**/*',
       '**/build/**/*',
       '**/certificates/**/*',

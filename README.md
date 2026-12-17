@@ -652,10 +652,6 @@ The diagram illustrates the repository's architecture, which is considered overl
   - **PydanticAI** - Large language model (LLM) agent framework
   - **LangGraph** - Large language model (LLM) workflow library
   - **LlamaIndex** - Large language model (LLM) data framework
-- AI Agent Sandbox
-  - **Agent Sandbox** - Kubernetes-native controller for managing isolated, stateful workloads for AI agents and reinforcement learning
-  - **OpenShell** - Secure runtime for AI agents with sandboxing and policy-enforced access to network and filesystem resources
-  - **OpenSandbox** - Sandbox platform for AI agents with a unified API across Docker and Kubernetes, supporting isolated code, browser, and desktop environments
 - AI Chat Interface
   - **Open WebUI** - AI chat interface
     - **Open WebUI Pipelines** - OpenAI API plugin framework
@@ -668,6 +664,13 @@ The diagram illustrates the repository's architecture, which is considered overl
   - **Model Context Protocol (MCP)**
   - **Agent Communication Protocol (ACP)**
   - **Agent2Agent Protocol (A2A)**
+- AI Agent Sandbox
+  - **Agent Sandbox** - Kubernetes-native controller for managing isolated, stateful workloads for AI agents and reinforcement learning
+  - **OpenShell** - Secure runtime for AI agents with sandboxing and policy-enforced access to network and filesystem resources
+  - **OpenSandbox** - Sandbox platform for AI agents with a unified API across Docker and Kubernetes, supporting isolated code, browser, and desktop environments
+- Robot-Use Agent (RUA)
+  - **Fast-RUA** - Real-time robot-use agent with an open-source SFT and reinforcement learning pipeline
+  - **uni-robot-agent** - Unified harness for robot-use agents across simulators and physical robots
 
 ### Small Language Model (SLM)
 
