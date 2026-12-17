@@ -1,0 +1,29 @@
+load("@rules_python//python:py_binary.bzl", "py_binary")
+load("@rules_python//python:py_library.bzl", "py_library")
+load("@rules_python//python:py_test.bzl", "py_test")
+
+py_library(
+    name = "guest_list_lib",
+    srcs = glob(["src/guest_list/*.py"]),
+    imports = ["src"],
+    deps = ["//libs/guest-schema:guest_schema_py"],
+)
+
+py_binary(
+    name = "guest-list",
+    srcs = ["src/guest_list/main.py"],
+    main = "src/guest_list/main.py",
+    # Apps are private, except to the cross-language tests in //tests.
+    visibility = ["//tests:__subpackages__"],
+    deps = [":guest_list_lib"],
+)
+
+py_test(
+    name = "test_main",
+    size = "small",
+    srcs = ["tests/test_main.py"],
+    deps = [
+        ":guest_list_lib",
+        "@pypi_deps//pytest",
+    ],
+)

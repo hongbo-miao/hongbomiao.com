@@ -313,6 +313,7 @@ lint-rust-rustfmt:
     cd network/udp/udp-receiver && just lint-rust-rustfmt
     cd network/udp/udp-sender && just lint-rust-rustfmt
     cd operating-system/windows/calculator && just lint-rust-rustfmt
+    cd system-tool/bazel && just lint-rust-rustfmt
     cd video/media-streaming-server/livekit/multimedia-publisher && just lint-rust-rustfmt
     cd wireless/software-defined-radio/radio-streamer && just lint-rust-rustfmt
 
@@ -717,6 +718,8 @@ static-type-check-python:
     uv run poe static-type-check-python --package=security.hm-opal-client
     uv run poe static-type-check-python --package=small-language-model.gemma
     uv run poe static-type-check-python --package=state-space-model.mamba2
+    uv run poe static-type-check-python --package=system-tool.bazel.apps.guest-list
+    uv run poe static-type-check-python --package=system-tool.bazel.libs.guest-schema.python
     uv run poe static-type-check-python --package=system-tool.hm-xxhash
     uv run poe static-type-check-python --package=tokenization.byte-pair-encoding
     uv run poe static-type-check-python --package=vision-language-model.qwen-vl
