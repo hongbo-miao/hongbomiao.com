@@ -1,4 +1,4 @@
-FROM docker.io/golang:1.27.2-alpine AS builder
+FROM docker.io/golang:1.27.4-alpine AS builder
 WORKDIR /usr/src/app
 
 COPY ["api/api-go/go.mod", "api/api-go/go.sum", "./"]
@@ -8,7 +8,7 @@ COPY api/api-go ./
 RUN go build -o ./out/cmd/decision_logger/ ./cmd/decision_logger/main.go
 
 
-FROM docker.io/alpine:3.24.3 AS release
+FROM docker.io/alpine:3.24.4 AS release
 WORKDIR /usr/src/app
 ENV GIN_MODE=release
 

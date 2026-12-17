@@ -1,0 +1,21 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_test")
+
+rust_binary(
+    name = "guest-greeter",
+    srcs = ["src/main.rs"],
+    # Apps are private, except to the cross-language tests in //tests.
+    visibility = ["//tests:__subpackages__"],
+    deps = [
+        "//libs/guest-schema:guest_schema_rs",
+        "@crates//:capnp",
+    ],
+)
+
+# Runs the #[cfg(test)] tests in main.rs.
+rust_test(
+    name = "guest-greeter_test",
+    size = "small",
+    crate = ":guest-greeter",
+)
+
+exports_files(["Cargo.toml"])

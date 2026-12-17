@@ -103,6 +103,9 @@ name: . Lint
       api-rust:
         required: true
         type: boolean
+      bazel:
+        required: true
+        type: boolean
       camera-radar-lidar-fusion:
         required: true
         type: boolean
@@ -903,6 +906,29 @@ jobs:
         run: |
           cargo clippy
 
+  lint-rust-bazel:
+    name: Rust (bazel)
+    if: ${{ inputs.workflow || inputs.bazel }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - name: Set up Bazel
+        uses: bazel-contrib/setup-bazel@f34d6a05eae3c24acab7fa54587492daeaeffdab # 0.19.2
+        with:
+          bazelisk-cache: true
+          disk-cache: ${{ github.workflow }}-bazel
+          repository-cache: true
+      - name: Lint Rust (rustfmt)
+        working-directory: system-tool/bazel
+        run: |
+          bazel build --config=rustfmt //...
+      - name: Lint Rust (Clippy)
+        working-directory: system-tool/bazel
+        run: |
+          bazel build --config=clippy //...
+
   lint-rust-ffi-rust-calculator:
     name: Rust (ffi-rust-calculator)
     if: ${{ inputs.workflow || inputs.ffi-rust-calculator }}
@@ -969,7 +995,7 @@ jobs:
           cache: true
           rust-src-dir: autonomy/camera-radar-lidar-fusion
       - name: Install system dependencies
-        uses: awalsh128/cache-apt-pkgs-action@553a35bb8ebd9fcabcb1c9451aa4c98e1b4ca8a9 # v1.6.3
+        uses: awalsh128/cache-apt-pkgs-action@9b0ebd2696a96af6cadc7d8863f1facc97353a82 # v2.0.4
         with:
           packages: build-essential clang cmake libavcodec-dev libavformat-dev libclang-dev libjpeg-dev libpng-dev libswscale-dev libtbb-dev libtiff-dev pkg-config
           version: 1.0
@@ -1286,7 +1312,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
       - name: Install system dependencies
-        uses: awalsh128/cache-apt-pkgs-action@553a35bb8ebd9fcabcb1c9451aa4c98e1b4ca8a9 # v1.6.3
+        uses: awalsh128/cache-apt-pkgs-action@9b0ebd2696a96af6cadc7d8863f1facc97353a82 # v2.0.4
         with:
           # libglib2.0-dev is for livekit
           packages: libglib2.0-dev
@@ -1388,7 +1414,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
       - name: Install system dependencies
-        uses: awalsh128/cache-apt-pkgs-action@553a35bb8ebd9fcabcb1c9451aa4c98e1b4ca8a9 # v1.6.3
+        uses: awalsh128/cache-apt-pkgs-action@9b0ebd2696a96af6cadc7d8863f1facc97353a82 # v2.0.4
         with:
           # libglib2.0-dev is for livekit
           packages: libglib2.0-dev
@@ -1426,7 +1452,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
       - name: Install system dependencies
-        uses: awalsh128/cache-apt-pkgs-action@553a35bb8ebd9fcabcb1c9451aa4c98e1b4ca8a9 # v1.6.3
+        uses: awalsh128/cache-apt-pkgs-action@9b0ebd2696a96af6cadc7d8863f1facc97353a82 # v2.0.4
         with:
           # libglib2.0-dev is for livekit
           packages: libglib2.0-dev
@@ -1503,17 +1529,17 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@46268bd060767258de96ed93c1251119784f2ab6 # v1.16.1
         with:
           cache: true
-          rust-src-dir: api/real-time-ai-agent/agent
+          rust-src-dir: agent/real-time-ai-agent/agent
       - name: Install dependencies
-        working-directory: api/real-time-ai-agent/agent
+        working-directory: agent/real-time-ai-agent/agent
         run: |
           cargo build --locked
       - name: Lint Rust (rustfmt)
-        working-directory: api/real-time-ai-agent/agent
+        working-directory: agent/real-time-ai-agent/agent
         run: |
           cargo fmt --all -- --check
       - name: Lint Rust (Clippy)
-        working-directory: api/real-time-ai-agent/agent
+        working-directory: agent/real-time-ai-agent/agent
         run: |
           cargo clippy
 

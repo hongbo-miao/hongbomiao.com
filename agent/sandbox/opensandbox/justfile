@@ -1,0 +1,45 @@
+osb := "uvx --from=opensandbox-cli==1.3.0 osb --config=osb.toml"
+
+kind-up:
+    kind create cluster --config=kubernetes/kind/kind-cluster.yaml
+
+kind-down:
+    kind delete cluster --name=hm-opensandbox
+
+tilt-up:
+    kubectl config use-context kind-hm-opensandbox
+    tilt up
+
+# The network policy is passed at creation and enforced by an egress sidecar in the sandbox Pod
+sandbox-create:
+    {{ osb }} sandbox create --image=hm-opensandbox-sandbox:local --entrypoint=sleep --entrypoint=infinity --timeout=none --metadata=name=github-reader --network-policy-file=policies/github-reader.json --output=json
+
+# Sandbox IDs are generated, so the sandbox is found by its metadata
+sandbox-id:
+    @{{ osb }} sandbox list --metadata=name=github-reader --output=json | jq --exit-status --raw-output '.items[0].id'
+
+sandbox-delete:
+    {{ osb }} sandbox kill "$(just sandbox-id)" --output=json
+
+egress-get:
+    {{ osb }} egress get "$(just sandbox-id)" --output=json
+
+# Each test sends a request from inside the sandbox and fails if the policy does not do what its name says
+test-policy: test-github-get-allowed test-pypi-get-denied test-ip-get-denied
+
+test-github-get-allowed:
+    {{ osb }} command run "$(just sandbox-id)" --output=raw -- curl --silent --show-error --fail --max-time 10 --write-out '\n' https://api.github.com/zen
+
+# No rule lists pypi.org, so the egress DNS proxy answers NXDOMAIN. curl exit code 6 means the host could not be resolved.
+test-pypi-get-denied:
+    {{ osb }} command run "$(just sandbox-id)" --output=raw -- sh -c 'curl --silent --show-error --max-time 10 https://pypi.org/simple/; test $? -eq 6'
+
+# Skips DNS by dialing an IP. No rule lists it, so nftables drops the packets. curl exit code 28 means the connection timed out.
+test-ip-get-denied:
+    {{ osb }} command run "$(just sandbox-id)" --output=raw -- sh -c 'curl --silent --show-error --max-time 5 https://1.1.1.1; test $? -eq 28'
+
+logs:
+    kubectl --context=kind-hm-opensandbox --namespace=opensandbox logs --selector=opensandbox.io/id="$(just sandbox-id)" --container=egress --since=5m
+
+kubernetes-sandbox-resources:
+    kubectl --context=kind-hm-opensandbox --namespace=opensandbox get sandboxes.agents.x-k8s.io,pods,services

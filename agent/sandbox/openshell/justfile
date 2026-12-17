@@ -1,0 +1,45 @@
+kind-up:
+    kind create cluster --config=kubernetes/kind/kind-cluster.yaml
+
+kind-down:
+    kind delete cluster --name=hm-openshell
+
+tilt-up:
+    kubectl config use-context kind-hm-openshell
+    tilt up
+
+gateway-add:
+    openshell gateway add http://127.0.0.1:8080 --local --name=hm-openshell
+
+policy-lint:
+    openshell policy lint policies/github-reader.yaml
+
+# Filesystem rules only apply at creation, so the policy is passed here
+sandbox-create:
+    openshell sandbox create --name=github-reader --from=hm-openshell-sandbox:local --policy=policies/github-reader.yaml --no-auto-providers --detach -- sleep infinity
+
+policy-set:
+    openshell policy set github-reader --policy=policies/github-reader.yaml --wait
+
+sandbox-delete:
+    openshell sandbox delete github-reader
+
+# Each test sends a request from inside the sandbox and fails if the policy does not do what its name says
+test-policy: test-github-get-allowed test-github-post-denied test-pypi-get-denied
+
+test-github-get-allowed:
+    openshell sandbox exec github-reader -- curl --silent --show-error --fail --max-time 10 --write-out '\n' https://api.github.com/zen
+
+# Host is allowed, but the rule is read-only
+test-github-post-denied:
+    openshell sandbox exec github-reader -- curl --silent --show-error --max-time 10 --request POST --data '{"name":"hm-openshell"}' https://api.github.com/user/repos | grep --only-matching '"detail":"[^"]*"'
+
+# No rule lists pypi.org. curl exit code 7 means the connection was refused.
+test-pypi-get-denied:
+    openshell sandbox exec github-reader -- curl --silent --show-error --max-time 10 https://pypi.org/simple/; test $? -eq 7
+
+logs:
+    openshell logs github-reader --since=5m --source=sandbox
+
+kubernetes-sandbox-resources:
+    kubectl --context=kind-hm-openshell --namespace=openshell get sandboxes.agents.x-k8s.io,pods,services,networkpolicies,persistentvolumeclaims

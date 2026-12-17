@@ -1,0 +1,79 @@
+load("ext://namespace", "namespace_create")
+load("ext://helm_resource", "helm_resource")
+
+update_settings(k8s_upsert_timeout_secs=300)
+
+# Runs the sandboxes, because the OpenSandbox server uses workload_provider = "agent-sandbox"
+k8s_yaml(kustomize("kubernetes/agent-sandbox"))
+k8s_resource(
+    "agent-sandbox-controller",
+    labels=["agent-sandbox"],
+    objects=[
+        "agent-sandbox-system:namespace",
+        "sandboxes.agents.x-k8s.io:customresourcedefinition",
+        "agent-sandbox-controller:serviceaccount",
+        "agent-sandbox-controller:clusterrole",
+        "agent-sandbox-controller:clusterrolebinding",
+    ],
+)
+
+OPENSANDBOX_VERSION = "1.3.0"
+OPENSANDBOX_CHART_PATH = "build/opensandbox-{}/manifests/charts/opensandbox".format(OPENSANDBOX_VERSION)
+
+# The charts are not published to a chart repository, only kept in git at each release tag
+local_resource(
+    "opensandbox-chart",
+    cmd="test -d {path} || git clone --depth=1 --branch=release-{version} https://github.com/opensandbox-group/OpenSandbox.git build/opensandbox-{version} && helm dependency build {path}".format(
+        path=OPENSANDBOX_CHART_PATH,
+        version=OPENSANDBOX_VERSION,
+    ),
+    labels=["opensandbox"],
+)
+
+namespace_create("opensandbox-system")
+# Sandbox workload namespace, which the chart does not create
+namespace_create("opensandbox")
+helm_resource(
+    "opensandbox",
+    OPENSANDBOX_CHART_PATH,
+    namespace="opensandbox-system",
+    flags=["--values=kubernetes/opensandbox/helm-chart/values.yaml"],
+    labels=["opensandbox"],
+    resource_deps=["opensandbox-chart", "agent-sandbox-controller"],
+    deps=["kubernetes/opensandbox/helm-chart/values.yaml"],
+)
+
+# Lets the server and ingress gateway use Agent Sandbox's Sandbox CRs, which the charts do not grant
+k8s_yaml(kustomize("kubernetes/opensandbox/rbac"))
+k8s_resource(
+    new_name="opensandbox-agent-sandbox-rbac",
+    labels=["opensandbox"],
+    objects=[
+        "opensandbox-server-agent-sandbox:clusterrole",
+        "opensandbox-server-agent-sandbox:clusterrolebinding",
+        "opensandbox-ingress-gateway-agent-sandbox:clusterrole",
+        "opensandbox-ingress-gateway-agent-sandbox:clusterrolebinding",
+    ],
+)
+
+# The release runs several Pods, so each port-forward targets its Service
+local_resource(
+    "opensandbox-server-port-forward",
+    serve_cmd="kubectl --namespace=opensandbox-system port-forward service/opensandbox-server 8080:80",
+    labels=["opensandbox"],
+    resource_deps=["opensandbox"],
+)
+local_resource(
+    "opensandbox-ingress-gateway-port-forward",
+    serve_cmd="kubectl --namespace=opensandbox-system port-forward service/opensandbox-ingress-gateway 28888:80",
+    labels=["opensandbox"],
+    resource_deps=["opensandbox"],
+)
+
+# Used by `osb sandbox create --image`, not by a manifest, so docker_build cannot inject it
+local_resource(
+    "sandbox-image",
+    cmd="docker build --tag=hm-opensandbox-sandbox:local sandbox-image && kind load docker-image hm-opensandbox-sandbox:local --name=hm-opensandbox",
+    deps=["sandbox-image"],
+    labels=["opensandbox"],
+)

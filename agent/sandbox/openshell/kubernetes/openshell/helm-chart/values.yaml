@@ -1,0 +1,14 @@
+# oci://quay.io/ai-openshell/charts/openshell:0.1.11 values.yaml
+# Plaintext and no login: only safe behind the localhost port-forward
+---
+gatewayConfig:
+  openshell.gateway.auth:
+    allow_unauthenticated_users: true
+  openshell.drivers.kubernetes:
+    # sandbox-image is loaded into kind, not pulled
+    image_pull_policy: if_not_present
+
+server:
+  disableTls: true
+  logLevel: info
+  telemetryEnabled: false
