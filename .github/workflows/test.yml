@@ -781,6 +781,8 @@ jobs:
               - 'robotics/robot-operating-system/**'
             robot-use-agent-fast-rua:
               - 'agent/robot-use-agent/hm-fast-rua/**'
+            robot-use-agent-uni-robot-agent:
+              - 'agent/robot-use-agent/hm-uni-robot-agent/**'
             speculative-decoding:
               - 'large-language-model-inference/speculative-decoding/**'
             stable-diffusion:
@@ -1134,6 +1136,7 @@ jobs:
       rnnoise-vad: ${{ steps.filter.outputs.rnnoise-vad }}
       robot-operating-system: ${{ steps.filter.outputs.robot-operating-system }}
       robot-use-agent-fast-rua: ${{ steps.filter.outputs.robot-use-agent-fast-rua }}
+      robot-use-agent-uni-robot-agent: ${{ steps.filter.outputs.robot-use-agent-uni-robot-agent }}
       speculative-decoding: ${{ steps.filter.outputs.speculative-decoding }}
       stable-diffusion: ${{ steps.filter.outputs.stable-diffusion }}
       streaming-sortformer-diarizer: ${{ steps.filter.outputs.streaming-sortformer-diarizer }}
@@ -1664,6 +1667,7 @@ jobs:
       # Applications
       bazel: ${{ needs.detect-changes.outputs.bazel == 'true' }}
       robot-use-agent-fast-rua: ${{ needs.detect-changes.outputs.robot-use-agent-fast-rua == 'true' }}
+      robot-use-agent-uni-robot-agent: ${{ needs.detect-changes.outputs.robot-use-agent-uni-robot-agent == 'true' }}
       windows-calculator: ${{ needs.detect-changes.outputs.windows-calculator == 'true' }}
 
   test-embedded-system:

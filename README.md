@@ -670,6 +670,7 @@ The diagram illustrates the repository's architecture, which is considered overl
   - **OpenSandbox** - Sandbox platform for AI agents with a unified API across Docker and Kubernetes, supporting isolated code, browser, and desktop environments
 - Robot-Use Agent (RUA)
   - **Fast-RUA** - Real-time robot-use agent with an open-source SFT and reinforcement learning pipeline
+  - **uni-robot-agent** - Unified harness for robot-use agents across simulators and physical robots
 
 ### Small Language Model (SLM)
 

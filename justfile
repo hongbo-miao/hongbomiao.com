@@ -537,6 +537,7 @@ static-type-check-python:
     uv run poe static-type-check-python --package=aerospace.x-plane.rest-api
     uv run poe static-type-check-python --package=aerospace.x-plane.udp
     uv run poe static-type-check-python --package=agent.robot-use-agent.hm-fast-rua
+    uv run poe static-type-check-python --package=agent.robot-use-agent.hm-uni-robot-agent
     uv run poe static-type-check-python --package=api.api-python
     uv run poe static-type-check-python --package=api.api-rust.scripts
     uv run poe static-type-check-python --package=audio.audio-signal-analysis.hm-librosa
