@@ -1,0 +1,24 @@
+nix-install:
+    curl --proto '=https' --tlsv1.2 --silent --show-error --fail --location https://nixos.org/nix/install | sh -s -- --daemon
+    mkdir -p ~/.config/nix
+    echo "experimental-features = nix-command flakes" >> ~/.config/nix/nix.conf
+
+build:
+    nix build
+
+test:
+    nix flake check --print-build-logs
+
+dev:
+    nix build
+    result/bin/guest-list Alice Bob | result/bin/guest-greeter
+
+update-lock-file:
+    nix flake update
+
+format:
+    nix fmt
+
+clean:
+    rm -f result result-*
+    nix store gc
