@@ -1,0 +1,118 @@
+# LeKiwi arm picking cubes, screws and tools: real teleoperation and simulation.
+# One file per experiment. The id is a UUIDv7 from `just experiment-new`, never changed;
+# the name is what people and agents use.
+---
+id: 01a286ac-5d92-7220-ac43-f87c81911d9a
+name: lekiwi-paraflex
+description: >-
+  LeKiwi mobile manipulator with a ParaFlex gripper picking a cube, screws and tools.
+  Real episodes are teleoperated; sim episodes come from a simulator with object variants.
+platform:
+  name: lekiwi
+  category: mobile_manipulator
+
+sources:
+  - name: sim-real-cotrain-data
+    fetch:
+      kind: huggingface
+      repository: Maxwell-HSU/sim-real-cotrain-data
+      # Pinned so every Canonical and Derived row traces back to the same upstream files
+      revision: 29d6ac5a3b33a38ce0e759ab454f5b331cbf342d
+      allow_patterns: [holdout_eval.json, real/*, sim/*]
+    format: lerobot_v3
+    datasets:
+      - domain: real
+        glob: real/*
+      - domain: sim
+        glob: sim/*
+    splits:
+      - file: holdout_eval.json
+        key: holdout_all
+        split: holdout
+        domains: [real]
+
+# Named, unit-suffixed columns; index is the position in the state and action vectors
+signals:
+  - column: shoulder_pan_deg
+    unit: deg
+    quantity: joint_position
+    description: Shoulder pan joint angle
+    state: {path: observation.state, index: 0}
+    command: {path: action, index: 0}
+  - column: shoulder_lift_deg
+    unit: deg
+    quantity: joint_position
+    description: Shoulder lift joint angle
+    state: {path: observation.state, index: 1}
+    command: {path: action, index: 1}
+  - column: elbow_flex_deg
+    unit: deg
+    quantity: joint_position
+    description: Elbow flex joint angle
+    state: {path: observation.state, index: 2}
+    command: {path: action, index: 2}
+  - column: wrist_flex_deg
+    unit: deg
+    quantity: joint_position
+    description: Wrist flex joint angle
+    state: {path: observation.state, index: 3}
+    command: {path: action, index: 3}
+  - column: wrist_roll_deg
+    unit: deg
+    quantity: joint_position
+    description: Wrist roll joint angle
+    state: {path: observation.state, index: 4}
+    command: {path: action, index: 4}
+  - column: gripper_open_pct
+    unit: pct
+    quantity: actuator
+    description: Gripper opening, 0 is closed and 100 is fully open
+    state: {path: observation.state, index: 5}
+    command: {path: action, index: 5}
+  - column: base_vx_mps
+    unit: m/s
+    quantity: linear_velocity
+    description: Base forward velocity
+    state: {path: observation.state, index: 6}
+    command: {path: action, index: 6}
+  - column: base_vy_mps
+    unit: m/s
+    quantity: linear_velocity
+    description: Base sideways velocity
+    state: {path: observation.state, index: 7}
+    command: {path: action, index: 7}
+  - column: base_wz_degps
+    unit: deg/s
+    quantity: angular_velocity
+    description: Base yaw rate
+    state: {path: observation.state, index: 8}
+    command: {path: action, index: 8}
+
+cameras:
+  - name: front
+    source: observation.images.front
+  - name: wrist
+    source: observation.images.wrist
+
+labels:
+  task_family_choices: [cube, screw, tool]
+  # paraflex_grab_screw_m3x10_even50_setC_v3 -> screw_m3x10
+  variant_pattern: "^paraflex_grab_(.+?)_even"
+
+segmentation:
+  method: gripper_cycle
+  params:
+    gripper_command: cmd_gripper_open_pct
+    gripper: gripper_open_pct
+    lift: shoulder_lift_deg
+    open_threshold: 20.0
+    margin: 5.0
+
+pairing:
+  signals: [shoulder_pan_deg, shoulder_lift_deg, elbow_flex_deg, wrist_flex_deg, wrist_roll_deg, gripper_open_pct]
+  group_by: task_family
+  per_real_episode: 3
+
+comparison:
+  signals: [shoulder_pan_deg, shoulder_lift_deg, elbow_flex_deg, wrist_flex_deg, wrist_roll_deg, gripper_open_pct]
+  idle_phases: [rest, settle]

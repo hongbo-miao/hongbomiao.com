@@ -1,0 +1,196 @@
+load("ext://namespace", "namespace_create")
+load("ext://helm_resource", "helm_resource", "helm_repo")
+
+update_settings(k8s_upsert_timeout_secs=600)
+
+namespace_create("rustfs")
+namespace_create("dagster")
+namespace_create("kuberay")
+namespace_create("ray")
+namespace_create("mcp-server")
+namespace_create("rerun")
+namespace_create("grafana")
+namespace_create("doris")
+
+helm_repo("rustfs-charts", "https://charts.rustfs.com", labels=["rustfs"])
+helm_resource(
+    "rustfs",
+    "rustfs-charts/rustfs",
+    namespace="rustfs",
+    flags=["--version=1.0.7", "--values=kubernetes/rustfs/helm-chart/values.yaml"],
+    deps=["kubernetes/rustfs/helm-chart/values.yaml"],
+    labels=["rustfs"],
+    resource_deps=["rustfs-charts"],
+)
+k8s_yaml([
+    "kubernetes/rustfs/credentials-secret.yaml",
+    "kubernetes/rustfs/bucket-initialize.yaml",
+])
+k8s_resource(
+    "rustfs-bucket-initialize",
+    objects=[
+        "rustfs-credentials:secret:rustfs",
+        "rustfs-users:secret:rustfs",
+        "rustfs-policies:configmap:rustfs",
+        "rustfs-credentials:secret:dagster",
+        "rustfs-credentials:secret:ray",
+        "rustfs-credentials:secret:mcp-server",
+        "rustfs-credentials:secret:rerun",
+        "rustfs-credentials:secret:doris",
+    ],
+    labels=["rustfs"],
+    resource_deps=["rustfs"],
+)
+
+# The image is named in the Dagster chart's deployments list, which `helm --set` would replace
+# whole, so Tilt cannot inject it. It is built with a fixed tag and loaded into kind instead, and
+# the code server restarts to pick it up. Launched runs use the same tag.
+local_resource(
+    "pipeline-image",
+    cmd="""
+docker build --tag=sim-real-comparison-pipeline:local pipeline
+kind load docker-image sim-real-comparison-pipeline:local --name=sim-real-comparison-agent
+if kubectl --namespace=dagster get deployment/dagster-dagster-user-deployments-pipeline > /dev/null 2>&1; then
+  kubectl --namespace=dagster rollout restart deployment/dagster-dagster-user-deployments-pipeline
+  kubectl --namespace=dagster rollout status deployment/dagster-dagster-user-deployments-pipeline --timeout=300s
+  # The webserver keeps the old code server's jobs and config schema until the location is reloaded
+  kubectl --namespace=dagster exec deployment/dagster-dagster-webserver -- python -c "import json, urllib.request as r; q = 'mutation { reloadRepositoryLocation(repositoryLocationName: \\"pipeline\\") { __typename } }'; print(r.urlopen(r.Request('http://localhost:80/graphql', json.dumps({'query': q}).encode(), {'Content-Type': 'application/json'})).read().decode())"
+fi
+""",
+    deps=["pipeline/src", "pipeline/experiments", "pipeline/pyproject.toml", "pipeline/uv.lock", "pipeline/Dockerfile"],
+    ignore=["pipeline/src/**/*_test.py", "pipeline/src/conftest.py"],
+    labels=["dagster"],
+)
+
+# KubeRay operator: each heavy Dagster step runs as a RayJob whose Ray cluster is deleted when it ends
+helm_repo("kuberay-charts", "https://ray-project.github.io/kuberay-helm/", labels=["ray"])
+helm_resource(
+    "kuberay-operator",
+    "kuberay-charts/kuberay-operator",
+    namespace="kuberay",
+    flags=["--version=1.8.0", "--values=kubernetes/kuberay/helm-chart/values.yaml"],
+    deps=["kubernetes/kuberay/helm-chart/values.yaml"],
+    labels=["ray"],
+    resource_deps=["kuberay-charts"],
+)
+k8s_yaml(["kubernetes/kuberay/dagster-ray-role.yaml", "kubernetes/kuberay/ray-auth-token-secret.yaml"])
+k8s_resource(
+    new_name="dagster-ray-access",
+    objects=[
+        "dagster-ray:role",
+        "dagster-ray:rolebinding",
+        "ray-auth-token:secret:ray",
+        "ray-auth-token:secret:dagster",
+    ],
+    labels=["ray"],
+)
+
+helm_repo("dagster-charts", "https://dagster-io.github.io/helm", labels=["dagster"])
+helm_resource(
+    "dagster",
+    "dagster-charts/dagster",
+    namespace="dagster",
+    # The chart's values schema refers to remote Kubernetes schemas, which Helm 4 does not resolve
+    flags=[
+        "--version=1.13.34",
+        "--values=kubernetes/dagster/helm-chart/values.yaml",
+        "--skip-schema-validation",
+    ],
+    deps=["kubernetes/dagster/helm-chart/values.yaml"],
+    labels=["dagster"],
+    resource_deps=["dagster-charts", "pipeline-image", "rustfs-bucket-initialize", "kuberay-operator", "dagster-ray-access"],
+)
+
+# Each release runs several Pods, so each port-forward targets its Service. helm_resource can report
+# ready before every Deployment is, so each port-forward first waits for its own. kubectl
+# port-forward binds to one pod and exits when that pod goes (a restart, a rollout), so it runs in
+# a loop that reconnects to the current pod.
+def service_port_forward(name, namespace, deployment, service, ports, labels, resource_deps, links):
+    local_resource(
+        name,
+        serve_cmd="kubectl --namespace={ns} rollout status deployment/{d} --timeout=600s && while true; do kubectl --namespace={ns} port-forward service/{s} {p}; sleep 2; done".format(
+            ns=namespace, d=deployment, s=service, p=ports,
+        ),
+        labels=labels,
+        resource_deps=resource_deps,
+        links=links,
+    )
+
+service_port_forward(
+    "dagster-webserver-port-forward", "dagster", "dagster-dagster-webserver", "dagster-dagster-webserver", "3000:80",
+    labels=["dagster"], resource_deps=["dagster"], links=[link("http://localhost:3000", "Dagster")],
+)
+service_port_forward(
+    "rustfs-console-port-forward", "rustfs", "rustfs", "rustfs-svc", "9001:9001",
+    labels=["rustfs"], resource_deps=["rustfs"], links=[link("http://localhost:9001", "RustFS console")],
+)
+
+# recording-service/ is one image for both rerun-namespace workloads: the recording service, which
+# builds a Rerun recording from the Lance tables when a link is opened, caches it and serves it,
+# and the Rerun viewer, from the rerun CLI in the same rerun-sdk
+docker_build(
+    "sim-real-comparison-recording-service",
+    "recording-service",
+    ignore=["recording-service/.venv", "recording-service/src/**/*_test.py", "recording-service/src/conftest.py"],
+)
+# Rerun viewer for reviewing a real and sim pair side by side. Recordings are files from the
+# recording service, so the viewer shows data only when opened with ?url=<recording>; opened
+# bare, it connects to the live-stream relay, which is empty unless something streams to it.
+k8s_yaml("kubernetes/rerun/rerun.yaml")
+k8s_resource(
+    "rerun",
+    port_forwards=[
+        port_forward(9090, 9090, name="viewer, live relay (empty unless streaming)"),
+        port_forward(9876, 9876, name="relay gRPC"),
+    ],
+    links=[link("http://localhost:8090/open?experiment=lekiwi-paraflex", "open a recording: lekiwi-paraflex top pair")],
+    labels=["rerun"],
+)
+k8s_yaml("kubernetes/rerun/recordings.yaml")
+k8s_resource(
+    "recordings",
+    port_forwards=["8090:8090"],
+    links=[link("http://localhost:8090/open?experiment=lekiwi-paraflex", "open a recording: lekiwi-paraflex top pair")],
+    labels=["rerun"],
+    resource_deps=["rustfs-bucket-initialize"],
+)
+
+# MCP server the agents use
+docker_build(
+    "sim-real-comparison-mcp-server",
+    "mcp-server",
+    ignore=["mcp-server/target"],
+)
+k8s_yaml("kubernetes/mcp-server/mcp-server.yaml")
+k8s_resource(
+    "mcp-server",
+    port_forwards=["8080:8080"],
+    labels=["mcp-server"],
+    resource_deps=["rustfs-bucket-initialize"],
+)
+
+# Dashboards over the Lance tables through Doris, with links into the recording service
+k8s_yaml("kubernetes/grafana/grafana.yaml")
+k8s_resource(
+    "grafana",
+    objects=["grafana-provisioning:configmap", "grafana-dashboards:configmap"],
+    port_forwards=["3001:3000"],
+    labels=["grafana"],
+    resource_deps=["doris"],
+)
+
+# Distributed SQL over the same Lance tables, read-only, for queries too big for DuckDB
+k8s_yaml("kubernetes/doris/doris.yaml")
+k8s_resource(
+    "doris",
+    objects=["doris:persistentvolumeclaim", "doris-reader:secret:doris", "doris-reader:secret:grafana",
+        "doris-agent:secret:doris", "doris-agent:secret:mcp-server"],
+    port_forwards=["8030:8030", "9030:9030"],
+    labels=["doris"],
+    resource_deps=["rustfs-bucket-initialize"],
+)
+k8s_resource(
+    "doris-catalog-initialize",
+    labels=["doris"],
+    resource_deps=["doris"],
+)

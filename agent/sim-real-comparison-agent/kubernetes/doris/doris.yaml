@@ -1,0 +1,209 @@
+# Apache Doris, read-only SQL over the Lance tables for queries too big for one DuckDB process.
+# One all-in-one pod (one FE, one BE) for development; production runs FEs and BEs apart.
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: doris-reader
+  namespace: doris
+type: Opaque
+stringData:
+  # Read-only Doris user for Grafana and people; dev value
+  password: 0f7056fa2f18e9551dff773d77153a54
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: doris-reader
+  namespace: grafana
+type: Opaque
+stringData:
+  DORIS_READER_PASSWORD: 0f7056fa2f18e9551dff773d77153a54
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: doris-agent
+  namespace: doris
+type: Opaque
+stringData:
+  # Read-only Doris user for the MCP server's query tool, with limits; dev value
+  password: 198ec36fe7c493a6a826b5cec619e488
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: doris-agent
+  namespace: mcp-server
+type: Opaque
+stringData:
+  DORIS_PASSWORD: 198ec36fe7c493a6a826b5cec619e488
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: doris
+  namespace: doris
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: doris
+  namespace: doris
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: doris
+  template:
+    metadata:
+      labels:
+        app: doris
+    spec:
+      containers:
+        - name: doris
+          image: docker.io/apache/doris:all-in-one-4.1.5
+          env:
+            - name: FE_HEAP
+              value: 1024m
+            - name: BE_HEAP
+              value: 1024m
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            # Arrow Flight SQL: the FE (8070) signs clients in and plans queries; each BE (8050) serves
+            # its part of the result as Arrow batches. The BE would advertise 127.0.0.1, so it names
+            # its pod IP, which clients in the cluster can reach.
+            - name: FE_CONFIG_EXTRA
+              value: arrow_flight_sql_port = 8070
+            # The BE would size itself from the node's memory, not the container limit
+            - name: BE_CONFIG_EXTRA
+              value: |-
+                mem_limit = 2560M
+                arrow_flight_sql_port = 8050
+                public_host = $(POD_IP)
+          ports:
+            - name: http
+              containerPort: 8030
+            - name: mysql
+              containerPort: 9030
+            - name: flight-fe
+              containerPort: 8070
+            - name: flight-be
+              containerPort: 8050
+          readinessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - mysql -h 127.0.0.1 -P 9030 -u root -e "SHOW BACKENDS" | grep -q true
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 500m
+              memory: 3Gi
+            limits:
+              memory: 5Gi
+          volumeMounts:
+            - name: data
+              mountPath: /opt/apache-doris/fe/doris-meta
+              subPath: fe-meta
+            - name: data
+              mountPath: /opt/apache-doris/be/storage
+              subPath: be-storage
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: doris
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: doris
+  namespace: doris
+spec:
+  selector:
+    app: doris
+  ports:
+    - name: http
+      port: 8030
+    - name: mysql
+      port: 9030
+    - name: flight-fe
+      port: 8070
+---
+# Each store layer folder is a Lance directory namespace; a catalog per layer reads it, so
+# canonical.main.episodes and derived.main.pairs name the same tables as in DuckDB
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: doris-catalog-initialize
+  namespace: doris
+spec:
+  backoffLimit: 30
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: doris-catalog-initialize
+          image: docker.io/apache/doris:all-in-one-4.1.5
+          command:
+            - bash
+            - -c
+            - |
+              set -euo pipefail
+              until mysql -h doris -P 9030 -u root -e "SHOW BACKENDS" | grep -q true; do sleep 5; done
+              for layer in canonical derived; do
+                mysql -h doris -P 9030 -u root -e "
+                  CREATE CATALOG IF NOT EXISTS $layer PROPERTIES (
+                    'type' = 'lance',
+                    'lance.catalog.type' = 'filesystem',
+                    'lance.namespace.root_database' = 'main',
+                    'warehouse' = 's3://sim-real-store/$layer',
+                    'fs.s3.support' = 'true',
+                    'use_path_style' = 'true',
+                    's3.endpoint' = 'http://rustfs-svc.rustfs.svc.cluster.local:9000',
+                    's3.region' = 'us-west-2',
+                    's3.access_key' = '$AWS_ACCESS_KEY_ID',
+                    's3.secret_key' = '$AWS_SECRET_ACCESS_KEY'
+                  );"
+              done
+              # derived changes while agents work (findings), so Doris re-reads its table versions
+              # after 5 s instead of the default 60 s; canonical changes only when the pipeline runs
+              mysql -h doris -P 9030 -u root -e "
+                ALTER CATALOG derived SET PROPERTIES ('lance.table_access_cache_ttl_seconds' = '5');"
+              mysql -h doris -P 9030 -u root -e "
+                CREATE USER IF NOT EXISTS 'reader'@'%' IDENTIFIED BY '$READER_PASSWORD';
+                GRANT SELECT_PRIV ON canonical.*.* TO 'reader'@'%';
+                GRANT SELECT_PRIV ON derived.*.* TO 'reader'@'%';
+                CREATE USER IF NOT EXISTS 'agent'@'%' IDENTIFIED BY '$AGENT_PASSWORD';
+                GRANT SELECT_PRIV ON canonical.*.* TO 'agent'@'%';
+                GRANT SELECT_PRIV ON derived.*.* TO 'agent'@'%';
+                SET PROPERTY FOR 'agent' 'query_timeout' = '60';
+                SET PROPERTY FOR 'agent' 'exec_mem_limit' = '1073741824';
+                SET PROPERTY FOR 'agent' 'max_user_connections' = '20';"
+              mysql -h doris -P 9030 -u root -e "SHOW CATALOGS"
+          envFrom:
+            - secretRef:
+                name: rustfs-credentials
+          env:
+            - name: READER_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: doris-reader
+                  key: password
+            - name: AGENT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: doris-agent
+                  key: password

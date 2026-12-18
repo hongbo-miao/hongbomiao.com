@@ -1,0 +1,48 @@
+---
+dagster-user-deployments:
+  enabled: true
+  enableSubchart: true
+  deployments:
+    - name: pipeline
+      image:
+        # Built and loaded into kind by the pipeline-image resource in the Tiltfile
+        repository: sim-real-comparison-pipeline
+        tag: local
+        pullPolicy: IfNotPresent
+      # The modules import each other from src, so it is the working directory
+      dagsterApiGrpcArgs:
+        - --python-file
+        - /opt/pipeline/src/definitions.py
+        - --working-directory
+        - /opt/pipeline/src
+      port: 3030
+      # Runs launched by the K8sRunLauncher get the same environment
+      includeConfigInLaunchedRuns:
+        enabled: true
+      envSecrets:
+        - name: rustfs-credentials
+        # RAY_AUTH_TOKEN, to submit Ray jobs and read their logs
+        - name: ray-auth-token
+      env:
+        - name: AWS_ENDPOINT_URL
+          value: http://rustfs-svc.rustfs.svc.cluster.local:9000
+        - name: AWS_REGION
+          value: us-west-2
+        - name: STORE_URI
+          value: s3://sim-real-store
+        # Heavy steps run as KubeRay RayJobs (pipeline/src/compute.py)
+        - name: COMPUTE_BACKEND
+          value: kuberay
+        # Image for the Ray head and worker pods; the same one, loaded into kind by Tilt
+        - name: PIPELINE_IMAGE
+          value: sim-real-comparison-pipeline:local
+        # Where the review_pair job's links point, through Tilt's port-forwards
+        - name: RECORDINGS_URL
+          value: http://localhost:8090
+        - name: VIEWER_URL
+          value: http://localhost:9090
+postgresql:
+  enabled: true
+  postgresqlUsername: dagster_admin
+  postgresqlPassword: passw0rd
+  postgresqlDatabase: dagster

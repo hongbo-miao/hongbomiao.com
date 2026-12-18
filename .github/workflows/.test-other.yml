@@ -18,6 +18,9 @@ name: . Test Other
       robot-use-agent-uni-robot-agent:
         required: true
         type: boolean
+      sim-real-comparison-agent:
+        required: true
+        type: boolean
       windows-calculator:
         required: true
         type: boolean
@@ -115,6 +118,94 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/hongbomiao.com
           directory: agent/robot-use-agent/hm-uni-robot-agent
+
+  sim-real-comparison-agent-pipeline-test:
+    name: Sim Real Comparison Agent (pipeline) | Test
+    if: ${{ inputs.workflow || inputs.sim-real-comparison-agent }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - name: Install uv
+        uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0
+        with:
+          version: 0.11.33
+          enable-cache: true
+          cache-dependency-glob: agent/sim-real-comparison-agent/pipeline/uv.lock
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version-file: agent/sim-real-comparison-agent/pipeline/.python-version
+      - name: Install dependencies
+        working-directory: agent/sim-real-comparison-agent/pipeline
+        run: |
+          uv sync --dev
+      - name: Test
+        working-directory: agent/sim-real-comparison-agent/pipeline
+        run: |
+          uv run poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f # v7.0.0
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/hongbomiao.com
+          directory: agent/sim-real-comparison-agent/pipeline
+
+  sim-real-comparison-agent-recording-service-test:
+    name: Sim Real Comparison Agent (recording service) | Test
+    if: ${{ inputs.workflow || inputs.sim-real-comparison-agent }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - name: Install uv
+        uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0
+        with:
+          version: 0.11.33
+          enable-cache: true
+          cache-dependency-glob: agent/sim-real-comparison-agent/recording-service/uv.lock
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version-file: agent/sim-real-comparison-agent/recording-service/.python-version
+      - name: Install dependencies
+        working-directory: agent/sim-real-comparison-agent/recording-service
+        run: |
+          uv sync --dev
+      - name: Test
+        working-directory: agent/sim-real-comparison-agent/recording-service
+        run: |
+          uv run poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f # v7.0.0
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/hongbomiao.com
+          directory: agent/sim-real-comparison-agent/recording-service
+
+  sim-real-comparison-agent-mcp-server-test:
+    name: Sim Real Comparison Agent (MCP server) | Test
+    if: ${{ inputs.workflow || inputs.sim-real-comparison-agent }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@46268bd060767258de96ed93c1251119784f2ab6 # v1.16.1
+        with:
+          cache: true
+          rust-src-dir: agent/sim-real-comparison-agent/mcp-server
+      - name: Install dependencies
+        working-directory: agent/sim-real-comparison-agent/mcp-server
+        run: |
+          cargo build --locked
+      - name: Test
+        working-directory: agent/sim-real-comparison-agent/mcp-server
+        run: |
+          cargo test --all-features
 
   windows-calculator-test:
     name: Windows (calculator) | Test

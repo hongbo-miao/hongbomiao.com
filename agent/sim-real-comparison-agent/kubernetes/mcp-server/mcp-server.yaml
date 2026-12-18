@@ -1,0 +1,72 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mcp-server
+  namespace: mcp-server
+  labels:
+    app.kubernetes.io/name: mcp-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mcp-server
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: mcp-server
+    spec:
+      containers:
+        - name: mcp-server
+          image: sim-real-comparison-mcp-server
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: rustfs-credentials
+            # DORIS_PASSWORD for the query tool's Doris user; without it the tool is off
+            - secretRef:
+                name: doris-agent
+                optional: true
+          env:
+            - name: DORIS_HOST
+              value: doris.doris.svc.cluster.local
+            - name: DORIS_FLIGHT_PORT
+              value: "8070"
+            - name: DORIS_USER
+              value: agent
+            - name: AWS_ENDPOINT_URL
+              value: http://rustfs-svc.rustfs.svc.cluster.local:9000
+            - name: AWS_REGION
+              value: us-west-2
+            - name: STORE_URI
+              value: s3://sim-real-store
+            # Base of the links open_in_rerun returns, as the person's browser reaches the recording service
+            - name: RECORDINGS_URL
+              value: http://localhost:8090
+            - name: RUST_LOG
+              value: info
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 2Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mcp-server
+  namespace: mcp-server
+spec:
+  selector:
+    app.kubernetes.io/name: mcp-server
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

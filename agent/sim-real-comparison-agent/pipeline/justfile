@@ -1,0 +1,18 @@
+update-lock-file:
+    uv lock
+
+install-dependencies:
+    uv sync --dev
+
+dev:
+    uv run poe dev
+
+test:
+    uv run poe test
+
+test-coverage:
+    uv run poe test-coverage
+
+# Print a new experiment id (UUIDv7) for a new experiments/*.yaml
+experiment-new:
+    uv run python -c "import uuid; print(uuid.uuid7())"

@@ -286,6 +286,7 @@ lint-ruby-fix:
 
 lint-rust-rustfmt:
     cd agent/real-time-ai-agent/agent && just lint-rust-rustfmt
+    cd agent/sim-real-comparison-agent/mcp-server && just lint-rust-rustfmt
     cd api/api-rust && just lint-rust-rustfmt
     cd api/foreign-function-interface/ffi-rust-calculator && just lint-rust-rustfmt
     cd audio/inverse-text-normalization/hm-text-processing-rs && just lint-rust-rustfmt
@@ -538,6 +539,8 @@ static-type-check-python:
     uv run poe static-type-check-python --package=aerospace.x-plane.udp
     uv run poe static-type-check-python --package=agent.robot-use-agent.hm-fast-rua
     uv run poe static-type-check-python --package=agent.robot-use-agent.hm-uni-robot-agent
+    uv run poe static-type-check-python --package=agent.sim-real-comparison-agent.pipeline
+    uv run poe static-type-check-python --package=agent.sim-real-comparison-agent.recording-service
     uv run poe static-type-check-python --package=api.api-python
     uv run poe static-type-check-python --package=api.api-rust.scripts
     uv run poe static-type-check-python --package=audio.audio-signal-analysis.hm-librosa

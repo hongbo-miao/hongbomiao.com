@@ -1,0 +1,37 @@
+[project]
+name = "sim-real-comparison-pipeline"
+version = "1.0.0"
+requires-python = "==3.14.7"
+dependencies = [
+  "av==19.1.0",
+  "dagster-k8s==0.29.34",
+  "dagster-postgres==0.29.34",
+  "dagster-ray[kuberay]==0.4.10",
+  "dagster==1.13.34",
+  "huggingface-hub==2.8.0",
+  "numpy==2.5.5",
+  "onnxruntime==1.32.0",
+  "pillow==13.0.0",
+  "pyarrow==26.0.1",
+  "pylance==15.0.0",
+  "pyyaml==6.0.5",
+  "ray[default]==2.61.0",
+]
+
+[dependency-groups]
+dev = [
+  "dagster-webserver==1.13.34",
+  "duckdb==2.0.1",
+  "poethepoet==0.48.0",
+  "pytest-cov==7.1.0",
+  "pytest==9.1.1",
+]
+
+[tool.uv]
+package = false
+required-version = ">=0.11.0"
+
+[tool.poe.tasks]
+dev = "dagster dev --python-file src/definitions.py"
+test = "pytest --verbose --verbose"
+test-coverage = "pytest --cov=. --cov-report=xml"

@@ -783,6 +783,8 @@ jobs:
               - 'agent/robot-use-agent/hm-fast-rua/**'
             robot-use-agent-uni-robot-agent:
               - 'agent/robot-use-agent/hm-uni-robot-agent/**'
+            sim-real-comparison-agent:
+              - 'agent/sim-real-comparison-agent/**'
             speculative-decoding:
               - 'large-language-model-inference/speculative-decoding/**'
             stable-diffusion:
@@ -1137,6 +1139,7 @@ jobs:
       robot-operating-system: ${{ steps.filter.outputs.robot-operating-system }}
       robot-use-agent-fast-rua: ${{ steps.filter.outputs.robot-use-agent-fast-rua }}
       robot-use-agent-uni-robot-agent: ${{ steps.filter.outputs.robot-use-agent-uni-robot-agent }}
+      sim-real-comparison-agent: ${{ steps.filter.outputs.sim-real-comparison-agent }}
       speculative-decoding: ${{ steps.filter.outputs.speculative-decoding }}
       stable-diffusion: ${{ steps.filter.outputs.stable-diffusion }}
       streaming-sortformer-diarizer: ${{ steps.filter.outputs.streaming-sortformer-diarizer }}
@@ -1229,6 +1232,7 @@ jobs:
       radio-streamer: ${{ needs.detect-changes.outputs.radio-streamer == 'true' }}
       real-time-ai-agent: ${{ needs.detect-changes.outputs.real-time-ai-agent == 'true' }}
       relate: ${{ needs.detect-changes.outputs.relate == 'true' }}
+      sim-real-comparison-agent: ${{ needs.detect-changes.outputs.sim-real-comparison-agent == 'true' }}
       temporal-api-server: ${{ needs.detect-changes.outputs.temporal-api-server == 'true' }}
       udp-receiver: ${{ needs.detect-changes.outputs.udp-receiver == 'true' }}
       udp-sender: ${{ needs.detect-changes.outputs.udp-sender == 'true' }}
@@ -1668,6 +1672,7 @@ jobs:
       bazel: ${{ needs.detect-changes.outputs.bazel == 'true' }}
       robot-use-agent-fast-rua: ${{ needs.detect-changes.outputs.robot-use-agent-fast-rua == 'true' }}
       robot-use-agent-uni-robot-agent: ${{ needs.detect-changes.outputs.robot-use-agent-uni-robot-agent == 'true' }}
+      sim-real-comparison-agent: ${{ needs.detect-changes.outputs.sim-real-comparison-agent == 'true' }}
       windows-calculator: ${{ needs.detect-changes.outputs.windows-calculator == 'true' }}
 
   test-embedded-system:

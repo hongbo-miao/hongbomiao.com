@@ -1,0 +1,94 @@
+---
+# Store access per consumer; bucket-initialize creates these policies and attaches them to users
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rustfs-policies
+  namespace: rustfs
+data:
+  sim-real-pipeline.json: '{"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": ["s3:*"], "Resource": ["arn:aws:s3:::sim-real-store", "arn:aws:s3:::sim-real-store/*"]}]}'
+  sim-real-read.json: '{"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": ["s3:GetBucketLocation", "s3:ListBucket", "s3:GetObject"], "Resource": ["arn:aws:s3:::sim-real-store", "arn:aws:s3:::sim-real-store/*"]}]}'
+  sim-real-mcp-server.json: '{"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": ["s3:GetBucketLocation", "s3:ListBucket", "s3:GetObject"], "Resource": ["arn:aws:s3:::sim-real-store", "arn:aws:s3:::sim-real-store/*"]}, {"Effect": "Allow", "Action": ["s3:PutObject", "s3:DeleteObject", "s3:AbortMultipartUpload", "s3:ListMultipartUploadParts"], "Resource": ["arn:aws:s3:::sim-real-store/derived/findings.lance/*"]}]}'
+  sim-real-recordings.json: '{"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": ["s3:GetBucketLocation", "s3:ListBucket", "s3:GetObject"], "Resource": ["arn:aws:s3:::sim-real-store", "arn:aws:s3:::sim-real-store/*"]}, {"Effect": "Allow", "Action": ["s3:PutObject", "s3:DeleteObject", "s3:AbortMultipartUpload", "s3:ListMultipartUploadParts"], "Resource": ["arn:aws:s3:::sim-real-store/derived/recordings/*"]}]}'
+  users: |
+    store-pipeline sim-real-pipeline
+    store-doris sim-real-read
+    store-mcp-server sim-real-mcp-server
+    store-recordings sim-real-recordings
+---
+# Creates the bucket, then the users and policies in rustfs-policies; safe to run again
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: rustfs-bucket-initialize
+  namespace: rustfs
+spec:
+  backoffLimit: 10
+  template:
+    spec:
+      restartPolicy: OnFailure
+      initContainers:
+        - name: wait-for-rustfs
+          image: docker.io/curlimages/curl:8.19.0
+          command:
+            - sh
+            - -c
+            - 'until curl --silent --fail --max-time 5 http://rustfs-svc:9000/health; do sleep 2; done'
+        - name: bucket-create
+          image: docker.io/amazon/aws-cli:2.34.32
+          envFrom:
+            - secretRef:
+                name: rustfs-credentials
+          env:
+            - name: AWS_DEFAULT_REGION
+              value: us-west-2
+          command:
+            - sh
+            - -c
+            - >-
+              aws --endpoint-url http://rustfs-svc:9000 s3api head-bucket --bucket sim-real-store
+              || aws --endpoint-url http://rustfs-svc:9000 s3 mb s3://sim-real-store
+      containers:
+        # RustFS admin API (https://docs.rustfs.com/administration/iam/policies), signed with the root key
+        - name: users-create
+          image: docker.io/curlimages/curl:8.19.0
+          envFrom:
+            - secretRef:
+                name: rustfs-credentials
+          volumeMounts:
+            - name: policies
+              mountPath: /policies
+            - name: users
+              mountPath: /users
+          command:
+            - sh
+            - -c
+            - |
+              set -eu
+              admin() {
+                curl --silent --show-error --fail-with-body \
+                  --aws-sigv4 aws:amz:us-east-1:s3 \
+                  --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+                  "$@"
+                echo
+              }
+              api=http://rustfs-svc:9000/rustfs/admin/v3
+              for file in /policies/*.json; do
+                name=$(basename "$file" .json)
+                admin -X PUT --data-binary "@$file" "$api/add-canned-policy?name=$name"
+              done
+              while read -r user policy; do
+                password=$(cat "/users/$user")
+                admin -X PUT -H 'Content-Type: application/json' \
+                  --data "{\"secretKey\":\"$password\",\"status\":\"enabled\"}" \
+                  "$api/add-user?accessKey=$user"
+                admin -X PUT "$api/set-user-or-group-policy?policyName=$policy&userOrGroup=$user&isGroup=false"
+                echo "user $user has policy $policy"
+              done < /policies/users
+      volumes:
+        - name: policies
+          configMap:
+            name: rustfs-policies
+        - name: users
+          secret:
+            secretName: rustfs-users

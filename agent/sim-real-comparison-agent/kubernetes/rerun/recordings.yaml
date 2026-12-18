@@ -1,0 +1,70 @@
+---
+# Builds Rerun recordings from the Lance tables on demand, caches them under derived/recordings/
+# in the store, and serves them to the Rerun web viewer
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: recordings
+  namespace: rerun
+  labels:
+    app.kubernetes.io/name: recordings
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: recordings
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: recordings
+    spec:
+      containers:
+        - name: recordings
+          image: sim-real-comparison-recording-service
+          workingDir: /opt/recording-service/src
+          command:
+            - uvicorn
+            - main:app
+            - --host=0.0.0.0
+            - --port=8090
+          ports:
+            - name: http
+              containerPort: 8090
+          envFrom:
+            - secretRef:
+                name: rustfs-credentials
+          env:
+            - name: AWS_ENDPOINT_URL
+              value: http://rustfs-svc.rustfs.svc.cluster.local:9000
+            - name: AWS_REGION
+              value: us-west-2
+            - name: STORE_URI
+              value: s3://sim-real-store
+            # Addresses the browser uses, through Tilt's port-forwards
+            - name: RECORDINGS_URL
+              value: http://localhost:8090
+            - name: VIEWER_URL
+              value: http://localhost:9090
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              memory: 2Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: recordings
+  namespace: rerun
+spec:
+  selector:
+    app.kubernetes.io/name: recordings
+  ports:
+    - name: http
+      port: 8090
+      targetPort: http

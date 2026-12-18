@@ -1,0 +1,24 @@
+[package]
+name = "sim-real-comparison-mcp-server"
+version = "1.0.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "=1.0.105"
+arrow-array = { version = "=60.2.0", features = ["chrono-tz"] }
+arrow-flight = { version = "=60.2.0", features = ["flight-sql"] }
+arrow-json = "=60.2.0"
+arrow-schema = "=60.2.0"
+axum = "=0.8.9"
+base64 = "=0.23.1"
+duckdb = { version = "=1.20001.0", features = ["bundled", "json"] }
+futures = "=0.3.34"
+resvg = { version = "=0.51.0", default-features = false, features = ["system-fonts", "text"] }
+rmcp = { version = "=3.15.0", features = ["macros", "schemars", "server", "transport-streamable-http-server"] }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+tokio = { version = "=1.54.2", features = ["macros", "rt-multi-thread", "signal"] }
+tokio-util = "=0.7.20"
+tonic = { version = "=0.14.9", default-features = false, features = ["transport", "codegen"] }
+tracing = "=0.1.45"
+tracing-subscriber = { version = "=0.3.24", features = ["env-filter"] }

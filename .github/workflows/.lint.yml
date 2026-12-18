@@ -181,6 +181,9 @@ name: . Lint
       relate:
         required: true
         type: boolean
+      sim-real-comparison-agent:
+        required: true
+        type: boolean
       temporal-api-server:
         required: true
         type: boolean
@@ -1566,6 +1569,32 @@ jobs:
           cargo fmt --all -- --check
       - name: Lint Rust (Clippy)
         working-directory: data-storage/relate
+        run: |
+          cargo clippy
+
+  lint-rust-sim-real-comparison-agent:
+    name: Rust (sim-real-comparison-agent)
+    if: ${{ inputs.workflow || inputs.sim-real-comparison-agent }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@46268bd060767258de96ed93c1251119784f2ab6 # v1.16.1
+        with:
+          cache: true
+          rust-src-dir: agent/sim-real-comparison-agent/mcp-server
+      - name: Install dependencies
+        working-directory: agent/sim-real-comparison-agent/mcp-server
+        run: |
+          cargo build --locked
+      - name: Lint Rust (rustfmt)
+        working-directory: agent/sim-real-comparison-agent/mcp-server
+        run: |
+          cargo fmt --all -- --check
+      - name: Lint Rust (Clippy)
+        working-directory: agent/sim-real-comparison-agent/mcp-server
         run: |
           cargo clippy
 

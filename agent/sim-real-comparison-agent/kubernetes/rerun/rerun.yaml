@@ -1,0 +1,55 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rerun
+  namespace: rerun
+  labels:
+    app.kubernetes.io/name: rerun
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: rerun
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: rerun
+    spec:
+      containers:
+        - name: rerun
+          # The rerun-sdk wheel in the recording service image ships the rerun CLI, so the viewer
+          # and the recordings it opens share one Rerun version
+          image: sim-real-comparison-recording-service
+          # Rerun's usage analytics are on by default; turn them off first
+          command:
+            - sh
+            - -c
+            - rerun analytics disable && exec rerun --serve-web --bind=0.0.0.0 --port=9876 --web-viewer-port=9090 --server-memory-limit=1GiB
+          ports:
+            - name: grpc
+              containerPort: 9876
+            - name: web-viewer
+              containerPort: 9090
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 2Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rerun
+  namespace: rerun
+spec:
+  selector:
+    app.kubernetes.io/name: rerun
+  ports:
+    - name: grpc
+      port: 9876
+      targetPort: grpc
+    - name: web-viewer
+      port: 9090
+      targetPort: web-viewer

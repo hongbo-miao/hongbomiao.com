@@ -1,0 +1,15 @@
+kind-up:
+    kind create cluster --config=kubernetes/kind/kind-cluster.yaml
+
+kind-down:
+    kind delete cluster --name=sim-real-comparison-agent
+
+tilt-up:
+    kubectl config use-context kind-sim-real-comparison-agent
+    tilt up
+
+kubernetes-resources:
+    kubectl --context=kind-sim-real-comparison-agent get deployments,statefulsets,jobs,pods,services,persistentvolumeclaims --all-namespaces
+
+store-list:
+    kubectl --context=kind-sim-real-comparison-agent --namespace=rustfs run store-list --rm --stdin --restart=Never --quiet --image=docker.io/amazon/aws-cli:2.34.32 --overrides='{"spec":{"containers":[{"name":"store-list","image":"docker.io/amazon/aws-cli:2.34.32","args":["--endpoint-url","http://rustfs-svc.rustfs.svc.cluster.local:9000","s3","ls","--recursive","s3://sim-real-store"],"envFrom":[{"secretRef":{"name":"rustfs-credentials"}}],"env":[{"name":"AWS_DEFAULT_REGION","value":"us-west-2"}]}]}}'
