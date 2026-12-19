@@ -931,6 +931,7 @@ The diagram illustrates the repository's architecture, which is considered overl
 - **xxHash** - Hash algorithm
 - **Valgrind** - Memory debugging and profiling
 - **Bazel** - Multi-language build system
+- **Nix** - Package manager and reproducible build system
 
 ## Reverse Engineering
 
