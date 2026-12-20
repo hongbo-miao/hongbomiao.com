@@ -331,7 +331,8 @@ jobs:
   multimedia-publisher-test:
     name: API - Multimedia Publisher | Test
     if: ${{ inputs.workflow || inputs.multimedia-publisher }}
-    runs-on: ubuntu-24.04-arm
+    # clang 21+ (default on Ubuntu 26.04) is for webrtc-sys (livekit)
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -342,15 +343,6 @@ jobs:
           # libglib2.0-dev is for livekit
           packages: libglib2.0-dev
           version: 1.0
-      # clang 21+ is for webrtc-sys (livekit)
-      - name: Install clang
-        run: |
-          curl --fail --silent --show-error --location https://apt.llvm.org/llvm-snapshot.gpg.key | sudo gpg --dearmor --output /usr/share/keyrings/llvm.gpg
-          echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] https://apt.llvm.org/noble/ llvm-toolchain-noble-21 main" | sudo tee /etc/apt/sources.list.d/llvm.list
-          sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends clang-21
-          echo "CC=clang-21" >> "$GITHUB_ENV"
-          echo "CXX=clang++-21" >> "$GITHUB_ENV"
       # protoc is for prost
       - name: Install protoc
         uses: arduino/setup-protoc@c65c819552d16ad3c9b72d9dfd5ba5237b9c906b # v3.0.0
