@@ -26,7 +26,7 @@ jobs:
   bazel-test:
     name: Bazel | Test
     if: ${{ inputs.workflow || inputs.bazel }}
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -45,7 +45,7 @@ jobs:
   robot-use-agent-fast-rua-test:
     name: Robot Use Agent (Fast-RUA) | Test
     if: ${{ inputs.workflow || inputs.robot-use-agent-fast-rua }}
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     env:
       # Render MuJoCo in software, because the runner has no GPU
@@ -86,7 +86,7 @@ jobs:
   robot-use-agent-uni-robot-agent-test:
     name: Robot Use Agent (uni-robot-agent) | Test
     if: ${{ inputs.workflow || inputs.robot-use-agent-uni-robot-agent }}
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
       - name: Checkout

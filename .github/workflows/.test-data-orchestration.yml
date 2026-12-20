@@ -35,7 +35,7 @@ jobs:
   airflow-test:
     name: Airflow | Test
     if: ${{ inputs.workflow || inputs.hm-airflow }}
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -68,7 +68,7 @@ jobs:
   dbos-test:
     name: DBOS | Test
     if: ${{ inputs.workflow || inputs.hm-dbos }}
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -101,7 +101,7 @@ jobs:
   temporal-api-server-test:
     name: Temporal (api-server) | Test
     if: ${{ inputs.workflow || inputs.temporal-api-server }}
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -129,7 +129,7 @@ jobs:
   prefect-calculate-test:
     name: Prefect (calculate) | Test
     if: ${{ inputs.workflow || inputs.hm-prefect-calculate }}
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -162,7 +162,7 @@ jobs:
   prefect-daft-analysis-test:
     name: Prefect (daft-analysis) | Test
     if: ${{ inputs.workflow || inputs.hm-prefect-daft-analysis }}
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -195,7 +195,7 @@ jobs:
   prefect-greet-test:
     name: Prefect (greet) | Test
     if: ${{ inputs.workflow || inputs.hm-prefect-greet }}
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -228,7 +228,7 @@ jobs:
   prefect-ingest-parquet-to-iceberg-test:
     name: Prefect (ingest-parquet-to-iceberg) | Test
     if: ${{ inputs.workflow || inputs.hm-prefect-ingest-parquet-to-iceberg }}
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
       - name: Checkout
