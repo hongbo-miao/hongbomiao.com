@@ -1,13 +1,22 @@
 FROM docker.io/rust:1.97.1-slim-trixie AS builder
 WORKDIR /usr/src/app
+# clang 21+ is for webrtc-sys (livekit)
 RUN apt-get update && apt-get install --yes --no-install-recommends \
-    g++ \
+    ca-certificates \
+    curl \
+    gpg \
+    && curl --fail --silent --show-error --location https://apt.llvm.org/llvm-snapshot.gpg.key | gpg --dearmor --output /usr/share/keyrings/llvm.gpg \
+    && echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] https://apt.llvm.org/trixie/ llvm-toolchain-trixie-21 main" > /etc/apt/sources.list.d/llvm.list \
+    && apt-get update && apt-get install --yes --no-install-recommends \
+    clang-21 \
     libglib2.0-dev \
     libopus-dev \
     libssl-dev \
     pkg-config \
     protobuf-compiler \
     && rm -rf /var/lib/apt/lists/*
+ENV CC=clang-21
+ENV CXX=clang++-21
 COPY schemas/ schemas/
 COPY pulsar-livekit-bridge/Cargo.toml pulsar-livekit-bridge/Cargo.lock pulsar-livekit-bridge/build.rs pulsar-livekit-bridge/
 COPY pulsar-livekit-bridge/src/ pulsar-livekit-bridge/src/

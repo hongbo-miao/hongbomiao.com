@@ -62,8 +62,8 @@ async fn get_token(
         .with_grants(VideoGrants {
             room_join: true,
             room: state.livekit_room.as_ref().clone(),
-            can_publish: false,
-            can_subscribe: true,
+            can_publish: Some(false),
+            can_subscribe: Some(true),
             ..Default::default()
         })
         .to_jwt();
