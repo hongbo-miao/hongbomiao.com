@@ -8,7 +8,7 @@ spec:
   goTemplate: true
   generators:
     - git:
-        repoURL: git@github.com:hongbo-miao/hongbomiao.com.git
+        repoURL: git@github.com:hongbo-miao/lab.git
         revision: main
         files:
           - path: kubernetes/argo-cd/projects/aws/production-hm/keda/environments/*/config.yaml
@@ -25,7 +25,7 @@ spec:
             releaseName: keda
             valueFiles:
               - '$config/{{.path.path}}/helm-chart/values.yaml'
-        - repoURL: git@github.com:hongbo-miao/hongbomiao.com.git
+        - repoURL: git@github.com:hongbo-miao/lab.git
           targetRevision: main
           ref: config
       destination:

@@ -2,7 +2,7 @@ package utils
 
 import (
 	"context"
-	"github.com/hongbo-miao/hongbomiao.com/api/api-go/internal/graphql_server/types"
+	"github.com/hongbo-miao/lab/api/api-go/internal/graphql_server/types"
 	"github.com/rs/zerolog/log"
 	"github.com/valkey-io/valkey-go"
 	"strconv"

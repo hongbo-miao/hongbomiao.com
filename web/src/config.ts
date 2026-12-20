@@ -26,7 +26,7 @@ type Config = {
 
 const config: Config = {
   nodeEnv: MODE,
-  githubUrl: 'https://github.com/hongbo-miao/hongbomiao.com',
+  githubUrl: 'https://github.com/hongbo-miao/lab',
   serverApiBaseUrl: MODE === 'development' ? 'http://localhost:58136' : '',
   serverWebSocketBaseUrl: `${VITE_SERVER_WEB_SOCKET_PROTOCOL}://${window.location.host}`,
   googleTagManagerOptions: {

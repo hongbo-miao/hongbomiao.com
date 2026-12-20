@@ -8,7 +8,7 @@ spec:
   goTemplate: true
   generators:
     - git:
-        repoURL: git@github.com:hongbo-miao/hongbomiao.com.git
+        repoURL: git@github.com:hongbo-miao/lab.git
         revision: main
         files:
           - path: kubernetes/argo-cd/projects/nebius/production-hm/prefect-server/environments/*/config.yaml
@@ -25,10 +25,10 @@ spec:
             releaseName: prefect-server
             valueFiles:
               - '$config/{{.path.path}}/helm-chart/values.yaml'
-        - repoURL: git@github.com:hongbo-miao/hongbomiao.com.git
+        - repoURL: git@github.com:hongbo-miao/lab.git
           targetRevision: main
           ref: config
-        - repoURL: git@github.com:hongbo-miao/hongbomiao.com.git
+        - repoURL: git@github.com:hongbo-miao/lab.git
           targetRevision: main
           path: '{{.path.path}}/kubernetes-manifests'
       destination:
