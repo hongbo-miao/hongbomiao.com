@@ -18,7 +18,11 @@ def get_model(
     """Get or load the model, device, and patch size."""
     if cache_state is None:
         cache_state = CACHE_STATE
-    if cache_state.model is None:
+    if (
+        cache_state.model is None
+        or cache_state.device is None
+        or cache_state.patch_size is None
+    ):
         cache_state.device = torch.device(
             "cuda"
             if torch.cuda.is_available()

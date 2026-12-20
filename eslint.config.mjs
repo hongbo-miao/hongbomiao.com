@@ -68,7 +68,6 @@ export default [
       '.aider.tags.cache.v3/**/*',
       '.git/**/*',
       '.github/**/*',
-      '.mypy_cache/**/*',
       'build-desktop-qt-Qt_*-Debug/**/*',
       'dump.rdb',
       'logs/**/*',

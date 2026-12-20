@@ -23,7 +23,7 @@ EMBEDDINGS = (
 
 
 class Pets(LanceModel):
-    vector: Vector(EMBEDDINGS.ndims()) = EMBEDDINGS.VectorField()  # type: ignore[valid-type]
+    vector: Vector(EMBEDDINGS.ndims()) = EMBEDDINGS.VectorField()  # ty: ignore[invalid-type-form]
     image_uri: str = EMBEDDINGS.SourceField()
 
 
