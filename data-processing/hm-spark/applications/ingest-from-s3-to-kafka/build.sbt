@@ -33,5 +33,5 @@ ThisBuild / assemblyMergeStrategy := {
 semanticdbEnabled := true
 semanticdbVersion := scalafixSemanticdb.revision // Required for Scala 2.x
 scalacOptions ++= Seq(
-  "-Ywarn-unused-import" // Required by RemoveUnused rule
+  "-Wunused:imports" // Required by RemoveUnused rule
 )
