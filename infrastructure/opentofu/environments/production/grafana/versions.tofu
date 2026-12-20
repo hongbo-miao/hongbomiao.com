@@ -17,7 +17,7 @@ terraform {
     # https://search.opentofu.org/provider/grafana/grafana/latest
     grafana = {
       source  = "grafana/grafana"
-      version = "4.45.2"
+      version = "4.57.0"
     }
   }
   required_version = ">= 1.11"

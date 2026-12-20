@@ -2,35 +2,35 @@
 # Manual edits may be lost in future updates.
 
 provider "registry.opentofu.org/grafana/grafana" {
-  version     = "4.45.2"
-  constraints = "4.45.2"
+  version     = "4.57.0"
+  constraints = "4.57.0"
   hashes = [
-    "h1:4yEcTBMbTRCGa17m7GYn/vdI+D2WrhWp7Ag+QtQbpA0=",
-    "h1:E84uCxyVVQFoP4blBrf1tGoPP9sDcOn9JRIKo/6K1mA=",
-    "h1:EVcZs78NYYcrfI8vjMQl/gcFLmSIgjX2tUmYk1ALkJQ=",
-    "h1:EkANLf6IWce4IFArnIg6tNGZMwdwwJD608KePc/oDFY=",
-    "h1:MWygt2w5sg0N2sWFWlZIWYZ/F5JBMpMPXLt+h7J8OS4=",
-    "h1:S3yVR51788AurIw+0Pbwx/fFCFdTGSIWe+Jp/C8lkVc=",
-    "h1:gmdhNHiMCGYqkRjZsoi8iq+Xl3b0FPnTHVYFy4kZfIQ=",
-    "h1:hTcs5qQS0S1nYkgxrlw9R57if/rsZyP+7fjzvjSX+6w=",
-    "h1:kC6fTJr+YmZMOlZwvBM6TlZcStbAONv290eh0E7d2CQ=",
-    "h1:qfv/zpkyWG+39I5qboopsyvhc2de+x3/zcCCrIt6c1Y=",
-    "h1:skWEPvAprE2fbYJuc6dehGSxR/8i4Jivo0uKXfXww9o=",
-    "h1:tnff/QwSep/A1c7HFobKCek6L3PStsp32+95DNjNTTk=",
-    "h1:tySsPdFSi/b6WBPgd3c2eOjH3kOi4INrh7OPIXA26sM=",
-    "zh:00df848de76f279769ea39f4211df9b4371f36965f6d953b2c2cbb3db7b56f5b",
-    "zh:2b90bc1c1302d271d63971a768c398f07e0b99fe942d853b74d5be2fac6ef33b",
-    "zh:458b3e22a4add9ee623ecd2b2bbbccdaaee4bde471cf7b56b94409368b23b103",
-    "zh:4b14c5c5068cc59756f62c1e793faa8a1e249f1cfbe63c7a2c4eeacde62cb59e",
-    "zh:630f3431d807b22094fa9af209856b2f90f51296bff0a6ad6d4509203d66742f",
-    "zh:8820aef63222aadca0f1fb185cf5f0aead3396ba88341e3578fd1ebe3c5a70f1",
-    "zh:97c58572e862cb19a741cd0d18d7b3699afc598ffa569a7a51903beb57feb81c",
-    "zh:a2ef5c734a5c926561c8d77d435adf01252aa565f6243ab8c8d6f5f5005e3392",
-    "zh:a3427dfc698e872b62fdb1fb48fe12370ba960fb342b558934b5f5fc869a35f7",
-    "zh:a5ae94da3b34e7cd49378616a3c3af2061d5080cdd270de2c1cc0c87377050e6",
-    "zh:cedd7188a479d2a90ececd9ebc5c80cbbd048fdc8e9cb3cded66d31c5c680f0e",
-    "zh:ddff90ee7588e418c2224384e8ae034f6138fce6f7da5228a76d52bbba26bd01",
-    "zh:f0f0a955a3f53c8e49c6289215588dc38237693a3259f564337d16ffe1adf15f",
+    "h1:1Z66CGs28mQP6+LPgfz9sujRqysM8RbTr6qacNKLFOU=",
+    "h1:7iDTvdQ8qSpII7whgaQhyH87KYy0y7n49V+ZqdghfrQ=",
+    "h1:FPJmapPvy0p6DqZaT1/FYHAq/G2BbqdD8xiWaV7mbHY=",
+    "h1:JiYjzkCHGROr+h8I+zyl7Mwh5/4DvhaZoIJNchcUlAQ=",
+    "h1:Jl/4+xTOwaGuuKVZRpHhkUKDfaTCppV470DbuDUv2pI=",
+    "h1:LBhTqp4XjxkPwgr0Fe2CZ/wRt4rPjGQLwVPFkbxu2io=",
+    "h1:Nbt04yAhtPj5r4b1oQlrkfxDSJieUtEOPtxvgluTKdo=",
+    "h1:Y03i8bRWEPGf1OBXapVPB8IdXdAM3O4vK4nct74F8kc=",
+    "h1:jck41DdnWAWVx5B3z9G+OqF7Fq6CrTle/QfNvzEytlU=",
+    "h1:pq2bfH6xHBiBIM2OWT8KDjs4rX9edkl+JN505BElAAo=",
+    "h1:rYb1RcSv7iArwIE9fSf38xeZIIlmpMaYk8Bp++TOLdY=",
+    "h1:tSjw10urjT9oIMCZZM+Tm31deL9FVfpsLlqi4WLue6k=",
+    "h1:wYdLsrbGbu0Kov5KcgycEyuArBJ79iFkRhFyyE4oLY4=",
+    "zh:07378b57d8934106b78330a385faf633df371a6aa62fe8cbb033733c4de8e2be",
+    "zh:07981400519676d4f6f173e4fb9843a1e94ad5107e1292144934e62be44f7363",
+    "zh:214e29c8b7be94b90a428e7ced11e1140d834f3777e82dc3f6c4df58f5c61c68",
+    "zh:36733b67d532afd17e1e5167d51ed60320aa63ec6477921bed931e82b5e7f6fa",
+    "zh:41dd0e6fbe9ca3158e2481e19f26a20d872038da7196e08cd0532682170f676f",
+    "zh:432bc0c6e14bc0ecdf9ff71bac1e8cda249c3a8c8c451a32e3e5791742768503",
+    "zh:62a75a1f9d9722c6399a4dab442d0b2ac03f641fa8a38eb5bc6c6250bfdafb56",
+    "zh:70991df77bd69613c7618e73068a0a44a8fbcb8bc9a580a9854eeff22dc42d00",
+    "zh:9483ab6c1cd4f4cd8a7d43b6620009e6d4bbbfeeb11acc8ff62f47071753036f",
+    "zh:9fa7dd5d4b9fe40ba5627ba9748239c8631dd2920f442ab130138866f7b10d69",
+    "zh:b7014a5bc48e03e59d62085ba700e0bb9ce21b3caa62a3aa3021e5c8543cfb55",
+    "zh:dedae2b771092494450ffed9a2d686d6a380ebc4ef8db7a4ea069948a7ec8ada",
+    "zh:fb504e1485d748b29a1e1631dd5cca0cc0f708a23e6b7a5a90315011f204c48a",
   ]
 }
 
