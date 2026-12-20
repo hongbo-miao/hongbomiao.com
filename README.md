@@ -6,36 +6,36 @@
   <p>Making magic happen</p>
   <br />
   <p>
-    <a href="https://github.com/hongbo-miao/hongbomiao.com/actions"><img alt="GitHub Actions" src="https://img.shields.io/github/actions/workflow/status/hongbo-miao/hongbomiao.com/build.yml?branch=main" /></a>
-    <a href="https://depfu.com/github/hongbo-miao/hongbomiao.com"><img alt="Depfu" src="https://img.shields.io/depfu/dependencies/github/hongbo-miao%2Fhongbomiao.com" /></a>
+    <a href="https://github.com/hongbo-miao/lab/actions"><img alt="GitHub Actions" src="https://img.shields.io/github/actions/workflow/status/hongbo-miao/lab/build.yml?branch=main" /></a>
+    <a href="https://depfu.com/github/hongbo-miao/lab"><img alt="Depfu" src="https://img.shields.io/depfu/dependencies/github/hongbo-miao%2Flab" /></a>
     <a href="https://stats.uptimerobot.com/RoOoGTvyWN"><img alt="Uptime Robot status" src="https://img.shields.io/uptimerobot/status/m783305207-c7842815153e530df85633fe" /></a>
     <a href="https://www.http3check.net/?host=hongbomiao.com"><img alt="HTTP/3" src="https://img.shields.io/badge/http%2F3-supported-brightgreen" /></a>
     <a href="https://hstspreload.org/?domain=www.hongbomiao.com"><img alt="Chromium HSTS preload" src="https://img.shields.io/hsts/preload/www.hongbomiao.com" /></a>
     <a href="https://github.com/commitizen/cz-cli"><img alt="Commitizen friendly" src="https://img.shields.io/badge/commitizen-friendly-brightgreen.svg" /></a>
   </p>
   <p>
-    <a href="https://hitsofcode.com/github/hongbo-miao/hongbomiao.com/view?branch=main"><img alt="Code hits" src="https://hitsofcode.com/github/hongbo-miao/hongbomiao.com?branch=main&label=code%20hits" /></a>
-    <a href="https://github.com/hongbo-miao/hongbomiao.com"><img alt="Code lines" src="https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/hongbo-miao/ecff3e2b8226a5c1406b0c2e2622e968/raw/code_line_count.json" /></a>
-    <a href="https://github.com/hongbo-miao/hongbomiao.com"><img alt="Code size" src="https://img.shields.io/github/languages/code-size/hongbo-miao/hongbomiao.com" /></a>
-    <a href="https://github.com/hongbo-miao/hongbomiao.com/graphs/contributors"><img alt="Commit activity" src="https://img.shields.io/github/commit-activity/y/hongbo-miao/hongbomiao.com"></a>
+    <a href="https://hitsofcode.com/github/hongbo-miao/lab/view?branch=main"><img alt="Code hits" src="https://hitsofcode.com/github/hongbo-miao/lab?branch=main&label=code%20hits" /></a>
+    <a href="https://github.com/hongbo-miao/lab"><img alt="Code lines" src="https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/hongbo-miao/ecff3e2b8226a5c1406b0c2e2622e968/raw/code_line_count.json" /></a>
+    <a href="https://github.com/hongbo-miao/lab"><img alt="Code size" src="https://img.shields.io/github/languages/code-size/hongbo-miao/lab" /></a>
+    <a href="https://github.com/hongbo-miao/lab/graphs/contributors"><img alt="Commit activity" src="https://img.shields.io/github/commit-activity/y/hongbo-miao/lab"></a>
   </p>
   <p>
     <a href="https://developer.mozilla.org/en-US/observatory/analyze?host=www.hongbomiao.com"><img alt="Mozilla HTTP observatory grade" src="https://img.shields.io/mozilla-observatory/grade/www.hongbomiao.com" /></a>
-    <a href="https://app.codacy.com/gh/hongbo-miao/hongbomiao.com/dashboard"><img alt="Codacy grade" src="https://img.shields.io/codacy/grade/dc922acc14014b4abc978afd0810e56b" /></a>
-    <a href="https://codecov.io/gh/hongbo-miao/hongbomiao.com"><img alt="Codecov" src="https://img.shields.io/codecov/c/github/hongbo-miao/hongbomiao.com" /></a>
-    <a href="https://github.com/hongbo-miao/hongbomiao.com/releases"><img alt="Release" src="https://img.shields.io/github/v/release/hongbo-miao/hongbomiao.com" /></a>
+    <a href="https://app.codacy.com/gh/hongbo-miao/lab/dashboard"><img alt="Codacy grade" src="https://img.shields.io/codacy/grade/dc922acc14014b4abc978afd0810e56b" /></a>
+    <a href="https://codecov.io/gh/hongbo-miao/lab"><img alt="Codecov" src="https://img.shields.io/codecov/c/github/hongbo-miao/lab" /></a>
+    <a href="https://github.com/hongbo-miao/lab/releases"><img alt="Release" src="https://img.shields.io/github/v/release/hongbo-miao/lab" /></a>
   </p>
   <p>
     <a href="https://github.com/prettier/prettier"><img alt="Code style" src="https://img.shields.io/badge/code_style-prettier-ff69b4.svg" /></a>
     <a href="https://github.com/astral-sh/ruff"><img alt="Code style" src="https://img.shields.io/badge/code%20style-ruff-261230.svg" /></a>
-    <a href="https://github.com/hongbo-miao/hongbomiao.com/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/hongbo-miao/hongbomiao.com" /></a>
+    <a href="https://github.com/hongbo-miao/lab/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/hongbo-miao/lab" /></a>
   </p>
   <p>
     <a href="https://twitter.com/hongbo_miao"><img alt="X follow" src="https://img.shields.io/twitter/follow/hongbo_miao?label=Follow&style=social" /></a>
     <a href="https://github.com/hongbo-miao"><img alt="GitHub follow" src="https://img.shields.io/github/followers/hongbo-miao?label=Follow&style=social" /></a>
   </p>
   <p>
-    <a href="https://deepwiki.com/hongbo-miao/hongbomiao.com"><img alt="DeepWiki" src="https://deepwiki.com/badge.svg" /></a>
+    <a href="https://deepwiki.com/hongbo-miao/lab"><img alt="DeepWiki" src="https://deepwiki.com/badge.svg" /></a>
   </p>
 </div>
 
@@ -904,7 +904,7 @@ The diagram illustrates the repository's architecture, which is considered overl
 - **Discord** - ChatOps
 - **Opsgenie** - Incident management platform
 - **Actions Runner Controller (ARC)** - Kubernetes operator for self-hosted GitHub Actions runners
-- **[GitHub Actions](https://github.com/hongbo-miao/hongbomiao.com/actions)** - Continuous integration
+- **[GitHub Actions](https://github.com/hongbo-miao/lab/actions)** - Continuous integration
 
 ## Authentication, Authorization, Security
 
@@ -1074,9 +1074,9 @@ The diagram illustrates the repository's architecture, which is considered overl
 - **@prettier/plugin-xml** - XML formatter
 - **yamllint** - YAML linter
 - **GitHub** - Version control
-- **[SonarCloud](https://sonarcloud.io/project/overview?id=hongbo-miao_hongbomiao.com)**, **[Codacy](https://app.codacy.com/gh/hongbo-miao/hongbomiao.com/dashboard)** - Code reviews and analytics
-- **[Codecov](https://codecov.io/gh/hongbo-miao/hongbomiao.com)** - Code coverage reports
-- **[Depfu](https://depfu.com/github/hongbo-miao/hongbomiao.com?project_id=29781)** - Dependency monitoring
+- **[SonarCloud](https://sonarcloud.io/project/overview?id=hongbo-miao_hongbomiao.com)**, **[Codacy](https://app.codacy.com/gh/hongbo-miao/lab/dashboard)** - Code reviews and analytics
+- **[Codecov](https://codecov.io/gh/hongbo-miao/lab)** - Code coverage reports
+- **[Depfu](https://depfu.com/github/hongbo-miao/lab?project_id=29781)** - Dependency monitoring
 - **[FOSSA](https://app.fossa.io/projects/git%2Bgithub.com%2Fhongbo-miao%2Fhongbomiao.com)** - License compliance
 
 ## Design
@@ -1329,11 +1329,11 @@ The diagram illustrates the repository's architecture, which is considered overl
 
 ### MATLAB Automated Driving Toolbox - ADAS and Autonomous Driving Systems Design, Simulation, and Testing
 
-![MATLAB automated driving toolbox screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/687b55f2-145e-4197-a213-ac2c51f113d4)
+![MATLAB automated driving toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/687b55f2-145e-4197-a213-ac2c51f113d4)
 
 ### MATLAB Lidar Toolbox - Lidar Processing Systems Design, Analysis, and Testing
 
-![MATLAB lidar toolbox screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/32796b6c-330d-4da3-9fcb-c3cfd78ca50f)
+![MATLAB lidar toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/32796b6c-330d-4da3-9fcb-c3cfd78ca50f)
 
 ## Aerospace
 
@@ -1345,95 +1345,95 @@ The diagram illustrates the repository's architecture, which is considered overl
 
 OpenFOAM simulation results viewed by ParaView.
 
-![OpenFOAM screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/02ebf178-b8fd-48bc-a12b-c1739f435858)
+![OpenFOAM screenshot](https://github.com/hongbo-miao/lab/assets/3375461/02ebf178-b8fd-48bc-a12b-c1739f435858)
 
 ### SimScale - Computational Fluid Dynamics (CFD), Finite Element Analysis (FEA), Thermal Simulation
 
-![SimScale screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/953ec6ed-201e-4e59-bb43-f77c385d4054)
+![SimScale screenshot](https://github.com/hongbo-miao/lab/assets/3375461/953ec6ed-201e-4e59-bb43-f77c385d4054)
 
 ### AeroSandbox - Aircraft Design and Optimization
 
-![AeroSandbox screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/b64356f4-fc8a-4fa8-9b8a-b752f5570b32)
+![AeroSandbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/b64356f4-fc8a-4fa8-9b8a-b752f5570b32)
 
 #### MATLAB Aerospace Toolbox - Aerospace Vehicle Motion Analysis and Visualization
 
-![MATLAB aerospace toolbox screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/7f84f5d5-4a85-4bcd-97e3-7c5f853f03c0)
+![MATLAB aerospace toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/7f84f5d5-4a85-4bcd-97e3-7c5f853f03c0)
 
 #### MATLAB Satellite Communications Toolbox - Satellite Communications Systems Simulation
 
-![MATLAB satellite communications toolbox screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/693e5605-de66-4dd4-9ab5-47e713f6dbc1)
+![MATLAB satellite communications toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/693e5605-de66-4dd4-9ab5-47e713f6dbc1)
 
 ### AnyLogic - Simulation Modeling Tool
 
 The following presents a model of a radar-based air defense system. Bombers are dispatched to destroy ground facilities, while the buildings are safeguarded by the air defense system, comprising two radars equipped with guided surface-to-air missiles.
 
-![AnyLogic screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/dc2c8c2e-8acc-4df5-8a1a-fdf1da7c6f43)
+![AnyLogic screenshot](https://github.com/hongbo-miao/lab/assets/3375461/dc2c8c2e-8acc-4df5-8a1a-fdf1da7c6f43)
 
 ### PX4 - Flight Control Software
 
-![PX4 screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/715acd1d-a5e3-428c-a3b4-97be2700c4f5)
+![PX4 screenshot](https://github.com/hongbo-miao/lab/assets/3375461/715acd1d-a5e3-428c-a3b4-97be2700c4f5)
 
 ### OpenSCAD - 3D CAD Modeller
 
 The toroidal propeller allows a small multirotor aircraft to operate more quietly than the ones that use traditional propellers.
 
-![OpenSCAD screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/00b3e679-66a7-4d9c-8d68-c31c124e0a54)
+![OpenSCAD screenshot](https://github.com/hongbo-miao/lab/assets/3375461/00b3e679-66a7-4d9c-8d68-c31c124e0a54)
 
 ## Robotics
 
 ### CoppeliaSim - Robot Simulation
 
-![CoppeliaSim screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/e167e2b9-6428-40c2-a1d9-377eb630a991)
+![CoppeliaSim screenshot](https://github.com/hongbo-miao/lab/assets/3375461/e167e2b9-6428-40c2-a1d9-377eb630a991)
 
 ### ROS - Robot Operating System
 
-![ROS screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/4e4ab425-53a1-428d-abb9-408eb48553da)
+![ROS screenshot](https://github.com/hongbo-miao/lab/assets/3375461/4e4ab425-53a1-428d-abb9-408eb48553da)
 
-![ROS screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/6728d19c-9f04-4ec9-a603-46fd8ee0e2b0)
+![ROS screenshot](https://github.com/hongbo-miao/lab/assets/3375461/6728d19c-9f04-4ec9-a603-46fd8ee0e2b0)
 
 ## Simulation
 
 ### LabVIEW - Graphical Programming Environment
 
-![LabVIEW screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/acf44d58-a3f4-433b-9045-f4d913b05dfd)
+![LabVIEW screenshot](https://github.com/hongbo-miao/lab/assets/3375461/acf44d58-a3f4-433b-9045-f4d913b05dfd)
 
 ### VeriStand - Real-Time Testing and Simulation
 
-![VeriStand screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/dc7d0c92-7d55-4251-9d39-c53eaac699e2)
+![VeriStand screenshot](https://github.com/hongbo-miao/lab/assets/3375461/dc7d0c92-7d55-4251-9d39-c53eaac699e2)
 
 ### MATLAB
 
 #### MATLAB 5G Toolbox - 5G Communications Systems Simulation, Analysis, and Testing
 
-![MATLAB 5G toolbox screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/acd927ee-3296-4139-9ea6-1ddcb2cb0e96)
+![MATLAB 5G toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/acd927ee-3296-4139-9ea6-1ddcb2cb0e96)
 
 #### MATLAB Bioinformatics Toolbox - Genomic and Proteomic Data Analysis and Visualization
 
-![MATLAB bioinformatics toolbox screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/cee09bb5-4633-4e81-82c7-d2dbcf99e49b)
+![MATLAB bioinformatics toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/cee09bb5-4633-4e81-82c7-d2dbcf99e49b)
 
 #### MATLAB Simscape - Multidomain Physical Systems Simulation
 
-![MATLAB Simscape screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/53574809-fe05-46c3-b2fa-633b5516b2e0)
+![MATLAB Simscape screenshot](https://github.com/hongbo-miao/lab/assets/3375461/53574809-fe05-46c3-b2fa-633b5516b2e0)
 
 ## Embedded System
 
 ### ASTERIOS - Real-Time, Safety-Critical Applications Development
 
-![ASTERIOS screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/716ac0aa-7087-4507-8a63-619bc7c01e64)
+![ASTERIOS screenshot](https://github.com/hongbo-miao/lab/assets/3375461/716ac0aa-7087-4507-8a63-619bc7c01e64)
 
 ### RTI Connext - Real-Time, Distributed Systems Framework
 
-![RTI Connext screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/3022ac89-a5d6-4bf6-a5cc-f6ad14d74f61)
+![RTI Connext screenshot](https://github.com/hongbo-miao/lab/assets/3375461/3022ac89-a5d6-4bf6-a5cc-f6ad14d74f61)
 
 ### VHDL - Hardware Description Language
 
 The VHDL waveforms are displayed in GTKWave.
 
-![VHDL screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/8bafe459-24f5-4751-bae5-5a2b97688f2f)
+![VHDL screenshot](https://github.com/hongbo-miao/lab/assets/3375461/8bafe459-24f5-4751-bae5-5a2b97688f2f)
 
 ### Poky - Reference Linux Distribution of the Yocto Project
 
-![Poky screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/fcb5650c-a33b-4564-ba9e-bca0a666b1a2)
+![Poky screenshot](https://github.com/hongbo-miao/lab/assets/3375461/fcb5650c-a33b-4564-ba9e-bca0a666b1a2)
 
 ## Wireless
 
@@ -1445,33 +1445,33 @@ The VHDL waveforms are displayed in GTKWave.
 
 ### Dgraph - Distributed Graph Database
 
-![Dgraph screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/b0e4642d-ad8b-4ce1-a87d-c766f0292ae8)
+![Dgraph screenshot](https://github.com/hongbo-miao/lab/assets/3375461/b0e4642d-ad8b-4ce1-a87d-c766f0292ae8)
 
 ### Redis with RedisGraph Module
 
-![Redis screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/c366b78c-90e2-441a-943b-4be59e0bea6c)
+![Redis screenshot](https://github.com/hongbo-miao/lab/assets/3375461/c366b78c-90e2-441a-943b-4be59e0bea6c)
 
 ## Data Cleaning
 
 ### Dataprep - Data Cleaning
 
-![Dataprep screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/0fea3642-3c55-4f6a-94f3-e62faa41be2a)
+![Dataprep screenshot](https://github.com/hongbo-miao/lab/assets/3375461/0fea3642-3c55-4f6a-94f3-e62faa41be2a)
 
 ## Data Orchestration
 
 ### Prefect - Orchestration Platform
 
-![Prefect screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/7880b5a4-9b0b-40c8-ad35-a3e5e26da0aa)
+![Prefect screenshot](https://github.com/hongbo-miao/lab/assets/3375461/7880b5a4-9b0b-40c8-ad35-a3e5e26da0aa)
 
 ### Airflow - Orchestration Platform
 
-![Airflow screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/449d08dc-08fe-4646-bf7e-8d1f6eb246ee)
+![Airflow screenshot](https://github.com/hongbo-miao/lab/assets/3375461/449d08dc-08fe-4646-bf7e-8d1f6eb246ee)
 
 ## Data Processing
 
 ### Flink - Data Processing
 
-![Flink screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/df4d0cd7-86da-4682-b097-88ca7ee1b7a7)
+![Flink screenshot](https://github.com/hongbo-miao/lab/assets/3375461/df4d0cd7-86da-4682-b097-88ca7ee1b7a7)
 
 ## Machine Learning
 
@@ -1489,115 +1489,115 @@ The VHDL waveforms are displayed in GTKWave.
 
 ### Vertex AI - AutoML
 
-![Vertex AI screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/96afa9b3-5393-487d-9eca-8251110f5ddf)
-![Vertex AI screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/902f0d1d-50e8-4e13-91ed-3fa6445c6d81)
-![Vertex AI screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/91edf48a-994b-4de2-bcd5-aeb38059dfd7)
+![Vertex AI screenshot](https://github.com/hongbo-miao/lab/assets/3375461/96afa9b3-5393-487d-9eca-8251110f5ddf)
+![Vertex AI screenshot](https://github.com/hongbo-miao/lab/assets/3375461/902f0d1d-50e8-4e13-91ed-3fa6445c6d81)
+![Vertex AI screenshot](https://github.com/hongbo-miao/lab/assets/3375461/91edf48a-994b-4de2-bcd5-aeb38059dfd7)
 
 ### Kubeflow - Machine Learning Platform
 
-![Kubeflow screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/0de50151-9d5d-4239-82de-93bf2eed1169)
+![Kubeflow screenshot](https://github.com/hongbo-miao/lab/assets/3375461/0de50151-9d5d-4239-82de-93bf2eed1169)
 
 ### Weights & Biases - Machine Learning Experiment Tracking
 
 [Distributed hyperparameter optimization result](https://wandb.ai/hongbo-miao/graph-neural-network/sweeps/p0fgtvcf) by Weights & Biases.
 
-[![Weights & Biases screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/0fb8e396-94e0-47ad-80e2-517dfa191eed)](https://wandb.ai/hongbo-miao/graph-neural-network/sweeps/p0fgtvcf)
+[![Weights & Biases screenshot](https://github.com/hongbo-miao/lab/assets/3375461/0fb8e396-94e0-47ad-80e2-517dfa191eed)](https://wandb.ai/hongbo-miao/graph-neural-network/sweeps/p0fgtvcf)
 
 ## Computer Vision
 
 ### PyVista
 
-![PyVista screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/705509be-4272-4d56-8080-9d91123c56ba)
+![PyVista screenshot](https://github.com/hongbo-miao/lab/assets/3375461/705509be-4272-4d56-8080-9d91123c56ba)
 
 ### Open3D
 
-![Open3D screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/f4c6dca1-b0c1-4370-9c78-bef12bc70218)
+![Open3D screenshot](https://github.com/hongbo-miao/lab/assets/3375461/f4c6dca1-b0c1-4370-9c78-bef12bc70218)
 
 ## Computing
 
 ### Ray - Distributed Computing
 
-![Ray screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/a7d77743-2a96-4fb0-b075-d2ec48ab655a)
+![Ray screenshot](https://github.com/hongbo-miao/lab/assets/3375461/a7d77743-2a96-4fb0-b075-d2ec48ab655a)
 
 ## Cloud Native
 
 ### Pixie - Kubernetes Application Observing
 
-![Pixie screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/d3ea9059-45f3-4ee3-8664-bcf167e9eea6)
+![Pixie screenshot](https://github.com/hongbo-miao/lab/assets/3375461/d3ea9059-45f3-4ee3-8664-bcf167e9eea6)
 
 ### Linkerd - Service Mesh
 
-![Linkerd screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/a0f0dae6-6df4-4813-8035-cc21dcc04059)
+![Linkerd screenshot](https://github.com/hongbo-miao/lab/assets/3375461/a0f0dae6-6df4-4813-8035-cc21dcc04059)
 
 ### Hasura - GraphQL Engine
 
-![Hasura GraphQL Engine screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/7b31aa59-1185-48f6-bb16-ea802bca7ba1)
+![Hasura GraphQL Engine screenshot](https://github.com/hongbo-miao/lab/assets/3375461/7b31aa59-1185-48f6-bb16-ea802bca7ba1)
 
 ### Traefik - Reverse Proxy and Load Balancer
 
-![Traefik screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/963117c7-7aee-4994-8f12-d4fb70b0e66d)
+![Traefik screenshot](https://github.com/hongbo-miao/lab/assets/3375461/963117c7-7aee-4994-8f12-d4fb70b0e66d)
 
 ### Netdata - Distributed Monitoring Platform
 
-![Netdata screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/f1e51bd2-474b-4711-a669-9148baed2013)
+![Netdata screenshot](https://github.com/hongbo-miao/lab/assets/3375461/f1e51bd2-474b-4711-a669-9148baed2013)
 
 ### Elastic APM - Application Performance Management
 
-![Elastic APM screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/68037cc6-2368-437c-8f2d-f49e3935be4d)
+![Elastic APM screenshot](https://github.com/hongbo-miao/lab/assets/3375461/68037cc6-2368-437c-8f2d-f49e3935be4d)
 
 ### Jaeger - Distributed Tracing
 
-![Jaeger screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/b384c102-d392-4116-aa16-d08fcfb9ab58)
+![Jaeger screenshot](https://github.com/hongbo-miao/lab/assets/3375461/b384c102-d392-4116-aa16-d08fcfb9ab58)
 
 ### Grafana - Data Visualization
 
 #### Data Source: Prometheus - Time-Series Database
 
-![Grafana - Prometheus screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/9182c9ae-1a94-47c0-9a0d-a80f14395d8d)
+![Grafana - Prometheus screenshot](https://github.com/hongbo-miao/lab/assets/3375461/9182c9ae-1a94-47c0-9a0d-a80f14395d8d)
 
 #### Data Source: Loki - Log Aggregation System
 
-![Grafana - Loki screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/36ee4b6b-7d89-4ad7-8fc9-cc8d8b1802bc)
+![Grafana - Loki screenshot](https://github.com/hongbo-miao/lab/assets/3375461/36ee4b6b-7d89-4ad7-8fc9-cc8d8b1802bc)
 
 ### Kibana - Elasticsearch Visualization
 
-![Kibana screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/160f8d1b-6f2b-4e18-af35-c6081612eeff)
+![Kibana screenshot](https://github.com/hongbo-miao/lab/assets/3375461/160f8d1b-6f2b-4e18-af35-c6081612eeff)
 
 ### Tableau - Data Visualization
 
-![Tableau screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/c2f7b368-9b2c-4d69-a422-31779269097d)
+![Tableau screenshot](https://github.com/hongbo-miao/lab/assets/3375461/c2f7b368-9b2c-4d69-a422-31779269097d)
 
 ## Testing
 
 ### Locust - Load Testing
 
-![Locust screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/bbec7be9-b7b8-418c-9c18-badba9a3e6e0)
+![Locust screenshot](https://github.com/hongbo-miao/lab/assets/3375461/bbec7be9-b7b8-418c-9c18-badba9a3e6e0)
 
 ## Ops
 
 ### Argo CD - GitOps
 
-![Argo CD screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/b01c712f-488c-4298-91f7-604728bbaeea)
+![Argo CD screenshot](https://github.com/hongbo-miao/lab/assets/3375461/b01c712f-488c-4298-91f7-604728bbaeea)
 
 ### Discord - ChatOps
 
-![Discord screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/8824ac14-4d8b-4a64-9099-0fd7ecf461d3)
+![Discord screenshot](https://github.com/hongbo-miao/lab/assets/3375461/8824ac14-4d8b-4a64-9099-0fd7ecf461d3)
 
 ### Rancher - Kubernetes Container Management
 
-![Rancher screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/559175fc-c7a0-40f1-9052-5534548e2e7c)
+![Rancher screenshot](https://github.com/hongbo-miao/lab/assets/3375461/559175fc-c7a0-40f1-9052-5534548e2e7c)
 
 ### Kubecost - Kubernetes Cost Monitoring
 
-![Kubecost screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/a9c0398a-cb97-4d60-ad48-dce7d2bdcf52)
+![Kubecost screenshot](https://github.com/hongbo-miao/lab/assets/3375461/a9c0398a-cb97-4d60-ad48-dce7d2bdcf52)
 
 ### Polaris - Kubernetes Best Practices Validation
 
-![Polaris screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/1eb685ce-d79d-49af-a308-0e84c4076172)
+![Polaris screenshot](https://github.com/hongbo-miao/lab/assets/3375461/1eb685ce-d79d-49af-a308-0e84c4076172)
 
 ### Goldilocks - Kubernetes Resource Requests Recommendation
 
-![Goldilocks screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/68d82f43-a4f0-41c5-8e94-87864bed4795)
+![Goldilocks screenshot](https://github.com/hongbo-miao/lab/assets/3375461/68d82f43-a4f0-41c5-8e94-87864bed4795)
 
 ## Web
 
@@ -1605,7 +1605,7 @@ The VHDL waveforms are displayed in GTKWave.
 
 The website [supports HTTP/3](https://www.http3check.net/?host=hongbomiao.com).
 
-[![HTTP/3 screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/fc3018df-74e9-4a0a-b8dc-b298eee69708)](https://www.http3check.net/?host=hongbomiao.com)
+[![HTTP/3 screenshot](https://github.com/hongbo-miao/lab/assets/3375461/fc3018df-74e9-4a0a-b8dc-b298eee69708)](https://www.http3check.net/?host=hongbomiao.com)
 
 ### AVIF
 
@@ -1623,4 +1623,4 @@ Below is the [Mozilla HTTP observatory report](https://developer.mozilla.org/en-
 
 Profiling result by Clinic.js and autocannon.
 
-![Profiling screenshot](https://github.com/hongbo-miao/hongbomiao.com/assets/3375461/7e498a57-2c86-4762-8f5b-70af2054d2a7)
+![Profiling screenshot](https://github.com/hongbo-miao/lab/assets/3375461/7e498a57-2c86-4762-8f5b-70af2054d2a7)

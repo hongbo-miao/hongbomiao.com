@@ -2,7 +2,7 @@ package controllers
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/hongbo-miao/hongbomiao.com/api/api-go/internal/config_loader/utils"
+	"github.com/hongbo-miao/lab/api/api-go/internal/config_loader/utils"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/rs/zerolog/log"
 	"net/http"

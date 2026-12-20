@@ -1,7 +1,7 @@
 package routes
 
 import (
-	"github.com/hongbo-miao/hongbomiao.com/api/api-go/internal/graphql_server/utils"
+	"github.com/hongbo-miao/lab/api/api-go/internal/graphql_server/utils"
 	"github.com/stretchr/testify/assert"
 	"github.com/valkey-io/valkey-go/mock"
 	"go.uber.org/mock/gomock"

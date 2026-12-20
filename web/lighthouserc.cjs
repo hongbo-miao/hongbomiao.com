@@ -18,7 +18,7 @@ module.exports = {
         'network-dependency-tree-insight': ['warn', { minScore: 0 }],
         'no-unload-listeners': ['warn', { minScore: 0 }],
         'non-composited-animations': ['warn', { minScore: 0 }],
-        'offline-start-url': ['warn', { minScore: 0 }], // https://github.com/hongbo-miao/hongbomiao.com/issues/824
+        'offline-start-url': ['warn', { minScore: 0 }], // https://github.com/hongbo-miao/lab/issues/824
         'prioritize-lcp-image': ['warn', { minScore: 0 }],
         'service-worker': ['warn', { minScore: 0 }],
         'third-party-cookies': ['warn', { minScore: 0 }],

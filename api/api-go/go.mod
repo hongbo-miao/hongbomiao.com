@@ -1,4 +1,4 @@
-module github.com/hongbo-miao/hongbomiao.com/api/api-go
+module github.com/hongbo-miao/lab/api/api-go
 
 go 1.26.10
 

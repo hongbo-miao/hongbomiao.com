@@ -2,7 +2,7 @@ package utils
 
 import (
 	"context"
-	"github.com/hongbo-miao/hongbomiao.com/api/api-go/internal/graphql_server/policies"
+	"github.com/hongbo-miao/lab/api/api-go/internal/graphql_server/policies"
 	"github.com/open-policy-agent/opa/v1/rego"
 	"github.com/open-policy-agent/opa/v1/storage/inmem"
 	"github.com/open-policy-agent/opa/v1/util"

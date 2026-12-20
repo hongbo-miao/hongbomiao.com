@@ -8,7 +8,7 @@ spec:
   goTemplate: true
   generators:
     - git:
-        repoURL: git@github.com:hongbo-miao/hongbomiao.com.git
+        repoURL: git@github.com:hongbo-miao/lab.git
         revision: main
         files:
           - path: kubernetes/argo-cd/projects/nebius/production-hm/apicurio-registry/environments/*/config.yaml
@@ -18,7 +18,7 @@ spec:
     spec:
       project: production-hm
       sources:
-        - repoURL: git@github.com:hongbo-miao/hongbomiao.com.git
+        - repoURL: git@github.com:hongbo-miao/lab.git
           targetRevision: main
           path: '{{.path.path}}/kubernetes-manifests'
       destination:

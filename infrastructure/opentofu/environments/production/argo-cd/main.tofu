@@ -5,7 +5,7 @@ locals {
 # Project: hm
 locals {
   hm_project        = "${var.environment}-hm"
-  hm_git_repository = "git@github.com:hongbo-miao/hongbomiao.com.git"
+  hm_git_repository = "git@github.com:hongbo-miao/lab.git"
 }
 module "hm_git_repository" {
   source          = "../../../modules/argo-cd/argo_cd_private_git_repository"

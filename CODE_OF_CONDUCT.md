@@ -62,7 +62,7 @@ representative at an online or offline event.
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for enforcement at
-[GitHub Discussions](https://github.com/hongbo-miao/hongbomiao.com/discussions/new?category=general).
+[GitHub Discussions](https://github.com/hongbo-miao/lab/discussions/new?category=general).
 All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the
