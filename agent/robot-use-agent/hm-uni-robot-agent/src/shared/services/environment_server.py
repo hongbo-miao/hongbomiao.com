@@ -2,7 +2,7 @@ import logging
 import subprocess
 import sys
 import time
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -29,7 +29,7 @@ def run_environment_server(
     port: int,
     cameras: list[str],
     startup_timeout_s: float = 60.0,
-) -> Iterator[str]:
+) -> Generator[str]:
     """Launch the RoboUse MuJoCo tabletop service for one episode and yield its URL."""
     url = f"http://127.0.0.1:{port}"
     # The server refuses an existing output directory, so keep the log beside it.

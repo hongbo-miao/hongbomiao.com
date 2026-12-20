@@ -49,7 +49,7 @@ class IadsUtil:
 
     @staticmethod
     def parse_markers(
-        results: tuple[str],
+        results: tuple[str, ...],
         year: int,
     ) -> list[dict[str, str | int]]:
         markers: list[dict[str, str | int]] = []
@@ -80,7 +80,7 @@ class IadsUtil:
 
     @staticmethod
     def parse_test_points(
-        results: tuple[str],
+        results: tuple[str, ...],
         year: int,
     ) -> list[dict[str, str | int]]:
         markers: list[dict[str, str | int]] = []

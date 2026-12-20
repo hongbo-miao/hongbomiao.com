@@ -5,6 +5,7 @@ import contextlib
 import io
 import math
 import traceback
+from typing import Any
 
 import numpy as np
 from shared.services.robot import Robot
@@ -23,7 +24,7 @@ class CodeKernel:
     def __init__(self, robot: Robot) -> None:
         self.robot = robot
         self.finished: dict[str, str] | None = None
-        self.namespace = {
+        self.namespace: dict[str, Any] = {
             "robot": robot,
             "np": np,
             "math": math,

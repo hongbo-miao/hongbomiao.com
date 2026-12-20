@@ -468,9 +468,9 @@ class Batch(UserDict):
         target_mask = (tgt != pad).unsqueeze(-2)
         return target_mask & create_causal_mask(tgt.size(-1)).type_as(target_mask.data)
 
-    def __getitem__(self, item: str) -> Tensor:
-        if isinstance(item, str):
-            return self.data[item]
+    def __getitem__(self, key: str) -> Tensor:
+        if isinstance(key, str):
+            return self.data[key]
         message = "Invalid key. Only string keys are available"
         raise KeyError(message)
 

@@ -1,5 +1,6 @@
 import functools
 import logging
+from typing import TYPE_CHECKING
 
 import numpy as np
 from audio.constants.scoring_constants import (
@@ -16,6 +17,9 @@ except ImportError:
     torchaudio = None
     SQUIM_OBJECTIVE = None
 
+if TYPE_CHECKING:
+    from torchaudio.models import SquimObjective
+
 logger = logging.getLogger(__name__)
 
 # A window must hold at least half a second of speech to yield a meaningful SQUIM score.
@@ -27,8 +31,11 @@ MINIMUM_SPEECH_POWER = 1e-10
 
 
 @functools.cache
-def load_squim_objective_model() -> "torchaudio.models.SquimObjective":
+def load_squim_objective_model() -> "SquimObjective":
     # Cache the model so scoring many recordings loads the checkpoint only once.
+    if SQUIM_OBJECTIVE is None:
+        message = "torchaudio is required to load the SQUIM objective model"
+        raise RuntimeError(message)
     return SQUIM_OBJECTIVE.get_model()
 
 

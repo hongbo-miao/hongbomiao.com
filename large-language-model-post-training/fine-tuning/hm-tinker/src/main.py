@@ -2,7 +2,7 @@ import logging
 
 import numpy as np
 import tinker
-from qwen3_renderer import Qwen3Renderer, get_tokenizer
+from qwen3_renderer import Message, Qwen3Renderer, get_tokenizer
 from tinker import types
 from transformers import PreTrainedTokenizer
 
@@ -14,7 +14,7 @@ SYSTEM_PROMPT = """You are a pirate captain assistant. Always respond in pirate 
 def build_conversation_messages(
     user_message: str,
     assistant_response: str,
-) -> list[dict]:
+) -> list[Message]:
     return [
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": user_message},
@@ -23,7 +23,7 @@ def build_conversation_messages(
 
 
 def process_conversation(
-    messages: list[dict],
+    messages: list[Message],
     renderer: Qwen3Renderer,
 ) -> types.Datum:
     tokens, weights = renderer.build_supervised_example(messages)
@@ -150,7 +150,7 @@ def main() -> None:
         name="pirate-captain-assistant",
     )
 
-    test_messages = [
+    test_messages: list[Message] = [
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": "What is gravity?"},
     ]

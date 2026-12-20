@@ -1055,7 +1055,7 @@ The diagram illustrates the repository's architecture, which is considered overl
 - **Buf** - Protocol Buffers linter
 - **action-semantic-pull-request** - Pull request title linter
 - **Ruff** - Python formatter and linter
-- **Mypy** - Python static type checker
+- **ty** - Python static type checker
 - **qmllint** - QML linter
 - **opa** - Rego formatter
 - **RuboCop** - Ruby formatter and linter
