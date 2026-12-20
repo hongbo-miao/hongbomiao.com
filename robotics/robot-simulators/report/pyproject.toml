@@ -11,6 +11,8 @@ dependencies = [
 [dependency-groups]
 dev = [
   "poethepoet==0.48.0",
+  "pytest-cov==7.1.0",
+  "pytest==9.1.1",
 ]
 
 [tool.uv]
@@ -19,3 +21,5 @@ required-version = ">=0.11.0"
 
 [tool.poe.tasks]
 dev = "python src/main.py"
+test = "pytest --verbose --verbose"
+test-coverage = "pytest --cov=. --cov-report=xml"
