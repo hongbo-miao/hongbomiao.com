@@ -21,7 +21,10 @@ pub struct YoloModel {
 
 impl YoloModel {
     pub fn new<P: AsRef<Path>>(model_path: P) -> Result<Self> {
-        let session = Session::builder()
+        let environment = ort::init()
+            .build()
+            .context("Failed to create ONNX Runtime environment")?;
+        let session = Session::builder(&environment)
             .context("Failed to create ONNX session builder")?
             .commit_from_file(model_path.as_ref())
             .context("Failed to load ONNX model")?;
