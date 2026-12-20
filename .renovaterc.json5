@@ -403,6 +403,13 @@
         'tracing-subscriber',
       ],
     },
+    // Update Temporal Cargo workspace crates together, since they share one Cargo.lock and pin exact versions
+    {
+      matchManagers: ['cargo'],
+      matchFileNames: ['data-orchestration/temporal/**'],
+      additionalBranchPrefix: 'temporal-',
+      semanticCommitScope: 'temporal',
+    },
     // Use custom regex versioning for Bitnami Docker images
     {
       versioning: 'regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(:?-(?<compatibility>.+)(?<build>\\d+)-r(?<revision>\\d+))?$',
