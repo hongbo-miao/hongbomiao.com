@@ -1,0 +1,29 @@
+stacks := "mujoco newton genesis-world isaac-lab"
+
+# Run on the VM
+
+install-dependencies:
+    for stack in {{ stacks }} report rerun-server; do (cd $stack && just install-dependencies) || exit 1; done
+
+rerun-start:
+    pgrep -f "[r]erun --serve-web" >/dev/null || tmux new-session -d -s rerun-server -c rerun-server "just dev"
+
+rerun-stop:
+    pkill -f "[r]erun --serve-web" || true
+
+dev: rerun-start
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export RERUN_RECORDING_ID="robot-simulators-$(date +%Y%m%d-%H%M%S)"
+    for stack in {{ stacks }}; do (cd $stack && just dev); done
+    cd report && just dev
+
+# Run on your laptop
+
+vm := "sim-rtx6000"
+local_web_port := "19090"
+local_relay_port := "19876"
+
+rerun-tunnel:
+    @echo "Open http://localhost:{{ local_web_port }}/?url=rerun%2Bhttp%3A%2F%2Flocalhost%3A{{ local_relay_port }}%2Frelay"
+    ssh -N -L {{ local_web_port }}:localhost:9090 -L {{ local_relay_port }}:localhost:9876 {{ vm }}

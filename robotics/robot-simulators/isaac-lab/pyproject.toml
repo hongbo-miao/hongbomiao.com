@@ -1,0 +1,33 @@
+[project]
+name = "robot-simulators-isaac-lab"
+version = "1.0.0"
+requires-python = "==3.12.16"
+dependencies = [
+  "imageio[ffmpeg]==2.37.2",
+  # Not [all]: its viser needs websockets<17, isaacsim-core pins 17.4.
+  "isaaclab[isaacsim]==3.1.0",
+  "rerun-sdk==0.47.0",
+]
+
+[dependency-groups]
+dev = [
+  "poethepoet==0.48.0",
+]
+
+[tool.uv]
+package = false
+required-version = ">=0.11.0"
+index-strategy = "unsafe-best-match"
+
+[[tool.uv.index]]
+name = "nvidia"
+url = "https://pypi.nvidia.com"
+
+# Accepts the NVIDIA Omniverse EULA: https://docs.isaacsim.omniverse.nvidia.com/latest/common/NVIDIA_Omniverse_License_Agreement.html
+[tool.poe.tasks.dev]
+sequence = [
+  "python src/main.py --physics isaacsim_physx --scene-publisher rerun",
+  "python src/main.py --physics newton_mjwarp --scene-publisher rerun",
+]
+default_item_type = "cmd"
+env = { OMNI_KIT_ACCEPT_EULA = "YES" }

@@ -1,0 +1,22 @@
+[project]
+name = "robot-simulators-genesis-world"
+version = "1.0.0"
+requires-python = "==3.14.11"
+dependencies = [
+  "genesis-world==1.7.0",
+  "imageio[ffmpeg]==2.38.2",
+  "torch==2.16.0",
+  "rerun-sdk==0.47.0",
+]
+
+[dependency-groups]
+dev = [
+  "poethepoet==0.48.0",
+]
+
+[tool.uv]
+package = false
+required-version = ">=0.11.0"
+
+[tool.poe.tasks]
+dev = "python src/main.py --scene-publisher rerun"
