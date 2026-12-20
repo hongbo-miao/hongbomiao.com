@@ -9,6 +9,8 @@ dependencies = [
 [dependency-groups]
 dev = [
   "poethepoet==0.48.0",
+  "pytest-cov==7.1.0",
+  "pytest==9.1.1",
 ]
 
 [tool.uv]
@@ -17,3 +19,5 @@ required-version = ">=0.11.0"
 
 [tool.poe.tasks]
 dev = "rerun --serve-web --port 9876 --web-viewer-port 9090 --server-memory-limit 4GB"
+test = "pytest --verbose --verbose"
+test-coverage = "pytest --cov=. --cov-report=xml"

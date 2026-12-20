@@ -790,6 +790,21 @@ jobs:
               - 'audio/voice-activity-detection/rnnoise-vad/**'
             robot-operating-system:
               - 'robotics/robot-operating-system/**'
+            robot-simulators-genesis-world:
+              - 'robotics/robot-simulators/genesis-world/**'
+              - 'robotics/robot-simulators/shared/**'
+            robot-simulators-mujoco:
+              - 'robotics/robot-simulators/mujoco/**'
+              - 'robotics/robot-simulators/shared/**'
+            robot-simulators-newton:
+              - 'robotics/robot-simulators/newton/**'
+              - 'robotics/robot-simulators/shared/**'
+            robot-simulators-report:
+              - 'robotics/robot-simulators/report/**'
+              - 'robotics/robot-simulators/shared/**'
+            robot-simulators-rerun-server:
+              - 'robotics/robot-simulators/rerun-server/**'
+              - 'robotics/robot-simulators/shared/**'
             robot-use-agent-fast-rua:
               - 'agent/robot-use-agent/hm-fast-rua/**'
             robot-use-agent-uni-robot-agent:
@@ -1150,6 +1165,11 @@ jobs:
       relate: ${{ steps.filter.outputs.relate }}
       rnnoise-vad: ${{ steps.filter.outputs.rnnoise-vad }}
       robot-operating-system: ${{ steps.filter.outputs.robot-operating-system }}
+      robot-simulators-genesis-world: ${{ steps.filter.outputs.robot-simulators-genesis-world }}
+      robot-simulators-mujoco: ${{ steps.filter.outputs.robot-simulators-mujoco }}
+      robot-simulators-newton: ${{ steps.filter.outputs.robot-simulators-newton }}
+      robot-simulators-report: ${{ steps.filter.outputs.robot-simulators-report }}
+      robot-simulators-rerun-server: ${{ steps.filter.outputs.robot-simulators-rerun-server }}
       robot-use-agent-fast-rua: ${{ steps.filter.outputs.robot-use-agent-fast-rua }}
       robot-use-agent-uni-robot-agent: ${{ steps.filter.outputs.robot-use-agent-uni-robot-agent }}
       speculative-decoding: ${{ steps.filter.outputs.speculative-decoding }}
@@ -1633,6 +1653,11 @@ jobs:
       qwen-vl: ${{ needs.detect-changes.outputs.qwen-vl == 'true' }}
       qwen3: ${{ needs.detect-changes.outputs.qwen3 == 'true' }}
       rnnoise-vad: ${{ needs.detect-changes.outputs.rnnoise-vad == 'true' }}
+      robot-simulators-genesis-world: ${{ needs.detect-changes.outputs.robot-simulators-genesis-world == 'true' }}
+      robot-simulators-mujoco: ${{ needs.detect-changes.outputs.robot-simulators-mujoco == 'true' }}
+      robot-simulators-newton: ${{ needs.detect-changes.outputs.robot-simulators-newton == 'true' }}
+      robot-simulators-report: ${{ needs.detect-changes.outputs.robot-simulators-report == 'true' }}
+      robot-simulators-rerun-server: ${{ needs.detect-changes.outputs.robot-simulators-rerun-server == 'true' }}
       speculative-decoding: ${{ needs.detect-changes.outputs.speculative-decoding == 'true' }}
       stable-diffusion: ${{ needs.detect-changes.outputs.stable-diffusion == 'true' }}
       streaming-sortformer-diarizer: ${{ needs.detect-changes.outputs.streaming-sortformer-diarizer == 'true' }}

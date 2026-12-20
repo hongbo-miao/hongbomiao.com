@@ -12,6 +12,8 @@ dependencies = [
 [dependency-groups]
 dev = [
   "poethepoet==0.48.0",
+  "pytest-cov==7.1.0",
+  "pytest==9.1.1",
 ]
 
 [tool.uv]
@@ -31,3 +33,9 @@ sequence = [
 ]
 default_item_type = "cmd"
 env = { OMNI_KIT_ACCEPT_EULA = "YES" }
+
+[tool.poe.tasks.test]
+cmd = "pytest --verbose --verbose"
+
+[tool.poe.tasks.test-coverage]
+cmd = "pytest --cov=. --cov-report=xml"
