@@ -178,6 +178,9 @@ name: . Lint
       real-time-ai-agent:
         required: true
         type: boolean
+      recording-lance:
+        required: true
+        type: boolean
       relate:
         required: true
         type: boolean
@@ -1078,6 +1081,28 @@ jobs:
         working-directory: data-visualization/iads/iads-rtstation/iads-data-producer
         run: |
           cargo clippy
+
+  lint-rust-recording-lance:
+    name: Rust (recording-lance)
+    if: ${{ inputs.workflow || inputs.recording-lance }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@46268bd060767258de96ed93c1251119784f2ab6 # v1.16.1
+        with:
+          cache: true
+          rust-src-dir: data-processing/convert-robot-data-to-lance/recording-lance
+      - name: Lint Rust (rustfmt)
+        working-directory: data-processing/convert-robot-data-to-lance/recording-lance
+        run: |
+          cargo fmt --all  -- --check
+      - name: Lint Rust (Clippy)
+        working-directory: data-processing/convert-robot-data-to-lance/recording-lance
+        run: |
+          cargo clippy --all-targets -- --deny warnings
 
   lint-rust-zeromq-iads-bridge:
     name: Rust (zeromq-iads-bridge)

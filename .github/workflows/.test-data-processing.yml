@@ -9,6 +9,15 @@ name: . Test Data Processing
         required: true
         type: boolean
       # Applications
+      convert-lerobot-to-lance:
+        required: true
+        type: boolean
+      convert-mcap-to-lance:
+        required: true
+        type: boolean
+      convert-rrd-to-lance:
+        required: true
+        type: boolean
       flink-stream-tweets:
         required: true
         type: boolean
@@ -129,6 +138,9 @@ name: . Test Data Processing
       radio-streamer:
         required: true
         type: boolean
+      recording-lance:
+        required: true
+        type: boolean
       swim-consumer:
         required: true
         type: boolean
@@ -166,6 +178,120 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/hongbomiao.com
           directory: data-processing/ingest-flac-to-parquet
+
+  convert-lerobot-to-lance-test:
+    name: convert-lerobot-to-lance | Test
+    if: ${{ inputs.workflow || inputs.convert-lerobot-to-lance }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@46268bd060767258de96ed93c1251119784f2ab6 # v1.16.1
+        with:
+          cache: true
+          rust-src-dir: data-processing/convert-robot-data-to-lance/recording-lance
+      - name: Install uv
+        uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0
+        with:
+          version: 0.11.33
+          enable-cache: true
+          cache-dependency-glob: data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance/uv.lock
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version-file: data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance/.python-version
+      - name: Install dependencies
+        working-directory: data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance
+        run: |
+          uv sync --dev
+      - name: Test
+        working-directory: data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance
+        run: |
+          uv run poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f # v7.0.0
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/hongbomiao.com
+          directory: data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance
+
+  convert-mcap-to-lance-test:
+    name: convert-mcap-to-lance | Test
+    if: ${{ inputs.workflow || inputs.convert-mcap-to-lance }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@46268bd060767258de96ed93c1251119784f2ab6 # v1.16.1
+        with:
+          cache: true
+          rust-src-dir: data-processing/convert-robot-data-to-lance/recording-lance
+      - name: Install uv
+        uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0
+        with:
+          version: 0.11.33
+          enable-cache: true
+          cache-dependency-glob: data-processing/convert-robot-data-to-lance/convert-mcap-to-lance/uv.lock
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version-file: data-processing/convert-robot-data-to-lance/convert-mcap-to-lance/.python-version
+      - name: Install dependencies
+        working-directory: data-processing/convert-robot-data-to-lance/convert-mcap-to-lance
+        run: |
+          uv sync --dev
+      - name: Test
+        working-directory: data-processing/convert-robot-data-to-lance/convert-mcap-to-lance
+        run: |
+          uv run poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f # v7.0.0
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/hongbomiao.com
+          directory: data-processing/convert-robot-data-to-lance/convert-mcap-to-lance
+
+  convert-rrd-to-lance-test:
+    name: convert-rrd-to-lance | Test
+    if: ${{ inputs.workflow || inputs.convert-rrd-to-lance }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@46268bd060767258de96ed93c1251119784f2ab6 # v1.16.1
+        with:
+          cache: true
+          rust-src-dir: data-processing/convert-robot-data-to-lance/recording-lance
+      - name: Install uv
+        uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0
+        with:
+          version: 0.11.33
+          enable-cache: true
+          cache-dependency-glob: data-processing/convert-robot-data-to-lance/convert-rrd-to-lance/uv.lock
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version-file: data-processing/convert-robot-data-to-lance/convert-rrd-to-lance/.python-version
+      - name: Install dependencies
+        working-directory: data-processing/convert-robot-data-to-lance/convert-rrd-to-lance
+        run: |
+          uv sync --dev
+      - name: Test
+        working-directory: data-processing/convert-robot-data-to-lance/convert-rrd-to-lance
+        run: |
+          uv run poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f # v7.0.0
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/hongbomiao.com
+          directory: data-processing/convert-robot-data-to-lance/convert-rrd-to-lance
 
   cocoindex-embed-markdown-to-postgres-test:
     name: CocoIndex (embed-markdown-to-postgres) | Test
@@ -232,6 +358,48 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/hongbomiao.com
           directory: data-processing/hm-pathway/pipelines/aggregate-hourly-events
+
+  recording-lance-test:
+    name: recording-lance | Test
+    if: ${{ inputs.workflow || inputs.recording-lance }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@46268bd060767258de96ed93c1251119784f2ab6 # v1.16.1
+        with:
+          cache: true
+          rust-src-dir: data-processing/convert-robot-data-to-lance/recording-lance
+      - name: Install uv
+        uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0
+        with:
+          version: 0.11.33
+          enable-cache: true
+          cache-dependency-glob: data-processing/convert-robot-data-to-lance/recording-lance/uv.lock
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version-file: data-processing/convert-robot-data-to-lance/recording-lance/.python-version
+      - name: Install dependencies
+        working-directory: data-processing/convert-robot-data-to-lance/recording-lance
+        run: |
+          uv sync --dev
+      - name: Test
+        working-directory: data-processing/convert-robot-data-to-lance/recording-lance
+        run: |
+          uv run poe test-coverage
+      - name: Test Rust
+        working-directory: data-processing/convert-robot-data-to-lance/recording-lance
+        run: |
+          uv run poe test-rust
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f # v7.0.0
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/hongbomiao.com
+          directory: data-processing/convert-robot-data-to-lance/recording-lance
 
   spark-analyze-coffee-customers-test:
     name: Spark (analyze-coffee-customers) | Test

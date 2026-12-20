@@ -1,0 +1,30 @@
+[project]
+name = "convert-lerobot-to-lance"
+version = "1.0.0"
+requires-python = "==3.14.7"
+dependencies = [
+  "av==19.1.0",
+  "numpy==2.5.5",
+  "pyarrow==26.0.1",
+  "recording-lance",
+]
+
+[dependency-groups]
+dev = [
+  "poethepoet==0.48.0",
+  "pytest-cov==7.1.0",
+  "pytest==9.1.1",
+]
+
+[tool.uv]
+package = false
+required-version = ">=0.11.0"
+
+[tool.uv.sources]
+recording-lance = { path = "../recording-lance", editable = true }
+
+[tool.poe.tasks]
+generate-sample = "python src/generate_sample.py"
+dev = "python src/main.py --input=data/sample-lerobot --origin=simulation"
+test = "pytest --verbose --verbose"
+test-coverage = "pytest --cov=. --cov-report=xml"
