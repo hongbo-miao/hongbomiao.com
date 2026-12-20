@@ -21,7 +21,7 @@ from (
             from NUMBERS(1000)
             group by h
             order by h asc
-        )
-    )
+        ) as c
+    ) as b
 ) as a
 inner join NUMBERS(1000000) on 1 = 1
