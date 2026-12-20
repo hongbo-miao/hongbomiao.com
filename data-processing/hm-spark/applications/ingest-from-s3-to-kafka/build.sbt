@@ -1,6 +1,6 @@
 name := "IngestFromS3ToKafka"
 version := "1.0"
-scalaVersion := "2.12.21"
+scalaVersion := "2.13.18"
 resolvers += "confluent" at "https://packages.confluent.io/maven/"
 
 val sparkVersion = "3.5.9"
@@ -33,5 +33,5 @@ ThisBuild / assemblyMergeStrategy := {
 semanticdbEnabled := true
 semanticdbVersion := scalafixSemanticdb.revision // Required for Scala 2.x
 scalacOptions ++= Seq(
-  "-Ywarn-unused-import" // Required by RemoveUnused rule
+  "-Wunused:imports" // Required by RemoveUnused rule
 )
