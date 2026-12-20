@@ -6,9 +6,9 @@ tblproperties (
 
 select
     timestamp,
-    current,
-    voltage,
-    temperature
+    current,  -- noqa: LT02
+    voltage,  -- noqa: LT02
+    temperature  -- noqa: LT02
 from awsdatacatalog.production_hm_iot_db.motor limit 100;
 
 show partitions awsdatacatalog.production_hm_iot_db.motor;
