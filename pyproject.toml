@@ -42,4 +42,11 @@ lint-sql-fix = "sqruff fix"
 lint-vhdl = { shell = "vsg --filename $(git ls-files '**/*.vhd')" }
 lint-vhdl-fix = { shell = "vsg --filename $(git ls-files '**/*.vhd') --fix" }
 lint-yaml = "yamllint ."
-static-type-check-python = "ty check --config-file=ty.toml"
+
+[tool.poe.tasks.static-type-check-python]
+# Check each project with the Python version from its own .python-version
+shell = """
+python_version="$(cut -d. -f1,2 "${project}/.python-version")" &&
+  ty check --config-file=ty.toml --project="${project}" --python-version="${python_version}"
+"""
+args = [{ name = "project", required = true }]

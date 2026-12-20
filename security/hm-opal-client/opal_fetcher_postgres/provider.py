@@ -2,7 +2,7 @@
 
 import json
 from types import TracebackType
-from typing import Any, ClassVar, Self
+from typing import TYPE_CHECKING, Any, ClassVar
 
 import asyncpg
 from asyncpg.exceptions import DataError
@@ -12,6 +12,10 @@ from opal_common.fetcher.fetch_provider import BaseFetchProvider
 from opal_common.logger import logger
 from pydantic import BaseModel, Field
 from tenacity import retry_unless_exception_type, stop, wait
+
+if TYPE_CHECKING:
+    # typing.Self requires Python 3.11, but opal-client runs on Python 3.10
+    from typing_extensions import Self  # noqa: UP035
 
 
 class PostgresConnectionParams(BaseModel):
@@ -60,7 +64,7 @@ class PostgresFetchProvider(BaseFetchProvider):
     def parse_event(self, event: FetchEvent) -> PostgresFetchEvent:
         return PostgresFetchEvent(**event.dict(exclude={"config"}), config=event.config)
 
-    async def __aenter__(self) -> Self:
+    async def __aenter__(self) -> "Self":
         # self._event: PostgresFetchEvent  # type casting
 
         dsn: str = self._event.url
