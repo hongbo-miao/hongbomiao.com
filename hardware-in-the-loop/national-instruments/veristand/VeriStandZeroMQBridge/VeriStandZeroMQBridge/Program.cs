@@ -287,14 +287,12 @@ public class Program
             TimestampNs = GetNextTimestamp(),
             Signals_ =
             {
-                channels.Zip(
-                    isUsingLastGoodValues ? lastGoodValues : values,
-                    (name, value) =>
-                        new Signal
-                        {
-                            Name = StringSanitizer.SanitizeSignalName(name),
-                            Value = (float)value,
-                        }
+                channels.Zip(isUsingLastGoodValues ? lastGoodValues : values, (name, value) =>
+                    new Signal
+                    {
+                        Name = StringSanitizer.SanitizeSignalName(name),
+                        Value = (float)value,
+                    }
                 ),
             },
             SkippedTickNumber = 0,
