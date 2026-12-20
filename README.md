@@ -382,6 +382,9 @@ The diagram illustrates the repository's architecture, which is considered overl
 - **HDF5** - Hierarchical data format
 - **MF4** - Measurement data format (MDF)
 - **TRC** - PEAK-System trace capture
+- **MCAP** - Multimodal log file format
+- **RRD** - Rerun recording file format
+- **LeRobotDataset** - Robot learning dataset format
 
 ### Database, Data Warehouse, Data Lakehouse
 

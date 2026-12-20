@@ -354,8 +354,17 @@ jobs:
               - 'autonomy/camera-radar-fusion/**'
             camera-radar-lidar-fusion:
               - 'autonomy/camera-radar-lidar-fusion/**'
+            convert-lerobot-to-lance:
+              - 'data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance/**'
+              - 'data-processing/convert-robot-data-to-lance/recording-lance/**'
+            convert-mcap-to-lance:
+              - 'data-processing/convert-robot-data-to-lance/convert-mcap-to-lance/**'
+              - 'data-processing/convert-robot-data-to-lance/recording-lance/**'
             convert-modern-bert-to-core-ml:
               - 'masking-language-modeling/convert-modern-bert-to-core-ml/**'
+            convert-rrd-to-lance:
+              - 'data-processing/convert-robot-data-to-lance/convert-rrd-to-lance/**'
+              - 'data-processing/convert-robot-data-to-lance/recording-lance/**'
             decode-can-blf-data:
               - 'embedded-system/decode-can-blf-data/**'
             decode-can-mf4-data:
@@ -773,6 +782,8 @@ jobs:
               - 'wireless/software-defined-radio/radio-streamer/**'
             real-time-ai-agent:
               - 'agent/real-time-ai-agent/**'
+            recording-lance:
+              - 'data-processing/convert-robot-data-to-lance/recording-lance/**'
             relate:
               - 'data-storage/relate/**'
             rnnoise-vad:
@@ -924,7 +935,10 @@ jobs:
       call-matlab-function-in-python: ${{ steps.filter.outputs.call-matlab-function-in-python }}
       camera-radar-fusion: ${{ steps.filter.outputs.camera-radar-fusion }}
       camera-radar-lidar-fusion: ${{ steps.filter.outputs.camera-radar-lidar-fusion }}
+      convert-lerobot-to-lance: ${{ steps.filter.outputs.convert-lerobot-to-lance }}
+      convert-mcap-to-lance: ${{ steps.filter.outputs.convert-mcap-to-lance }}
       convert-modern-bert-to-core-ml: ${{ steps.filter.outputs.convert-modern-bert-to-core-ml }}
+      convert-rrd-to-lance: ${{ steps.filter.outputs.convert-rrd-to-lance }}
       convolutional-neural-network: ${{ steps.filter.outputs.convolutional-neural-network }}
       core-ml-tools: ${{ steps.filter.outputs.core-ml-tools }}
       dbt-hm-postgres: ${{ steps.filter.outputs.dbt-hm-postgres }}
@@ -1132,6 +1146,7 @@ jobs:
       qwen3: ${{ steps.filter.outputs.qwen3 }}
       radio-streamer: ${{ steps.filter.outputs.radio-streamer }}
       real-time-ai-agent: ${{ steps.filter.outputs.real-time-ai-agent }}
+      recording-lance: ${{ steps.filter.outputs.recording-lance }}
       relate: ${{ steps.filter.outputs.relate }}
       rnnoise-vad: ${{ steps.filter.outputs.rnnoise-vad }}
       robot-operating-system: ${{ steps.filter.outputs.robot-operating-system }}
@@ -1228,6 +1243,7 @@ jobs:
       pulsar-audio-stream-pulsar-livekit-bridge: ${{ needs.detect-changes.outputs.pulsar-audio-stream-pulsar-livekit-bridge == 'true' }}
       radio-streamer: ${{ needs.detect-changes.outputs.radio-streamer == 'true' }}
       real-time-ai-agent: ${{ needs.detect-changes.outputs.real-time-ai-agent == 'true' }}
+      recording-lance: ${{ needs.detect-changes.outputs.recording-lance == 'true' }}
       relate: ${{ needs.detect-changes.outputs.relate == 'true' }}
       temporal-api-server: ${{ needs.detect-changes.outputs.temporal-api-server == 'true' }}
       udp-receiver: ${{ needs.detect-changes.outputs.udp-receiver == 'true' }}
@@ -1349,6 +1365,9 @@ jobs:
       # Workflows
       workflow: ${{ needs.detect-changes.outputs.workflow-test-data-processing == 'true' }}
       # Applications
+      convert-lerobot-to-lance: ${{ needs.detect-changes.outputs.convert-lerobot-to-lance == 'true' }}
+      convert-mcap-to-lance: ${{ needs.detect-changes.outputs.convert-mcap-to-lance == 'true' }}
+      convert-rrd-to-lance: ${{ needs.detect-changes.outputs.convert-rrd-to-lance == 'true' }}
       flink-stream-tweets: ${{ needs.detect-changes.outputs.flink-stream-tweets == 'true' }}
       gnu-radio-receiver: ${{ needs.detect-changes.outputs.gnu-radio-receiver == 'true' }}
       hm-cocoindex-embed-markdown-to-postgres: ${{ needs.detect-changes.outputs.hm-cocoindex-embed-markdown-to-postgres == 'true' }}
@@ -1389,6 +1408,7 @@ jobs:
       pulsar-sticky-telemetry-stream-subscriber: ${{ needs.detect-changes.outputs.pulsar-sticky-telemetry-stream-subscriber == 'true' }}
       pulsar-sticky-telemetry-stream-validate-function: ${{ needs.detect-changes.outputs.pulsar-sticky-telemetry-stream-validate-function == 'true' }}
       radio-streamer: ${{ needs.detect-changes.outputs.radio-streamer == 'true' }}
+      recording-lance: ${{ needs.detect-changes.outputs.recording-lance == 'true' }}
       swim-consumer: ${{ needs.detect-changes.outputs.swim-consumer == 'true' }}
 
   test-data-transformation:

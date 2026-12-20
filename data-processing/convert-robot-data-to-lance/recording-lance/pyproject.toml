@@ -1,0 +1,44 @@
+[project]
+name = "recording-lance"
+version = "1.0.0"
+requires-python = "==3.14.7"
+dependencies = [
+  "av==19.1.0",
+  "numpy==2.5.5",
+  "pyarrow==26.0.1",
+  "pylance==15.0.0",
+]
+
+[dependency-groups]
+dev = [
+  # Tests encode PNG frames; the library itself decodes images in Rust
+  "pillow==13.0.0",
+  "poethepoet==0.48.0",
+  "pytest-cov==7.1.0",
+  "pytest==9.1.1",
+]
+
+[build-system]
+requires = ["maturin>=1.16.0,<2.0.0"]
+build-backend = "maturin"
+
+[tool.maturin]
+# Python package in src/recording_lance, Rust core (rust/) built as recording_lance._core
+python-source = "src"
+module-name = "recording_lance._core"
+
+[tool.uv]
+required-version = ">=0.11.0"
+# Rebuild the Rust core when its sources change
+cache-keys = [
+  { file = "pyproject.toml" },
+  { file = "Cargo.toml" },
+  { file = "Cargo.lock" },
+  { file = "rust/**/*.rs" },
+]
+
+[tool.poe.tasks]
+test = "pytest --verbose --verbose"
+# Run through uv so PyO3 links against the project Python
+test-rust = "cargo test --locked"
+test-coverage = "pytest --cov=. --cov-report=xml"
