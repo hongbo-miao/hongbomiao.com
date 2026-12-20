@@ -1,0 +1,19 @@
+[project]
+name = "robot-simulators-rerun-server"
+version = "1.0.0"
+requires-python = "==3.15.3"
+dependencies = [
+  "rerun-sdk==0.47.0",
+]
+
+[dependency-groups]
+dev = [
+  "poethepoet==0.48.0",
+]
+
+[tool.uv]
+package = false
+required-version = ">=0.11.0"
+
+[tool.poe.tasks]
+dev = "rerun --serve-web --port 9876 --web-viewer-port 9090 --server-memory-limit 4GB"

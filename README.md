@@ -1001,10 +1001,13 @@ The diagram illustrates the repository's architecture, which is considered overl
     - **Signal Processing Toolbox** - Signal processing and analysis
     - **Simulink** - Simulation and model-based designing
       - **Simscape** - Multidomain physical systems simulation
-- **CoppeliaSim** - Robotics simulator with a distributed control architecture for fast prototyping, algorithm development, and factory automation
-- **Genesis** - Generative world and universal physics platform for general-purpose robotics and embodied AI learning
-- **NVIDIA Omniverse** - Collection of libraries and microservices for developing physical AI applications such as industrial digital twins
-  - **NVIDIA Isaac Sim** - Application to simulate, test, and validate physical AI-based robots and multi-robotic fleets
+- **CoppeliaSim** - Multi-engine robotics simulator for prototyping
+- **Genesis World** - GPU multiphysics simulator for robotics and physical AI
+- **MuJoCo** - Physics engine for robotics, biomechanics, and control
+- **Newton** - Warp-based GPU physics engine for robotics
+- **NVIDIA Omniverse** - OpenUSD platform for physical AI and digital twins
+  - **NVIDIA Isaac Sim** - Robotics simulator for robot testing and synthetic data
+    - **NVIDIA Isaac Lab** - Robot learning framework for reinforcement and imitation learning
 
 ## Autonomy
 

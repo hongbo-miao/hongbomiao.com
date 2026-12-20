@@ -1,0 +1,50 @@
+<!-- Pendulum (exact reference in report/) and a box dropped on the ground, to compare contact. -->
+<mujoco model="benchmark">
+  <option timestep="0.002" gravity="0 0 -9.81" />
+
+  <visual>
+    <global offwidth="1280" offheight="720" />
+  </visual>
+
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1=".2 .3 .4" rgb2=".1 .15 .2" width="512" height="512" />
+    <material name="grid" texture="grid" texrepeat="8 8" reflectance="0.1" />
+  </asset>
+
+  <worldbody>
+    <light pos="0 -2 4" dir="0 0.5 -1" diffuse="0.8 0.8 0.8" />
+    <geom name="ground" type="plane" size="5 5 0.1" material="grid" />
+
+    <!-- Pendulum: pivot at (0, 0, 1.5), swings in the x-z plane. -->
+    <body name="pendulum" pos="0 0 1.5">
+      <joint name="hinge" type="hinge" axis="0 1 0" damping="0" />
+      <inertial pos="0 0 -0.5" mass="1" diaginertia="1e-6 1e-6 1e-6" />
+      <geom
+        name="arm"
+        type="capsule"
+        fromto="0 0 0 0 0 -0.5"
+        size="0.01"
+        mass="0"
+        rgba="0.7 0.7 0.7 1"
+        contype="0"
+        conaffinity="0"
+      />
+      <geom
+        name="bob"
+        type="sphere"
+        pos="0 0 -0.5"
+        size="0.05"
+        mass="0"
+        rgba="0.9 0.3 0.2 1"
+        contype="0"
+        conaffinity="0"
+      />
+    </body>
+
+    <!-- Box: free body dropped from 1 m. -->
+    <body name="box" pos="1 0 1.0">
+      <freejoint name="box_free" />
+      <geom name="box" type="box" size="0.1 0.1 0.1" mass="1" rgba="0.2 0.6 0.9 1" />
+    </body>
+  </worldbody>
+</mujoco>
