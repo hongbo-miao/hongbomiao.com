@@ -1,6 +1,6 @@
 name := "FindRetiredPeople"
 version := "1.0"
-scalaVersion := "2.12.21"
+scalaVersion := "2.13.18"
 
 val sparkVersion = "3.5.10"
 
@@ -13,5 +13,5 @@ libraryDependencies ++= Seq(
 semanticdbEnabled := true
 semanticdbVersion := scalafixSemanticdb.revision // Required for Scala 2.x
 scalacOptions ++= Seq(
-  "-Ywarn-unused-import" // Required by RemoveUnused rule
+  "-Wunused:imports" // Required by RemoveUnused rule
 )
