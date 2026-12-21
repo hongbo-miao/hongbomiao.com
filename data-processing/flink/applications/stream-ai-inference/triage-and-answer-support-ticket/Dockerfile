@@ -4,7 +4,7 @@ COPY ["src/", "./src/"]
 COPY ["pom.xml", "./"]
 RUN mvn clean package
 
-FROM docker.io/flink:2.2.1-java17
+FROM docker.io/flink:2.3.0-java17
 RUN mkdir -p "${FLINK_HOME}/usrlib"
 COPY --from=builder /usr/src/app/target/flink-stream-ai-inference-0.1.jar "${FLINK_HOME}/usrlib/flink-stream-ai-inference-0.1.jar"
 COPY ["knowledge-base/", "${FLINK_HOME}/knowledge-base/"]
