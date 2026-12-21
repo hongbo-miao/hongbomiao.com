@@ -10,7 +10,7 @@ ARG FLINK_CDC_VERSION=3.6.0
 ARG PAIMON_VERSION=1.3.1
 ARG FLINK_SHADED_HADOOP_VERSION=2.8.3-10.0
 ARG MAVEN_REPOSITORY_URL=https://repo1.maven.org/maven2
-ARG APACHE_ARCHIVE_URL=https://archive.apache.org/dist/flink
+ARG APACHE_CDN_URL=https://dlcdn.apache.org/flink
 
 # Paimon builds a Hadoop Configuration whenever it opens a catalog, even a filesystem one
 # backed by S3, and the Flink image ships no Hadoop at all. This has to sit on the cluster
@@ -27,7 +27,7 @@ RUN set -eu \
 RUN set -eu \
     && curl --silent --show-error --fail --location \
       --output /tmp/flink-cdc.tar.gz \
-      "${APACHE_ARCHIVE_URL}/flink-cdc-${FLINK_CDC_VERSION}/flink-cdc-${FLINK_CDC_VERSION}-${FLINK_MINOR_VERSION}-bin.tar.gz" \
+      "${APACHE_CDN_URL}/flink-cdc-${FLINK_CDC_VERSION}/flink-cdc-${FLINK_CDC_VERSION}-${FLINK_MINOR_VERSION}-bin.tar.gz" \
     && mkdir --parents /opt/flink/flink-cdc \
     && tar --extract --gzip --file /tmp/flink-cdc.tar.gz --directory /opt/flink/flink-cdc --strip-components=1 \
     && rm /tmp/flink-cdc.tar.gz
