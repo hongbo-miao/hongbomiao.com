@@ -43,6 +43,7 @@ export default [
       '**/.generated/**/*',
       '**/.gitkeep',
       '**/.idea/**/*',
+      '**/.lake/**/*',
       '**/.pytest_cache/**/*',
       '**/.ruff_cache/**/*',
       '**/.terraform/**/*',
