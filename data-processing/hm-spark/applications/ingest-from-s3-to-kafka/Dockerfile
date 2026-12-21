@@ -6,7 +6,7 @@ COPY data-processing/hm-spark/applications/ingest-from-s3-to-kafka/project/plugi
 COPY data-processing/hm-spark/applications/ingest-from-s3-to-kafka/src/ ./src/
 RUN sbt compile assembly
 
-FROM docker.io/apache/spark:4.1.4-scala2.13-java21-python3-ubuntu
+FROM docker.io/apache/spark:4.3.0-scala2.13-java21-python3-ubuntu
 # The Spark image does not include the S3A filesystem
 ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.4.2/hadoop-aws-3.4.2.jar /opt/spark/jars/
 ADD --chmod=644 https://repo1.maven.org/maven2/software/amazon/awssdk/bundle/2.29.52/bundle-2.29.52.jar /opt/spark/jars/
