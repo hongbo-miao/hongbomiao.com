@@ -15,7 +15,7 @@ import initSentry from './log/utils/initSentry.js';
 import logger from './log/utils/logger.js';
 
 initSentry();
-initPostgres();
+await initPostgres();
 
 const { nodeEnv, port } = config;
 
