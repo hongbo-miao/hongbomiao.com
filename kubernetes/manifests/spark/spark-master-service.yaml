@@ -1,0 +1,39 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: spark-master-svc
+  namespace: hm-spark
+  labels:
+    app.kubernetes.io/name: spark-master
+spec:
+  type: ClusterIP
+  selector:
+    app: spark-master
+  ports:
+    - name: cluster
+      protocol: TCP
+      targetPort: cluster
+      port: 7077
+    - name: web-ui
+      protocol: TCP
+      targetPort: web-ui
+      port: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: spark-master-headless
+  namespace: hm-spark
+  labels:
+    app.kubernetes.io/name: spark-master
+spec:
+  type: ClusterIP
+  clusterIP: None
+  selector:
+    app: spark-master
+  ports:
+    - name: cluster
+      protocol: TCP
+      targetPort: cluster
+      port: 7077

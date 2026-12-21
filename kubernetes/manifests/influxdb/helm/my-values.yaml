@@ -1,6 +1,14 @@
-# https://github.com/bitnami/charts/blob/master/bitnami/influxdb/values.yaml
+# https://github.com/influxdata/helm-charts/blob/master/charts/influxdb2/values.yaml
 ---
-auth:
-  admin:
-    username: admin
-    password: passw0rd
+fullnameOverride: influxdb
+image:
+  tag: 2.9.1-alpine
+adminUser:
+  organization: primary
+  bucket: primary
+  user: admin
+  password: passw0rd
+persistence:
+  size: 8Gi
+service:
+  port: 8086

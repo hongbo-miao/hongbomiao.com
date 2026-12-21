@@ -1,0 +1,49 @@
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: spark-master
+  namespace: hm-spark
+  labels:
+    app.kubernetes.io/name: spark-master
+spec:
+  serviceName: spark-master-headless
+  replicas: 1
+  selector:
+    matchLabels:
+      app: spark-master
+  template:
+    metadata:
+      labels:
+        app: spark-master
+    spec:
+      # Service links add variables such as SPARK_MASTER_PORT, which Spark reads as settings
+      enableServiceLinks: false
+      containers:
+        - name: spark-master
+          image: docker.io/apache/spark:4.1.4-scala2.13-java21-python3-ubuntu
+          command:
+            - /opt/spark/bin/spark-class
+            - org.apache.spark.deploy.master.Master
+            - --port
+            - "7077"
+            - --webui-port
+            - "8080"
+          env:
+            # Let kubectl exec find spark-submit
+            - name: PATH
+              value: /opt/spark/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+            # Advertise the pod IP, because other pods cannot resolve the pod's hostname
+            - name: SPARK_LOCAL_HOSTNAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            - name: SPARK_DAEMON_JAVA_OPTS
+              value: -Dspark.ui.reverseProxy=true -Dspark.ui.reverseProxyUrl=https://spark.hongbomiao.com
+          ports:
+            - name: cluster
+              protocol: TCP
+              containerPort: 7077
+            - name: web-ui
+              protocol: TCP
+              containerPort: 8080

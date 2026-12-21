@@ -18,16 +18,6 @@ spec:
     spec:
       project: production-hm
       sources:
-        - repoURL: registry-1.docker.io/bitnamicharts
-          targetRevision: '{{.helmChartVersion}}'
-          chart: odoo
-          helm:
-            releaseName: odoo
-            valueFiles:
-              - '$config/{{.path.path}}/helm-chart/values.yaml'
-        - repoURL: git@github.com:hongbo-miao/lab.git
-          targetRevision: main
-          ref: config
         - repoURL: git@github.com:hongbo-miao/lab.git
           targetRevision: main
           path: '{{.path.path}}/kubernetes-manifests'

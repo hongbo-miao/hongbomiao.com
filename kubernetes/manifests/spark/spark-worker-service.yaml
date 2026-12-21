@@ -1,0 +1,18 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: spark-worker-headless
+  namespace: hm-spark
+  labels:
+    app.kubernetes.io/name: spark-worker
+spec:
+  type: ClusterIP
+  clusterIP: None
+  selector:
+    app: spark-worker
+  ports:
+    - name: web-ui
+      protocol: TCP
+      targetPort: web-ui
+      port: 8081

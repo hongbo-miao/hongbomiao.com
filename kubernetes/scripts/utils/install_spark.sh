@@ -2,15 +2,8 @@
 set -e
 
 echo "# Install Spark"
-# https://github.com/bitnami/charts/tree/main/bitnami/spark
-helm upgrade \
-  spark \
-  spark \
-  --install \
-  --repo=https://charts.bitnami.com/bitnami \
-  --namespace=hm-spark \
-  --create-namespace \
-  --values=kubernetes/manifests/spark/helm/my-values.yaml
-# helm uninstall spark --namespace=hm-spark
-# kubectl delete namespace hm-spark
+# https://hub.docker.com/r/apache/spark
+kubectl apply --filename=kubernetes/manifests/spark/hm-spark-namespace.yaml
+kubectl apply --filename=kubernetes/manifests/spark
+# kubectl delete --filename=kubernetes/manifests/spark
 echo "=================================================="
