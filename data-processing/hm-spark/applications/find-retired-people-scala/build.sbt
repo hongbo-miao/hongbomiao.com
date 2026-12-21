@@ -2,7 +2,7 @@ name := "FindRetiredPeople"
 version := "1.0"
 scalaVersion := "2.13.18"
 
-val sparkVersion = "3.5.10"
+val sparkVersion = "4.1.4"
 
 libraryDependencies ++= Seq(
   "org.apache.spark" %% "spark-core" % sparkVersion % "provided",

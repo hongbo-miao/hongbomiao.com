@@ -46,11 +46,11 @@ jobs:
             hm-alpine:
               - '.dockerignore'
               - '.github/workflows/build.yml'
-              - 'hm-alpine/**'
+              - 'kubernetes/hm-alpine/**'
             hm-confluent-schema-registry:
               - '.dockerignore'
               - '.github/workflows/build.yml'
-              - 'kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/build/**'
+              - 'kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/**'
             hm-dash-parquet-visualizer:
               - 'data-visualization/hm-dash/parquet-visualizer/**'
             hm-kafka-iot-kafka-connect:
@@ -104,7 +104,7 @@ jobs:
             hm-traefik:
               - '.dockerignore'
               - '.github/workflows/build.yml'
-              - 'hm-traefik/**'
+              - 'kubernetes/hm-traefik/**'
             web:
               - '.dockerignore'
               - '.github/workflows/build.yml'
@@ -754,7 +754,7 @@ jobs:
         uses: docker/build-push-action@f9f3042f7e2789586610d6e8b85c8f03e5195baf # v7.2.0
         with:
           context: .
-          file: ./kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/build/Dockerfile
+          file: ./kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/Dockerfile
           push: true
           tags: ghcr.io/hongbo-miao/hm-confluent-schema-registry:latest
           cache-from: type=gha
