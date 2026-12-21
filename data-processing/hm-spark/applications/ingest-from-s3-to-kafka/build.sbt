@@ -3,19 +3,18 @@ version := "1.0"
 scalaVersion := "2.13.18"
 resolvers += "confluent" at "https://packages.confluent.io/maven/"
 
-val sparkVersion = "3.5.9"
+val sparkVersion = "4.1.4"
 
 libraryDependencies ++= Seq(
   "org.apache.spark" %% "spark-core" % sparkVersion % "provided",
   "org.apache.spark" %% "spark-sql" % sparkVersion % "provided",
-  "org.apache.hadoop" % "hadoop-common" % "3.5.0" % "provided",
-  "org.apache.hadoop" % "hadoop-aws" % "3.5.0" % "provided",
-  "com.amazonaws" % "aws-java-sdk-bundle" % "1.12.797" % "provided",
+  "org.apache.hadoop" % "hadoop-common" % "3.4.2" % "provided",
+  "org.apache.hadoop" % "hadoop-aws" % "3.4.2" % "provided",
 
   "org.apache.spark" %% "spark-avro" % sparkVersion,
   "org.apache.spark" %% "spark-sql-kafka-0-10" % sparkVersion,
-  "io.delta" %% "delta-core" % "2.4.0",
-  "za.co.absa" %% "abris" % "6.4.1"
+  "io.delta" %% "delta-spark_4.1" % "4.5.0",
+  "za.co.absa" %% "abris" % "7.0.0-RC1"
 )
 
 ThisBuild / assemblyMergeStrategy := {
