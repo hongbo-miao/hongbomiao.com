@@ -19,6 +19,7 @@ spec:
     spec:
       # Service links add variables such as SPARK_MASTER_PORT, which Spark reads as settings
       enableServiceLinks: false
+      automountServiceAccountToken: false
       containers:
         - name: spark-worker
           image: docker.io/apache/spark:4.1.4-scala2.13-java21-python3-ubuntu
@@ -27,6 +28,9 @@ spec:
             - org.apache.spark.deploy.worker.Worker
             - --webui-port
             - "8081"
+            # Memory for executors. Keep it below the container limit.
+            - --memory
+            - 3g
             - spark://spark-master-svc.hm-spark.svc:7077
           env:
             # Let kubectl exec find spark-submit
@@ -43,3 +47,11 @@ spec:
             - name: web-ui
               protocol: TCP
               containerPort: 8081
+          resources:
+            requests:
+              cpu: 100m
+              memory: 1Gi
+              ephemeral-storage: 1Gi
+            limits:
+              memory: 4Gi
+              ephemeral-storage: 10Gi

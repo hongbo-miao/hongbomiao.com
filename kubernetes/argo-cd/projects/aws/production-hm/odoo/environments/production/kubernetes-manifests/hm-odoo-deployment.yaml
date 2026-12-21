@@ -20,6 +20,7 @@ spec:
       labels:
         app.kubernetes.io/name: odoo
     spec:
+      automountServiceAccountToken: false
       securityContext:
         fsGroup: 101
         seccompProfile:
@@ -73,8 +74,10 @@ spec:
             requests:
               cpu: 2
               memory: 2Gi
+              ephemeral-storage: 1Gi
             limits:
               memory: 16Gi
+              ephemeral-storage: 4Gi
           startupProbe:
             httpGet:
               path: /web/health
