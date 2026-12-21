@@ -2,13 +2,14 @@
 name: CodeQL
 
 'on':
+  pull_request:
   schedule:
     - cron: 28 9 * * *
 
 jobs:
   codeql-c-cpp:
     name: C, C++
-    runs-on: ubuntu-26.04-arm
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -36,7 +37,7 @@ jobs:
 
   codeql-csharp:
     name: C#
-    runs-on: ubuntu-26.04-arm
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -53,7 +54,7 @@ jobs:
 
   codeql-go:
     name: Go
-    runs-on: ubuntu-26.04-arm
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -70,7 +71,7 @@ jobs:
 
   codeql-java-kotlin:
     name: Java, Kotlin
-    runs-on: ubuntu-26.04-arm
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -93,7 +94,7 @@ jobs:
 
   codeql-javascript-typescript:
     name: JavaScript, TypeScript
-    runs-on: ubuntu-26.04-arm
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -110,7 +111,7 @@ jobs:
 
   codeql-python:
     name: Python
-    runs-on: ubuntu-26.04-arm
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -127,7 +128,7 @@ jobs:
 
   codeql-ruby:
     name: Ruby
-    runs-on: ubuntu-26.04-arm
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - name: Checkout
