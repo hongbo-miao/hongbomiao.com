@@ -132,6 +132,16 @@
         'graphql-ws',
       ],
     },
+    // Keep Hadoop Common and the S3A connector on the same release
+    {
+      groupName: 'hadoop-related packages',
+      matchPackageNames: [
+        'org.apache.hadoop:hadoop-aws',
+        'org.apache.hadoop:hadoop-common',
+      ],
+      separateMinorPatch: false,
+      minimumGroupSize: 2,
+    },
     // Group JAX-related packages
     {
       groupName: 'jax-related packages',
