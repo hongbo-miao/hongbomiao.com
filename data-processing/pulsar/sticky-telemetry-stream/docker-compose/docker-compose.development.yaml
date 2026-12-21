@@ -86,7 +86,7 @@ services:
     entrypoint: >
       sh -c "apk add --no-cache curl &&
       curl --silent --fail --show-error --location --retry 3 --retry-delay 5 --output /pulsar/connectors/pulsar-io-cloud-storage.nar https://github.com/streamnative/pulsar-io-cloud-storage/releases/download/v4.0.3.1/pulsar-io-cloud-storage-4.0.3.1.nar &&
-      curl --silent --fail --show-error --location --retry 3 --retry-delay 5 --output /pulsar/connectors/pulsar-io-jdbc-postgres.nar https://archive.apache.org/dist/pulsar/pulsar-4.2.0/connectors/pulsar-io-jdbc-postgres-4.2.0.nar"
+      curl --silent --fail --show-error --location --retry 3 --retry-delay 5 --output /pulsar/connectors/pulsar-io-jdbc-postgres.nar https://repo.maven.apache.org/maven2/org/apache/pulsar/pulsar-io-jdbc-postgres/4.2.0/pulsar-io-jdbc-postgres-4.2.0.jar"
     restart: "no"
 
   mqtt-on-pulsar-download:
