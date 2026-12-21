@@ -9,7 +9,7 @@ libraryDependencies ++= Seq(
   "org.apache.spark" %% "spark-core" % sparkVersion % "provided",
   "org.apache.spark" %% "spark-sql" % sparkVersion % "provided",
   "org.apache.hadoop" % "hadoop-common" % "3.4.2" % "provided",
-  "org.apache.hadoop" % "hadoop-aws" % "3.4.2" % "provided",
+  "org.apache.hadoop" % "hadoop-aws" % "3.4.3" % "provided",
 
   "org.apache.spark" %% "spark-avro" % sparkVersion,
   "org.apache.spark" %% "spark-sql-kafka-0-10" % sparkVersion,
