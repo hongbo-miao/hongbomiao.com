@@ -8,7 +8,7 @@ val sparkVersion = "4.1.4"
 libraryDependencies ++= Seq(
   "org.apache.spark" %% "spark-core" % sparkVersion % "provided",
   "org.apache.spark" %% "spark-sql" % sparkVersion % "provided",
-  "org.apache.hadoop" % "hadoop-common" % "3.4.2" % "provided",
+  "org.apache.hadoop" % "hadoop-common" % "3.5.0" % "provided",
   "org.apache.hadoop" % "hadoop-aws" % "3.5.0" % "provided",
 
   "org.apache.spark" %% "spark-avro" % sparkVersion,
