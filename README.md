@@ -667,10 +667,12 @@ This repository is a playground for exploring different technologies and archite
   - **Model Context Protocol (MCP)**
   - **Agent Communication Protocol (ACP)**
   - **Agent2Agent Protocol (A2A)**
-- AI Agent Sandbox
+- Agent Sandbox
   - **Agent Sandbox** - Kubernetes-native controller for managing isolated, stateful workloads for AI agents and reinforcement learning
   - **OpenShell** - Secure runtime for AI agents with sandboxing and policy-enforced access to network and filesystem resources
   - **OpenSandbox** - Sandbox platform for AI agents with a unified API across Docker and Kubernetes, supporting isolated code, browser, and desktop environments
+- Agent Virtualization
+  - **Firecracker** - Virtual machine monitor (VMM) for microVMs that isolate serverless functions and AI agent sandboxes
 - Robot-Use Agent (RUA)
   - **Fast-RUA** - Real-time robot-use agent with an open-source SFT and reinforcement learning pipeline
   - **uni-robot-agent** - Unified harness for robot-use agents across simulators and physical robots

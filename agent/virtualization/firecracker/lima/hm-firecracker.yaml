@@ -1,0 +1,37 @@
+---
+# Ubuntu VM that exposes /dev/kvm, so Firecracker can run on an Apple Silicon Mac.
+# Firecracker only runs on Linux with KVM. macOS has no KVM, so it runs one level down:
+#   macOS (Virtualization.framework) -> this Ubuntu VM (KVM) -> Firecracker microVMs
+minimumLimaVersion: 2.0.0
+base:
+  - template:_images/ubuntu-24.04
+vmType: vz
+# Exposes the CPU's virtualization extensions to the guest, so its kernel creates /dev/kvm.
+# Needs Apple M3 or later and macOS 15 or later.
+nestedVirtualization: true
+cpus: 4
+memory: 8GiB
+disk: 30GiB
+# The justfile mounts only this project directory, read-only
+mounts: []
+containerd:
+  system: false
+  user: false
+provision:
+  - mode: system
+    script: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+      apt-get update
+      apt-get install --yes --no-install-recommends curl e2fsprogs jq just squashfs-tools
+      # This VM only exists to run Firecracker, so the Lima user gets /dev/kvm without sudo
+      echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666"' > /etc/udev/rules.d/99-kvm.rules
+      udevadm control --reload-rules
+      udevadm trigger --name-match=kvm
+probes:
+  - description: /dev/kvm exists and is usable
+    script: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+      test -r /dev/kvm && test -w /dev/kvm
+    hint: Nested virtualization needs Apple M3 or later and macOS 15 or later
