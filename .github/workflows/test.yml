@@ -539,8 +539,6 @@ jobs:
               - 'machine-learning/hm-nvidia-modulus/**'
             hm-olmocr:
               - 'data-extraction/hm-olmocr/**'
-            hm-opal-client:
-              - 'security/hm-opal-client/**'
             hm-open3d:
               - 'computer-vision/hm-open3d/**'
             hm-openaerostruct:
@@ -1043,7 +1041,6 @@ jobs:
       hm-numba: ${{ steps.filter.outputs.hm-numba }}
       hm-nvidia-modulus: ${{ steps.filter.outputs.hm-nvidia-modulus }}
       hm-olmocr: ${{ steps.filter.outputs.hm-olmocr }}
-      hm-opal-client: ${{ steps.filter.outputs.hm-opal-client }}
       hm-open3d: ${{ steps.filter.outputs.hm-open3d }}
       hm-openaerostruct: ${{ steps.filter.outputs.hm-openaerostruct }}
       hm-openpi: ${{ steps.filter.outputs.hm-openpi }}
@@ -1879,21 +1876,10 @@ jobs:
           package-name: turtle_robot
           target-ros2-distro: jazzy
 
-  hm-opal-client-build:
-    name: HM OPAL Client | Build
-    needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.workflow == 'true' || needs.detect-changes.outputs.hm-opal-client == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@d7f5e7f509e45cec5c76c4d5afdd7de93d0b3df5 # v4.1.0
-      - name: Build Docker image
-        uses: docker/build-push-action@f9f3042f7e2789586610d6e8b85c8f03e5195baf # v7.2.0
-        with:
-          context: .
-          file: ./security/hm-opal-client/Dockerfile
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+  test-docker-image:
+    name: Test Docker Image
+    if: ${{ github.event_name == 'pull_request' }}
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/.test-docker-image.yml

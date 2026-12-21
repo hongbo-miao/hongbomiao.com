@@ -411,13 +411,6 @@
       additionalBranchPrefix: 'temporal-',
       semanticCommitScope: 'temporal',
     },
-    // Use custom regex versioning for Bitnami Docker images
-    {
-      versioning: 'regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(:?-(?<compatibility>.+)(?<build>\\d+)-r(?<revision>\\d+))?$',
-      matchPackageNames: [
-        'docker.io/bitnami/spark',
-      ],
-    },
     // Only allow Node.js to upgrade to LTS versions
     {
       allowedVersions: '/^(\\d*[02468])\\..+$/',

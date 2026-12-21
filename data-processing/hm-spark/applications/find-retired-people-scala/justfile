@@ -54,7 +54,7 @@ spark-submit-to-local:
     spark-submit \
         --class=com.hongbomiao.FindRetiredPeople \
         --master="local[*]" \
-        target/scala-2.12/FindRetiredPeople-assembly-1.0.jar
+        target/scala-2.13/FindRetiredPeople-assembly-1.0.jar
 
 # 2 - Run in a pod. Cluster mode (the master node will assign to worker nodes)
 docker-build:
@@ -86,7 +86,7 @@ kubectl-delete-spark-applications-in-kubernetes-cluster:
 serve-files:
     brew install codeskyblue/tap/gohttpserver
     gohttpserver \
-        --root=data-processing/hm-spark/applications/find-retired-people-scala/target/scala-2.12/ \
+        --root=data-processing/hm-spark/applications/find-retired-people-scala/target/scala-2.13/ \
         --port=32609 \
         --upload
     ngrok http 32609
@@ -99,7 +99,7 @@ spark-submit-to-spark-master-node-cluster-mode:
             --master=spark://spark-master-svc.hm-spark.svc:7077 \
             --deploy-mode=cluster \
             --class=com.hongbomiao.FindRetiredPeople \
-            https://xxx.ngrok-free.app/find-retired-people-scala/target/scala-2.12/FindRetiredPeople-assembly-1.0.jar
+            https://xxx.ngrok-free.app/find-retired-people-scala/target/scala-2.13/FindRetiredPeople-assembly-1.0.jar
 
 # 3.2 - Client mode
 spark-submit-to-spark-master-node-client-mode:
@@ -109,4 +109,4 @@ spark-submit-to-spark-master-node-client-mode:
             --master=spark://spark-master-svc.hm-spark.svc:7077 \
             --deploy-mode=client \
             --class=com.hongbomiao.FindRetiredPeople \
-            https://xxx.ngrok-free.app/find-retired-people-scala/target/scala-2.12/FindRetiredPeople-assembly-1.0.jar
+            https://xxx.ngrok-free.app/find-retired-people-scala/target/scala-2.13/FindRetiredPeople-assembly-1.0.jar
