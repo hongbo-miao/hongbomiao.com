@@ -1,0 +1,91 @@
+lab := env("HOME") / "firecracker-lab"
+snapshot := lab / "snapshot"
+
+# Firecracker is configured through an HTTP API on a Unix socket, one socket per microVM
+api := "curl --silent --show-error --fail-with-body --unix-socket " + lab / "firecracker.socket" + " --header 'Content-Type: application/json'"
+
+# At boot, the CI rootfs sets the IP of an interface whose MAC starts with 06:00 from the MAC's last 4 bytes: 06:00:AC:10:00:02 -> 172.16.0.2
+ssh := "ssh -i " + lab / "id_ed25519" + " -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR root@172.16.0.2"
+
+# Run on macOS. Firecracker needs KVM, so it runs in a Linux VM with nested virtualization.
+vm-create:
+    limactl create --tty=false --name=hm-firecracker --set='.mounts = [{"location": "{{ justfile_directory() }}", "mountPoint": "/lab"}]' lima/hm-firecracker.yaml
+    limactl start --tty=false hm-firecracker
+
+# Run on macOS
+vm-shell:
+    limactl shell --workdir=/lab hm-firecracker
+
+# Run on macOS
+vm-delete:
+    limactl delete --force hm-firecracker
+
+# Everything below runs in the Lima VM
+setup:
+    bash setup.sh
+
+# Creates the TAP device that links the guest's eth0 to this VM. Owned by this user, so Firecracker can open it without root.
+network-up:
+    sudo ip tuntap add dev tap0 mode tap user "$(id -u)"
+    sudo ip address add 172.16.0.1/30 dev tap0
+    sudo ip link set dev tap0 up
+
+# Run in its own terminal. Starts a VMM process that only serves the API until a microVM is configured or loaded.
+# Its stdout is the guest's serial console.
+firecracker:
+    rm -f {{ lab }}/firecracker.socket
+    # The leading - keeps going when firecracker-stop ends it, so stty can restore the terminal it set to raw mode
+    -{{ lab }}/firecracker --api-sock {{ lab }}/firecracker.socket
+    stty sane
+
+# Firecracker forwards every key in its terminal, Ctrl+C included, to the guest's serial console, so stop it from another terminal
+firecracker-stop:
+    pkill -x firecracker
+
+# Each PUT configures one part of the microVM. Nothing runs until InstanceStart.
+boot:
+    cp --sparse=always {{ lab }}/ubuntu-24.04.ext4 {{ lab }}/rootfs.ext4
+    {{ api }} --request PUT http://localhost/machine-config --data '{"vcpu_count": 2, "mem_size_mib": 1024}'
+    {{ api }} --request PUT http://localhost/boot-source --data '{"kernel_image_path": "{{ lab }}/vmlinux", "boot_args": "console=ttyS0 reboot=k panic=1"}'
+    {{ api }} --request PUT http://localhost/drives/rootfs --data '{"drive_id": "rootfs", "path_on_host": "{{ lab }}/rootfs.ext4", "is_root_device": true, "is_read_only": false}'
+    {{ api }} --request PUT http://localhost/network-interfaces/eth0 --data '{"iface_id": "eth0", "guest_mac": "06:00:AC:10:00:02", "host_dev_name": "tap0"}'
+    {{ api }} --request PUT http://localhost/actions --data '{"action_type": "InstanceStart"}'
+
+# Not started, Running, or Paused
+state:
+    {{ api }} http://localhost/ | jq --raw-output .state
+
+# Stops every vCPU thread and all device emulation. Guest memory stays where it is.
+pause:
+    {{ api }} --request PATCH http://localhost/vm --data '{"state": "Paused"}'
+
+resume:
+    {{ api }} --request PATCH http://localhost/vm --data '{"state": "Resumed"}'
+
+ssh:
+    {{ ssh }}
+
+# Starts a counter whose value lives only in guest RAM: a shell variable, written to /run, which is tmpfs
+counter-start:
+    {{ ssh }} "nohup sh -c 'i=0; while true; do i=\$((i + 1)); echo \$i > /run/counter; sleep 1; done' > /dev/null 2>&1 &"
+
+counter:
+    {{ ssh }} 'echo "counter: $(cat /run/counter), uptime: $(cut -d" " -f1 /proc/uptime) s"'
+
+# Memory the Firecracker process holds right now, in KiB
+rss:
+    ps -o rss= -C firecracker
+
+# Saves the paused microVM. vmstate: vCPU registers, interrupt controller, timers, and device state. memory: guest RAM.
+# The disk is not part of a Firecracker snapshot, so it is copied alongside, matching what the guest's memory has cached.
+snapshot-create: pause
+    mkdir -p {{ snapshot }}
+    {{ api }} --request PUT http://localhost/snapshot/create --data '{"snapshot_type": "Full", "snapshot_path": "{{ snapshot }}/vmstate", "mem_file_path": "{{ snapshot }}/memory"}'
+    cp --sparse=always {{ lab }}/rootfs.ext4 {{ snapshot }}/rootfs.ext4
+    ls -lsh {{ snapshot }}
+
+# Loads the snapshot into a fresh Firecracker process. The File backend maps the memory file with mmap(MAP_PRIVATE):
+# pages load from it on first access, and guest writes go to private copy-on-write pages, so the file never changes.
+snapshot-load:
+    cp --sparse=always {{ snapshot }}/rootfs.ext4 {{ lab }}/rootfs.ext4
+    {{ api }} --request PUT http://localhost/snapshot/load --data '{"snapshot_path": "{{ snapshot }}/vmstate", "mem_backend": {"backend_type": "File", "backend_path": "{{ snapshot }}/memory"}, "resume_vm": true}' --write-out 'Loaded and resumed in %{time_total} s\n'
