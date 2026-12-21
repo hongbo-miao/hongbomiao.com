@@ -71,7 +71,6 @@ export default [
       '**/data/**/*',
       '**/dependency-reduced-pom.xml',
       '**/dist/**/*',
-      '**/lake-manifest.json',
       '**/models/**/*',
       '**/node_modules/**/*',
       '**/output/**/*',
