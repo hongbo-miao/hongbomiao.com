@@ -45,16 +45,16 @@
 
 <img align="right" width="50%" src="https://repobeats.axiom.co/api/embed/5ea3f5ccba6439bdc337ee75ade22bc3525e3d9c.svg" alt="Repobeats" title="Repobeats" />
 
-A personal research and development (R&D) lab that facilitates the sharing of knowledge.
+A personal research and development (R&D) lab for exploring ideas and sharing knowledge.
 
 <br><br><br>
 
 # 🚀 Architecture
 
-The diagram illustrates the repository's architecture, which is considered overly complex. It is essential to thoroughly understand the tradeoffs associated with it before onboarding any technology into your project.
+This repository is a playground for exploring different technologies and architectural approaches. Some setups may be more experimental or complex than what's needed in a production environment. Feel free to explore, experiment, and consider the tradeoffs when choosing technologies for your own projects!
 
 > [!NOTE]
-> The diagram here may take a moment to load. Please wait patiently.
+> The diagram may take a moment to load. Thanks for your patience!
 
 ![Architecture](https://github.com/user-attachments/assets/9d557c5a-cf45-4392-b2d5-ac76f98baecf)
 
