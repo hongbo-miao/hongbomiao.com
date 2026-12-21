@@ -1,5 +1,5 @@
 # Pinned to 2.8.0 to match the ranger-plugins-common the Doris FE compiles against.
-FROM docker.io/apache/ranger:2.8.0
+FROM docker.io/apache/ranger:2.9.0
 
 # Never merged into Apache Ranger, so neither jar ships with the image or exists on Maven Central;
 # these are the URLs the Doris documentation points at. Server-side only: they back the UI's Test
