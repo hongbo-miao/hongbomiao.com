@@ -21,6 +21,12 @@ archive_override(
 python = use_extension("@rules_python//python/extensions:python.bzl", "python")
 python.defaults(python_version_file = "//:.python-version")
 
+# Adds Python 3.14.11, which rules_python 2.5.2 does not include.
+python.override(
+    add_runtime_manifest_urls = ["https://github.com/astral-sh/python-build-standalone/releases/download/20261215/SHA256SUMS"],
+    runtime_manifest_sha = "2184efafbdad3ec0622faf787de467509246f7c03f583a72ba7ffcd8cb461d76",
+)
+
 pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
 pip.parse(
     hub_name = "pypi_deps",
