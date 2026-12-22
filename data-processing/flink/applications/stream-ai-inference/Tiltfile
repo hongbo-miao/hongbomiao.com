@@ -44,14 +44,14 @@ k8s_resource("rustfs-bucket-initialize", labels=["rustfs"], resource_deps=["rust
 
 helm_repo(
     "fluss-charts",
-    "https://downloads.apache.org/incubator/fluss/helm-chart",
+    "https://downloads.apache.org/fluss/helm-chart",
     labels=["fluss"],
 )
 helm_resource(
     "fluss",
     "fluss-charts/fluss",
     namespace="stream-ai-inference",
-    flags=["--version=0.9.1-incubating", "--values=kubernetes/fluss/helm-chart/values.yaml"],
+    flags=["--version=1.0.0", "--values=kubernetes/fluss/helm-chart/values.yaml"],
     deps=["kubernetes/fluss/helm-chart/values.yaml"],
     labels=["fluss"],
     resource_deps=["fluss-charts", "zookeeper"],
@@ -60,14 +60,14 @@ k8s_resource("zookeeper", labels=["fluss"])
 
 helm_repo(
     "flink-operator-repo",
-    "https://downloads.apache.org/flink/flink-kubernetes-operator-1.15.0/",
+    "https://downloads.apache.org/flink/flink-kubernetes-operator-1.16.1/",
     labels=["flink"],
 )
 helm_resource(
     "flink-kubernetes-operator",
     "flink-operator-repo/flink-kubernetes-operator",
     namespace="stream-ai-inference",
-    flags=["--version=1.15.0", "--values=kubernetes/flink-kubernetes-operator/helm-chart/values.yaml"],
+    flags=["--version=1.16.1", "--values=kubernetes/flink-kubernetes-operator/helm-chart/values.yaml"],
     labels=["flink"],
     resource_deps=["flink-operator-repo"],
 )
