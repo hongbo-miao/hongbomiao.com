@@ -16,7 +16,7 @@ setup(
     maintainer_email="me@hongbomiao.com",
     description="Turtle Robot",
     license="MIT",
-    tests_require=["pytest"],
+    extras_require={"test": ["pytest"]},
     entry_points={
         "console_scripts": [
             "target_control_node = turtle_robot.target_control_node:main",
