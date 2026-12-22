@@ -32,13 +32,6 @@ jobs:
       - name: Enable auto-merge
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          PULL_REQUEST_ID: ${{ github.event.pull_request.node_id }}
+          PULL_REQUEST_URL: ${{ github.event.pull_request.html_url }}
         run: |
-          gh api graphql \
-            --field pullRequestId="$PULL_REQUEST_ID" \
-            --field query='
-              mutation($pullRequestId: ID!) {
-                enablePullRequestAutoMerge(input: { pullRequestId: $pullRequestId, mergeMethod: SQUASH }) {
-                  clientMutationId
-                }
-              }'
+          gh pr merge "$PULL_REQUEST_URL" --auto --squash
