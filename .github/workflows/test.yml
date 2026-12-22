@@ -25,8 +25,6 @@ jobs:
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         id: filter
         with:
-          # Production Dockerfiles are excluded where the tests do not use them
-          predicate-quantifier: some-with-excludes
           filters: |
             # Workflows
             workflow:
@@ -328,17 +326,12 @@ jobs:
               - 'computer-vision/anyup/**'
             api-go:
               - 'api/api-go/**'
-              - '!**/Dockerfile'
             api-node:
               - 'api/api-node/**'
-              - '!api/api-node/Dockerfile'
-              - '!api/api-node/docker-compose.development.yaml'
             api-python:
               - 'api/api-python/**'
-              - '!**/Dockerfile'
             api-rust:
               - 'api/api-rust/**'
-              - '!**/Dockerfile'
             api-rust-scripts:
               - 'api/api-rust/scripts/**'
             arrow-flight-client:
@@ -420,7 +413,6 @@ jobs:
               - 'large-language-model-post-training/fine-tuning/fine-tune-whisper/**'
             flink-stream-tweets:
               - 'data-processing/flink/applications/stream-tweets/**'
-              - '!**/Dockerfile'
             flow-matching:
               - 'generative-model/flow-matching/**'
             gemma:
@@ -465,7 +457,6 @@ jobs:
               - 'data-visualization/hm-dash/csv-visualizer/**'
             hm-dash-parquet-visualizer:
               - 'data-visualization/hm-dash/parquet-visualizer/**'
-              - '!**/Dockerfile'
             hm-dbos:
               - 'data-orchestration/hm-dbos/**'
             hm-deepspeed:
@@ -568,16 +559,12 @@ jobs:
               - 'data-analytics/hm-polars/analyze-transactions-gpu/**'
             hm-prefect-calculate:
               - 'data-orchestration/hm-prefect/workflows/calculate/**'
-              - '!**/Dockerfile'
             hm-prefect-daft-analysis:
               - 'data-orchestration/hm-prefect/workflows/daft-analysis/**'
-              - '!**/Dockerfile'
             hm-prefect-greet:
               - 'data-orchestration/hm-prefect/workflows/greet/**'
-              - '!**/Dockerfile'
             hm-prefect-ingest-parquet-to-iceberg:
               - 'data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/**'
-              - '!**/Dockerfile'
             hm-protobuf:
               - 'data-storage/hm-protobuf/**'
             hm-vortex:
@@ -614,17 +601,14 @@ jobs:
               - 'data-processing/hm-spark/applications/analyze-coffee-customers/**'
             hm-spark-find-retired-people-python:
               - 'data-processing/hm-spark/applications/find-retired-people-python/**'
-              - '!**/Dockerfile'
             hm-spark-find-retired-people-scala:
               - 'data-processing/hm-spark/applications/find-retired-people-scala/**'
-              - '!**/Dockerfile'
             hm-spark-find-taxi-top-routes:
               - 'data-processing/hm-spark/applications/find-taxi-top-routes/**'
             hm-spark-find-taxi-top-routes-sql:
               - 'data-processing/hm-spark/applications/find-taxi-top-routes-sql/**'
             hm-spark-ingest-from-s3-to-kafka:
               - 'data-processing/hm-spark/applications/ingest-from-s3-to-kafka/**'
-              - '!**/Dockerfile'
             hm-spark-recommend-movies:
               - 'data-processing/hm-spark/applications/recommend-movies/**'
             hm-spark-spark-connect:
@@ -679,10 +663,8 @@ jobs:
               - 'data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge/**'
             kafka-sticky-telemetry-stream-publisher:
               - 'data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-publisher/**'
-              - '!**/Dockerfile'
             kafka-sticky-telemetry-stream-subscriber:
               - 'data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-subscriber/**'
-              - '!**/Dockerfile'
             kv-caching:
               - 'large-language-model-inference/kv-caching/**'
             lance:
@@ -709,7 +691,6 @@ jobs:
               - 'large-language-model-pre-training/training-paradigm/masked-language-model/modern-bert/**'
             multimedia-publisher:
               - 'video/media-streaming-server/livekit/multimedia-publisher/**'
-              - '!**/Dockerfile'
             national-instruments-hm-pyvisa:
               - 'hardware-in-the-loop/national-instruments/hm-pyvisa/**'
             national-instruments-hm-tdms:
@@ -726,10 +707,8 @@ jobs:
               - 'data-processing/nats/audio-stream/audio-stream-transcriber/**'
             nats-sticky-telemetry-stream-publisher:
               - 'data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-publisher/**'
-              - '!**/Dockerfile'
             nats-sticky-telemetry-stream-subscriber:
               - 'data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-subscriber/**'
-              - '!**/Dockerfile'
             nats-postgres-bridge:
               - 'data-processing/nats/audio-stream/nats-postgres-bridge/**'
             nats-telemetry-stream-publisher:
@@ -768,39 +747,29 @@ jobs:
               - 'data-storage/prometheus/**'
             pulsar-audio-stream-flink-compute:
               - 'data-processing/pulsar/audio-stream/audio-stream-flink-compute/**'
-              - '!**/Dockerfile'
             pulsar-audio-stream-grpc-server:
               - 'data-processing/pulsar/audio-stream/grpc-server/**'
-              - '!**/Dockerfile'
             pulsar-audio-stream-publisher:
               - 'data-processing/pulsar/audio-stream/audio-stream-publisher/**'
-              - '!**/Dockerfile'
             pulsar-audio-stream-transcriber:
               - 'data-processing/pulsar/audio-stream/audio-stream-transcriber/**'
-              - '!**/Dockerfile'
             pulsar-audio-stream-pulsar-livekit-bridge:
               - 'data-processing/pulsar/audio-stream/pulsar-livekit-bridge/**'
-              - '!**/Dockerfile'
             pulsar-sticky-telemetry-stream-flink-compute:
               - 'data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-flink-compute/**'
-              - '!**/Dockerfile'
             pulsar-sticky-telemetry-stream-integration-test:
               - 'data-processing/pulsar/sticky-telemetry-stream/**'
             pulsar-sticky-telemetry-stream-mqtt-publisher:
               - 'data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher/**'
-              - '!**/Dockerfile'
             pulsar-sticky-telemetry-stream-pulsar-publisher:
               - 'data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-pulsar-publisher/**'
               - 'data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-schema/**'
-              - '!**/Dockerfile'
             pulsar-sticky-telemetry-stream-subscriber:
               - 'data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-subscriber/**'
               - 'data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-schema/**'
-              - '!**/Dockerfile'
             pulsar-sticky-telemetry-stream-validate-function:
               - 'data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-validate-function/**'
               - 'data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-schema/**'
-              - '!**/Dockerfile'
             q-learning:
               - 'reinforcement-learning/q-learning/**'
             quantum-computing:
@@ -813,7 +782,6 @@ jobs:
               - 'wireless/software-defined-radio/radio-streamer/**'
             real-time-ai-agent:
               - 'agent/real-time-ai-agent/**'
-              - '!**/Dockerfile'
             recording-lance:
               - 'data-processing/convert-robot-data-to-lance/recording-lance/**'
             relate:
@@ -861,7 +829,6 @@ jobs:
               - 'parallel-computing/hm-taichi/fluid-solver/**'
             temporal-api-server:
               - 'data-orchestration/temporal/api-server/**'
-              - '!**/Dockerfile'
             torchaudio-squim:
               - 'audio/speech-quality-assessment/torchaudio-squim/**'
             turso:
@@ -880,7 +847,6 @@ jobs:
               - 'web-playwright/**'
             web:
               - 'web/**'
-              - '!**/Dockerfile'
             webrtc-vad:
               - 'audio/voice-activity-detection/webrtc-vad/**'
             windows-calculator:
