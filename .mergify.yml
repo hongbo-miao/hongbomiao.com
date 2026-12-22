@@ -1091,8 +1091,80 @@ pull_request_rules:
           - check-success=ROS | Test
           - check-skipped=ROS | Test
       - or:
-          - check-success=Test Docker Image / Result
-          - check-skipped=Test Docker Image / Result
+          - check-success=Test Docker Image / hm-alpine | Build
+          - check-skipped=Test Docker Image / hm-alpine | Build
+      - or:
+          - check-success=Test Docker Image / hm-api-node | Build
+          - check-skipped=Test Docker Image / hm-api-node | Build
+      - or:
+          - check-success=Test Docker Image / hm-api-python | Build
+          - check-skipped=Test Docker Image / hm-api-python | Build
+      - or:
+          - check-success=Test Docker Image / hm-api-rust | Build
+          - check-skipped=Test Docker Image / hm-api-rust | Build
+      - or:
+          - check-success=Test Docker Image / hm-config-loader | Build
+          - check-skipped=Test Docker Image / hm-config-loader | Build
+      - or:
+          - check-success=Test Docker Image / hm-confluent-schema-registry | Build
+          - check-skipped=Test Docker Image / hm-confluent-schema-registry | Build
+      - or:
+          - check-success=Test Docker Image / hm-dash-parquet-visualizer | Build
+          - check-skipped=Test Docker Image / hm-dash-parquet-visualizer | Build
+      - or:
+          - check-success=Test Docker Image / hm-decision-logger | Build
+          - check-skipped=Test Docker Image / hm-decision-logger | Build
+      - or:
+          - check-success=Test Docker Image / hm-flink-stream-tweets | Build
+          - check-skipped=Test Docker Image / hm-flink-stream-tweets | Build
+      - or:
+          - check-success=Test Docker Image / hm-graphql-server | Build
+          - check-skipped=Test Docker Image / hm-graphql-server | Build
+      - or:
+          - check-success=Test Docker Image / hm-grpc-server | Build
+          - check-skipped=Test Docker Image / hm-grpc-server | Build
+      - or:
+          - check-success=Test Docker Image / hm-kafka-iot-kafka-connect | Build
+          - check-skipped=Test Docker Image / hm-kafka-iot-kafka-connect | Build
+      - or:
+          - check-success=Test Docker Image / hm-kafka-logging-kafka-connect | Build
+          - check-skipped=Test Docker Image / hm-kafka-logging-kafka-connect | Build
+      - or:
+          - check-success=Test Docker Image / hm-kafka-opa-kafka-connect | Build
+          - check-skipped=Test Docker Image / hm-kafka-opa-kafka-connect | Build
+      - or:
+          - check-success=Test Docker Image / hm-opal-client | Build
+          - check-skipped=Test Docker Image / hm-opal-client | Build
+      - or:
+          - check-success=Test Docker Image / hm-pgbackrest | Build
+          - check-skipped=Test Docker Image / hm-pgbackrest | Build
+      - or:
+          - check-success=Test Docker Image / hm-spark-find-retired-people-python | Build
+          - check-skipped=Test Docker Image / hm-spark-find-retired-people-python | Build
+      - or:
+          - check-success=Test Docker Image / hm-spark-find-retired-people-scala | Build
+          - check-skipped=Test Docker Image / hm-spark-find-retired-people-scala | Build
+      - or:
+          - check-success=Test Docker Image / hm-spark-ingest-from-s3-to-kafka | Build
+          - check-skipped=Test Docker Image / hm-spark-ingest-from-s3-to-kafka | Build
+      - or:
+          - check-success=Test Docker Image / hm-traefik | Build
+          - check-skipped=Test Docker Image / hm-traefik | Build
+      - or:
+          - check-success=Test Docker Image / hm-web | Build
+          - check-skipped=Test Docker Image / hm-web | Build
+      - or:
+          - check-success=Test Docker Image / prefect-calculate | Build
+          - check-skipped=Test Docker Image / prefect-calculate | Build
+      - or:
+          - check-success=Test Docker Image / prefect-daft-analysis | Build
+          - check-skipped=Test Docker Image / prefect-daft-analysis | Build
+      - or:
+          - check-success=Test Docker Image / prefect-greet | Build
+          - check-skipped=Test Docker Image / prefect-greet | Build
+      - or:
+          - check-success=Test Docker Image / prefect-ingest-parquet-to-iceberg | Build
+          - check-skipped=Test Docker Image / prefect-ingest-parquet-to-iceberg | Build
       - check-failure!=renovate/artifacts
     actions:
       review:
