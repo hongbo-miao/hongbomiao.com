@@ -1,0 +1,46 @@
+---
+name: Renovate
+
+'on':
+  schedule:
+    - cron: 17 */4 * * *
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  renovate:
+    name: Renovate
+    runs-on: ubuntu-26.04
+    # The GitHub App token expires after 1 hour
+    timeout-minutes: 60
+    steps:
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ secrets.RENOVATE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RENOVATE_APP_PRIVATE_KEY }}
+          permission-administration: read
+          permission-checks: write
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
+          permission-statuses: write
+          permission-vulnerability-alerts: read
+          permission-workflows: write
+      - name: Run Renovate
+        uses: renovatebot/github-action@6207c0d561960041bfbfef7521f6603c895b286a # v48.0.4
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+        env:
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
+          # Allow updating the Gradle wrapper files
+          RENOVATE_ALLOWED_UNSAFE_EXECUTIONS: gradleWrapper
+          # Recognize pull requests and branches created by the Mend Renovate app
+          RENOVATE_IGNORE_PR_AUTHOR: 'true'
+          RENOVATE_GIT_IGNORED_AUTHORS: 29139614+renovate[bot]@users.noreply.github.com
