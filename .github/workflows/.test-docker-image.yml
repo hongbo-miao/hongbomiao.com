@@ -3,100 +3,88 @@ name: . Test Docker Image
 
 'on':
   workflow_call:
+    inputs:
+      # Workflows
+      workflow:
+        required: true
+        type: boolean
+      # Languages
+      dockerignore:
+        required: true
+        type: boolean
+      # Applications
+      api-go:
+        required: true
+        type: boolean
+      api-node:
+        required: true
+        type: boolean
+      api-python:
+        required: true
+        type: boolean
+      api-rust:
+        required: true
+        type: boolean
+      flink-stream-tweets:
+        required: true
+        type: boolean
+      hm-alpine:
+        required: true
+        type: boolean
+      hm-confluent-schema-registry:
+        required: true
+        type: boolean
+      hm-dash-parquet-visualizer:
+        required: true
+        type: boolean
+      hm-kafka-iot-kafka-connect:
+        required: true
+        type: boolean
+      hm-kafka-logging-kafka-connect:
+        required: true
+        type: boolean
+      hm-kafka-opa-kafka-connect:
+        required: true
+        type: boolean
+      hm-opal-client:
+        required: true
+        type: boolean
+      hm-pgbackrest:
+        required: true
+        type: boolean
+      hm-prefect-calculate:
+        required: true
+        type: boolean
+      hm-prefect-daft-analysis:
+        required: true
+        type: boolean
+      hm-prefect-greet:
+        required: true
+        type: boolean
+      hm-prefect-ingest-parquet-to-iceberg:
+        required: true
+        type: boolean
+      hm-spark-find-retired-people-python:
+        required: true
+        type: boolean
+      hm-spark-find-retired-people-scala:
+        required: true
+        type: boolean
+      hm-spark-ingest-from-s3-to-kafka:
+        required: true
+        type: boolean
+      hm-traefik:
+        required: true
+        type: boolean
+      web:
+        required: true
+        type: boolean
 
 jobs:
-  detect-changes:
-    name: Detect Changes
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    permissions:
-      contents: read
-      pull-requests: read
-    outputs:
-      images: ${{ steps.filter.outputs.changes }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
-        id: filter
-        with:
-          # Each filter name is an image name. hm-alpine also covers changes to this workflow, as it is a small image
-          filters: |
-            hm-alpine:
-              - '.github/workflows/.test-docker-image.yml'
-              - 'kubernetes/hm-alpine/**'
-            hm-api-node:
-              - '.dockerignore'
-              - 'api/api-node/**'
-              - 'web/**'
-            hm-api-python:
-              - '.dockerignore'
-              - 'api/api-python/**'
-            hm-api-rust:
-              - '.dockerignore'
-              - 'api/api-rust/**'
-            hm-config-loader:
-              - '.dockerignore'
-              - 'api/api-go/**'
-            hm-confluent-schema-registry:
-              - '.dockerignore'
-              - 'kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/**'
-            hm-dash-parquet-visualizer:
-              - 'data-visualization/hm-dash/parquet-visualizer/**'
-            hm-decision-logger:
-              - '.dockerignore'
-              - 'api/api-go/**'
-            hm-flink-stream-tweets:
-              - '.dockerignore'
-              - 'data-processing/flink/applications/stream-tweets/**'
-            hm-graphql-server:
-              - '.dockerignore'
-              - 'api/api-go/**'
-            hm-grpc-server:
-              - '.dockerignore'
-              - 'api/api-go/**'
-            hm-kafka-iot-kafka-connect:
-              - '.dockerignore'
-              - 'data-processing/kafka/kafka-connect-cluster/iot-kafka-connect/**'
-            hm-kafka-logging-kafka-connect:
-              - '.dockerignore'
-              - 'data-processing/kafka/kafka-connect-cluster/logging-kafka-connect/**'
-            hm-kafka-opa-kafka-connect:
-              - '.dockerignore'
-              - 'data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/**'
-            hm-opal-client:
-              - '.dockerignore'
-              - 'security/hm-opal-client/**'
-            hm-pgbackrest:
-              - '.dockerignore'
-              - 'data-storage/hm-pgbackrest/**'
-            hm-spark-find-retired-people-python:
-              - '.dockerignore'
-              - 'data-processing/hm-spark/applications/find-retired-people-python/**'
-            hm-spark-find-retired-people-scala:
-              - '.dockerignore'
-              - 'data-processing/hm-spark/applications/find-retired-people-scala/**'
-            hm-spark-ingest-from-s3-to-kafka:
-              - '.dockerignore'
-              - 'data-processing/hm-spark/applications/ingest-from-s3-to-kafka/**'
-            hm-traefik:
-              - 'kubernetes/hm-traefik/**'
-            hm-web:
-              - '.dockerignore'
-              - 'web/**'
-            prefect-calculate:
-              - 'data-orchestration/hm-prefect/workflows/calculate/**'
-            prefect-daft-analysis:
-              - 'data-orchestration/hm-prefect/workflows/daft-analysis/**'
-            prefect-greet:
-              - 'data-orchestration/hm-prefect/workflows/greet/**'
-            prefect-ingest-parquet-to-iceberg:
-              - 'data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/**'
-
   hm-alpine-build:
     name: hm-alpine | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'hm-alpine') }}
+    # The only build that covers changes to this workflow, as it is a small image
+    if: ${{ inputs.workflow || inputs.hm-alpine }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -116,8 +104,7 @@ jobs:
 
   hm-api-node-build:
     name: hm-api-node | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'hm-api-node') }}
+    if: ${{ inputs.dockerignore || inputs.api-node || inputs.web }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -137,8 +124,7 @@ jobs:
 
   hm-api-python-build:
     name: hm-api-python | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'hm-api-python') }}
+    if: ${{ inputs.dockerignore || inputs.api-python }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -158,8 +144,7 @@ jobs:
 
   hm-api-rust-build:
     name: hm-api-rust | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'hm-api-rust') }}
+    if: ${{ inputs.dockerignore || inputs.api-rust }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -179,8 +164,7 @@ jobs:
 
   hm-config-loader-build:
     name: hm-config-loader | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'hm-config-loader') }}
+    if: ${{ inputs.dockerignore || inputs.api-go }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -200,8 +184,7 @@ jobs:
 
   hm-confluent-schema-registry-build:
     name: hm-confluent-schema-registry | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'hm-confluent-schema-registry') }}
+    if: ${{ inputs.dockerignore || inputs.hm-confluent-schema-registry }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -221,8 +204,7 @@ jobs:
 
   hm-dash-parquet-visualizer-build:
     name: hm-dash-parquet-visualizer | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'hm-dash-parquet-visualizer') }}
+    if: ${{ inputs.hm-dash-parquet-visualizer }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -242,8 +224,7 @@ jobs:
 
   hm-decision-logger-build:
     name: hm-decision-logger | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'hm-decision-logger') }}
+    if: ${{ inputs.dockerignore || inputs.api-go }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -263,8 +244,7 @@ jobs:
 
   hm-flink-stream-tweets-build:
     name: hm-flink-stream-tweets | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'hm-flink-stream-tweets') }}
+    if: ${{ inputs.dockerignore || inputs.flink-stream-tweets }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -288,8 +268,7 @@ jobs:
 
   hm-graphql-server-build:
     name: hm-graphql-server | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'hm-graphql-server') }}
+    if: ${{ inputs.dockerignore || inputs.api-go }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -309,8 +288,7 @@ jobs:
 
   hm-grpc-server-build:
     name: hm-grpc-server | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'hm-grpc-server') }}
+    if: ${{ inputs.dockerignore || inputs.api-go }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -330,8 +308,7 @@ jobs:
 
   hm-kafka-iot-kafka-connect-build:
     name: hm-kafka-iot-kafka-connect | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'hm-kafka-iot-kafka-connect') }}
+    if: ${{ inputs.dockerignore || inputs.hm-kafka-iot-kafka-connect }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -351,8 +328,7 @@ jobs:
 
   hm-kafka-logging-kafka-connect-build:
     name: hm-kafka-logging-kafka-connect | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'hm-kafka-logging-kafka-connect') }}
+    if: ${{ inputs.dockerignore || inputs.hm-kafka-logging-kafka-connect }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -372,8 +348,7 @@ jobs:
 
   hm-kafka-opa-kafka-connect-build:
     name: hm-kafka-opa-kafka-connect | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'hm-kafka-opa-kafka-connect') }}
+    if: ${{ inputs.dockerignore || inputs.hm-kafka-opa-kafka-connect }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -393,8 +368,7 @@ jobs:
 
   hm-opal-client-build:
     name: hm-opal-client | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'hm-opal-client') }}
+    if: ${{ inputs.dockerignore || inputs.hm-opal-client }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -414,8 +388,7 @@ jobs:
 
   hm-pgbackrest-build:
     name: hm-pgbackrest | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'hm-pgbackrest') }}
+    if: ${{ inputs.dockerignore || inputs.hm-pgbackrest }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -435,8 +408,7 @@ jobs:
 
   hm-spark-find-retired-people-python-build:
     name: hm-spark-find-retired-people-python | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'hm-spark-find-retired-people-python') }}
+    if: ${{ inputs.dockerignore || inputs.hm-spark-find-retired-people-python }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -456,8 +428,7 @@ jobs:
 
   hm-spark-find-retired-people-scala-build:
     name: hm-spark-find-retired-people-scala | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'hm-spark-find-retired-people-scala') }}
+    if: ${{ inputs.dockerignore || inputs.hm-spark-find-retired-people-scala }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -477,8 +448,7 @@ jobs:
 
   hm-spark-ingest-from-s3-to-kafka-build:
     name: hm-spark-ingest-from-s3-to-kafka | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'hm-spark-ingest-from-s3-to-kafka') }}
+    if: ${{ inputs.dockerignore || inputs.hm-spark-ingest-from-s3-to-kafka }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -498,8 +468,7 @@ jobs:
 
   hm-traefik-build:
     name: hm-traefik | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'hm-traefik') }}
+    if: ${{ inputs.hm-traefik }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -519,8 +488,7 @@ jobs:
 
   hm-web-build:
     name: hm-web | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'hm-web') }}
+    if: ${{ inputs.dockerignore || inputs.web }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -540,8 +508,7 @@ jobs:
 
   prefect-calculate-build:
     name: prefect-calculate | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'prefect-calculate') }}
+    if: ${{ inputs.hm-prefect-calculate }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -561,8 +528,7 @@ jobs:
 
   prefect-daft-analysis-build:
     name: prefect-daft-analysis | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'prefect-daft-analysis') }}
+    if: ${{ inputs.hm-prefect-daft-analysis }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -582,8 +548,7 @@ jobs:
 
   prefect-greet-build:
     name: prefect-greet | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'prefect-greet') }}
+    if: ${{ inputs.hm-prefect-greet }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
@@ -603,8 +568,7 @@ jobs:
 
   prefect-ingest-parquet-to-iceberg-build:
     name: prefect-ingest-parquet-to-iceberg | Build
-    needs: detect-changes
-    if: ${{ contains(fromJSON(needs.detect-changes.outputs.images), 'prefect-ingest-parquet-to-iceberg') }}
+    if: ${{ inputs.hm-prefect-ingest-parquet-to-iceberg }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:

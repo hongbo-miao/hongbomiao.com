@@ -55,6 +55,8 @@ jobs:
               - '.github/workflows/.test-data-transformation.yml'
             workflow-test-data-visualization:
               - '.github/workflows/.test-data-visualization.yml'
+            workflow-test-docker-image:
+              - '.github/workflows/.test-docker-image.yml'
             workflow-test-embedded-system:
               - '.github/workflows/.test-embedded-system.yml'
             workflow-test-hardware-in-the-loop:
@@ -101,6 +103,8 @@ jobs:
             dockerfile:
               - '**/Dockerfile*'
               - '.hadolint.yaml'
+            dockerignore:
+              - '.dockerignore'
             dotenv:
               - '**/*.env*'
             editorconfig:
@@ -433,6 +437,8 @@ jobs:
               - 'aerospace/hm-aerosandbox/**'
             hm-airflow:
               - 'data-orchestration/hm-airflow/**'
+            hm-alpine:
+              - 'kubernetes/hm-alpine/**'
             hm-autogluon:
               - 'machine-learning/hm-autogluon/**'
             hm-axolotl:
@@ -443,6 +449,8 @@ jobs:
               - 'ensemble-learning/boosting/hm-catboost/**'
             hm-cocoindex-embed-markdown-to-postgres:
               - 'data-processing/hm-cocoindex/flows/embed-markdown-to-postgres/**'
+            hm-confluent-schema-registry:
+              - 'kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/**'
             hm-crawl4ai:
               - 'data-crawling/hm-crawl4ai/**'
             hm-cudf-analyze-transactions:
@@ -499,6 +507,12 @@ jobs:
               - 'high-performance-computing/hm-jax/**'
             hm-jiwer:
               - 'audio/automatic-speech-recognition-evaluation/hm-jiwer/**'
+            hm-kafka-iot-kafka-connect:
+              - 'data-processing/kafka/kafka-connect-cluster/iot-kafka-connect/**'
+            hm-kafka-logging-kafka-connect:
+              - 'data-processing/kafka/kafka-connect-cluster/logging-kafka-connect/**'
+            hm-kafka-opa-kafka-connect:
+              - 'data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/**'
             hm-kubeflow-calculate:
               - 'machine-learning/hm-kubeflow/pipelines/calculate/**'
             hm-kubeflow-classify-mnist:
@@ -539,6 +553,8 @@ jobs:
               - 'machine-learning/hm-nvidia-modulus/**'
             hm-olmocr:
               - 'data-extraction/hm-olmocr/**'
+            hm-opal-client:
+              - 'security/hm-opal-client/**'
             hm-open3d:
               - 'computer-vision/hm-open3d/**'
             hm-openaerostruct:
@@ -553,6 +569,8 @@ jobs:
               - 'data-analytics/hm-pandas/analyze-transactions/**'
             hm-pathway-aggregate-hourly-events:
               - 'data-processing/hm-pathway/pipelines/aggregate-hourly-events/**'
+            hm-pgbackrest:
+              - 'data-storage/hm-pgbackrest/**'
             hm-polars-analyze-transactions-cpu:
               - 'data-analytics/hm-polars/analyze-transactions-cpu/**'
             hm-polars-analyze-transactions-gpu:
@@ -567,6 +585,8 @@ jobs:
               - 'data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/**'
             hm-protobuf:
               - 'data-storage/hm-protobuf/**'
+            hm-traefik:
+              - 'kubernetes/hm-traefik/**'
             hm-vortex:
               - 'data-storage/hm-vortex/**'
             hm-prowler:
@@ -872,6 +892,7 @@ jobs:
       workflow-test-data-storage: ${{ steps.filter.outputs.workflow-test-data-storage }}
       workflow-test-data-transformation: ${{ steps.filter.outputs.workflow-test-data-transformation }}
       workflow-test-data-visualization: ${{ steps.filter.outputs.workflow-test-data-visualization }}
+      workflow-test-docker-image: ${{ steps.filter.outputs.workflow-test-docker-image }}
       workflow-test-embedded-system: ${{ steps.filter.outputs.workflow-test-embedded-system }}
       workflow-test-hardware-in-the-loop: ${{ steps.filter.outputs.workflow-test-hardware-in-the-loop }}
       workflow-test-machine-learning: ${{ steps.filter.outputs.workflow-test-machine-learning }}
@@ -887,6 +908,7 @@ jobs:
       css: ${{ steps.filter.outputs.css }}
       docker-compose: ${{ steps.filter.outputs.docker-compose }}
       dockerfile: ${{ steps.filter.outputs.dockerfile }}
+      dockerignore: ${{ steps.filter.outputs.dockerignore }}
       dotenv: ${{ steps.filter.outputs.dotenv }}
       editorconfig: ${{ steps.filter.outputs.editorconfig }}
       html: ${{ steps.filter.outputs.html }}
@@ -989,11 +1011,13 @@ jobs:
       group-relative-policy-optimization-low-rank-adaptation: ${{ steps.filter.outputs.group-relative-policy-optimization-low-rank-adaptation }}
       hm-aerosandbox: ${{ steps.filter.outputs.hm-aerosandbox }}
       hm-airflow: ${{ steps.filter.outputs.hm-airflow }}
+      hm-alpine: ${{ steps.filter.outputs.hm-alpine }}
       hm-autogluon: ${{ steps.filter.outputs.hm-autogluon }}
       hm-aws-parallelcluster: ${{ steps.filter.outputs.hm-aws-parallelcluster }}
       hm-axolotl: ${{ steps.filter.outputs.hm-axolotl }}
       hm-catboost: ${{ steps.filter.outputs.hm-catboost }}
       hm-cocoindex-embed-markdown-to-postgres: ${{ steps.filter.outputs.hm-cocoindex-embed-markdown-to-postgres }}
+      hm-confluent-schema-registry: ${{ steps.filter.outputs.hm-confluent-schema-registry }}
       hm-crawl4ai: ${{ steps.filter.outputs.hm-crawl4ai }}
       hm-cudf-analyze-transactions: ${{ steps.filter.outputs.hm-cudf-analyze-transactions }}
       hm-cuml: ${{ steps.filter.outputs.hm-cuml }}
@@ -1022,6 +1046,9 @@ jobs:
       hm-imagebind: ${{ steps.filter.outputs.hm-imagebind }}
       hm-jax: ${{ steps.filter.outputs.hm-jax }}
       hm-jiwer: ${{ steps.filter.outputs.hm-jiwer }}
+      hm-kafka-iot-kafka-connect: ${{ steps.filter.outputs.hm-kafka-iot-kafka-connect }}
+      hm-kafka-logging-kafka-connect: ${{ steps.filter.outputs.hm-kafka-logging-kafka-connect }}
+      hm-kafka-opa-kafka-connect: ${{ steps.filter.outputs.hm-kafka-opa-kafka-connect }}
       hm-kubeflow-calculate: ${{ steps.filter.outputs.hm-kubeflow-calculate }}
       hm-kubeflow-classify-mnist: ${{ steps.filter.outputs.hm-kubeflow-classify-mnist }}
       hm-lancedb: ${{ steps.filter.outputs.hm-lancedb }}
@@ -1042,6 +1069,7 @@ jobs:
       hm-numba: ${{ steps.filter.outputs.hm-numba }}
       hm-nvidia-modulus: ${{ steps.filter.outputs.hm-nvidia-modulus }}
       hm-olmocr: ${{ steps.filter.outputs.hm-olmocr }}
+      hm-opal-client: ${{ steps.filter.outputs.hm-opal-client }}
       hm-open3d: ${{ steps.filter.outputs.hm-open3d }}
       hm-openaerostruct: ${{ steps.filter.outputs.hm-openaerostruct }}
       hm-openpi: ${{ steps.filter.outputs.hm-openpi }}
@@ -1049,6 +1077,7 @@ jobs:
       hm-optuna: ${{ steps.filter.outputs.hm-optuna }}
       hm-pandas-analyze-transactions: ${{ steps.filter.outputs.hm-pandas-analyze-transactions }}
       hm-pathway-aggregate-hourly-events: ${{ steps.filter.outputs.hm-pathway-aggregate-hourly-events }}
+      hm-pgbackrest: ${{ steps.filter.outputs.hm-pgbackrest }}
       hm-polars-analyze-transactions-cpu: ${{ steps.filter.outputs.hm-polars-analyze-transactions-cpu }}
       hm-polars-analyze-transactions-gpu: ${{ steps.filter.outputs.hm-polars-analyze-transactions-gpu }}
       hm-prefect-calculate: ${{ steps.filter.outputs.hm-prefect-calculate }}
@@ -1087,6 +1116,7 @@ jobs:
       hm-text-processing-rs: ${{ steps.filter.outputs.hm-text-processing-rs }}
       hm-tinker: ${{ steps.filter.outputs.hm-tinker }}
       hm-torchtune: ${{ steps.filter.outputs.hm-torchtune }}
+      hm-traefik: ${{ steps.filter.outputs.hm-traefik }}
       hm-transformers: ${{ steps.filter.outputs.hm-transformers }}
       hm-triton: ${{ steps.filter.outputs.hm-triton }}
       hm-unsloth: ${{ steps.filter.outputs.hm-unsloth }}
@@ -1880,8 +1910,36 @@ jobs:
 
   test-docker-image:
     name: Test Docker Image
+    needs: detect-changes
     if: ${{ github.event_name == 'pull_request' }}
     permissions:
       contents: read
-      pull-requests: read
     uses: ./.github/workflows/.test-docker-image.yml
+    with:
+      # Workflows
+      workflow: ${{ needs.detect-changes.outputs.workflow-test-docker-image == 'true' }}
+      # Languages
+      dockerignore: ${{ needs.detect-changes.outputs.dockerignore == 'true' }}
+      # Applications
+      api-go: ${{ needs.detect-changes.outputs.api-go == 'true' }}
+      api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
+      api-python: ${{ needs.detect-changes.outputs.api-python == 'true' }}
+      api-rust: ${{ needs.detect-changes.outputs.api-rust == 'true' }}
+      flink-stream-tweets: ${{ needs.detect-changes.outputs.flink-stream-tweets == 'true' }}
+      hm-alpine: ${{ needs.detect-changes.outputs.hm-alpine == 'true' }}
+      hm-confluent-schema-registry: ${{ needs.detect-changes.outputs.hm-confluent-schema-registry == 'true' }}
+      hm-dash-parquet-visualizer: ${{ needs.detect-changes.outputs.hm-dash-parquet-visualizer == 'true' }}
+      hm-kafka-iot-kafka-connect: ${{ needs.detect-changes.outputs.hm-kafka-iot-kafka-connect == 'true' }}
+      hm-kafka-logging-kafka-connect: ${{ needs.detect-changes.outputs.hm-kafka-logging-kafka-connect == 'true' }}
+      hm-kafka-opa-kafka-connect: ${{ needs.detect-changes.outputs.hm-kafka-opa-kafka-connect == 'true' }}
+      hm-opal-client: ${{ needs.detect-changes.outputs.hm-opal-client == 'true' }}
+      hm-pgbackrest: ${{ needs.detect-changes.outputs.hm-pgbackrest == 'true' }}
+      hm-prefect-calculate: ${{ needs.detect-changes.outputs.hm-prefect-calculate == 'true' }}
+      hm-prefect-daft-analysis: ${{ needs.detect-changes.outputs.hm-prefect-daft-analysis == 'true' }}
+      hm-prefect-greet: ${{ needs.detect-changes.outputs.hm-prefect-greet == 'true' }}
+      hm-prefect-ingest-parquet-to-iceberg: ${{ needs.detect-changes.outputs.hm-prefect-ingest-parquet-to-iceberg == 'true' }}
+      hm-spark-find-retired-people-python: ${{ needs.detect-changes.outputs.hm-spark-find-retired-people-python == 'true' }}
+      hm-spark-find-retired-people-scala: ${{ needs.detect-changes.outputs.hm-spark-find-retired-people-scala == 'true' }}
+      hm-spark-ingest-from-s3-to-kafka: ${{ needs.detect-changes.outputs.hm-spark-ingest-from-s3-to-kafka == 'true' }}
+      hm-traefik: ${{ needs.detect-changes.outputs.hm-traefik == 'true' }}
+      web: ${{ needs.detect-changes.outputs.web == 'true' }}
