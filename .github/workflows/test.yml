@@ -1943,3 +1943,52 @@ jobs:
       hm-spark-ingest-from-s3-to-kafka: ${{ needs.detect-changes.outputs.hm-spark-ingest-from-s3-to-kafka == 'true' }}
       hm-traefik: ${{ needs.detect-changes.outputs.hm-traefik == 'true' }}
       web: ${{ needs.detect-changes.outputs.web == 'true' }}
+
+  result:
+    name: Result
+    needs:
+      - detect-changes
+      - lint
+      - static-type-check
+      - test-mobile
+      - test-web
+      - test-api
+      - test-data-orchestration
+      - test-data-processing
+      - test-data-transformation
+      - test-data-storage
+      - test-data-analytics
+      - test-data-visualization
+      - test-computing
+      - test-cloud
+      - test-machine-learning
+      - test-computer-vision
+      - test-network
+      - test-other
+      - test-embedded-system
+      - test-hardware-in-the-loop
+      - test-aerospace
+      - call-matlab-function-in-python
+      - xxhash-test
+      - opa-test
+      - ros-test
+      - test-docker-image
+    if: ${{ always() }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    permissions:
+      statuses: read
+    steps:
+      - name: Check job results
+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: |
+          exit 1
+      - name: Check Renovate lock file updates
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$COMMIT_SHA/status?per_page=100" --jq '.statuses[] | select(.context == "renovate/artifacts") | .state')
+          echo "renovate/artifacts: ${state:-not set}"
+          [[ -z "$state" || "$state" == "success" ]]

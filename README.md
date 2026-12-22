@@ -1094,7 +1094,6 @@ This repository is a playground for exploring different technologies and archite
 
 - **Renovate** - Dependency updating
 - **CodeRabbit** - Code reviewing
-- **Mergify** - Automatically merging
 - **Stale** - Stale issues and pull requests closing
 - **semantic-release** - Version management and package publishing
 

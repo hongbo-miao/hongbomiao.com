@@ -1,0 +1,44 @@
+---
+name: Auto Merge
+
+'on':
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - ready_for_review
+      - reopened
+
+permissions: {}
+
+jobs:
+  auto-merge:
+    name: Auto Merge
+    if: ${{ !github.event.pull_request.draft && contains(fromJSON('["hongbo-miao", "hongbo-miao-renovate[bot]"]'), github.event.pull_request.user.login) }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      # Merges made with GITHUB_TOKEN would not start the Build workflow
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ secrets.RENOVATE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RENOVATE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-workflows: write
+      - name: Enable auto-merge
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          PULL_REQUEST_ID: ${{ github.event.pull_request.node_id }}
+        run: |
+          gh api graphql \
+            --field pullRequestId="$PULL_REQUEST_ID" \
+            --field query='
+              mutation($pullRequestId: ID!) {
+                enablePullRequestAutoMerge(input: { pullRequestId: $pullRequestId, mergeMethod: SQUASH }) {
+                  clientMutationId
+                }
+              }'
