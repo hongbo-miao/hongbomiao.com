@@ -30,19 +30,6 @@
       timeout: 180000,
     },
   ],
-  customManagers: [
-    // Update the Python builds that Bazel uses
-    {
-      customType: 'regex',
-      managerFilePatterns: ['system-tool/bazel/MODULE.bazel'],
-      matchStrings: [
-        'python-build-standalone/releases/download/(?<currentValue>\\d+)/SHA256SUMS"\\],\\s+runtime_manifest_sha = "(?<currentDigest>[a-f0-9]{64})"',
-      ],
-      depNameTemplate: 'astral-sh/python-build-standalone',
-      datasourceTemplate: 'github-release-attachments',
-      versioningTemplate: 'regex:^(?<patch>\\d+)$',
-    },
-  ],
   packageRules: [
     // Group Android-related packages
     {
@@ -341,7 +328,6 @@
     {
       groupName: 'python-related packages - digest, patch, pin updates',
       matchPackageNames: [
-        'astral-sh/python-build-standalone',
         'docker.io/python',
         'ghcr.io/astral-sh/uv',
         'python',
@@ -353,7 +339,6 @@
     // 3) Skip the release age wait for Python, so its version files update together
     {
       matchPackageNames: [
-        'astral-sh/python-build-standalone',
         'docker.io/python',
         'python',
       ],

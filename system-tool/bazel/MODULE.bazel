@@ -16,21 +16,16 @@ archive_override(
 )
 
 # Python: hermetic interpreter, and packages from uv.lock (e.g. @pypi_deps//pycapnp).
-# Versions come from uv's own files: the interpreter from .python-version, and pip.parse
-# from requires-python in pyproject.toml. uv keeps the two consistent.
-python = use_extension("@rules_python//python/extensions:python.bzl", "python")
-python.defaults(python_version_file = "//:.python-version")
+# rules_python lags behind Python patch releases, so use its newest patch of this minor version.
+PYTHON_VERSION = "3.14"
 
-# rules_python lags behind Python patch releases, so Renovate keeps this list of Python builds current.
-python.override(
-    add_runtime_manifest_urls = ["https://github.com/astral-sh/python-build-standalone/releases/download/20261215/SHA256SUMS"],
-    runtime_manifest_sha = "2184efafbdad3ec0622faf787de467509246f7c03f583a72ba7ffcd8cb461d76",
-)
+python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+python.defaults(python_version = PYTHON_VERSION)
 
 pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
 pip.parse(
     hub_name = "pypi_deps",
-    pyproject_toml = "//:pyproject.toml",
+    python_version = PYTHON_VERSION,
     uv_lock = "//:uv.lock",
 )
 use_repo(pip, "pypi_deps")
