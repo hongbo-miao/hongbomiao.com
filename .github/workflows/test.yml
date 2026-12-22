@@ -1890,8 +1890,7 @@ jobs:
   ros-test:
     name: ROS | Test
     needs: detect-changes
-    if: ${{ false }}
-    # if: ${{ needs.detect-changes.outputs.workflow == 'true' || needs.detect-changes.outputs.robot-operating-system == 'true' }}
+    if: ${{ needs.detect-changes.outputs.workflow == 'true' || needs.detect-changes.outputs.robot-operating-system == 'true' }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     container:
@@ -1902,12 +1901,12 @@ jobs:
       - name: Setup ROS
         uses: ros-tooling/setup-ros@2d60e14bc521d89ecbf9b5a9703159fdae7b993e # 0.7.22
         with:
-          required-ros-distributions: jazzy
+          required-ros-distributions: lyrical
       - name: Build and test
         uses: ros-tooling/action-ros-ci@3a640b10f09b756dabe556dac5413aba369f71b0 # 0.4.8
         with:
           package-name: turtle_robot
-          target-ros2-distro: jazzy
+          target-ros2-distro: lyrical
 
   test-docker-image:
     name: Test Docker Image

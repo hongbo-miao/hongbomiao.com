@@ -47,11 +47,7 @@ class TestTargetControlNodeLink(unittest.TestCase):
     def tearDown(self) -> None:
         self.node.destroy_node()
 
-    def test_target_control_node(
-        self,
-        _target_control_node: Node,  # noqa: PT019
-        _proc_output: tuple[bytes, bytes],  # noqa: PT019
-    ) -> None:
+    def test_target_control_node(self) -> None:
         pose_pub: Publisher = self.node.create_publisher(Pose, "turtle1/pose", 10)
 
         try:
