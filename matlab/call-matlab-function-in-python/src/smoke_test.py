@@ -1,3 +1,6 @@
-class TestDummy:
-    def test_dummy(self) -> None:
-        assert 1 + 1 == 2
+import matlab.engine
+
+
+class TestMatlabEngine:
+    def test_engine_loads(self) -> None:
+        assert matlab.engine.find_matlab() == ()
