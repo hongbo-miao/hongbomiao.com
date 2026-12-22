@@ -1,14 +1,18 @@
+import math
 import pathlib
 import sys
+import time
 import unittest
 
 import pytest
 import rclpy
+from geometry_msgs.msg import Twist
 from launch import LaunchDescription
 from launch_ros.actions import Node
 from launch_testing.actions import ReadyToTest
-from rclpy.publisher import Publisher
 from turtlesim_msgs.msg import Pose
+
+TIMEOUT_S = 10.0
 
 
 @pytest.mark.rostest
@@ -21,18 +25,10 @@ def generate_test_description() -> LaunchDescription:
         additional_env={"PYTHONUNBUFFERED": "1"},
     )
 
-    return (
-        LaunchDescription(
-            [
-                target_control_node,
-                ReadyToTest(),
-            ],
-        ),
-        {"target_control_node": target_control_node},
-    )
+    return LaunchDescription([target_control_node, ReadyToTest()])
 
 
-class TestTargetControlNodeLink(unittest.TestCase):
+class TestTargetControlNode(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         rclpy.init()
@@ -47,10 +43,21 @@ class TestTargetControlNodeLink(unittest.TestCase):
     def tearDown(self) -> None:
         self.node.destroy_node()
 
-    def test_target_control_node(self) -> None:
-        pose_pub: Publisher = self.node.create_publisher(Pose, "turtle1/pose", 10)
+    def test_publishes_velocity_after_receiving_pose(self) -> None:
+        velocities: list[Twist] = []
+        self.node.create_subscription(
+            Twist,
+            "turtle1/cmd_vel",
+            velocities.append,
+            10,
+        )
+        pose_publisher = self.node.create_publisher(Pose, "turtle1/pose", 10)
 
-        try:
-            assert True
-        finally:
-            self.node.destroy_publisher(pose_pub)
+        deadline = time.monotonic() + TIMEOUT_S
+        while not velocities and time.monotonic() < deadline:
+            pose_publisher.publish(Pose(x=5.0, y=5.0, theta=3.0))
+            rclpy.spin_once(self.node, timeout_sec=0.1)
+
+        assert velocities, f"No velocity received within {TIMEOUT_S} seconds"
+        assert velocities[0].linear.x > 0.0
+        assert abs(velocities[0].angular.z) <= 2 * math.pi
