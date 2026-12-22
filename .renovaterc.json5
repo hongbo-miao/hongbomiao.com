@@ -22,6 +22,14 @@
   },
   additionalBranchPrefix: '{{parentDir}}-',
   semanticCommitScope: '{{#if parentDir}}{{parentDir}}{{else}}deps{{/if}}',
+  hostRules: [
+    // Renovate sends up to 999 requests to npm at once by default, so downloads stall and hit the 60-second timeout
+    {
+      matchHost: 'registry.npmjs.org',
+      concurrentRequestLimit: 10,
+      timeout: 180000,
+    },
+  ],
   packageRules: [
     // Group Android-related packages
     {
