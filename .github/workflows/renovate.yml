@@ -38,6 +38,7 @@ jobs:
         with:
           token: ${{ steps.app-token.outputs.token }}
         env:
+          LOG_LEVEL: debug
           RENOVATE_REPOSITORIES: ${{ github.repository }}
           # Allow updating the Gradle wrapper files
           RENOVATE_ALLOWED_UNSAFE_EXECUTIONS: gradleWrapper
