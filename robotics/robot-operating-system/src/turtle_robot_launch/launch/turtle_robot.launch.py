@@ -20,7 +20,7 @@ def generate_launch_description() -> LaunchDescription:
             "service",
             "call",
             f"{hm_namespace}/spawn",
-            "turtlesim/srv/Spawn",
+            "turtlesim_msgs/srv/Spawn",
             '{"x": 2.0, "y": 2.0, "theta": 0.0, "name": "turtle_robot"}',
         ],
     )
