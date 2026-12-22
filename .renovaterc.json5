@@ -336,6 +336,14 @@
       additionalBranchPrefix: '',
       semanticCommitScope: 'deps',
     },
+    // 3) Skip the release age wait for Python, so its version files update together
+    {
+      matchPackageNames: [
+        'docker.io/python',
+        'python',
+      ],
+      minimumReleaseAge: null,
+    },
     // Group PyTorch-related packages
     {
       groupName: 'pytorch-related packages',
