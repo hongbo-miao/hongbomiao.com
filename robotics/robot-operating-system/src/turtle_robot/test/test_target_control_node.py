@@ -55,9 +55,10 @@ class TestTargetControlNode(unittest.TestCase):
 
         deadline = time.monotonic() + TIMEOUT_S
         while not velocities and time.monotonic() < deadline:
-            pose_publisher.publish(Pose(x=5.0, y=5.0, theta=3.0))
+            # Every target is to the lower left, so the shortest turn crosses pi
+            pose_publisher.publish(Pose(x=10.5, y=10.5, theta=3.0))
             rclpy.spin_once(self.node, timeout_sec=0.1)
 
         assert velocities, f"No velocity received within {TIMEOUT_S} seconds"
         assert velocities[0].linear.x > 0.0
-        assert abs(velocities[0].angular.z) <= 2 * math.pi
+        assert 0.0 < velocities[0].angular.z <= 2 * math.pi
