@@ -430,21 +430,17 @@
         'tracing-subscriber',
       ],
     },
-    // Update Cargo dependencies across all NATS audio stream crates together (each crate has its own Cargo.lock)
+    // Update audio stream crates together, since the NATS and Pulsar projects use many of the same libraries
     {
       matchManagers: ['cargo'],
-      matchFileNames: ['data-processing/nats/audio-stream/**'],
-      additionalBranchPrefix: 'nats-audio-stream-',
-      semanticCommitScope: 'nats-audio-stream',
+      matchFileNames: [
+        'data-processing/nats/audio-stream/**',
+        'data-processing/pulsar/audio-stream/**',
+      ],
+      additionalBranchPrefix: 'audio-stream-',
+      semanticCommitScope: 'audio-stream',
     },
-    // Update Cargo dependencies across all Pulsar audio stream crates together (each crate has its own Cargo.lock)
-    {
-      matchManagers: ['cargo'],
-      matchFileNames: ['data-processing/pulsar/audio-stream/**'],
-      additionalBranchPrefix: 'pulsar-audio-stream-',
-      semanticCommitScope: 'pulsar-audio-stream',
-    },
-    // Update Cargo dependencies across all Temporal crates together (all crates share one Cargo.lock)
+    // Update Temporal crates together, since they share one Cargo.lock
     {
       matchManagers: ['cargo'],
       matchFileNames: ['data-orchestration/temporal/**'],
