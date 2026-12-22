@@ -22,6 +22,12 @@
   },
   additionalBranchPrefix: '{{parentDir}}-',
   semanticCommitScope: '{{#if parentDir}}{{parentDir}}{{else}}deps{{/if}}',
+  hostRules: [
+    {
+      matchHost: 'registry.npmjs.org',
+      timeout: 180000,
+    },
+  ],
   packageRules: [
     // Group Android-related packages
     {
