@@ -2,7 +2,7 @@
 set -e
 
 echo "# Install ROS"
-# https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html
+# https://docs.ros.org/en/lyrical/Get-Started/Installation/Ubuntu-Install-Debs.html
 locale
 sudo apt-get install --yes locales
 sudo locale-gen en_US en_US.UTF-8
@@ -16,9 +16,9 @@ sudo apt-get install --yes curl
 sudo curl --silent --fail --show-error --location https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release && echo "$UBUNTU_CODENAME") main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
 
-sudo apt-get install --yes ros-humble-desktop
+sudo apt-get install --yes ros-lyrical-desktop
 
-echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
+echo "source /opt/ros/lyrical/setup.bash" >> ~/.bashrc
 echo "=================================================="
 
 echo "# Install colcon"
@@ -28,7 +28,7 @@ echo "source /usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash" >> ~/.b
 echo "=================================================="
 
 echo "# Install turtlesim"
-sudo apt-get install --yes ros-humble-turtlesim
+sudo apt-get install --yes ros-lyrical-turtlesim
 echo "=================================================="
 
 echo "# Set up"

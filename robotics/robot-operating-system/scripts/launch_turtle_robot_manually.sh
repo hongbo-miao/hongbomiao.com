@@ -8,7 +8,7 @@ source install/local_setup.bash
 ros2 run turtlesim turtlesim_node
 
 # Add turtle_robot
-ros2 service call /spawn turtlesim/srv/Spawn "{x: 2.0, y: 2.0, theta: 0.0, name: 'turtle_robot'}"
+ros2 service call /spawn turtlesim_msgs/srv/Spawn "{x: 2.0, y: 2.0, theta: 0.0, name: 'turtle_robot'}"
 
 # Build the turtle_robot
 colcon build --packages-select=turtle_robot --symlink-install
