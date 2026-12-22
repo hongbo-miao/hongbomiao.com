@@ -32,7 +32,7 @@ bazel query "rdeps(//..., //libs/guest-schema:guest.capnp)"   # what a schema ch
 
 - **Labels**: `//apps/guest-greeter:guest-greeter_test` is a target in a package (a folder with `BUILD.bazel`). `//...` means all targets, and `@crates//:capnp` is an external one.
 - **Caching**: Bazel rebuilds and retests only what a change affects, across languages.
-- **Dependencies**: Python packages come from `uv.lock` (`@pypi_deps//...`), Rust crates from `Cargo.lock` (`@crates//...`). Python's minor version and Rust's version are set in `MODULE.bazel`.
+- **Dependencies**: Python packages come from `uv.lock` (`@pypi_deps//...`), Rust crates from `Cargo.lock` (`@crates//...`). Python's version comes from `.python-version` and `pyproject.toml`. Rust's is set in `MODULE.bazel`.
 - **Code generation**: Python loads `guest.capnp` at runtime. Rust generates code at build time in `build.rs`, which Bazel runs with a `capnp` compiler it builds from source.
 - **Visibility**: libraries are visible to `//apps`, and apps only to `//tests`.
 - **Runfiles**: the roundtrip test lists both apps as `data`, so Bazel builds them and places them where the test can run them. Then it pipes one into the other, exactly like the Run section.

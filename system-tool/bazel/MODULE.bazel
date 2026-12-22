@@ -16,16 +16,15 @@ archive_override(
 )
 
 # Python: hermetic interpreter, and packages from uv.lock (e.g. @pypi_deps//pycapnp).
-# rules_python lags behind Python patch releases, so use its newest patch of this minor version.
-PYTHON_VERSION = "3.14"
-
+# Versions come from uv's own files: the interpreter from .python-version, and pip.parse
+# from requires-python in pyproject.toml. uv keeps the two consistent.
 python = use_extension("@rules_python//python/extensions:python.bzl", "python")
-python.defaults(python_version = PYTHON_VERSION)
+python.defaults(python_version_file = "//:.python-version")
 
 pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
 pip.parse(
     hub_name = "pypi_deps",
-    python_version = PYTHON_VERSION,
+    pyproject_toml = "//:pyproject.toml",
     uv_lock = "//:uv.lock",
 )
 use_repo(pip, "pypi_deps")
