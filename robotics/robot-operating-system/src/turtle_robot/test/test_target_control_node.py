@@ -8,7 +8,7 @@ from launch import LaunchDescription
 from launch_ros.actions import Node
 from launch_testing.actions import ReadyToTest
 from rclpy.publisher import Publisher
-from turtlesim.msg import Pose
+from turtlesim_msgs.msg import Pose
 
 
 @pytest.mark.rostest

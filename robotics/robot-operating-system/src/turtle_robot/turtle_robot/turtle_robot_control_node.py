@@ -4,7 +4,7 @@ import rclpy
 from geometry_msgs.msg import Twist
 from rclpy.node import Node
 from rclpy.publisher import Publisher
-from turtlesim.msg import Pose
+from turtlesim_msgs.msg import Pose
 
 
 class TurtleRobotControlNode(Node):
