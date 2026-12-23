@@ -3,7 +3,7 @@ version := "1.0"
 scalaVersion := "2.13.18"
 resolvers += "confluent" at "https://packages.confluent.io/maven/"
 
-val sparkVersion = "4.1.4"
+val sparkVersion = "4.3.0"
 
 libraryDependencies ++= Seq(
   "org.apache.spark" %% "spark-core" % sparkVersion % "provided",
