@@ -114,7 +114,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 - **Expo** - Platform for making universal native apps
 - **React Native** - Mobile application framework
-- **UI Kitten** - UI library
+- **UI Kitten** - UI component library
 - **React Native Testing Library** - React Native component testing
 
 ## desktop
