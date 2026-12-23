@@ -131,7 +131,7 @@ jobs:
   export-yolo-to-onnx-test:
     name: Export YOLO to ONNX | Test
     if: ${{ inputs.workflow || inputs.export-yolo-to-onnx }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -164,7 +164,7 @@ jobs:
   open3d-test:
     name: Open3D | Test
     if: ${{ inputs.workflow || inputs.hm-open3d }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - name: Checkout
