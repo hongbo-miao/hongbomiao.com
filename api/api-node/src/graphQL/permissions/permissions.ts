@@ -1,4 +1,5 @@
-import { rule, shield } from 'graphql-shield';
+import type { GraphQLSchema } from 'graphql';
+import { guard, rule } from 'graphql-guard';
 import isDevelopment from '../../shared/utils/isDevelopment.js';
 
 const isAuthenticated = rule()(async (parentValue, args, context) => {
@@ -6,23 +7,25 @@ const isAuthenticated = rule()(async (parentValue, args, context) => {
   return myId != null;
 });
 
-const permissions = shield(
-  {
-    Query: {
-      fibonacci: isAuthenticated,
-      user: isAuthenticated,
-      users: isAuthenticated,
-      planet: isAuthenticated,
-      planets: isAuthenticated,
-      starship: isAuthenticated,
-      starships: isAuthenticated,
+const applyPermissions = (schema: GraphQLSchema): GraphQLSchema =>
+  guard(
+    schema,
+    {
+      Query: {
+        fibonacci: isAuthenticated,
+        user: isAuthenticated,
+        users: isAuthenticated,
+        planet: isAuthenticated,
+        planets: isAuthenticated,
+        starship: isAuthenticated,
+        starships: isAuthenticated,
+      },
+      Mutation: {
+        updateName: isAuthenticated,
+        uploadFile: isAuthenticated,
+      },
     },
-    Mutation: {
-      updateName: isAuthenticated,
-      uploadFile: isAuthenticated,
-    },
-  },
-  { debug: isDevelopment() },
-);
+    { debug: isDevelopment() },
+  );
 
-export default permissions;
+export default applyPermissions;

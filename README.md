@@ -205,7 +205,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **GraphQL.js**, **graphql-http** - GraphQL
   - **graphql-ws**, **graphql-subscriptions** - GraphQL subscription
   - **graphql-upload** - GraphQL upload
-  - **graphql-shield** - GraphQL permissions
+  - **graphql-guard** - GraphQL permissions
   - **graphql-depth-limit** - GraphQL depth limit
   - **graphql-query-complexity** - GraphQL complexity limit
 - **DataLoader** - Batching and caching
