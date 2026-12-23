@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc && swc src --out-dir build --extensions .ts --copy-files",
+    "build": "npm run static-type-check-typescript && swc src --out-dir build --extensions .ts --copy-files",
     "lint-javascript": "eslint .",
     "lint-javascript-fix": "eslint . --fix",
-    "static-type-check-typescript": "tsc"
+    "static-type-check-typescript": "node node_modules/typescript7/bin/tsc"
   },
   "dependencies": {
     "solc": "0.9.0"
@@ -28,6 +28,7 @@
     "eslint-plugin-security": "4.2.1",
     "globals": "17.15.0",
     "prettier": "3.10.3",
-    "typescript": "6.0.3"
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "typescript7": "npm:typescript@7.0.2"
   }
 }
