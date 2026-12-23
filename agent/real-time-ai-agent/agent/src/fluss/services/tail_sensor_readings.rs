@@ -4,7 +4,7 @@ use std::time::Duration;
 use ::fluss::client::FlussConnection;
 use ::fluss::error::Result;
 use ::fluss::metadata::TablePath;
-use ::fluss::row::InternalRow;
+use ::fluss::row::DataGetters;
 use ::fluss::rpc::message::OffsetSpec;
 
 use crate::fluss::constants::live_sensor_context_window_size::LIVE_SENSOR_CONTEXT_WINDOW_SIZE_PER_SENSOR;

@@ -1,5 +1,5 @@
 use ::fluss::client::FlussTable;
-use ::fluss::row::{GenericRow, InternalRow};
+use ::fluss::row::{DataGetters, GenericRow};
 use rig::tool::{Tool, ToolContext};
 use serde::Deserialize;
 use serde_json::{Value, json};
