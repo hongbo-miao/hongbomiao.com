@@ -21,6 +21,15 @@ name: . Test Network
       dust-dds-subscriber:
         required: true
         type: boolean
+      gnu-radio-receiver:
+        required: true
+        type: boolean
+      limesdr-transceiver:
+        required: true
+        type: boolean
+      radio-streamer:
+        required: true
+        type: boolean
       udp-receiver:
         required: true
         type: boolean
@@ -184,3 +193,99 @@ jobs:
         working-directory: data-transport/dust-dds/dust-dds-subscriber
         run: |
           cargo test --all-features
+
+  radio-streamer-test:
+    name: Radio Streamer | Test
+    if: ${{ inputs.workflow || inputs.radio-streamer }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install system dependencies
+        uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
+        with:
+          # libsoapysdr-dev is for the soapysdr crate (Airspy R2 backend)
+          packages: libsoapysdr-dev
+          version: 2.0
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: true
+          rust-src-dir: wireless/software-defined-radio/radio-streamer
+      - name: Install dependencies
+        working-directory: wireless/software-defined-radio/radio-streamer
+        run: |
+          cargo build --locked
+      - name: Test
+        working-directory: wireless/software-defined-radio/radio-streamer
+        run: |
+          cargo test --all-features
+
+  gnu-radio-receiver-test:
+    name: GNU Radio Receiver | Test
+    if: ${{ inputs.workflow || inputs.gnu-radio-receiver }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.13.16
+          enable-cache: true
+          prune-cache: true
+          cache-dependency-glob: wireless/software-defined-radio/gnu-radio-receiver/uv.lock
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: wireless/software-defined-radio/gnu-radio-receiver/.python-version
+      - name: Install dependencies
+        working-directory: wireless/software-defined-radio/gnu-radio-receiver
+        run: |
+          uv sync --dev
+      - name: Test
+        working-directory: wireless/software-defined-radio/gnu-radio-receiver
+        run: |
+          uv run poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: wireless/software-defined-radio/gnu-radio-receiver
+
+  limesdr-transceiver-test:
+    name: LimeSDR Transceiver | Test
+    if: ${{ inputs.workflow || inputs.limesdr-transceiver }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.13.16
+          enable-cache: true
+          prune-cache: true
+          cache-dependency-glob: wireless/software-defined-radio/limesdr-transceiver/uv.lock
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: wireless/software-defined-radio/limesdr-transceiver/.python-version
+      - name: Install dependencies
+        working-directory: wireless/software-defined-radio/limesdr-transceiver
+        run: |
+          uv sync --dev
+      - name: Test
+        working-directory: wireless/software-defined-radio/limesdr-transceiver
+        run: |
+          uv run poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: wireless/software-defined-radio/limesdr-transceiver

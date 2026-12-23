@@ -31,8 +31,6 @@ jobs:
         with:
           filters: |
             # Workflows
-            workflow:
-              - '.github/workflows/test.yml'
             workflow-lint:
               - '.github/workflows/.lint.yml'
             workflow-static-type-check:
@@ -73,6 +71,8 @@ jobs:
               - '.github/workflows/.test-network.yml'
             workflow-test-other:
               - '.github/workflows/.test-other.yml'
+            workflow-test-robotics:
+              - '.github/workflows/.test-robotics.yml'
             workflow-test-web:
               - '.github/workflows/.test-web.yml'
             # Languages
@@ -903,8 +903,8 @@ jobs:
       workflow-test-mobile: ${{ steps.filter.outputs.workflow-test-mobile }}
       workflow-test-network: ${{ steps.filter.outputs.workflow-test-network }}
       workflow-test-other: ${{ steps.filter.outputs.workflow-test-other }}
+      workflow-test-robotics: ${{ steps.filter.outputs.workflow-test-robotics }}
       workflow-test-web: ${{ steps.filter.outputs.workflow-test-web }}
-      workflow: ${{ steps.filter.outputs.workflow }}
       # Languages
       ansible: ${{ steps.filter.outputs.ansible }}
       c-cpp: ${{ steps.filter.outputs.c-cpp }}
@@ -1425,8 +1425,12 @@ jobs:
       convert-mcap-to-lance: ${{ needs.detect-changes.outputs.convert-mcap-to-lance == 'true' }}
       convert-rrd-to-lance: ${{ needs.detect-changes.outputs.convert-rrd-to-lance == 'true' }}
       flink-stream-tweets: ${{ needs.detect-changes.outputs.flink-stream-tweets == 'true' }}
-      gnu-radio-receiver: ${{ needs.detect-changes.outputs.gnu-radio-receiver == 'true' }}
       hm-cocoindex-embed-markdown-to-postgres: ${{ needs.detect-changes.outputs.hm-cocoindex-embed-markdown-to-postgres == 'true' }}
+      hm-crawl4ai: ${{ needs.detect-changes.outputs.hm-crawl4ai == 'true' }}
+      hm-docling: ${{ needs.detect-changes.outputs.hm-docling == 'true' }}
+      hm-firecrawl: ${{ needs.detect-changes.outputs.hm-firecrawl == 'true' }}
+      hm-mineru: ${{ needs.detect-changes.outputs.hm-mineru == 'true' }}
+      hm-olmocr: ${{ needs.detect-changes.outputs.hm-olmocr == 'true' }}
       hm-pathway-aggregate-hourly-events: ${{ needs.detect-changes.outputs.hm-pathway-aggregate-hourly-events == 'true' }}
       hm-spark-analyze-coffee-customers: ${{ needs.detect-changes.outputs.hm-spark-analyze-coffee-customers == 'true' }}
       hm-spark-find-retired-people-python: ${{ needs.detect-changes.outputs.hm-spark-find-retired-people-python == 'true' }}
@@ -1443,7 +1447,6 @@ jobs:
       kafka-rust-zeromq-kafka-bridge: ${{ needs.detect-changes.outputs.kafka-rust-zeromq-kafka-bridge == 'true' }}
       kafka-sticky-telemetry-stream-publisher: ${{ needs.detect-changes.outputs.kafka-sticky-telemetry-stream-publisher == 'true' }}
       kafka-sticky-telemetry-stream-subscriber: ${{ needs.detect-changes.outputs.kafka-sticky-telemetry-stream-subscriber == 'true' }}
-      limesdr-transceiver: ${{ needs.detect-changes.outputs.limesdr-transceiver == 'true' }}
       nats-audio-stream-publisher: ${{ needs.detect-changes.outputs.nats-audio-stream-publisher == 'true' }}
       nats-audio-stream-sinker: ${{ needs.detect-changes.outputs.nats-audio-stream-sinker == 'true' }}
       nats-audio-stream-transcriber: ${{ needs.detect-changes.outputs.nats-audio-stream-transcriber == 'true' }}
@@ -1463,7 +1466,6 @@ jobs:
       pulsar-sticky-telemetry-stream-pulsar-publisher: ${{ needs.detect-changes.outputs.pulsar-sticky-telemetry-stream-pulsar-publisher == 'true' }}
       pulsar-sticky-telemetry-stream-subscriber: ${{ needs.detect-changes.outputs.pulsar-sticky-telemetry-stream-subscriber == 'true' }}
       pulsar-sticky-telemetry-stream-validate-function: ${{ needs.detect-changes.outputs.pulsar-sticky-telemetry-stream-validate-function == 'true' }}
-      radio-streamer: ${{ needs.detect-changes.outputs.radio-streamer == 'true' }}
       recording-lance: ${{ needs.detect-changes.outputs.recording-lance == 'true' }}
       swim-consumer: ${{ needs.detect-changes.outputs.swim-consumer == 'true' }}
 
@@ -1621,14 +1623,11 @@ jobs:
       hm-autogluon: ${{ needs.detect-changes.outputs.hm-autogluon == 'true' }}
       hm-axolotl: ${{ needs.detect-changes.outputs.hm-axolotl == 'true' }}
       hm-catboost: ${{ needs.detect-changes.outputs.hm-catboost == 'true' }}
-      hm-crawl4ai: ${{ needs.detect-changes.outputs.hm-crawl4ai == 'true' }}
       hm-cuml: ${{ needs.detect-changes.outputs.hm-cuml == 'true' }}
       hm-deepeval: ${{ needs.detect-changes.outputs.hm-deepeval == 'true' }}
       hm-deepspeed: ${{ needs.detect-changes.outputs.hm-deepspeed == 'true' }}
       hm-diart: ${{ needs.detect-changes.outputs.hm-diart == 'true' }}
-      hm-docling: ${{ needs.detect-changes.outputs.hm-docling == 'true' }}
       hm-faster-whisper: ${{ needs.detect-changes.outputs.hm-faster-whisper == 'true' }}
-      hm-firecrawl: ${{ needs.detect-changes.outputs.hm-firecrawl == 'true' }}
       hm-flax: ${{ needs.detect-changes.outputs.hm-flax == 'true' }}
       hm-genesis: ${{ needs.detect-changes.outputs.hm-genesis == 'true' }}
       hm-gliner: ${{ needs.detect-changes.outputs.hm-gliner == 'true' }}
@@ -1644,12 +1643,10 @@ jobs:
       hm-llama-factory: ${{ needs.detect-changes.outputs.hm-llama-factory == 'true' }}
       hm-llama-index-chat-pdf: ${{ needs.detect-changes.outputs.hm-llama-index-chat-pdf == 'true' }}
       hm-metaflow-greet: ${{ needs.detect-changes.outputs.hm-metaflow-greet == 'true' }}
-      hm-mineru: ${{ needs.detect-changes.outputs.hm-mineru == 'true' }}
       hm-mlflow-classify-mnist: ${{ needs.detect-changes.outputs.hm-mlflow-classify-mnist == 'true' }}
       hm-mlx-lm: ${{ needs.detect-changes.outputs.hm-mlx-lm == 'true' }}
       hm-model2vec: ${{ needs.detect-changes.outputs.hm-model2vec == 'true' }}
       hm-nvidia-modulus: ${{ needs.detect-changes.outputs.hm-nvidia-modulus == 'true' }}
-      hm-olmocr: ${{ needs.detect-changes.outputs.hm-olmocr == 'true' }}
       hm-openpi: ${{ needs.detect-changes.outputs.hm-openpi == 'true' }}
       hm-optimum: ${{ needs.detect-changes.outputs.hm-optimum == 'true' }}
       hm-optuna: ${{ needs.detect-changes.outputs.hm-optuna == 'true' }}
@@ -1689,11 +1686,6 @@ jobs:
       qwen-vl: ${{ needs.detect-changes.outputs.qwen-vl == 'true' }}
       qwen3: ${{ needs.detect-changes.outputs.qwen3 == 'true' }}
       rnnoise-vad: ${{ needs.detect-changes.outputs.rnnoise-vad == 'true' }}
-      robot-simulators-genesis-world: ${{ needs.detect-changes.outputs.robot-simulators-genesis-world == 'true' }}
-      robot-simulators-mujoco: ${{ needs.detect-changes.outputs.robot-simulators-mujoco == 'true' }}
-      robot-simulators-newton: ${{ needs.detect-changes.outputs.robot-simulators-newton == 'true' }}
-      robot-simulators-report: ${{ needs.detect-changes.outputs.robot-simulators-report == 'true' }}
-      robot-simulators-rerun-server: ${{ needs.detect-changes.outputs.robot-simulators-rerun-server == 'true' }}
       speculative-decoding: ${{ needs.detect-changes.outputs.speculative-decoding == 'true' }}
       stable-diffusion: ${{ needs.detect-changes.outputs.stable-diffusion == 'true' }}
       streaming-sortformer-diarizer: ${{ needs.detect-changes.outputs.streaming-sortformer-diarizer == 'true' }}
@@ -1734,6 +1726,9 @@ jobs:
       arrow-flight-server: ${{ needs.detect-changes.outputs.arrow-flight-server == 'true' }}
       dust-dds-publisher: ${{ needs.detect-changes.outputs.dust-dds-publisher == 'true' }}
       dust-dds-subscriber: ${{ needs.detect-changes.outputs.dust-dds-subscriber == 'true' }}
+      gnu-radio-receiver: ${{ needs.detect-changes.outputs.gnu-radio-receiver == 'true' }}
+      limesdr-transceiver: ${{ needs.detect-changes.outputs.limesdr-transceiver == 'true' }}
+      radio-streamer: ${{ needs.detect-changes.outputs.radio-streamer == 'true' }}
       udp-receiver: ${{ needs.detect-changes.outputs.udp-receiver == 'true' }}
       udp-sender: ${{ needs.detect-changes.outputs.udp-sender == 'true' }}
 
@@ -1747,6 +1742,8 @@ jobs:
       workflow: ${{ needs.detect-changes.outputs.workflow-test-other == 'true' }}
       # Applications
       bazel: ${{ needs.detect-changes.outputs.bazel == 'true' }}
+      call-matlab-function-in-python: ${{ needs.detect-changes.outputs.call-matlab-function-in-python == 'true' }}
+      hm-xxhash: ${{ needs.detect-changes.outputs.hm-xxhash == 'true' }}
       lean: ${{ needs.detect-changes.outputs.lean == 'true' }}
       robot-use-agent-fast-rua: ${{ needs.detect-changes.outputs.robot-use-agent-fast-rua == 'true' }}
       robot-use-agent-uni-robot-agent: ${{ needs.detect-changes.outputs.robot-use-agent-uni-robot-agent == 'true' }}
@@ -1782,6 +1779,22 @@ jobs:
       national-instruments-hm-tdms: ${{ needs.detect-changes.outputs.national-instruments-hm-tdms == 'true' }}
       national-instruments-hm-veristand: ${{ needs.detect-changes.outputs.national-instruments-hm-veristand == 'true' }}
 
+  test-robotics:
+    name: Test Robotics
+    uses: ./.github/workflows/.test-robotics.yml
+    secrets: inherit
+    needs: detect-changes
+    with:
+      # Workflows
+      workflow: ${{ needs.detect-changes.outputs.workflow-test-robotics == 'true' }}
+      # Applications
+      robot-operating-system: ${{ needs.detect-changes.outputs.robot-operating-system == 'true' }}
+      robot-simulators-genesis-world: ${{ needs.detect-changes.outputs.robot-simulators-genesis-world == 'true' }}
+      robot-simulators-mujoco: ${{ needs.detect-changes.outputs.robot-simulators-mujoco == 'true' }}
+      robot-simulators-newton: ${{ needs.detect-changes.outputs.robot-simulators-newton == 'true' }}
+      robot-simulators-report: ${{ needs.detect-changes.outputs.robot-simulators-report == 'true' }}
+      robot-simulators-rerun-server: ${{ needs.detect-changes.outputs.robot-simulators-rerun-server == 'true' }}
+
   test-aerospace:
     name: Test Aerospace
     uses: ./.github/workflows/.test-aerospace.yml
@@ -1799,120 +1812,6 @@ jobs:
       hm-openaerostruct: ${{ needs.detect-changes.outputs.hm-openaerostruct == 'true' }}
       x-plane-rest-api: ${{ needs.detect-changes.outputs.x-plane-rest-api == 'true' }}
       x-plane-udp: ${{ needs.detect-changes.outputs.x-plane-udp == 'true' }}
-
-  call-matlab-function-in-python:
-    name: Call MATLAB Function in Python | Test
-    needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.workflow == 'true' || needs.detect-changes.outputs.call-matlab-function-in-python == 'true' }}
-    runs-on: ubuntu-26.04
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up MATLAB
-        uses: matlab-actions/setup-matlab@31e8a613854930ab264642ff7484d4461689f95c # v3.2.1
-        with:
-          release: R2026b
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.13.16
-          enable-cache: true
-          prune-cache: true
-          cache-dependency-glob: matlab/call-matlab-function-in-python/uv.lock
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: matlab/call-matlab-function-in-python/.python-version
-      - name: Install dependencies
-        working-directory: matlab/call-matlab-function-in-python
-        run: |
-          export LD_LIBRARY_PATH="$(dirname "$(readlink --canonicalize "$(command -v matlab)")")/glnxa64"
-          uv sync --dev
-      - name: Test
-        working-directory: matlab/call-matlab-function-in-python
-        run: |
-          export LD_LIBRARY_PATH="$(dirname "$(readlink --canonicalize "$(command -v matlab)")")/glnxa64"
-          uv run poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: matlab/call-matlab-function-in-python
-
-  xxhash-test:
-    name: xxHash | Test
-    needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.workflow == 'true' || needs.detect-changes.outputs.hm-xxhash == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.13.16
-          enable-cache: true
-          prune-cache: true
-          cache-dependency-glob: system-tool/hm-xxhash/uv.lock
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: system-tool/hm-xxhash/.python-version
-      - name: Install dependencies
-        working-directory: system-tool/hm-xxhash
-        run: |
-          uv sync --dev
-      - name: Test
-        working-directory: system-tool/hm-xxhash
-        run: |
-          uv run poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: system-tool/hm-xxhash
-
-  opa-test:
-    name: OPA | Test
-    needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.workflow == 'true' || needs.detect-changes.outputs.api-go == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up OPA
-        uses: open-policy-agent/setup-opa@b2b258e089860efaadaaf71bf6e3aecb4a3eeff1 # v2.4.0
-        with:
-          version: 1.13.2
-      - name: Test
-        run: |
-          opa test api/api-go/internal/graphql_server/policies/*.rego -v
-
-  ros-test:
-    name: ROS | Test
-    needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.workflow == 'true' || needs.detect-changes.outputs.robot-operating-system == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    container:
-      image: ubuntu:resolute
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Setup ROS
-        uses: ros-tooling/setup-ros@2d60e14bc521d89ecbf9b5a9703159fdae7b993e # 0.7.22
-        with:
-          required-ros-distributions: lyrical
-      - name: Build and test
-        uses: ros-tooling/action-ros-ci@3a640b10f09b756dabe556dac5413aba369f71b0 # 0.4.8
-        with:
-          package-name: turtle_robot
-          target-ros2-distro: lyrical
 
   test-docker-image:
     name: Test Docker Image
@@ -1973,11 +1872,8 @@ jobs:
       - test-other
       - test-embedded-system
       - test-hardware-in-the-loop
+      - test-robotics
       - test-aerospace
-      - call-matlab-function-in-python
-      - xxhash-test
-      - opa-test
-      - ros-test
       - test-docker-image
     if: ${{ always() }}
     runs-on: ubuntu-26.04-arm

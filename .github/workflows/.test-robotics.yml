@@ -1,0 +1,220 @@
+---
+name: . Test Robotics
+
+'on':
+  workflow_call:
+    inputs:
+      # Workflows
+      workflow:
+        required: true
+        type: boolean
+      # Applications
+      robot-operating-system:
+        required: true
+        type: boolean
+      robot-simulators-genesis-world:
+        required: true
+        type: boolean
+      robot-simulators-mujoco:
+        required: true
+        type: boolean
+      robot-simulators-newton:
+        required: true
+        type: boolean
+      robot-simulators-report:
+        required: true
+        type: boolean
+      robot-simulators-rerun-server:
+        required: true
+        type: boolean
+
+jobs:
+  ros-test:
+    name: ROS | Test
+    if: ${{ inputs.workflow || inputs.robot-operating-system }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    container:
+      image: ubuntu:resolute
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup ROS
+        uses: ros-tooling/setup-ros@2d60e14bc521d89ecbf9b5a9703159fdae7b993e # 0.7.22
+        with:
+          required-ros-distributions: lyrical
+      - name: Build and test
+        uses: ros-tooling/action-ros-ci@3a640b10f09b756dabe556dac5413aba369f71b0 # 0.4.8
+        with:
+          package-name: turtle_robot
+          target-ros2-distro: lyrical
+
+  robot-simulators-genesis-world-test:
+    name: Robot Simulators (Genesis World) | Test
+    if: ${{ inputs.workflow || inputs.robot-simulators-genesis-world }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.13.16
+          enable-cache: true
+          prune-cache: true
+          cache-dependency-glob: robotics/robot-simulators/genesis-world/uv.lock
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: robotics/robot-simulators/genesis-world/.python-version
+      - name: Install dependencies
+        working-directory: robotics/robot-simulators/genesis-world
+        run: |
+          uv sync --dev
+      - name: Test
+        working-directory: robotics/robot-simulators/genesis-world
+        run: |
+          uv run poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: robotics/robot-simulators/genesis-world
+
+  robot-simulators-mujoco-test:
+    name: Robot Simulators (MuJoCo) | Test
+    if: ${{ inputs.workflow || inputs.robot-simulators-mujoco }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.13.16
+          enable-cache: true
+          prune-cache: true
+          cache-dependency-glob: robotics/robot-simulators/mujoco/uv.lock
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: robotics/robot-simulators/mujoco/.python-version
+      - name: Install dependencies
+        working-directory: robotics/robot-simulators/mujoco
+        run: |
+          uv sync --dev
+      - name: Test
+        working-directory: robotics/robot-simulators/mujoco
+        run: |
+          uv run poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: robotics/robot-simulators/mujoco
+
+  robot-simulators-newton-test:
+    name: Robot Simulators (Newton) | Test
+    if: ${{ inputs.workflow || inputs.robot-simulators-newton }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.13.16
+          enable-cache: true
+          prune-cache: true
+          cache-dependency-glob: robotics/robot-simulators/newton/uv.lock
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: robotics/robot-simulators/newton/.python-version
+      - name: Install dependencies
+        working-directory: robotics/robot-simulators/newton
+        run: |
+          uv sync --dev
+      - name: Test
+        working-directory: robotics/robot-simulators/newton
+        run: |
+          uv run poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: robotics/robot-simulators/newton
+
+  robot-simulators-report-test:
+    name: Robot Simulators (Report) | Test
+    if: ${{ inputs.workflow || inputs.robot-simulators-report }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.13.16
+          enable-cache: true
+          prune-cache: true
+          cache-dependency-glob: robotics/robot-simulators/report/uv.lock
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: robotics/robot-simulators/report/.python-version
+      - name: Install dependencies
+        working-directory: robotics/robot-simulators/report
+        run: |
+          uv sync --dev
+      - name: Test
+        working-directory: robotics/robot-simulators/report
+        run: |
+          uv run poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: robotics/robot-simulators/report
+
+  robot-simulators-rerun-server-test:
+    name: Robot Simulators (Rerun Server) | Test
+    if: ${{ inputs.workflow || inputs.robot-simulators-rerun-server }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.13.16
+          enable-cache: true
+          prune-cache: true
+          cache-dependency-glob: robotics/robot-simulators/rerun-server/uv.lock
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: robotics/robot-simulators/rerun-server/.python-version
+      - name: Install dependencies
+        working-directory: robotics/robot-simulators/rerun-server
+        run: |
+          uv sync --dev
+      - name: Test
+        working-directory: robotics/robot-simulators/rerun-server
+        run: |
+          uv run poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: robotics/robot-simulators/rerun-server

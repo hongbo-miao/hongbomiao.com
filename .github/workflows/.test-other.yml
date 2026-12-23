@@ -12,6 +12,12 @@ name: . Test Other
       bazel:
         required: true
         type: boolean
+      call-matlab-function-in-python:
+        required: true
+        type: boolean
+      hm-xxhash:
+        required: true
+        type: boolean
       lean:
         required: true
         type: boolean
@@ -44,6 +50,46 @@ jobs:
         working-directory: system-tool/bazel
         run: |
           bazel test //...
+
+  call-matlab-function-in-python-test:
+    name: Call MATLAB Function in Python | Test
+    if: ${{ inputs.workflow || inputs.call-matlab-function-in-python }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up MATLAB
+        uses: matlab-actions/setup-matlab@31e8a613854930ab264642ff7484d4461689f95c # v3.2.1
+        with:
+          release: R2026b
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.13.16
+          enable-cache: true
+          prune-cache: true
+          cache-dependency-glob: matlab/call-matlab-function-in-python/uv.lock
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: matlab/call-matlab-function-in-python/.python-version
+      - name: Install dependencies
+        working-directory: matlab/call-matlab-function-in-python
+        run: |
+          export LD_LIBRARY_PATH="$(dirname "$(readlink --canonicalize "$(command -v matlab)")")/glnxa64"
+          uv sync --dev
+      - name: Test
+        working-directory: matlab/call-matlab-function-in-python
+        run: |
+          export LD_LIBRARY_PATH="$(dirname "$(readlink --canonicalize "$(command -v matlab)")")/glnxa64"
+          uv run poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: matlab/call-matlab-function-in-python
 
   lean-test:
     name: Lean | Test
@@ -165,3 +211,37 @@ jobs:
         working-directory: operating-system/windows/calculator
         run: |
           cargo test --all-features
+
+  xxhash-test:
+    name: xxHash | Test
+    if: ${{ inputs.workflow || inputs.hm-xxhash }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.13.16
+          enable-cache: true
+          prune-cache: true
+          cache-dependency-glob: system-tool/hm-xxhash/uv.lock
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: system-tool/hm-xxhash/.python-version
+      - name: Install dependencies
+        working-directory: system-tool/hm-xxhash
+        run: |
+          uv sync --dev
+      - name: Test
+        working-directory: system-tool/hm-xxhash
+        run: |
+          uv run poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: system-tool/hm-xxhash
