@@ -35,7 +35,7 @@
     <a href="https://github.com/hongbo-miao"><img alt="GitHub follow" src="https://img.shields.io/github/followers/hongbo-miao?label=Follow&style=social" /></a>
   </p>
   <p>
-    <a href="https://deepwiki.com/hongbo-miao/lab"><img alt="DeepWiki" src="https://deepwiki.com/badge.svg" /></a>
+    <a href="https://deepwiki.com/hongbo-miao/lab"><img alt="DeepWiki" src="https://img.shields.io/badge/DeepWiki-hongbo--miao%2Flab-blue" /></a>
   </p>
 </div>
 
