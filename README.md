@@ -44,7 +44,7 @@
 
 <img align="right" width="50%" src="https://repobeats.axiom.co/api/embed/5ea3f5ccba6439bdc337ee75ade22bc3525e3d9c.svg" alt="Repobeats" title="Repobeats" />
 
-A personal research and development (R&D) lab for exploring ideas and sharing knowledge.
+Exploring ideas, experimenting, and sharing knowledge.
 
 <br><br><br>
 
