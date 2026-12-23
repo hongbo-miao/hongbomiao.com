@@ -27,8 +27,6 @@ jobs:
         with:
           filters: |
             # Workflows
-            workflow:
-              - '.github/workflows/test.yml'
             workflow-lint:
               - '.github/workflows/.lint.yml'
             workflow-static-type-check:
@@ -900,7 +898,6 @@ jobs:
       workflow-test-network: ${{ steps.filter.outputs.workflow-test-network }}
       workflow-test-other: ${{ steps.filter.outputs.workflow-test-other }}
       workflow-test-web: ${{ steps.filter.outputs.workflow-test-web }}
-      workflow: ${{ steps.filter.outputs.workflow }}
       # Languages
       ansible: ${{ steps.filter.outputs.ansible }}
       c-cpp: ${{ steps.filter.outputs.c-cpp }}
@@ -1742,8 +1739,12 @@ jobs:
       # Workflows
       workflow: ${{ needs.detect-changes.outputs.workflow-test-other == 'true' }}
       # Applications
+      api-go: ${{ needs.detect-changes.outputs.api-go == 'true' }}
       bazel: ${{ needs.detect-changes.outputs.bazel == 'true' }}
+      call-matlab-function-in-python: ${{ needs.detect-changes.outputs.call-matlab-function-in-python == 'true' }}
+      hm-xxhash: ${{ needs.detect-changes.outputs.hm-xxhash == 'true' }}
       lean: ${{ needs.detect-changes.outputs.lean == 'true' }}
+      robot-operating-system: ${{ needs.detect-changes.outputs.robot-operating-system == 'true' }}
       robot-use-agent-fast-rua: ${{ needs.detect-changes.outputs.robot-use-agent-fast-rua == 'true' }}
       robot-use-agent-uni-robot-agent: ${{ needs.detect-changes.outputs.robot-use-agent-uni-robot-agent == 'true' }}
       windows-calculator: ${{ needs.detect-changes.outputs.windows-calculator == 'true' }}
@@ -1795,120 +1796,6 @@ jobs:
       hm-openaerostruct: ${{ needs.detect-changes.outputs.hm-openaerostruct == 'true' }}
       x-plane-rest-api: ${{ needs.detect-changes.outputs.x-plane-rest-api == 'true' }}
       x-plane-udp: ${{ needs.detect-changes.outputs.x-plane-udp == 'true' }}
-
-  call-matlab-function-in-python:
-    name: Call MATLAB Function in Python | Test
-    needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.workflow == 'true' || needs.detect-changes.outputs.call-matlab-function-in-python == 'true' }}
-    runs-on: ubuntu-26.04
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up MATLAB
-        uses: matlab-actions/setup-matlab@31e8a613854930ab264642ff7484d4461689f95c # v3.2.1
-        with:
-          release: R2026b
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.13.16
-          enable-cache: true
-          prune-cache: true
-          cache-dependency-glob: matlab/call-matlab-function-in-python/uv.lock
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: matlab/call-matlab-function-in-python/.python-version
-      - name: Install dependencies
-        working-directory: matlab/call-matlab-function-in-python
-        run: |
-          export LD_LIBRARY_PATH="$(dirname "$(readlink --canonicalize "$(command -v matlab)")")/glnxa64"
-          uv sync --dev
-      - name: Test
-        working-directory: matlab/call-matlab-function-in-python
-        run: |
-          export LD_LIBRARY_PATH="$(dirname "$(readlink --canonicalize "$(command -v matlab)")")/glnxa64"
-          uv run poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: matlab/call-matlab-function-in-python
-
-  xxhash-test:
-    name: xxHash | Test
-    needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.workflow == 'true' || needs.detect-changes.outputs.hm-xxhash == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.13.16
-          enable-cache: true
-          prune-cache: true
-          cache-dependency-glob: system-tool/hm-xxhash/uv.lock
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: system-tool/hm-xxhash/.python-version
-      - name: Install dependencies
-        working-directory: system-tool/hm-xxhash
-        run: |
-          uv sync --dev
-      - name: Test
-        working-directory: system-tool/hm-xxhash
-        run: |
-          uv run poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: system-tool/hm-xxhash
-
-  opa-test:
-    name: OPA | Test
-    needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.workflow == 'true' || needs.detect-changes.outputs.api-go == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up OPA
-        uses: open-policy-agent/setup-opa@b2b258e089860efaadaaf71bf6e3aecb4a3eeff1 # v2.4.0
-        with:
-          version: 1.13.2
-      - name: Test
-        run: |
-          opa test api/api-go/internal/graphql_server/policies/*.rego -v
-
-  ros-test:
-    name: ROS | Test
-    needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.workflow == 'true' || needs.detect-changes.outputs.robot-operating-system == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    container:
-      image: ubuntu:resolute
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Setup ROS
-        uses: ros-tooling/setup-ros@2d60e14bc521d89ecbf9b5a9703159fdae7b993e # 0.7.22
-        with:
-          required-ros-distributions: lyrical
-      - name: Build and test
-        uses: ros-tooling/action-ros-ci@3a640b10f09b756dabe556dac5413aba369f71b0 # 0.4.8
-        with:
-          package-name: turtle_robot
-          target-ros2-distro: lyrical
 
   test-docker-image:
     name: Test Docker Image
@@ -1970,10 +1857,6 @@ jobs:
       - test-embedded-system
       - test-hardware-in-the-loop
       - test-aerospace
-      - call-matlab-function-in-python
-      - xxhash-test
-      - opa-test
-      - ros-test
       - test-docker-image
     if: ${{ always() }}
     runs-on: ubuntu-26.04-arm
