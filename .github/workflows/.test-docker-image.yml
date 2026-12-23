@@ -100,7 +100,6 @@ jobs:
           context: ./kubernetes/hm-alpine
           file: ./kubernetes/hm-alpine/Dockerfile
           push: false
-          cache-from: type=gha
 
   hm-api-node-build:
     name: hm-api-node | Build
@@ -120,7 +119,6 @@ jobs:
           context: .
           file: ./api/api-node/Dockerfile
           push: false
-          cache-from: type=gha
 
   hm-api-python-build:
     name: hm-api-python | Build
@@ -140,7 +138,6 @@ jobs:
           context: .
           file: ./api/api-python/Dockerfile
           push: false
-          cache-from: type=gha
 
   hm-api-rust-build:
     name: hm-api-rust | Build
@@ -160,7 +157,6 @@ jobs:
           context: .
           file: ./api/api-rust/Dockerfile
           push: false
-          cache-from: type=gha
 
   hm-config-loader-build:
     name: hm-config-loader | Build
@@ -180,7 +176,6 @@ jobs:
           context: .
           file: ./api/api-go/deployment/config_loader/Dockerfile
           push: false
-          cache-from: type=gha
 
   hm-confluent-schema-registry-build:
     name: hm-confluent-schema-registry | Build
@@ -200,7 +195,6 @@ jobs:
           context: .
           file: ./kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/Dockerfile
           push: false
-          cache-from: type=gha
 
   hm-dash-parquet-visualizer-build:
     name: hm-dash-parquet-visualizer | Build
@@ -220,7 +214,6 @@ jobs:
           context: ./data-visualization/hm-dash/parquet-visualizer
           file: ./data-visualization/hm-dash/parquet-visualizer/Dockerfile
           push: false
-          cache-from: type=gha
 
   hm-decision-logger-build:
     name: hm-decision-logger | Build
@@ -240,7 +233,6 @@ jobs:
           context: .
           file: ./api/api-go/deployment/decision_logger/Dockerfile
           push: false
-          cache-from: type=gha
 
   hm-flink-stream-tweets-build:
     name: hm-flink-stream-tweets | Build
@@ -264,7 +256,6 @@ jobs:
           context: .
           file: ./data-processing/flink/applications/stream-tweets/Dockerfile
           push: false
-          cache-from: type=gha
 
   hm-graphql-server-build:
     name: hm-graphql-server | Build
@@ -284,7 +275,6 @@ jobs:
           context: .
           file: ./api/api-go/deployment/graphql_server/Dockerfile
           push: false
-          cache-from: type=gha
 
   hm-grpc-server-build:
     name: hm-grpc-server | Build
@@ -304,7 +294,6 @@ jobs:
           context: .
           file: ./api/api-go/deployment/grpc_server/Dockerfile
           push: false
-          cache-from: type=gha
 
   hm-kafka-iot-kafka-connect-build:
     name: hm-kafka-iot-kafka-connect | Build
@@ -324,7 +313,6 @@ jobs:
           context: .
           file: ./data-processing/kafka/kafka-connect-cluster/iot-kafka-connect/Dockerfile
           push: false
-          cache-from: type=gha
 
   hm-kafka-logging-kafka-connect-build:
     name: hm-kafka-logging-kafka-connect | Build
@@ -344,7 +332,6 @@ jobs:
           context: .
           file: ./data-processing/kafka/kafka-connect-cluster/logging-kafka-connect/Dockerfile
           push: false
-          cache-from: type=gha
 
   hm-kafka-opa-kafka-connect-build:
     name: hm-kafka-opa-kafka-connect | Build
@@ -364,7 +351,6 @@ jobs:
           context: .
           file: ./data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/Dockerfile
           push: false
-          cache-from: type=gha
 
   hm-opal-client-build:
     name: hm-opal-client | Build
@@ -384,7 +370,6 @@ jobs:
           context: .
           file: ./security/hm-opal-client/Dockerfile
           push: false
-          cache-from: type=gha
 
   hm-pgbackrest-build:
     name: hm-pgbackrest | Build
@@ -404,7 +389,6 @@ jobs:
           context: .
           file: ./data-storage/hm-pgbackrest/Dockerfile
           push: false
-          cache-from: type=gha
 
   hm-spark-find-retired-people-python-build:
     name: hm-spark-find-retired-people-python | Build
@@ -424,7 +408,6 @@ jobs:
           context: .
           file: ./data-processing/hm-spark/applications/find-retired-people-python/Dockerfile
           push: false
-          cache-from: type=gha
 
   hm-spark-find-retired-people-scala-build:
     name: hm-spark-find-retired-people-scala | Build
@@ -444,7 +427,6 @@ jobs:
           context: .
           file: ./data-processing/hm-spark/applications/find-retired-people-scala/Dockerfile
           push: false
-          cache-from: type=gha
 
   hm-spark-ingest-from-s3-to-kafka-build:
     name: hm-spark-ingest-from-s3-to-kafka | Build
@@ -464,7 +446,6 @@ jobs:
           context: .
           file: ./data-processing/hm-spark/applications/ingest-from-s3-to-kafka/Dockerfile
           push: false
-          cache-from: type=gha
 
   hm-traefik-build:
     name: hm-traefik | Build
@@ -484,7 +465,6 @@ jobs:
           context: ./kubernetes/hm-traefik
           file: ./kubernetes/hm-traefik/Dockerfile
           push: false
-          cache-from: type=gha
 
   hm-web-build:
     name: hm-web | Build
@@ -504,7 +484,6 @@ jobs:
           context: .
           file: ./web/Dockerfile
           push: false
-          cache-from: type=gha
 
   prefect-calculate-build:
     name: prefect-calculate | Build
@@ -524,7 +503,6 @@ jobs:
           context: ./data-orchestration/hm-prefect/workflows/calculate
           file: ./data-orchestration/hm-prefect/workflows/calculate/Dockerfile
           push: false
-          cache-from: type=gha
 
   prefect-daft-analysis-build:
     name: prefect-daft-analysis | Build
@@ -544,7 +522,6 @@ jobs:
           context: ./data-orchestration/hm-prefect/workflows/daft-analysis
           file: ./data-orchestration/hm-prefect/workflows/daft-analysis/Dockerfile
           push: false
-          cache-from: type=gha
 
   prefect-greet-build:
     name: prefect-greet | Build
@@ -564,7 +541,6 @@ jobs:
           context: ./data-orchestration/hm-prefect/workflows/greet
           file: ./data-orchestration/hm-prefect/workflows/greet/Dockerfile
           push: false
-          cache-from: type=gha
 
   prefect-ingest-parquet-to-iceberg-build:
     name: prefect-ingest-parquet-to-iceberg | Build
@@ -584,4 +560,3 @@ jobs:
           context: ./data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
           file: ./data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/Dockerfile
           push: false
-          cache-from: type=gha
