@@ -442,6 +442,12 @@
         'docker.io/bitnami/spark',
       ],
     },
+    // Isaac Sim 5.1 pins Click 8.1.7. Transformers 5.18+ requires Click 8.4.2+ through Hugging Face Hub.
+    {
+      matchFileNames: ['multimodal-model/vision-language-action-model/vision-language-action/infer/pyproject.toml'],
+      matchPackageNames: ['transformers'],
+      allowedVersions: '<5.18.0',
+    },
     // Only allow Node.js to upgrade to LTS versions
     {
       allowedVersions: '/^(\\d*[02468])\\..+$/',
