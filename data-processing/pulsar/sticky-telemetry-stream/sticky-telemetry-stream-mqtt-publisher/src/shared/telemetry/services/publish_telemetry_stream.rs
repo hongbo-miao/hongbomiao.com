@@ -5,7 +5,7 @@ use prost::Message;
 use rumqttc::{AsyncClient, QoS};
 use tracing::info;
 
-use crate::shared::telemetry::models::telemetry_record::TelemetryRecord;
+use crate::shared::telemetry::types::telemetry_record::TelemetryRecord;
 
 pub async fn publish_telemetry_stream(
     mqtt_client: &AsyncClient,

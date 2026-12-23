@@ -5,8 +5,8 @@ import pulsar
 from pyflink.common import Types
 from pyflink.datastream import KeyedProcessFunction, RuntimeContext
 from pyflink.datastream.state import ValueStateDescriptor
-from shared.telemetry.models.batch_buffer import BatchBuffer
-from shared.telemetry.models.batch_result_record import BatchResultRecord
+from shared.telemetry.types.batch_buffer import BatchBuffer
+from shared.telemetry.types.batch_result_record import BatchResultRecord
 
 logger = logging.getLogger(__name__)
 

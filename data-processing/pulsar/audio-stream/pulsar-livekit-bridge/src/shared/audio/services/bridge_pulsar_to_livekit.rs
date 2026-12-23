@@ -17,7 +17,7 @@ use serde_json::json;
 use tokio::sync::mpsc;
 use tracing::{error, info, warn};
 
-use crate::shared::audio::models::audio_chunk::AudioChunk;
+use crate::shared::audio::types::audio_chunk::AudioChunk;
 
 const PCM_SAMPLE_RATE_HZ: u32 = 16_000;
 const STALE_CHUNK_THRESHOLD_MS: u128 = 2_000;
