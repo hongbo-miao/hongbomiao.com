@@ -5,7 +5,7 @@ plugins {
 }
 android {
     namespace = "com.example.hmmobile"
-    compileSdk = 36
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hmmobile"
         minSdk = 29
@@ -25,7 +25,7 @@ android {
     }
 }
 dependencies {
-    implementation("androidx.core:core-ktx:1.18.0")
+    implementation("androidx.core:core-ktx:1.19.1")
     implementation("androidx.appcompat:appcompat:1.8.0")
     implementation("com.google.android.material:material:1.14.0")
     implementation("androidx.constraintlayout:constraintlayout:2.2.2")
