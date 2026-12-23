@@ -2,8 +2,8 @@
   <p>
     <a href="https://www.hongbomiao.com"><img width="100" src="web/public/favicon.png" alt="Jellyfish" /></a>
   </p>
-  <h2>Personal R&D Lab</h2>
-  <p>Making magic happen</p>
+  <h2>Lab</h2>
+  <p>Personal R&D Lab</p>
   <br />
   <p>
     <a href="https://github.com/hongbo-miao/lab/actions"><img alt="GitHub Actions" src="https://img.shields.io/github/actions/workflow/status/hongbo-miao/lab/build.yml?branch=main" /></a>
