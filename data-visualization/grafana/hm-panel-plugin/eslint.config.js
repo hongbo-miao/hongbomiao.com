@@ -1,7 +1,7 @@
 // https://eslint.org/docs/latest/use/configure/configuration-files
 
 const { fixupConfigRules } = require("@eslint/compat");
-const grafanaConfig = require("@grafana/eslint-config/flat");
+const grafanaConfig = require("@grafana/eslint-config").default;
 const playwrightPlugin = require("eslint-plugin-playwright");
 
 /**
