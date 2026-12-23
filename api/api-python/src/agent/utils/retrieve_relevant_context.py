@@ -2,7 +2,7 @@ import logging
 from typing import Any
 
 import numpy as np
-from agent.models.chat_dependencies import ChatAgentDependencies
+from agent.types.chat_dependencies import ChatAgentDependencies
 from pydantic_ai import RunContext
 from pydantic_ai.exceptions import AgentRunError
 

@@ -1,5 +1,5 @@
 pub mod telemetry {
-    pub mod models {
+    pub mod types {
         pub mod telemetry_record;
     }
     pub mod services {

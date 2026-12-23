@@ -7,10 +7,9 @@ ENV PYTHONFAULTHANDLER=1 \
   PYTHONDONTWRITEBYTECODE=1
 
 FROM base AS builder
-ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \
-  PIP_NO_CACHE_DIR=1 \
-  UV_COMPILE_BYTECODE=1 \
-  UV_LINK_MODE=copy
+ENV UV_COMPILE_BYTECODE=1 \
+  UV_LINK_MODE=copy \
+  UV_PROJECT_ENVIRONMENT=/venv
 ARG LIBRDKAFKA_VERSION=2.11.0
 # gcc, g++, make are for building librdkafka
 # hadolint ignore=DL3003
@@ -20,7 +19,6 @@ RUN apt-get update \
     g++ \
     make \
     wget \
-  && python -m venv /venv/ \
   # Install librdkafka
   # https://github.com/confluentinc/librdkafka#build-from-source
   && wget --no-verbose --output-document=librdkafka.tar.gz https://github.com/confluentinc/librdkafka/archive/refs/tags/v${LIBRDKAFKA_VERSION}.tar.gz \
@@ -33,20 +31,7 @@ RUN apt-get update \
   && cd .. \
   && rm -r -f librdkafka-${LIBRDKAFKA_VERSION}/
 COPY ["api/api-python/pyproject.toml", "api/api-python/uv.lock", "api/api-python/.python-version", "./"]
-RUN . /venv/bin/activate \
-  && uv sync --frozen
-COPY ["api/api-python/", "./"]
-RUN . /venv/bin/activate \
-  && uv build \
-  && pip install --no-cache-dir dist/*.whl \
-  && pip wheel --no-cache-dir --no-deps --wheel-dir /wheels dist/*.whl \
-  && DEBIAN_FRONTEND=noninteractive apt-get purge --yes \
-    g++ \
-    gcc \
-    make \
-    wget \
-  && apt-get autoremove --yes \
-  && rm -r -f /var/lib/apt/lists/*
+RUN uv sync --frozen --no-dev
 
 FROM base AS release
 COPY --from=builder /venv/ /venv/
@@ -59,10 +44,6 @@ COPY --from=builder /venv/ /venv/
 # - librdkafka.so
 # - librdkafka.so.1
 COPY --from=builder /usr/local/lib/ /usr/local/lib/
-COPY --from=builder /wheels/ /wheels/
-RUN . /venv/bin/activate \
-  && pip install --no-cache-dir /wheels/*.whl \
-  && rm -r -f /wheels
 COPY ["api/api-python/", "./"]
 EXPOSE 35903
 ENTRYPOINT ["./docker-entrypoint.sh"]

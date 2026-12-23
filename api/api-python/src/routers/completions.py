@@ -4,7 +4,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from mem0 import Memory
-from shared.lance_db.models.document_lance_db_context import DocumentLanceDbContext
+from shared.lance_db.types.document_lance_db_context import DocumentLanceDbContext
 from shared.memory.services.get_memory_client import get_memory_client
 from shared.openai.types.chat_completion_request import ChatCompletionRequest
 from shared.openai.types.chat_completion_response import ChatCompletionResponse
