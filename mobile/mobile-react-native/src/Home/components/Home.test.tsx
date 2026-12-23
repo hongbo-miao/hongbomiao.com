@@ -1,6 +1,6 @@
-import * as eva from '@eva-design/eva';
 import { render } from '@testing-library/react-native';
 import { ApplicationProvider } from '@ui-kitten/components';
+import * as eva from '@ui-kitten/eva';
 import HmHome from './Home';
 
 describe('<HmHome />', () => {
