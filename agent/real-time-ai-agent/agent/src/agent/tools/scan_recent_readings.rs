@@ -3,7 +3,7 @@ use std::time::Duration;
 
 use ::fluss::client::{FlussAdmin, FlussTable};
 use ::fluss::metadata::TablePath;
-use ::fluss::row::InternalRow;
+use ::fluss::row::DataGetters;
 use ::fluss::rpc::message::OffsetSpec;
 use rig::tool::{Tool, ToolContext};
 use serde::Deserialize;
