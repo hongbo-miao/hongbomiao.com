@@ -65,6 +65,22 @@ jobs:
           slug: hongbo-miao/lab
           directory: api/api-go
 
+  opa-test:
+    name: OPA | Test
+    if: ${{ inputs.workflow || inputs.api-go }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up OPA
+        uses: open-policy-agent/setup-opa@b2b258e089860efaadaaf71bf6e3aecb4a3eeff1 # v2.4.0
+        with:
+          version: 1.13.2
+      - name: Test
+        run: |
+          opa test api/api-go/internal/graphql_server/policies/*.rego -v
+
   api-node-test:
     name: API - Node.js | Test
     if: ${{ inputs.workflow || inputs.api-node }}
