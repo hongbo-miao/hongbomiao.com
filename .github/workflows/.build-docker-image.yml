@@ -1,0 +1,79 @@
+---
+name: . Build Docker Image
+
+'on':
+  workflow_call:
+    inputs:
+      image:
+        required: true
+        type: string
+      context:
+        default: .
+        type: string
+      file:
+        required: true
+        type: string
+      push:
+        required: true
+        type: boolean
+
+jobs:
+  build:
+    name: Build (${{ matrix.architecture }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - architecture: amd64
+            runner: ubuntu-26.04
+          - architecture: arm64
+            runner: ubuntu-26.04-arm
+    runs-on: ${{ matrix.runner }}
+    environment: ${{ inputs.push && 'production' || '' }}
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Log in GitHub Container Registry
+        if: ${{ inputs.push }}
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Create placeholder properties
+        if: ${{ inputs.image == 'hm-flink-stream-tweets' }}
+        working-directory: data-processing/flink/applications/stream-tweets/src/main/resources
+        run: |
+          cp application-production.properties.template application-production.properties
+      - name: Build Docker image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ${{ inputs.context }}
+          file: ${{ inputs.file }}
+          push: ${{ inputs.push }}
+          # Without provenance, each architecture is a tagged image that docker-prune.yml keeps
+          provenance: false
+          tags: ghcr.io/hongbo-miao/${{ inputs.image }}:latest-${{ matrix.architecture }}
+
+  publish:
+    name: Publish
+    needs: build
+    if: ${{ inputs.push }}
+    runs-on: ubuntu-26.04-arm
+    environment: production
+    timeout-minutes: 30
+    steps:
+      - name: Log in GitHub Container Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish multi-platform image
+        env:
+          IMAGE: ghcr.io/hongbo-miao/${{ inputs.image }}
+        run: |
+          docker buildx imagetools create --tag "$IMAGE:latest" "$IMAGE:latest-amd64" "$IMAGE:latest-arm64"

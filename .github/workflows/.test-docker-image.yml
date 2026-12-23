@@ -85,478 +85,281 @@ jobs:
     name: hm-alpine | Build
     # The only build that covers changes to this workflow, as it is a small image
     if: ${{ inputs.workflow || inputs.hm-alpine }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: ./kubernetes/hm-alpine
-          file: ./kubernetes/hm-alpine/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-alpine
+      context: ./kubernetes/hm-alpine
+      file: ./kubernetes/hm-alpine/Dockerfile
+      push: false
 
   hm-api-node-build:
     name: hm-api-node | Build
     if: ${{ inputs.dockerignore || inputs.api-node || inputs.web }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./api/api-node/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-api-node
+      file: ./api/api-node/Dockerfile
+      push: false
 
   hm-api-python-build:
     name: hm-api-python | Build
     if: ${{ inputs.dockerignore || inputs.api-python }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./api/api-python/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-api-python
+      file: ./api/api-python/Dockerfile
+      push: false
 
   hm-api-rust-build:
     name: hm-api-rust | Build
     if: ${{ inputs.dockerignore || inputs.api-rust }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./api/api-rust/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-api-rust
+      file: ./api/api-rust/Dockerfile
+      push: false
 
   hm-config-loader-build:
     name: hm-config-loader | Build
     if: ${{ inputs.dockerignore || inputs.api-go }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./api/api-go/deployment/config_loader/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-config-loader
+      file: ./api/api-go/deployment/config_loader/Dockerfile
+      push: false
 
   hm-confluent-schema-registry-build:
     name: hm-confluent-schema-registry | Build
     if: ${{ inputs.dockerignore || inputs.hm-confluent-schema-registry }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-confluent-schema-registry
+      file: ./kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/Dockerfile
+      push: false
 
   hm-dash-parquet-visualizer-build:
     name: hm-dash-parquet-visualizer | Build
     if: ${{ inputs.hm-dash-parquet-visualizer }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: ./data-visualization/hm-dash/parquet-visualizer
-          file: ./data-visualization/hm-dash/parquet-visualizer/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-dash-parquet-visualizer
+      context: ./data-visualization/hm-dash/parquet-visualizer
+      file: ./data-visualization/hm-dash/parquet-visualizer/Dockerfile
+      push: false
 
   hm-decision-logger-build:
     name: hm-decision-logger | Build
     if: ${{ inputs.dockerignore || inputs.api-go }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./api/api-go/deployment/decision_logger/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-decision-logger
+      file: ./api/api-go/deployment/decision_logger/Dockerfile
+      push: false
 
   hm-flink-stream-tweets-build:
     name: hm-flink-stream-tweets | Build
     if: ${{ inputs.dockerignore || inputs.flink-stream-tweets }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Create placeholder properties
-        working-directory: data-processing/flink/applications/stream-tweets/src/main/resources
-        run: |
-          cp application-production.properties.template application-production.properties
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./data-processing/flink/applications/stream-tweets/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-flink-stream-tweets
+      file: ./data-processing/flink/applications/stream-tweets/Dockerfile
+      push: false
 
   hm-graphql-server-build:
     name: hm-graphql-server | Build
     if: ${{ inputs.dockerignore || inputs.api-go }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./api/api-go/deployment/graphql_server/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-graphql-server
+      file: ./api/api-go/deployment/graphql_server/Dockerfile
+      push: false
 
   hm-grpc-server-build:
     name: hm-grpc-server | Build
     if: ${{ inputs.dockerignore || inputs.api-go }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./api/api-go/deployment/grpc_server/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-grpc-server
+      file: ./api/api-go/deployment/grpc_server/Dockerfile
+      push: false
 
   hm-kafka-iot-kafka-connect-build:
     name: hm-kafka-iot-kafka-connect | Build
     if: ${{ inputs.dockerignore || inputs.hm-kafka-iot-kafka-connect }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./data-processing/kafka/kafka-connect-cluster/iot-kafka-connect/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-kafka-iot-kafka-connect
+      file: ./data-processing/kafka/kafka-connect-cluster/iot-kafka-connect/Dockerfile
+      push: false
 
   hm-kafka-logging-kafka-connect-build:
     name: hm-kafka-logging-kafka-connect | Build
     if: ${{ inputs.dockerignore || inputs.hm-kafka-logging-kafka-connect }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./data-processing/kafka/kafka-connect-cluster/logging-kafka-connect/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-kafka-logging-kafka-connect
+      file: ./data-processing/kafka/kafka-connect-cluster/logging-kafka-connect/Dockerfile
+      push: false
 
   hm-kafka-opa-kafka-connect-build:
     name: hm-kafka-opa-kafka-connect | Build
     if: ${{ inputs.dockerignore || inputs.hm-kafka-opa-kafka-connect }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-kafka-opa-kafka-connect
+      file: ./data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/Dockerfile
+      push: false
 
   hm-opal-client-build:
     name: hm-opal-client | Build
     if: ${{ inputs.dockerignore || inputs.hm-opal-client }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./security/hm-opal-client/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-opal-client
+      file: ./security/hm-opal-client/Dockerfile
+      push: false
 
   hm-pgbackrest-build:
     name: hm-pgbackrest | Build
     if: ${{ inputs.dockerignore || inputs.hm-pgbackrest }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./data-storage/hm-pgbackrest/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-pgbackrest
+      file: ./data-storage/hm-pgbackrest/Dockerfile
+      push: false
 
   hm-spark-find-retired-people-python-build:
     name: hm-spark-find-retired-people-python | Build
     if: ${{ inputs.dockerignore || inputs.hm-spark-find-retired-people-python }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./data-processing/hm-spark/applications/find-retired-people-python/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-spark-find-retired-people-python
+      file: ./data-processing/hm-spark/applications/find-retired-people-python/Dockerfile
+      push: false
 
   hm-spark-find-retired-people-scala-build:
     name: hm-spark-find-retired-people-scala | Build
     if: ${{ inputs.dockerignore || inputs.hm-spark-find-retired-people-scala }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./data-processing/hm-spark/applications/find-retired-people-scala/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-spark-find-retired-people-scala
+      file: ./data-processing/hm-spark/applications/find-retired-people-scala/Dockerfile
+      push: false
 
   hm-spark-ingest-from-s3-to-kafka-build:
     name: hm-spark-ingest-from-s3-to-kafka | Build
     if: ${{ inputs.dockerignore || inputs.hm-spark-ingest-from-s3-to-kafka }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./data-processing/hm-spark/applications/ingest-from-s3-to-kafka/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-spark-ingest-from-s3-to-kafka
+      file: ./data-processing/hm-spark/applications/ingest-from-s3-to-kafka/Dockerfile
+      push: false
 
   hm-traefik-build:
     name: hm-traefik | Build
     if: ${{ inputs.hm-traefik }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: ./kubernetes/hm-traefik
-          file: ./kubernetes/hm-traefik/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-traefik
+      context: ./kubernetes/hm-traefik
+      file: ./kubernetes/hm-traefik/Dockerfile
+      push: false
 
   hm-web-build:
     name: hm-web | Build
     if: ${{ inputs.dockerignore || inputs.web }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./web/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-web
+      file: ./web/Dockerfile
+      push: false
 
   prefect-calculate-build:
     name: prefect-calculate | Build
     if: ${{ inputs.hm-prefect-calculate }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: ./data-orchestration/hm-prefect/workflows/calculate
-          file: ./data-orchestration/hm-prefect/workflows/calculate/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: prefect-calculate
+      context: ./data-orchestration/hm-prefect/workflows/calculate
+      file: ./data-orchestration/hm-prefect/workflows/calculate/Dockerfile
+      push: false
 
   prefect-daft-analysis-build:
     name: prefect-daft-analysis | Build
     if: ${{ inputs.hm-prefect-daft-analysis }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: ./data-orchestration/hm-prefect/workflows/daft-analysis
-          file: ./data-orchestration/hm-prefect/workflows/daft-analysis/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: prefect-daft-analysis
+      context: ./data-orchestration/hm-prefect/workflows/daft-analysis
+      file: ./data-orchestration/hm-prefect/workflows/daft-analysis/Dockerfile
+      push: false
 
   prefect-greet-build:
     name: prefect-greet | Build
     if: ${{ inputs.hm-prefect-greet }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: ./data-orchestration/hm-prefect/workflows/greet
-          file: ./data-orchestration/hm-prefect/workflows/greet/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: prefect-greet
+      context: ./data-orchestration/hm-prefect/workflows/greet
+      file: ./data-orchestration/hm-prefect/workflows/greet/Dockerfile
+      push: false
 
   prefect-ingest-parquet-to-iceberg-build:
     name: prefect-ingest-parquet-to-iceberg | Build
     if: ${{ inputs.hm-prefect-ingest-parquet-to-iceberg }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 60
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Build Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: ./data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
-          file: ./data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/Dockerfile
-          push: false
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: prefect-ingest-parquet-to-iceberg
+      context: ./data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
+      file: ./data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/Dockerfile
+      push: false
