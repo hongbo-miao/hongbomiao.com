@@ -553,7 +553,7 @@ def update_url(
 def update_event_ids(
     data_source: str | None,
 ) -> tuple[list[dict[str, str]], bool, str]:
-    if not data_source:
+    if data_source not in DATA_SOURCES:
         return [], True, "Select a data source first"
     try:
         event_ids: list[str] = get_event_ids(data_source)

@@ -29,88 +29,109 @@ jobs:
           filters: |
             api-go:
               - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
               - 'api/api-go/**'
             api-node:
               - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
               - 'api/api-node/**'
             api-python:
               - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
               - 'api/api-python/**'
             api-rust:
               - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
               - 'api/api-rust/**'
             flink-stream-tweets:
               - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
               - 'data-processing/flink/applications/stream-tweets/**'
             hm-alpine:
               - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
               - 'kubernetes/hm-alpine/**'
             hm-confluent-schema-registry:
               - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
               - 'kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/**'
             hm-dash-parquet-visualizer:
               - 'data-visualization/hm-dash/parquet-visualizer/**'
             hm-kafka-iot-kafka-connect:
               - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
               - 'data-processing/kafka/kafka-connect-cluster/iot-kafka-connect/**'
             hm-kafka-logging-kafka-connect:
               - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
               - 'data-processing/kafka/kafka-connect-cluster/logging-kafka-connect/**'
             hm-kafka-opa-kafka-connect:
               - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
               - 'data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/**'
             hm-opal-client:
               - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
               - 'security/hm-opal-client/**'
             hm-pgbackrest:
               - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
               - 'data-storage/hm-pgbackrest/**'
             hm-prefect-calculate:
               - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
               - 'data-orchestration/hm-prefect/workflows/calculate/**'
             hm-prefect-daft-analysis:
               - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
               - 'data-orchestration/hm-prefect/workflows/daft-analysis/**'
             hm-prefect-greet:
               - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
               - 'data-orchestration/hm-prefect/workflows/greet/**'
             hm-prefect-ingest-parquet-to-iceberg:
               - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
               - 'data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/**'
             hm-spark-find-retired-people-python:
               - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
               - 'data-processing/hm-spark/applications/find-retired-people-python/**'
             hm-spark-find-retired-people-scala:
               - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
               - 'data-processing/hm-spark/applications/find-retired-people-scala/**'
             hm-spark-ingest-from-s3-to-kafka:
               - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
               - 'data-processing/hm-spark/applications/ingest-from-s3-to-kafka/**'
             hm-traefik:
               - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
               - 'kubernetes/hm-traefik/**'
             web:
               - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
               - 'web/**'
     outputs:
@@ -141,799 +162,248 @@ jobs:
     name: Build hm-web
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.web == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./web/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/hm-web:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-web
+      file: ./web/Dockerfile
+      push: true
 
   build-hm-api-node:
     name: Build hm-api-node
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.api-node == 'true' || needs.detect-changes.outputs.web == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./api/api-node/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/hm-api-node:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-api-node
+      file: ./api/api-node/Dockerfile
+      push: true
 
   build-hm-api-python:
     name: Build hm-api-python
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.api-python == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./api/api-python/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/hm-api-python:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-api-python
+      file: ./api/api-python/Dockerfile
+      push: true
 
   build-hm-api-rust:
     name: Build hm-api-rust
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.api-rust == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./api/api-rust/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/hm-api-rust:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-api-rust
+      file: ./api/api-rust/Dockerfile
+      push: true
 
   build-hm-graphql-server:
     name: Build hm-graphql-server
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.api-go == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./api/api-go/deployment/graphql_server/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/hm-graphql-server:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-graphql-server
+      file: ./api/api-go/deployment/graphql_server/Dockerfile
+      push: true
 
   build-hm-grpc-server:
     name: Build hm-grpc-server
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.api-go == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./api/api-go/deployment/grpc_server/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/hm-grpc-server:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-grpc-server
+      file: ./api/api-go/deployment/grpc_server/Dockerfile
+      push: true
 
   build-hm-config-loader:
     name: Build hm-config-loader
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.api-go == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./api/api-go/deployment/config_loader/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/hm-config-loader:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-config-loader
+      file: ./api/api-go/deployment/config_loader/Dockerfile
+      push: true
 
   build-hm-decision-logger:
     name: Build hm-decision-logger
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.api-go == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./api/api-go/deployment/decision_logger/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/hm-decision-logger:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-decision-logger
+      file: ./api/api-go/deployment/decision_logger/Dockerfile
+      push: true
 
   build-hm-prefect-calculate:
     name: Build prefect-calculate
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.hm-prefect-calculate == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: ./data-orchestration/hm-prefect/workflows/calculate
-          file: ./data-orchestration/hm-prefect/workflows/calculate/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/prefect-calculate:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: prefect-calculate
+      context: ./data-orchestration/hm-prefect/workflows/calculate
+      file: ./data-orchestration/hm-prefect/workflows/calculate/Dockerfile
+      push: true
 
   build-hm-prefect-daft-analysis:
     name: Build prefect-daft-analysis
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.hm-prefect-daft-analysis == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: ./data-orchestration/hm-prefect/workflows/daft-analysis
-          file: ./data-orchestration/hm-prefect/workflows/daft-analysis/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/prefect-daft-analysis:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: prefect-daft-analysis
+      context: ./data-orchestration/hm-prefect/workflows/daft-analysis
+      file: ./data-orchestration/hm-prefect/workflows/daft-analysis/Dockerfile
+      push: true
 
   build-hm-prefect-greet:
     name: Build prefect-greet
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.hm-prefect-greet == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: ./data-orchestration/hm-prefect/workflows/greet
-          file: ./data-orchestration/hm-prefect/workflows/greet/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/prefect-greet:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: prefect-greet
+      context: ./data-orchestration/hm-prefect/workflows/greet
+      file: ./data-orchestration/hm-prefect/workflows/greet/Dockerfile
+      push: true
 
   build-hm-prefect-ingest-parquet-to-iceberg:
     name: Build prefect-ingest-parquet-to-iceberg
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.hm-prefect-ingest-parquet-to-iceberg == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: ./data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
-          file: ./data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/prefect-ingest-parquet-to-iceberg:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: prefect-ingest-parquet-to-iceberg
+      context: ./data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
+      file: ./data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/Dockerfile
+      push: true
 
   build-hm-spark-find-retired-people-python:
     name: Build hm-spark-find-retired-people-python
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.hm-spark-find-retired-people-python == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./data-processing/hm-spark/applications/find-retired-people-python/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/hm-spark-find-retired-people-python:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-spark-find-retired-people-python
+      file: ./data-processing/hm-spark/applications/find-retired-people-python/Dockerfile
+      push: true
 
   build-hm-spark-find-retired-people-scala:
     name: Build hm-spark-find-retired-people-scala
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.hm-spark-find-retired-people-scala == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./data-processing/hm-spark/applications/find-retired-people-scala/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/hm-spark-find-retired-people-scala:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-spark-find-retired-people-scala
+      file: ./data-processing/hm-spark/applications/find-retired-people-scala/Dockerfile
+      push: true
 
   build-hm-spark-ingest-from-s3-to-kafka:
     name: Build hm-spark-ingest-from-s3-to-kafka
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.hm-spark-ingest-from-s3-to-kafka == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./data-processing/hm-spark/applications/ingest-from-s3-to-kafka/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/hm-spark-ingest-from-s3-to-kafka:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-spark-ingest-from-s3-to-kafka
+      file: ./data-processing/hm-spark/applications/ingest-from-s3-to-kafka/Dockerfile
+      push: true
 
   build-hm-kafka-iot-kafka-connect:
     name: Build hm-kafka-iot-kafka-connect
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.hm-kafka-iot-kafka-connect == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./data-processing/kafka/kafka-connect-cluster/iot-kafka-connect/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/hm-kafka-iot-kafka-connect:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-kafka-iot-kafka-connect
+      file: ./data-processing/kafka/kafka-connect-cluster/iot-kafka-connect/Dockerfile
+      push: true
 
   build-hm-kafka-logging-kafka-connect:
     name: Build hm-kafka-logging-kafka-connect
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.hm-kafka-logging-kafka-connect == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./data-processing/kafka/kafka-connect-cluster/logging-kafka-connect/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/hm-kafka-logging-kafka-connect:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-kafka-logging-kafka-connect
+      file: ./data-processing/kafka/kafka-connect-cluster/logging-kafka-connect/Dockerfile
+      push: true
 
   build-hm-kafka-opa-kafka-connect:
     name: Build hm-kafka-opa-kafka-connect
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.hm-kafka-opa-kafka-connect == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/hm-kafka-opa-kafka-connect:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-kafka-opa-kafka-connect
+      file: ./data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/Dockerfile
+      push: true
 
   build-hm-confluent-schema-registry:
     name: Build hm-confluent-schema-registry
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.hm-confluent-schema-registry == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/hm-confluent-schema-registry:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-confluent-schema-registry
+      file: ./kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/Dockerfile
+      push: true
 
   build-hm-dash-parquet-visualizer:
     name: Build hm-dash-parquet-visualizer
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.hm-dash-parquet-visualizer == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: ./data-visualization/hm-dash/parquet-visualizer
-          file: ./data-visualization/hm-dash/parquet-visualizer/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/hm-dash-parquet-visualizer:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-dash-parquet-visualizer
+      context: ./data-visualization/hm-dash/parquet-visualizer
+      file: ./data-visualization/hm-dash/parquet-visualizer/Dockerfile
+      push: true
 
   build-hm-opal-client:
     name: Build hm-opal-client
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.hm-opal-client == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./security/hm-opal-client/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/hm-opal-client:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-opal-client
+      file: ./security/hm-opal-client/Dockerfile
+      push: true
 
   build-flink-stream-tweets:
     name: Build flink-stream-tweets
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.flink-stream-tweets == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Retrieve the secret and decode it to a file
-        working-directory: data-processing/flink/applications/stream-tweets/src/main/resources
-        env:
-          PROPERTIES_BASE64: ${{ secrets.HM_STEAMING_APPLICATION_PROPERTIES_BASE64 }}
-        run: |
-          echo $HM_STEAMING_APPLICATION_PROPERTIES_BASE64 | base64 --decode > application-production.properties
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./data-processing/flink/applications/stream-tweets/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/hm-flink-stream-tweets:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-flink-stream-tweets
+      file: ./data-processing/flink/applications/stream-tweets/Dockerfile
+      push: true
 
   build-hm-traefik:
     name: Build hm-traefik
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.hm-traefik == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: ./kubernetes/hm-traefik
-          file: ./kubernetes/hm-traefik/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/hm-traefik:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-traefik
+      context: ./kubernetes/hm-traefik
+      file: ./kubernetes/hm-traefik/Dockerfile
+      push: true
 
   build-hm-alpine:
     name: Build hm-alpine
     needs: detect-changes
     if: ${{ needs.detect-changes.outputs.hm-alpine == 'true' }}
-    runs-on: ubuntu-26.04-arm
-    environment: production
-    timeout-minutes: 60
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          image: docker.io/tonistiigi/binfmt:qemu-v10.0.4-59
-          platforms: amd64,arm64
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-      - name: Log in GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push Docker image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: ./kubernetes/hm-alpine
-          file: ./kubernetes/hm-alpine/Dockerfile
-          push: true
-          tags: ghcr.io/hongbo-miao/hm-alpine:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: ./.github/workflows/.build-docker-image.yml
+    with:
+      image: hm-alpine
+      context: ./kubernetes/hm-alpine
+      file: ./kubernetes/hm-alpine/Dockerfile
+      push: true
 
   upload-pgbackrest:
     name: Upload pgbackrest

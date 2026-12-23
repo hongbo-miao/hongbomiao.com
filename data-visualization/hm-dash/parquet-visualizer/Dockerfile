@@ -10,6 +10,7 @@ RUN uv sync --frozen --no-dev
 FROM docker.io/python:3.13.18-slim-trixie AS release
 WORKDIR /app
 COPY --from=builder /usr/local/lib/python3.13/site-packages/ /usr/local/lib/python3.13/site-packages/
+COPY --from=builder /usr/local/bin/gunicorn /usr/local/bin/gunicorn
 COPY src/ ./src/
 EXPOSE 8050
 CMD ["gunicorn", "--workers=4", "--threads=2", "--timeout=120", "--bind=0.0.0.0:8050", "src.main:server"]
