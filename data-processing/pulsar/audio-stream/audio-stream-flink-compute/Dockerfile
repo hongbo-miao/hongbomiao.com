@@ -1,4 +1,4 @@
-FROM docker.io/python:3.11.18-slim-trixie AS builder
+FROM docker.io/python:3.15.3-slim-trixie AS builder
 COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
 WORKDIR /usr/src/app
 ENV UV_COMPILE_BYTECODE=1 \
