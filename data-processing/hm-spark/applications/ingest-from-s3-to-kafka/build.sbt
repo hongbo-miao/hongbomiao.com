@@ -1,6 +1,6 @@
 name := "IngestFromS3ToKafka"
 version := "1.0"
-scalaVersion := "2.13.18"
+scalaVersion := "3.10.1"
 resolvers += "confluent" at "https://packages.confluent.io/maven/"
 
 val sparkVersion = "4.1.4"
