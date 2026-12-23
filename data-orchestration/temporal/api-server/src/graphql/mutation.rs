@@ -4,8 +4,7 @@ use shared::types::recording_deletion::RecordingDeletion;
 use shared::types::recording_upload::RecordingUpload;
 use shared::workflows::delete_recording_workflow::DeleteRecordingWorkflow;
 use shared::workflows::recording_report_workflow::RecordingReportWorkflow;
-use temporalio_client::{Client, WorkflowStartOptions};
-use temporalio_common::protos::temporal::api::enums::v1::WorkflowIdConflictPolicy;
+use temporalio_client::{Client, WorkflowIdConflictPolicy, WorkflowStartOptions};
 
 use crate::graphql::types::start_workflow_response::StartWorkflowResponse;
 
