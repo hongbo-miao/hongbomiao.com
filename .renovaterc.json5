@@ -28,6 +28,16 @@
       timeout: 180000,
     },
   ],
+  customManagers: [
+    {
+      customType: 'regex',
+      managerFilePatterns: ['.github/actions/install-librdkafka/action.yml'],
+      matchStrings: ['LIBRDKAFKA_VERSION: (?<currentValue>\\d+\\.\\d+\\.\\d+)'],
+      datasourceTemplate: 'github-releases',
+      depNameTemplate: 'confluentinc/librdkafka',
+      extractVersionTemplate: '^v(?<version>\\d+\\.\\d+\\.\\d+)$',
+    },
+  ],
   packageRules: [
     // Group Android-related packages
     {
@@ -156,6 +166,31 @@
         'jax',
         'optax',
       ],
+    },
+    // Update each shared crate across the Protobuf producer and consumer in the same PR
+    {
+      matchManagers: ['cargo'],
+      matchFileNames: ['data-processing/kafka/kafka-client/kafka-rust/proto-*/Cargo.toml'],
+      matchPackageNames: [
+        'prost',
+        'prost-build',
+        'schema_registry_converter',
+        'tokio',
+      ],
+      additionalBranchPrefix: 'kafka-rust-proto-',
+      semanticCommitScope: 'kafka-rust-proto',
+    },
+    // Group the dynamically linked Rust clients with their native library across package directories
+    {
+      groupName: 'rdkafka-related packages',
+      matchFileNames: [
+        '.github/actions/install-librdkafka/action.yml',
+        'data-processing/kafka/kafka-client/kafka-rust/*/Cargo.toml',
+      ],
+      matchPackageNames: ['confluentinc/librdkafka', 'rdkafka'],
+      additionalBranchPrefix: 'kafka-rust-',
+      semanticCommitScope: 'kafka-rust',
+      separateMinorPatch: false,
     },
     // Group LiveKit-related packages
     {

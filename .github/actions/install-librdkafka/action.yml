@@ -1,0 +1,17 @@
+---
+name: Install librdkafka
+description: Build the native library for Rust Kafka clients that use dynamic linking.
+runs:
+  using: composite
+  steps:
+    - name: Build and install librdkafka
+      shell: bash
+      env:
+        LIBRDKAFKA_VERSION: 2.16.0
+      run: |
+        cd "$(mktemp -d)"
+        curl --fail --silent --show-error --location --retry 3 "https://github.com/confluentinc/librdkafka/archive/refs/tags/v${LIBRDKAFKA_VERSION}.tar.gz" | tar --extract --gzip --strip-components=1
+        ./configure
+        make
+        sudo make install
+        sudo ldconfig
