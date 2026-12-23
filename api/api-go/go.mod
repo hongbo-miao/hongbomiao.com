@@ -32,7 +32,7 @@ require (
 	go.elastic.co/apm/module/apmgrpc/v2 v2.7.12
 	go.opencensus.io v0.24.0
 	go.opentelemetry.io/contrib/instrumentation/github.com/gin-gonic/gin/otelgin v0.69.0
-	go.uber.org/atomic v1.11.0
+	go.uber.org/atomic v1.12.0
 	go.uber.org/mock v0.6.0
 	google.golang.org/grpc v1.81.1
 	google.golang.org/protobuf v1.36.12
