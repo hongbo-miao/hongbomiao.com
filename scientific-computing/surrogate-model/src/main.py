@@ -27,7 +27,7 @@ def main() -> None:
     n_train_points = 12
 
     # Initialize LHS sampler
-    sampling = LHS(xlimits=xlimits, criterion="maximin", random_state=42)
+    sampling = LHS(xlimits=xlimits, criterion="maximin", seed=42)
 
     # Generate training input points
     x_train = sampling(n_train_points)
