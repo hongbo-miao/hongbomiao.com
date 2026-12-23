@@ -48,7 +48,9 @@ def main() -> None:
     event_data = create_sample_event_data()
     event_data = parse_event_time(event_data)
     results = aggregate_by_tumbling_window(event_data)
-    pw.io.jsonlines.write(results, Path("output/output.jsonl"))
+    output_path = Path("output/output.jsonl")
+    output_path.parent.mkdir(exist_ok=True)
+    pw.io.jsonlines.write(results, output_path)
     pw.run()
 
 
