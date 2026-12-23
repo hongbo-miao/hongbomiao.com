@@ -40,7 +40,7 @@
 
 ---
 
-# 👩‍🚀 Introduction
+# 🌊 introduction
 
 <img align="right" width="50%" src="https://repobeats.axiom.co/api/embed/5ea3f5ccba6439bdc337ee75ade22bc3525e3d9c.svg" alt="Repobeats" title="Repobeats" />
 
@@ -48,7 +48,7 @@ Exploring ideas, experimenting, and sharing knowledge.
 
 <br><br><br>
 
-# 🚀 Architecture
+# 🪸 architecture
 
 Some experiments go beyond what's practical in production. Take what works for you and leave the rest.
 
@@ -57,9 +57,9 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ![Architecture](https://github.com/user-attachments/assets/9d557c5a-cf45-4392-b2d5-ac76f98baecf)
 
-# 🧱 Tech Stack
+# 🐚 tech stack
 
-## Web
+## web
 
 - **React** - Web framework
 - **Vite** - JavaScript build tool and development server
@@ -88,9 +88,9 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **[Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory/analyze?host=www.hongbomiao.com)** - Security monitoring
 - **[UptimeRobot](https://stats.uptimerobot.com/RoOoGTvyWN)** - Uptime monitoring
 
-## Mobile
+## mobile
 
-### Mobile - iOS
+### iOS
 
 - **Tuist** - Xcode project generation and management tool
 - **SwiftUI** - UI framework
@@ -105,28 +105,28 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Slather** - Code coverage report generation
 - **Mint** - Package management
 
-### Mobile - Android
+### Android
 
 - **AndroidX** - Android Jetpack
 - **JUnit** - Unit testing, instrumented testing
 
-### Mobile - React Native
+### React Native
 
 - **Expo** - Platform for making universal native apps
 - **React Native** - Mobile application framework
 - **UI Kitten** - UI library
 - **React Native Testing Library** - React Native component testing
 
-## Desktop
+## desktop
 
-### Desktop - Qt
+### Qt
 
 - **Qt Quick** - Cross-platform application development framework
 - **QML** - Qt modeling language
 
-## API Server
+## API servers
 
-### API Server - Rust
+### Rust
 
 - **axum** - Web framework
   - **Axum Test** - End-to-end testing
@@ -160,7 +160,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **utoipa** - OpenAPI document generation
   - **utoipa-swagger-ui** - Swagger UI integration
 
-### API Server - Go
+### Go
 
 - **Gin** - Web framework
 - **gRPC** - Remote procedure call (RPC) framework
@@ -182,7 +182,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **jsonparser** - JSON parser
 - **zerolog** - Logging
 
-### API Server - Python
+### Python
 
 - **FastAPI** - Web framework
 - **PydanticAI** - Large language model (LLM) agent framework
@@ -198,7 +198,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Poe the Poet** - Task runner
 - **uv** - Python package management
 
-### API Server - Node.js
+### Node.js
 
 - **SWC** - JavaScript compiler
 - **Express** - Web framework
@@ -234,12 +234,12 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Node.js** - JavaScript runtime
 - **npm** - JavaScript package management
 
-## Load Testing
+## load testing
 
 - **Grafana k6** - Load testing
 - **Locust** - Load testing
 
-## Cloud Native
+## cloud native
 
 - **Sealed Secrets** - Kubernetes secret encrypting
 - **CoreDNS** - DNS server
@@ -272,7 +272,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **containerd** - Container runtime
 - **Kubernetes** - Container-orchestration system
 
-## Monitoring
+## monitoring
 
 - **Grafana** - Observability and data visualization
   - **Grafana Alloy** - OpenTelemetry collector
@@ -298,21 +298,21 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Elastic APM** - Application performance monitoring
 - **Kibana** - Elasticsearch visualization
 
-## Data
+## data
 
-### Data Ingestion
+### data ingestion
 
 - **Apache SeaTunnel** - Distributed batch & streaming data sync framework
 - **Airbyte** - Data integration and extract-load-transform (ELT) platform
 
-### Data Orchestration
+### data orchestration
 
 - **Prefect** - Python-native workflow orchestration platform
 - **DBOS** - Database-backed durable execution framework
 - **Temporal** - Durable execution platform for stateful workflows
 - **Apache Airflow** - DAG-based workflow orchestration platform
 
-### Data Processing
+### data processing
 
 - **CocoIndex** - AI-native data transformation framework
 - **Pathway** - Real-time data processing framework
@@ -365,11 +365,11 @@ Some experiments go beyond what's practical in production. Take what works for y
     - **UI for Apache Kafka** - Kafka management
     - **topicctl** - Kafka topic management
 
-### Data Transformation
+### data transformation
 
 - **dbt** - Data transformation
 
-### Data Format
+### data formats
 
 - **Apache Parquet** - On-disk columnar format
 - **Apache Arrow** - In-memory columnar format
@@ -385,7 +385,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **RRD** - Rerun recording file format
 - **LeRobotDataset** - Robot learning dataset format
 
-### Database, Data Warehouse, Data Lakehouse
+### databases, warehouses, and lakehouses
 
 - **SQLite** - Embedded relational SQL database
   - **Turso** - Edge-hosted distributed database
@@ -434,7 +434,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Odoo** - Enterprise resource planning (ERP) and customer relationship management (CRM)
 - **golang-migrate/migrate** - Database migrations
 
-### Data Catalog
+### data catalogs
 
 - **AWS Glue Data Catalog** - Serverless, centralized metadata repository
 - **Nessie** - Apache Iceberg transactional data catalog
@@ -442,7 +442,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Apache Polaris** - Apache Iceberg REST catalog
 - **Nimtable** - Apache Iceberg observability and control plane (table inspection, compaction, and optimization)
 
-### Data Visualization
+### data visualization
 
 - **Plotly** - Interactive scientific, engineering, and business data visualization
 - **Grafana** - Monitoring, observability, and real-time data visualization
@@ -452,7 +452,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **IADS** - Flight test data visualization
 - **Rerun** - Multimodal data visualization for computer vision and robotics
 
-### Data Analytics
+### data analytics
 
 - **NumPy** - Array computation library
   - **Numba** - NumPy-aware Just-in-time (JIT) compiler
@@ -472,7 +472,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Databricks** - Data analytics platform
 - **Palantir** - Data analytics platform
 
-### Data Quality
+### data quality
 
 - Data drift
   - Covariate shift
@@ -523,14 +523,14 @@ Some experiments go beyond what's practical in production. Take what works for y
       - CatBoost
   - Stacking
 
-### Data Application
+### data applications
 
 - **PyGWalker** - Data exploration
 - **Gradio** - Machine learning application building
 - **Streamlit** - Data application building
 - **Dash** - Data application and dashboard building
 
-### Data Transport
+### data transport
 
 - **Arrow Flight** - High-performance data transport framework
 - **ZeroMQ** - High-performance asynchronous messaging library
@@ -539,11 +539,11 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **RTI Connext DDS** - Data distribution service (DDS) middleware framework
 - **Dust DDS** - Data distribution service (DDS) middleware framework
 
-### Evolutionary Algorithm (EA)
+### evolutionary algorithms (EAs)
 
 - **Genetic Algorithm (GA)** - Optimization algorithm inspired by natural selection, using mutation, crossover, and selection
 
-## Machine Learning (ML)
+## machine learning (ML)
 
 - **scikit-learn** - Machine learning library
   - **cuML** - GPU-accelerated machine learning library
@@ -571,7 +571,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **NVIDIA Triton Inference Server** - Inference server
 - **NVIDIA Modulus** - Physics-informed machine learning framework
 
-### Large Language Model (LLM)
+### large language models (LLMs)
 
 - Data Annotation
   - **Label Studio** - Data annotation
@@ -676,29 +676,29 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **Fast-RUA** - Real-time robot-use agent with an open-source SFT and reinforcement learning pipeline
   - **uni-robot-agent** - Unified harness for robot-use agents across simulators and physical robots
 
-### Small Language Model (SLM)
+### small language models (SLMs)
 
 - Small Language Model (SLM)
   - **Gemma 3 270M** - Small language model (SLM)
 
-### Vision Language Model (VLM)
+### vision-language models (VLMs)
 
 - Vision Language Model (VLM)
   - **Qwen3-VL** - Vision language model (VLM)
 
-### Convolutional Neural Network (CNN)
+### convolutional neural networks (CNNs)
 
 - **Convolutional Neural Network (CNN)** - A deep learning architecture that uses learnable convolutional filters to automatically detect spatial hierarchies and local patterns in data, primarily used for image recognition, computer vision, and spatial data processing
 
-### Graph Neural Network (GNN)
+### graph neural networks (GNNs)
 
 - **Graph Neural Network (GNN)** - A neural network architecture designed to process graph-structured data by iteratively aggregating information from neighboring nodes, enabling learning on non-Euclidean domains like social networks, molecules, and knowledge graphs
 
-### Liquid Neural Network (LNN)
+### liquid neural networks (LNNs)
 
 - **Liquid Neural Network (LNN)** - A continuous-time recurrent neural architecture with adaptive, dynamic behavior inspired by biological neurons, optimized for robust time-series modeling, control, and robotics
 
-### Multimodal Model
+### multimodal models
 
 - Embedding
   - **OpenCLIP** - Multimodal embedding model for images and text
@@ -710,11 +710,11 @@ Some experiments go beyond what's practical in production. Take what works for y
     - **openpi** - Flow-based and autoregressive vision-language-action models (π₀, π₀-FAST, π₀.₅) pre-trained on 10k+ hours of robot data for robotic manipulation across various platforms including ALOHA, DROID, and custom robots
     - **Alpamayo 1** - Reasoning-based vision-language-action (VLA) model
 
-### World Foundation Model (WFM)
+### world foundation models (WFMs)
 
 - **NVIDIA Cosmos** - Platform for physical AI featuring generative world foundation models (WFMs), guardrails, and accelerated data processing pipelines
 
-### Generative Model
+### generative models
 
 - **Flow Matching** - Continuous-time generative modeling technique that learns a vector field to transport a simple distribution to a complex data distribution
 - **torchdiffeq** - PyTorch differentiable ordinary differential equation (ODE) solvers
@@ -725,13 +725,13 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Diffusers** - Diffusion models for image, video, and audio generation
 - **ComfyUI** - Node-based interface for diffusion model workflows
 
-### Reinforcement Learning (RL)
+### reinforcement learning (RL)
 
 - **Gymnasium** - Reinforcement learning environment toolkit
 - **Q-Learning** - Model-free reinforcement learning algorithm for learning optimal actions
 - **Actor-Critic Algorithm** - Policy gradient method combining actor (policy) and critic (value) networks
 
-### Computer Vision
+### computer vision
 
 - **OpenCV** - Computer vision library
 - **supervision** - Computer vision library
@@ -744,7 +744,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - Vision Transformer (ViT)
   - **DINOv3** - Self-supervised vision transformer (ViT) model
 
-### Media
+### media
 
 - Live Coding
   - **Strudel** - JavaScript port of Tidal Cycles for live coding dynamic music patterns
@@ -790,19 +790,19 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **MediaMTX** - Zero-dependency, protocol-agnostic media server and proxy used for publishing, routing, recording, and playing back streams across multiple protocols (RTSP, RTMP, HLS, WebRTC, SRT)
   - **LiveKit** - WebRTC Selective Forwarding Unit (SFU) infrastructure designed for highly scalable, sub-second latency audio, video, and data applications (e.g., video calls, voice agents, and live conferencing)
 
-## Computing
+## computing
 
-### Compiler Infrastructure
+### compiler infrastructure
 
 - **LLVM** - Compiler infrastructure
 
-### Parallel Computing
+### parallel computing
 
 - **CUDA** - Parallel computing language
 - **Taichi** - Parallel computing language
 - **Triton** - Parallel computing language
 
-### High-Performance Computing (HPC)
+### high-performance computing (HPC)
 
 - **Julia** - High-performance dynamic programming language
 - **JAX** - High-performance numerical computing
@@ -813,23 +813,23 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Slurm** - Workload management
 - **Volcano** - Kubernetes batch scheduling system
 
-### Cloud Computing
+### cloud computing
 
 - **Amazon EC2** - Cloud computing
 - **Ray** - Distributed computing framework
 - **SkyPilot** - Sky computing
 
-### Scientific Computing
+### scientific computing
 
 - **SunPy** - Solar physics data analysis
 
-### Quantum Computing
+### quantum computing
 
 - **Qiskit** - Quantum computing
 
-## Cloud
+## cloud
 
-### Cloud Platform
+### cloud platforms
 
 - **Nebius**
   - **Object Storage** - Object storage
@@ -876,11 +876,11 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **Looker Studio** - Data visualization
   - **Vertex AI** - Machine learning platform
 
-### Cloud Cost
+### cloud cost monitoring
 
 - **Komiser** - Cloud cost monitoring
 
-### Infrastructure
+### infrastructure
 
 - **OpenTofu** - Infrastructure as code (IaC)
 - **Pulumi** - Infrastructure as code (IaC)
@@ -889,7 +889,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Vagrant** - Development environments building and distributing
 - **Packer** - Machine image building
 
-## Ops
+## operations
 
 - **Argo CD** - Declarative GitOps CD for Kubernetes
   - **Argo CD Image Updater** - Automatic container image updating
@@ -907,7 +907,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Actions Runner Controller (ARC)** - Kubernetes operator for self-hosted GitHub Actions runners
 - **[GitHub Actions](https://github.com/hongbo-miao/lab/actions)** - Continuous integration
 
-## Authentication, Authorization, Security
+## authentication, authorization, and security
 
 - **Defguard** - Zero-trust virtual private network (VPN) with WireGuard-based multi-factor authentication (MFA) and single sign-on (SSO)
 - **ZITADEL** - Identity and access management (IAM) platform for authentication, SSO, MFA, passkeys, and authorization, with OAuth 2.0, OIDC, SAML, and SCIM support
@@ -923,7 +923,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **GitGuardian** - Git secret scanning
 - **SOPS** - Secrets encryption and management
 
-## System Tool
+## system tools
 
 - **Ouch!** - Compressing and decompressing program
 - **s5cmd** - S3 and cloud object storage command-line tool
@@ -937,7 +937,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Bazel** - Multi-language build system
 - **Nix** - Package manager and reproducible build system
 
-## Reverse Engineering
+## reverse engineering
 
 - **hexedit** - File viewing and editing in hexadecimal and ASCII
 - **xxd** - File viewing and editing in hexadecimal and ASCII
@@ -950,12 +950,12 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Solidity** - Contract-oriented programming language
 - **solc-js** - JavaScript bindings for the Solidity compiler
 
-## Digital Design
+## digital design
 
 - **Verilog** - Hardware description language
 - **VHDL** - Hardware description language
 
-## Embedded System
+## embedded systems
 
 - **pySerial** - Serial communication library
 - **cantools** - Controller Area Network (CAN) bus tools
@@ -974,7 +974,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **RISC-V** - Open standard instruction set architecture (ISA)
 - **Embassy** - Asynchronous Rust framework for bare-metal embedded systems
 
-## Simulation
+## simulation
 
 - **Renode** - Multi-node embedded systems simulation and virtual development framework
 - **Surrogate Modeling Toolbox (SMT)** - Surrogate modeling
@@ -1010,11 +1010,11 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **NVIDIA Isaac Sim** - Robotics simulator for robot testing and synthetic data
     - **NVIDIA Isaac Lab** - Robot learning framework for reinforcement and imitation learning
 
-## Autonomy
+## autonomy
 
 - **nuscenes-devkit** - nuScenes autonomous driving dataset toolkit
 
-## Aerospace
+## aerospace
 
 - **fr24sdk** - Flightradar24 SDK
 - **AeroSandbox** - Aircraft design and optimization
@@ -1028,7 +1028,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **QGroundControl** - Ground control station (GCS) for unmanned aerial vehicles (UAVs)
 - **X-Plane** - Flight simulator
 
-## Code
+## code quality and tooling
 
 - **ansible-lint** - Ansible linter
 - **dotnet format** - C# formatter
@@ -1083,20 +1083,20 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **[Depfu](https://depfu.com/github/hongbo-miao/lab?project_id=29781)** - Dependency monitoring
 - **[FOSSA](https://app.fossa.io/projects/git%2Bgithub.com%2Fhongbo-miao%2Fhongbomiao.com)** - License compliance
 
-## Design
+## design
 
 - **Fusion 360** - Industrial design
 - **Blender** - 3D graphic design
 - **Figma** - UX design
 
-## Bots
+## bots
 
 - **Renovate** - Dependency updating
 - **CodeRabbit** - Code reviewing
 - **Stale** - Stale issues and pull requests closing
 - **semantic-release** - Version management and package publishing
 
-## Testing
+## testing
 
 - **Unit testing**
 - **Snapshot testing**
@@ -1145,7 +1145,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Ground testing**
 - **Flight testing**
 
-## Languages
+## programming languages
 
 - **C**
   - **Embedded C**
@@ -1202,21 +1202,21 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **XML**
 - **YAML**
 
-## Network
+## networking
 
-### Network Programmability
+### network programmability
 
 - **P4** - Programming Protocol-independent Packet Processors
 
-### Network Analysis
+### network analysis
 
 - **TShark** - Network protocol analyzer
 
-### Network Security
+### network security
 
 - **strongSwan** - Internet Protocol Security (IPsec) virtual private network (VPN) daemon with Internet Key Exchange version 2 (IKEv2)
 
-### Communication Standard
+### communication protocols and standards
 
 - **Open Systems Interconnection (OSI) model**
   - Layer 1: Physical layer
@@ -1278,9 +1278,9 @@ Some experiments go beyond what's practical in production. Take what works for y
       - **Internet Message Access Protocol (IMAP)**
     - **MQTT**
 
-## Wireless
+## wireless
 
-### Software-Defined Radio (SDR)
+### software-defined radio (SDR)
 
 - **SoapySDR** - Vendor-neutral software-defined radio (SDR) hardware abstraction library
 - **SDR++** - Cross-platform software-defined radio (SDR) receiver software
@@ -1292,7 +1292,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **LimeSDR Mini 2.0** - LMS7002M-based full-duplex software-defined radio (SDR) transceiver
 - **RTL-SDR Blog V4** - RTL2832U-based software-defined radio (SDR) receiver
 
-### Wireless Network Standard
+### wireless networking standards
 
 - **1G**
 - **2G**
@@ -1304,7 +1304,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **5.5G** - 5G Advanced
 - **6G**
 
-## Guideline
+## standards and guidelines
 
 - **Avionics Systems**
   - **DO-178C** - Software considerations in airborne systems and equipment certification
@@ -1322,69 +1322,69 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **ISO 10218** - Robots and robotic devices — safety requirements for industrial robots
   - **ANSI/RIA R15.06-2012** - Industrial robots and robot systems — safety requirements
 
-# 🏞 Highlight
+# 🐋 highlights
 
-## Autonomy
+## autonomy
 
-### Camera-Radar-Lidar Fusion
+### sensor fusion with cameras, radar, and lidar
 
 ![Camera-radar-lidar fusion screenshot](https://github.com/user-attachments/assets/ccd95c56-4f02-49e4-aeff-5ef42a0999aa)
 
-### MATLAB Automated Driving Toolbox - ADAS and Autonomous Driving Systems Design, Simulation, and Testing
+### MATLAB Automated Driving Toolbox - ADAS and autonomous driving simulation and testing
 
 ![MATLAB automated driving toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/687b55f2-145e-4197-a213-ac2c51f113d4)
 
-### MATLAB Lidar Toolbox - Lidar Processing Systems Design, Analysis, and Testing
+### MATLAB Lidar Toolbox - lidar processing and analysis
 
 ![MATLAB lidar toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/32796b6c-330d-4da3-9fcb-c3cfd78ca50f)
 
-## Aerospace
+## aerospace
 
-### X-Plane - Flight Simulator
+### X-Plane - flight simulator
 
 ![X-Plane screenshot](https://github.com/user-attachments/assets/3ee9d6fb-1d44-4039-a6bc-ffa13b7980e4)
 
-### OpenFOAM - Computational Fluid Dynamics (CFD)
+### OpenFOAM - computational fluid dynamics (CFD)
 
 OpenFOAM simulation results viewed by ParaView.
 
 ![OpenFOAM screenshot](https://github.com/hongbo-miao/lab/assets/3375461/02ebf178-b8fd-48bc-a12b-c1739f435858)
 
-### SimScale - Computational Fluid Dynamics (CFD), Finite Element Analysis (FEA), Thermal Simulation
+### SimScale - computational fluid dynamics (CFD), finite element analysis (FEA), and thermal simulation
 
 ![SimScale screenshot](https://github.com/hongbo-miao/lab/assets/3375461/953ec6ed-201e-4e59-bb43-f77c385d4054)
 
-### AeroSandbox - Aircraft Design and Optimization
+### AeroSandbox - aircraft design and optimization
 
 ![AeroSandbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/b64356f4-fc8a-4fa8-9b8a-b752f5570b32)
 
-#### MATLAB Aerospace Toolbox - Aerospace Vehicle Motion Analysis and Visualization
+### MATLAB Aerospace Toolbox - flight dynamics and visualization
 
 ![MATLAB aerospace toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/7f84f5d5-4a85-4bcd-97e3-7c5f853f03c0)
 
-#### MATLAB Satellite Communications Toolbox - Satellite Communications Systems Simulation
+### MATLAB Satellite Communications Toolbox - satellite communications simulation
 
 ![MATLAB satellite communications toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/693e5605-de66-4dd4-9ab5-47e713f6dbc1)
 
-### AnyLogic - Simulation Modeling Tool
+### AnyLogic - simulation modeling
 
 The following presents a model of a radar-based air defense system. Bombers are dispatched to destroy ground facilities, while the buildings are safeguarded by the air defense system, comprising two radars equipped with guided surface-to-air missiles.
 
 ![AnyLogic screenshot](https://github.com/hongbo-miao/lab/assets/3375461/dc2c8c2e-8acc-4df5-8a1a-fdf1da7c6f43)
 
-### PX4 - Flight Control Software
+### PX4 - flight control software
 
 ![PX4 screenshot](https://github.com/hongbo-miao/lab/assets/3375461/715acd1d-a5e3-428c-a3b4-97be2700c4f5)
 
-### OpenSCAD - 3D CAD Modeller
+### OpenSCAD - 3D CAD modeling
 
 The toroidal propeller allows a small multirotor aircraft to operate more quietly than the ones that use traditional propellers.
 
 ![OpenSCAD screenshot](https://github.com/hongbo-miao/lab/assets/3375461/00b3e679-66a7-4d9c-8d68-c31c124e0a54)
 
-## Robotics
+## robotics
 
-### CoppeliaSim - Robot Simulation
+### CoppeliaSim - robot simulation
 
 ![CoppeliaSim screenshot](https://github.com/hongbo-miao/lab/assets/3375461/e167e2b9-6428-40c2-a1d9-377eb630a991)
 
@@ -1394,99 +1394,99 @@ The toroidal propeller allows a small multirotor aircraft to operate more quietl
 
 ![ROS screenshot](https://github.com/hongbo-miao/lab/assets/3375461/6728d19c-9f04-4ec9-a603-46fd8ee0e2b0)
 
-## Simulation
+## simulation
 
-### LabVIEW - Graphical Programming Environment
+### LabVIEW - graphical programming environment
 
 ![LabVIEW screenshot](https://github.com/hongbo-miao/lab/assets/3375461/acf44d58-a3f4-433b-9045-f4d913b05dfd)
 
-### VeriStand - Real-Time Testing and Simulation
+### VeriStand - real-time testing and simulation
 
 ![VeriStand screenshot](https://github.com/hongbo-miao/lab/assets/3375461/dc7d0c92-7d55-4251-9d39-c53eaac699e2)
 
 ### MATLAB
 
-#### MATLAB 5G Toolbox - 5G Communications Systems Simulation, Analysis, and Testing
+#### MATLAB 5G Toolbox - 5G simulation, analysis, and testing
 
 ![MATLAB 5G toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/acd927ee-3296-4139-9ea6-1ddcb2cb0e96)
 
-#### MATLAB Bioinformatics Toolbox - Genomic and Proteomic Data Analysis and Visualization
+#### MATLAB Bioinformatics Toolbox - genomic and proteomic data analysis and visualization
 
 ![MATLAB bioinformatics toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/cee09bb5-4633-4e81-82c7-d2dbcf99e49b)
 
-#### MATLAB Simscape - Multidomain Physical Systems Simulation
+#### MATLAB Simscape - physical system modeling and simulation
 
 ![MATLAB Simscape screenshot](https://github.com/hongbo-miao/lab/assets/3375461/53574809-fe05-46c3-b2fa-633b5516b2e0)
 
-## Embedded System
+## embedded systems
 
-### ASTERIOS - Real-Time, Safety-Critical Applications Development
+### ASTERIOS - real-time software for safety-critical systems
 
 ![ASTERIOS screenshot](https://github.com/hongbo-miao/lab/assets/3375461/716ac0aa-7087-4507-8a63-619bc7c01e64)
 
-### RTI Connext - Real-Time, Distributed Systems Framework
+### RTI Connext - real-time distributed systems
 
 ![RTI Connext screenshot](https://github.com/hongbo-miao/lab/assets/3375461/3022ac89-a5d6-4bf6-a5cc-f6ad14d74f61)
 
-### VHDL - Hardware Description Language
+### VHDL - hardware description language
 
 The VHDL waveforms are displayed in GTKWave.
 
 ![VHDL screenshot](https://github.com/hongbo-miao/lab/assets/3375461/8bafe459-24f5-4751-bae5-5a2b97688f2f)
 
-### Poky - Reference Linux Distribution of the Yocto Project
+### Poky - reference Linux distribution of the Yocto Project
 
 ![Poky screenshot](https://github.com/hongbo-miao/lab/assets/3375461/fcb5650c-a33b-4564-ba9e-bca0a666b1a2)
 
-## Wireless
+## wireless
 
-### SDR++ - Software-Defined Radio (SDR) Receiver Software
+### SDR++ - software-defined radio receiver
 
 ![SDR++ screenshot](https://github.com/user-attachments/assets/d4cc0078-4aa5-4393-9842-a8ce688fca4b)
 
-## Database, Data Warehouse, Data Lakehouse
+## graph databases
 
-### Dgraph - Distributed Graph Database
+### Dgraph - distributed graph database
 
 ![Dgraph screenshot](https://github.com/hongbo-miao/lab/assets/3375461/b0e4642d-ad8b-4ce1-a87d-c766f0292ae8)
 
-### Redis with RedisGraph Module
+### Redis with RedisGraph
 
 ![Redis screenshot](https://github.com/hongbo-miao/lab/assets/3375461/c366b78c-90e2-441a-943b-4be59e0bea6c)
 
-## Data Cleaning
+## data cleaning
 
-### Dataprep - Data Cleaning
+### Dataprep - data cleaning
 
 ![Dataprep screenshot](https://github.com/hongbo-miao/lab/assets/3375461/0fea3642-3c55-4f6a-94f3-e62faa41be2a)
 
-## Data Orchestration
+## data orchestration
 
-### Prefect - Orchestration Platform
+### Prefect - orchestration platform
 
 ![Prefect screenshot](https://github.com/hongbo-miao/lab/assets/3375461/7880b5a4-9b0b-40c8-ad35-a3e5e26da0aa)
 
-### Airflow - Orchestration Platform
+### Airflow - orchestration platform
 
 ![Airflow screenshot](https://github.com/hongbo-miao/lab/assets/3375461/449d08dc-08fe-4646-bf7e-8d1f6eb246ee)
 
-## Data Processing
+## data processing
 
-### Flink - Data Processing
+### Flink - data processing
 
 ![Flink screenshot](https://github.com/hongbo-miao/lab/assets/3375461/df4d0cd7-86da-4682-b097-88ca7ee1b7a7)
 
-## Machine Learning
+## machine learning
 
-### ComfyUI - Node-Based Interface for Diffusion Model Workflows
+### ComfyUI - node-based interface for diffusion model workflows
 
 ![ComfyUI screenshot](https://github.com/user-attachments/assets/1c3e5b19-e261-48c9-94bf-6e8daedfece4)
 
-### DeepEval - LLM Evaluation Framework
+### DeepEval - LLM evaluation framework
 
 ![DeepEval screenshot](https://github.com/user-attachments/assets/308dfd7b-4d0a-4228-ad9f-596cb4089911)
 
-### Qdrant - Distributed Vector Database
+### Qdrant - distributed vector database
 
 ![Qdrant screenshot](https://github.com/user-attachments/assets/9cf6fda0-65e3-45fe-90ac-6937a06bfabe)
 
@@ -1496,17 +1496,17 @@ The VHDL waveforms are displayed in GTKWave.
 ![Vertex AI screenshot](https://github.com/hongbo-miao/lab/assets/3375461/902f0d1d-50e8-4e13-91ed-3fa6445c6d81)
 ![Vertex AI screenshot](https://github.com/hongbo-miao/lab/assets/3375461/91edf48a-994b-4de2-bcd5-aeb38059dfd7)
 
-### Kubeflow - Machine Learning Platform
+### Kubeflow - machine learning platform
 
 ![Kubeflow screenshot](https://github.com/hongbo-miao/lab/assets/3375461/0de50151-9d5d-4239-82de-93bf2eed1169)
 
-### Weights & Biases - Machine Learning Experiment Tracking
+### Weights & Biases - machine learning experiment tracking
 
 [Distributed hyperparameter optimization result](https://wandb.ai/hongbo-miao/graph-neural-network/sweeps/p0fgtvcf) by Weights & Biases.
 
 [![Weights & Biases screenshot](https://github.com/hongbo-miao/lab/assets/3375461/0fb8e396-94e0-47ad-80e2-517dfa191eed)](https://wandb.ai/hongbo-miao/graph-neural-network/sweeps/p0fgtvcf)
 
-## Computer Vision
+## computer vision
 
 ### PyVista
 
@@ -1516,67 +1516,67 @@ The VHDL waveforms are displayed in GTKWave.
 
 ![Open3D screenshot](https://github.com/hongbo-miao/lab/assets/3375461/f4c6dca1-b0c1-4370-9c78-bef12bc70218)
 
-## Computing
+## computing
 
-### Ray - Distributed Computing
+### Ray - distributed computing
 
 ![Ray screenshot](https://github.com/hongbo-miao/lab/assets/3375461/a7d77743-2a96-4fb0-b075-d2ec48ab655a)
 
-## Cloud Native
+## cloud native
 
-### Pixie - Kubernetes Application Observing
+### Pixie - Kubernetes application observability
 
 ![Pixie screenshot](https://github.com/hongbo-miao/lab/assets/3375461/d3ea9059-45f3-4ee3-8664-bcf167e9eea6)
 
-### Linkerd - Service Mesh
+### Linkerd - service mesh
 
 ![Linkerd screenshot](https://github.com/hongbo-miao/lab/assets/3375461/a0f0dae6-6df4-4813-8035-cc21dcc04059)
 
-### Hasura - GraphQL Engine
+### Hasura - GraphQL engine
 
 ![Hasura GraphQL Engine screenshot](https://github.com/hongbo-miao/lab/assets/3375461/7b31aa59-1185-48f6-bb16-ea802bca7ba1)
 
-### Traefik - Reverse Proxy and Load Balancer
+### Traefik - reverse proxy and load balancer
 
 ![Traefik screenshot](https://github.com/hongbo-miao/lab/assets/3375461/963117c7-7aee-4994-8f12-d4fb70b0e66d)
 
-### Netdata - Distributed Monitoring Platform
+### Netdata - distributed monitoring platform
 
 ![Netdata screenshot](https://github.com/hongbo-miao/lab/assets/3375461/f1e51bd2-474b-4711-a669-9148baed2013)
 
-### Elastic APM - Application Performance Management
+### Elastic APM - application performance management
 
 ![Elastic APM screenshot](https://github.com/hongbo-miao/lab/assets/3375461/68037cc6-2368-437c-8f2d-f49e3935be4d)
 
-### Jaeger - Distributed Tracing
+### Jaeger - distributed tracing
 
 ![Jaeger screenshot](https://github.com/hongbo-miao/lab/assets/3375461/b384c102-d392-4116-aa16-d08fcfb9ab58)
 
-### Grafana - Data Visualization
+### Grafana - data visualization
 
-#### Data Source: Prometheus - Time-Series Database
+#### Prometheus - time-series metrics
 
 ![Grafana - Prometheus screenshot](https://github.com/hongbo-miao/lab/assets/3375461/9182c9ae-1a94-47c0-9a0d-a80f14395d8d)
 
-#### Data Source: Loki - Log Aggregation System
+#### Loki - log aggregation
 
 ![Grafana - Loki screenshot](https://github.com/hongbo-miao/lab/assets/3375461/36ee4b6b-7d89-4ad7-8fc9-cc8d8b1802bc)
 
-### Kibana - Elasticsearch Visualization
+### Kibana - Elasticsearch visualization
 
 ![Kibana screenshot](https://github.com/hongbo-miao/lab/assets/3375461/160f8d1b-6f2b-4e18-af35-c6081612eeff)
 
-### Tableau - Data Visualization
+### Tableau - data visualization
 
 ![Tableau screenshot](https://github.com/hongbo-miao/lab/assets/3375461/c2f7b368-9b2c-4d69-a422-31779269097d)
 
-## Testing
+## testing
 
-### Locust - Load Testing
+### Locust - load testing
 
 ![Locust screenshot](https://github.com/hongbo-miao/lab/assets/3375461/bbec7be9-b7b8-418c-9c18-badba9a3e6e0)
 
-## Ops
+## operations
 
 ### Argo CD - GitOps
 
@@ -1586,23 +1586,23 @@ The VHDL waveforms are displayed in GTKWave.
 
 ![Discord screenshot](https://github.com/hongbo-miao/lab/assets/3375461/8824ac14-4d8b-4a64-9099-0fd7ecf461d3)
 
-### Rancher - Kubernetes Container Management
+### Rancher - Kubernetes container management
 
 ![Rancher screenshot](https://github.com/hongbo-miao/lab/assets/3375461/559175fc-c7a0-40f1-9052-5534548e2e7c)
 
-### Kubecost - Kubernetes Cost Monitoring
+### Kubecost - Kubernetes cost monitoring
 
 ![Kubecost screenshot](https://github.com/hongbo-miao/lab/assets/3375461/a9c0398a-cb97-4d60-ad48-dce7d2bdcf52)
 
-### Polaris - Kubernetes Best Practices Validation
+### Polaris - Kubernetes configuration checks
 
 ![Polaris screenshot](https://github.com/hongbo-miao/lab/assets/3375461/1eb685ce-d79d-49af-a308-0e84c4076172)
 
-### Goldilocks - Kubernetes Resource Requests Recommendation
+### Goldilocks - Kubernetes resource recommendations
 
 ![Goldilocks screenshot](https://github.com/hongbo-miao/lab/assets/3375461/68d82f43-a4f0-41c5-8e94-87864bed4795)
 
-## Web
+## web
 
 ### HTTP/3
 
@@ -1616,13 +1616,13 @@ Images on the website are using AVIF format.
 
 WebP is almost half the size of JPEG, and AVIF is under half the size of WebP.
 
-### Security
+### security
 
 Below is the [Mozilla HTTP observatory report](https://developer.mozilla.org/en-US/observatory/analyze?host=www.hongbomiao.com) for the website.
 
 [![Mozilla HTTP Observatory Report screenshot](https://github.com/user-attachments/assets/9a68f1b0-0e0c-4e83-be46-10272902aad1)](https://developer.mozilla.org/en-US/observatory/analyze?host=www.hongbomiao.com)
 
-### Profiling
+### profiling
 
 Profiling result by Clinic.js and autocannon.
 
