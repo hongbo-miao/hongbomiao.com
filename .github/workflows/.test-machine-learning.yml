@@ -315,11 +315,11 @@ jobs:
       - name: Install dependencies
         working-directory: machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -349,11 +349,11 @@ jobs:
       - name: Install dependencies
         working-directory: machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -383,11 +383,11 @@ jobs:
       - name: Install dependencies
         working-directory: machine-learning/hm-scikit-learn
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: machine-learning/hm-scikit-learn
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -417,11 +417,11 @@ jobs:
       - name: Install dependencies
         working-directory: ensemble-learning/boosting/hm-xgboost
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: ensemble-learning/boosting/hm-xgboost
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -451,11 +451,11 @@ jobs:
       - name: Install dependencies
         working-directory: ensemble-learning/boosting/hm-lightgbm
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: ensemble-learning/boosting/hm-lightgbm
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -485,11 +485,11 @@ jobs:
       - name: Install dependencies
         working-directory: ensemble-learning/boosting/hm-catboost
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: ensemble-learning/boosting/hm-catboost
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -519,11 +519,11 @@ jobs:
       - name: Install dependencies
         working-directory: machine-learning/hm-cuml
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: machine-learning/hm-cuml
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -553,11 +553,11 @@ jobs:
       - name: Install dependencies
         working-directory: machine-learning/hm-gradio/applications/classify-image
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: machine-learning/hm-gradio/applications/classify-image
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -587,11 +587,11 @@ jobs:
       - name: Install dependencies
         working-directory: machine-learning/hm-streamlit/applications/live-line-chart
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: machine-learning/hm-streamlit/applications/live-line-chart
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -621,11 +621,11 @@ jobs:
       - name: Install dependencies
         working-directory: machine-learning/hm-streamlit/applications/map
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: machine-learning/hm-streamlit/applications/map
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -655,11 +655,11 @@ jobs:
       - name: Install dependencies
         working-directory: machine-learning/hm-flax
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: machine-learning/hm-flax
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -689,11 +689,11 @@ jobs:
       - name: Install dependencies
         working-directory: machine-learning/hm-autogluon
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: machine-learning/hm-autogluon
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -724,11 +724,11 @@ jobs:
       - name: Install dependencies
         working-directory: machine-learning/nvidia-dali
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: machine-learning/nvidia-dali
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -761,11 +761,11 @@ jobs:
       - name: Install dependencies
         working-directory: machine-learning/hm-nvidia-modulus
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: machine-learning/hm-nvidia-modulus
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -795,11 +795,11 @@ jobs:
       - name: Install dependencies
         working-directory: machine-learning/feature-store
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: machine-learning/feature-store
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -829,11 +829,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-architecture/dense-transformer
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-architecture/dense-transformer
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -863,11 +863,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-architecture/mixture-of-experts
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-architecture/mixture-of-experts
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -897,11 +897,11 @@ jobs:
       - name: Install dependencies
         working-directory: state-space-model/mamba2
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: state-space-model/mamba2
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -931,11 +931,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-pre-training/training-optimization/hm-deepspeed
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-pre-training/training-optimization/hm-deepspeed
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -965,11 +965,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-pre-training/training-paradigm/causal-language-model/qwen3
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-pre-training/training-paradigm/causal-language-model/qwen3
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -999,11 +999,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-pre-training/training-paradigm/masked-language-model/modern-bert
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-pre-training/training-paradigm/masked-language-model/modern-bert
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1033,11 +1033,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-pre-training/training-paradigm/masked-language-model/neo-bert
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-pre-training/training-paradigm/masked-language-model/neo-bert
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1067,11 +1067,11 @@ jobs:
       - name: Install dependencies
         working-directory: named-entity-recognition/bert
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: named-entity-recognition/bert
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1101,11 +1101,11 @@ jobs:
       - name: Install dependencies
         working-directory: named-entity-recognition/hm-gliner
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: named-entity-recognition/hm-gliner
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1135,11 +1135,11 @@ jobs:
       - name: Install dependencies
         working-directory: tokenization/byte-pair-encoding
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: tokenization/byte-pair-encoding
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1169,11 +1169,11 @@ jobs:
       - name: Install dependencies
         working-directory: embedding/hm-model2vec
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: embedding/hm-model2vec
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1203,11 +1203,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-pre-training/training-optimization/automatic-mixed-precision
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-pre-training/training-optimization/automatic-mixed-precision
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1237,11 +1237,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-inference/hm-sglang/hm-sglang
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-inference/hm-sglang/hm-sglang
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1271,11 +1271,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-inference/hm-mlx-lm
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-inference/hm-mlx-lm
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1305,11 +1305,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-inference/kv-caching
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-inference/kv-caching
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1339,11 +1339,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-inference/speculative-decoding
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-inference/speculative-decoding
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1373,11 +1373,11 @@ jobs:
       - name: Install dependencies
         working-directory: small-language-model/gemma
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: small-language-model/gemma
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1407,11 +1407,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-inference/hm-transformers
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-inference/hm-transformers
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1441,11 +1441,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-inference/hm-optimum
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-inference/hm-optimum
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1475,11 +1475,11 @@ jobs:
       - name: Install dependencies
         working-directory: machine-learning/hm-metaflow/flows/greet
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: machine-learning/hm-metaflow/flows/greet
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1509,11 +1509,11 @@ jobs:
       - name: Install dependencies
         working-directory: machine-learning/hm-kubeflow/pipelines/calculate
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: machine-learning/hm-kubeflow/pipelines/calculate
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1543,11 +1543,11 @@ jobs:
       - name: Install dependencies
         working-directory: machine-learning/hm-kubeflow/pipelines/classify-mnist
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: machine-learning/hm-kubeflow/pipelines/classify-mnist
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1577,11 +1577,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-application/hm-pydantic-ai/applications/chat-pdf
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-application/hm-pydantic-ai/applications/chat-pdf
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1611,11 +1611,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-application/hm-langgraph/applications/chat-pdf
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-application/hm-langgraph/applications/chat-pdf
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1645,11 +1645,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-application/hm-llama-index/applications/chat-pdf
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-application/hm-llama-index/applications/chat-pdf
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1679,11 +1679,11 @@ jobs:
       - name: Install dependencies
         working-directory: machine-learning/model-context-protocol
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: machine-learning/model-context-protocol
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1713,11 +1713,11 @@ jobs:
       - name: Install dependencies
         working-directory: machine-learning/hm-mlflow/experiments/classify-mnist
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: machine-learning/hm-mlflow/experiments/classify-mnist
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1747,11 +1747,11 @@ jobs:
       - name: Install dependencies
         working-directory: machine-learning/neural-forecasting/forecast-air-passenger-number
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: machine-learning/neural-forecasting/forecast-air-passenger-number
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1781,11 +1781,11 @@ jobs:
       - name: Install dependencies
         working-directory: audio/voice-activity-detection/webrtc-vad
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: audio/voice-activity-detection/webrtc-vad
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1815,11 +1815,11 @@ jobs:
       - name: Install dependencies
         working-directory: audio/voice-activity-detection/rnnoise-vad
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: audio/voice-activity-detection/rnnoise-vad
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1849,11 +1849,11 @@ jobs:
       - name: Install dependencies
         working-directory: audio/voice-activity-detection/hm-silero-vad
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: audio/voice-activity-detection/hm-silero-vad
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1883,11 +1883,11 @@ jobs:
       - name: Install dependencies
         working-directory: audio/speaker-diarization/hm-diart
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: audio/speaker-diarization/hm-diart
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1920,11 +1920,11 @@ jobs:
       - name: Install dependencies
         working-directory: audio/speaker-diarization/streaming-sortformer-diarizer
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: audio/speaker-diarization/streaming-sortformer-diarizer
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1954,11 +1954,11 @@ jobs:
       - name: Install dependencies
         working-directory: audio/audio-signal-analysis/hm-librosa
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: audio/audio-signal-analysis/hm-librosa
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -1988,11 +1988,11 @@ jobs:
       - name: Install dependencies
         working-directory: audio/speech-quality-assessment/torchaudio-squim
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: audio/speech-quality-assessment/torchaudio-squim
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2022,11 +2022,11 @@ jobs:
       - name: Install dependencies
         working-directory: audio/automatic-speech-recognition-inference/hm-faster-whisper
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: audio/automatic-speech-recognition-inference/hm-faster-whisper
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2056,11 +2056,11 @@ jobs:
       - name: Install dependencies
         working-directory: audio/automatic-speech-recognition-inference/hm-whisperx
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: audio/automatic-speech-recognition-inference/hm-whisperx
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2090,11 +2090,11 @@ jobs:
       - name: Install dependencies
         working-directory: audio/automatic-speech-recognition-inference/hm-speaches
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: audio/automatic-speech-recognition-inference/hm-speaches
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2127,11 +2127,11 @@ jobs:
       - name: Install dependencies
         working-directory: audio/automatic-speech-recognition-inference/nvidia-nemo
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: audio/automatic-speech-recognition-inference/nvidia-nemo
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2161,11 +2161,11 @@ jobs:
       - name: Install dependencies
         working-directory: audio/automatic-speech-recognition-inference/qwen3-asr
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: audio/automatic-speech-recognition-inference/qwen3-asr
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2195,11 +2195,11 @@ jobs:
       - name: Install dependencies
         working-directory: audio/automatic-speech-recognition-evaluation/hm-jiwer
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: audio/automatic-speech-recognition-evaluation/hm-jiwer
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2229,11 +2229,11 @@ jobs:
       - name: Install dependencies
         working-directory: generative-model/stable-diffusion
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: generative-model/stable-diffusion
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2263,11 +2263,11 @@ jobs:
       - name: Install dependencies
         working-directory: generative-model/variational-autoencoder
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: generative-model/variational-autoencoder
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2297,11 +2297,11 @@ jobs:
       - name: Install dependencies
         working-directory: generative-model/neural-ordinary-differential-equation
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: generative-model/neural-ordinary-differential-equation
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2331,11 +2331,11 @@ jobs:
       - name: Install dependencies
         working-directory: generative-model/flow-matching
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: generative-model/flow-matching
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2365,11 +2365,11 @@ jobs:
       - name: Install dependencies
         working-directory: machine-learning/configuration-management/hm-hydra-zen
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: machine-learning/configuration-management/hm-hydra-zen
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2399,11 +2399,11 @@ jobs:
       - name: Install dependencies
         working-directory: machine-learning/hyperparameter-optimization/hm-optuna
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: machine-learning/hyperparameter-optimization/hm-optuna
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2433,11 +2433,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-post-training/post-training-quantization
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-post-training/post-training-quantization
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2467,11 +2467,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-post-training/fine-tuning/hm-unsloth
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-post-training/fine-tuning/hm-unsloth
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2501,11 +2501,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-post-training/fine-tuning/hm-torchtune
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-post-training/fine-tuning/hm-torchtune
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2535,11 +2535,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-post-training/fine-tuning/hm-axolotl
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-post-training/fine-tuning/hm-axolotl
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2569,11 +2569,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-post-training/fine-tuning/hm-llama-factory
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-post-training/fine-tuning/hm-llama-factory
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2603,11 +2603,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-post-training/fine-tuning/hm-swift
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-post-training/fine-tuning/hm-swift
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2659,11 +2659,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-post-training/fine-tuning/hm-tinker
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-post-training/fine-tuning/hm-tinker
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2693,11 +2693,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2727,11 +2727,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2761,11 +2761,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2795,11 +2795,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2829,11 +2829,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2863,11 +2863,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-post-training/fine-tuning/fine-tune-whisper
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-post-training/fine-tuning/fine-tune-whisper
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2897,11 +2897,11 @@ jobs:
       - name: Install dependencies
         working-directory: machine-learning/core-ml-tools
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: machine-learning/core-ml-tools
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2931,11 +2931,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-pre-training/training-paradigm/masked-language-model/convert-modern-bert-to-core-ml
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-pre-training/training-paradigm/masked-language-model/convert-modern-bert-to-core-ml
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -2966,11 +2966,11 @@ jobs:
       - name: Install dependencies
         working-directory: large-language-model-evaluation/hm-deepeval
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: large-language-model-evaluation/hm-deepeval
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -3000,11 +3000,11 @@ jobs:
       - name: Install dependencies
         working-directory: vision-language-model/qwen-vl
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: vision-language-model/qwen-vl
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -3034,11 +3034,11 @@ jobs:
       - name: Install dependencies
         working-directory: multimodal-model/vision-language-action-model/vision-language-action/train
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: multimodal-model/vision-language-action-model/vision-language-action/train
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -3068,11 +3068,11 @@ jobs:
       - name: Install dependencies
         working-directory: multimodal-model/vision-language-action-model/vision-language-action/infer
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: multimodal-model/vision-language-action-model/vision-language-action/infer
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -3102,11 +3102,11 @@ jobs:
       - name: Install dependencies
         working-directory: physics/hm-genesis
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: physics/hm-genesis
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -3136,11 +3136,11 @@ jobs:
       - name: Install dependencies
         working-directory: convolutional-neural-network
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: convolutional-neural-network
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -3170,11 +3170,11 @@ jobs:
       - name: Install dependencies
         working-directory: graph-neural-network
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: graph-neural-network
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -3204,13 +3204,13 @@ jobs:
       - name: Install dependencies
         working-directory: graph-neural-network
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Train model
         working-directory: graph-neural-network
         env:
           WANDB_API_KEY: ${{ secrets.WANDB_API_KEY }}
         run: |
-          uv run poe dev --dataset=ogbg-molhiv --gnn=gcn --feature=simple --epochs=2
+          uv run --locked poe dev --dataset=ogbg-molhiv --gnn=gcn --feature=simple --epochs=2
 
   liquid-neural-network-test:
     name: Liquid Neural Network | Test
@@ -3234,11 +3234,11 @@ jobs:
       - name: Install dependencies
         working-directory: liquid-neural-network
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: liquid-neural-network
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -3268,11 +3268,11 @@ jobs:
       - name: Install dependencies
         working-directory: embedding/open-clip
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: embedding/open-clip
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -3302,11 +3302,11 @@ jobs:
       - name: Install dependencies
         working-directory: embedding/hm-imagebind
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: embedding/hm-imagebind
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -3336,11 +3336,11 @@ jobs:
       - name: Install dependencies
         working-directory: multimodal-model/vision-language-action-model/openvla
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: multimodal-model/vision-language-action-model/openvla
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -3370,11 +3370,11 @@ jobs:
       - name: Install dependencies
         working-directory: multimodal-model/vision-language-action-model/hm-openpi
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: multimodal-model/vision-language-action-model/hm-openpi
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -3404,11 +3404,11 @@ jobs:
       - name: Install dependencies
         working-directory: multimodal-model/vision-language-action-model/alpamayo-1
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: multimodal-model/vision-language-action-model/alpamayo-1
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -3438,11 +3438,11 @@ jobs:
       - name: Install dependencies
         working-directory: reinforcement-learning/q-learning
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: reinforcement-learning/q-learning
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -3472,11 +3472,11 @@ jobs:
       - name: Install dependencies
         working-directory: reinforcement-learning/actor-critic-algorithm
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: reinforcement-learning/actor-critic-algorithm
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -3506,11 +3506,11 @@ jobs:
       - name: Install dependencies
         working-directory: world-foundation-model/nvidia-cosmos
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: world-foundation-model/nvidia-cosmos
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:

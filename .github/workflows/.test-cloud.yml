@@ -52,11 +52,11 @@ jobs:
       - name: Install dependencies
         working-directory: cloud-platform/aws/amazon-sagemaker/pytorch-mnist
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: cloud-platform/aws/amazon-sagemaker/pytorch-mnist
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -87,11 +87,11 @@ jobs:
       - name: Install dependencies
         working-directory: cloud-platform/aws/aws-parallelcluster/pcluster
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: cloud-platform/aws/aws-parallelcluster/pcluster
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -121,11 +121,11 @@ jobs:
       - name: Install dependencies
         working-directory: infrastructure/hm-pulumi
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: infrastructure/hm-pulumi
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -155,11 +155,11 @@ jobs:
       - name: Install dependencies
         working-directory: infrastructure/opentofu/environments/production/aws/general/files/aws-glue/spark-scripts
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: infrastructure/opentofu/environments/production/aws/general/files/aws-glue/spark-scripts
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -190,11 +190,11 @@ jobs:
       - name: Install dependencies
         working-directory: security/hm-prowler
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: security/hm-prowler
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:

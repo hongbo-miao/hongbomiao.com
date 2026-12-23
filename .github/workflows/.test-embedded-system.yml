@@ -54,11 +54,11 @@ jobs:
       - name: Install dependencies
         working-directory: embedded-system/decode-can-blf-data
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: embedded-system/decode-can-blf-data
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -88,11 +88,11 @@ jobs:
       - name: Install dependencies
         working-directory: embedded-system/decode-can-mf4-data
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: embedded-system/decode-can-mf4-data
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -122,11 +122,11 @@ jobs:
       - name: Install dependencies
         working-directory: embedded-system/decode-can-trc-data
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: embedded-system/decode-can-trc-data
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -183,11 +183,11 @@ jobs:
       - name: Install dependencies
         working-directory: embedded-system/format-can-data
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: embedded-system/format-can-data
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -217,11 +217,11 @@ jobs:
       - name: Install dependencies
         working-directory: embedded-system/hm-serial
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: embedded-system/hm-serial
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -251,11 +251,11 @@ jobs:
       - name: Install dependencies
         working-directory: embedded-system/pack-unpack-data
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: embedded-system/pack-unpack-data
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:

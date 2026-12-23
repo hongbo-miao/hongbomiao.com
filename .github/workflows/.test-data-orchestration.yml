@@ -54,11 +54,11 @@ jobs:
       - name: Install dependencies
         working-directory: data-orchestration/hm-airflow
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: data-orchestration/hm-airflow
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -88,11 +88,11 @@ jobs:
       - name: Install dependencies
         working-directory: data-orchestration/hm-dbos
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: data-orchestration/hm-dbos
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -150,11 +150,11 @@ jobs:
       - name: Install dependencies
         working-directory: data-orchestration/hm-prefect/workflows/calculate
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: data-orchestration/hm-prefect/workflows/calculate
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -184,11 +184,11 @@ jobs:
       - name: Install dependencies
         working-directory: data-orchestration/hm-prefect/workflows/daft-analysis
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: data-orchestration/hm-prefect/workflows/daft-analysis
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -218,11 +218,11 @@ jobs:
       - name: Install dependencies
         working-directory: data-orchestration/hm-prefect/workflows/greet
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: data-orchestration/hm-prefect/workflows/greet
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -252,11 +252,11 @@ jobs:
       - name: Install dependencies
         working-directory: data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
