@@ -3,11 +3,11 @@ name = "camera-radar-fusion"
 version = "1.0.0"
 requires-python = "==3.13.18"
 dependencies = [
-  "numpy==1.26.4",
+  "numpy==2.5.5",
   "nuscenes-devkit==1.2.0",
   "pydantic-settings==2.16.4",
   "scikit-learn==1.9.1",
-  "scipy==1.17.1",
+  "scipy==1.18.1",
   "ultralytics==8.4.240",
 ]
 
@@ -21,6 +21,27 @@ dev = [
 [tool.uv]
 package = false
 required-version = ">=0.11.0"
+
+# nuscenes-devkit 1.2.0 caps numpy below 2, remove once it is lifted
+[[tool.uv.dependency-metadata]]
+name = "nuscenes-devkit"
+version = "1.2.0"
+requires-dist = [
+  "cachetools",
+  "descartes",
+  "fire",
+  "matplotlib>=3.6.0",
+  "numpy>=1.22.0",
+  "opencv-python-headless>=4.5.4.58",
+  "parameterized",
+  "pillow>6.2.1",
+  "pycocotools>=2.0.1",
+  "pyquaternion>=0.9.5",
+  "scikit-learn",
+  "scipy",
+  "shapely~=2.0.3",
+  "tqdm",
+]
 
 [tool.poe.tasks]
 dev = { cmd = "python src/main.py", env = { ENVIRONMENT = "development" } }
