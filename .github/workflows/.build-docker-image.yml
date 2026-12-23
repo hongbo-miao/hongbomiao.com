@@ -17,6 +17,10 @@ name: . Build Docker Image
         required: true
         type: boolean
 
+concurrency:
+  group: build-docker-image-${{ inputs.image }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Build (${{ matrix.architecture }})
