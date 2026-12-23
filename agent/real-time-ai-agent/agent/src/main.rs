@@ -8,7 +8,7 @@ use ::fluss::config::Config;
 use ::fluss::metadata::TablePath;
 use anyhow::Context;
 use arc_swap::ArcSwap;
-use rig::prelude::*;
+use rig::AgentBuilder;
 use rig::providers::openrouter;
 
 use crate::agent::services::sensor_context_hook::SensorContextHook;
@@ -59,8 +59,8 @@ async fn main() -> anyhow::Result<()> {
     let sensor_readings_table_for_scan_tool =
         connection.get_table(&sensor_readings_table_path).await?;
 
-    let agent = openrouter::Client::from_env()?
-        .agent(openrouter_model_id.as_str())
+    let model = openrouter::from_env()?.chat(openrouter_model_id);
+    let agent = AgentBuilder::new(model)
         .preamble(
             "You answer questions about a live fleet of ground sensors. \
             Live readings are injected as context on every turn - \

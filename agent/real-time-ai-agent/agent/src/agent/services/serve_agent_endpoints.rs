@@ -3,12 +3,11 @@ use std::sync::Arc;
 use axum::Router;
 use axum::routing::{get, post};
 use rig::agent::Agent;
-use rig::providers::openrouter::completion::CompletionModel;
 
 use crate::agent::handlers::handle_chat_completions_request::handle_chat_completions_request;
 use crate::agent::handlers::handle_list_models_request::handle_list_models_request;
 
-pub async fn serve_agent_endpoints(agent: Arc<Agent<CompletionModel>>) -> anyhow::Result<()> {
+pub async fn serve_agent_endpoints(agent: Arc<Agent>) -> anyhow::Result<()> {
     let router = Router::new()
         .route(
             "/v1/chat/completions",
