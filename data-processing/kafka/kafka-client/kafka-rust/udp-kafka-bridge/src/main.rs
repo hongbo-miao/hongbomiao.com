@@ -104,6 +104,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
 
     let addr: SocketAddr = "127.0.0.1:50537".parse()?;
     socket.bind(&addr.into())?;
+    socket.set_nonblocking(true)?;
     let socket = UdpSocket::from_std(socket.into())?;
     println!("Listening on 127.0.0.1:50537");
 
