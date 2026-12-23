@@ -1,5 +1,5 @@
-import * as eva from '@eva-design/eva';
 import { ApplicationProvider } from '@ui-kitten/components';
+import * as eva from '@ui-kitten/eva';
 import * as Font from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
