@@ -435,6 +435,12 @@
       additionalBranchPrefix: 'temporal-',
       semanticCommitScope: 'temporal',
     },
+    // Update Kafka Rust rdkafka crates together, since the projects should stay on the same version
+    {
+      matchPackageNames: ['rdkafka'],
+      additionalBranchPrefix: 'kafka-rust-',
+      semanticCommitScope: 'kafka-rust',
+    },
     // Use custom regex versioning for Bitnami Docker images
     {
       versioning: 'regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(:?-(?<compatibility>.+)(?<build>\\d+)-r(?<revision>\\d+))?$',
