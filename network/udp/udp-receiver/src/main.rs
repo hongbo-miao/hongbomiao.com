@@ -28,6 +28,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
     // Bind the socket to the address
     let addr: SocketAddr = "127.0.0.1:50537".parse()?;
     socket.bind(&addr.into())?;
+    socket.set_nonblocking(true)?;
 
     // Convert socket2::Socket into tokio::net::UdpSocket
     let socket = UdpSocket::from_std(socket.into())?;
