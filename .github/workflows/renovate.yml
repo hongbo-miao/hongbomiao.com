@@ -48,7 +48,6 @@ jobs:
         with:
           token: ${{ steps.app-token.outputs.token }}
         env:
-          LOG_LEVEL: debug
           RENOVATE_REPOSITORIES: ${{ github.repository }}
           # Docker Hub refuses anonymous tag requests past page 10
           RENOVATE_DOCKER_MAX_PAGES: 10
