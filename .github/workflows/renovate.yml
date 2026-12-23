@@ -50,6 +50,7 @@ jobs:
         env:
           LOG_LEVEL: debug
           RENOVATE_REPOSITORIES: ${{ github.repository }}
+          # Docker Hub refuses anonymous tag requests past page 10
           RENOVATE_DOCKER_MAX_PAGES: 10
           # Allow updating the Gradle wrapper files
           RENOVATE_ALLOWED_UNSAFE_EXECUTIONS: gradleWrapper
