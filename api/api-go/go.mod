@@ -25,7 +25,7 @@ require (
 	github.com/open-policy-agent/opa v1.17.1
 	github.com/prometheus/client_golang v1.23.2
 	github.com/rs/zerolog v1.35.1
-	github.com/stretchr/testify v1.11.1
+	github.com/stretchr/testify v1.12.1
 	github.com/valkey-io/valkey-go v1.0.80
 	github.com/valkey-io/valkey-go/mock v1.0.80
 	go.elastic.co/apm/module/apmgin/v2 v2.7.12
