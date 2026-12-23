@@ -78,11 +78,11 @@ jobs:
       - name: Install dependencies
         working-directory: data-storage/turso
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: data-storage/turso
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -112,11 +112,11 @@ jobs:
       - name: Install dependencies
         working-directory: data-storage/hm-duckdb/query-duckdb
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: data-storage/hm-duckdb/query-duckdb
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -146,11 +146,11 @@ jobs:
       - name: Install dependencies
         working-directory: data-storage/hm-duckdb/query-lance
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: data-storage/hm-duckdb/query-lance
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -180,11 +180,11 @@ jobs:
       - name: Install dependencies
         working-directory: data-storage/hm-duckdb/query-parquet
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: data-storage/hm-duckdb/query-parquet
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -214,11 +214,11 @@ jobs:
       - name: Install dependencies
         working-directory: data-storage/hm-duckdb/query-protobuf
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: data-storage/hm-duckdb/query-protobuf
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -248,11 +248,11 @@ jobs:
       - name: Install dependencies
         working-directory: data-storage/delta-lake/read-delta-lake-by-amazon-athena
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: data-storage/delta-lake/read-delta-lake-by-amazon-athena
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -282,11 +282,11 @@ jobs:
       - name: Install dependencies
         working-directory: data-storage/delta-lake/read-delta-lake-by-trino
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: data-storage/delta-lake/read-delta-lake-by-trino
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -316,11 +316,11 @@ jobs:
       - name: Install dependencies
         working-directory: data-storage/delta-lake/write-to-delta-lake
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: data-storage/delta-lake/write-to-delta-lake
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -350,11 +350,11 @@ jobs:
       - name: Install dependencies
         working-directory: data-storage/lance
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: data-storage/lance
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -384,11 +384,11 @@ jobs:
       - name: Install dependencies
         working-directory: data-storage/hm-lancedb
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: data-storage/hm-lancedb
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -418,11 +418,11 @@ jobs:
       - name: Install dependencies
         working-directory: data-storage/hm-protobuf
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: data-storage/hm-protobuf
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -452,11 +452,11 @@ jobs:
       - name: Install dependencies
         working-directory: data-storage/hm-vortex
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: data-storage/hm-vortex
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -486,11 +486,11 @@ jobs:
       - name: Install dependencies
         working-directory: data-storage/hm-hdf5
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: data-storage/hm-hdf5
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:

@@ -42,11 +42,11 @@ jobs:
       - name: Install dependencies
         working-directory: hardware-in-the-loop/national-instruments/hm-pyvisa
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: hardware-in-the-loop/national-instruments/hm-pyvisa
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -76,11 +76,11 @@ jobs:
       - name: Install dependencies
         working-directory: hardware-in-the-loop/national-instruments/hm-tdms
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: hardware-in-the-loop/national-instruments/hm-tdms
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -110,11 +110,11 @@ jobs:
       - name: Install dependencies
         working-directory: hardware-in-the-loop/national-instruments/veristand/hm-veristand
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: hardware-in-the-loop/national-instruments/veristand/hm-veristand
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:

@@ -71,11 +71,11 @@ jobs:
       - name: Install dependencies
         working-directory: robotics/robot-simulators/genesis-world
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: robotics/robot-simulators/genesis-world
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -105,11 +105,11 @@ jobs:
       - name: Install dependencies
         working-directory: robotics/robot-simulators/mujoco
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: robotics/robot-simulators/mujoco
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -139,11 +139,11 @@ jobs:
       - name: Install dependencies
         working-directory: robotics/robot-simulators/newton
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: robotics/robot-simulators/newton
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -173,11 +173,11 @@ jobs:
       - name: Install dependencies
         working-directory: robotics/robot-simulators/report
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: robotics/robot-simulators/report
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -207,11 +207,11 @@ jobs:
       - name: Install dependencies
         working-directory: robotics/robot-simulators/rerun-server
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: robotics/robot-simulators/rerun-server
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:

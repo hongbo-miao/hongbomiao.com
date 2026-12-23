@@ -173,11 +173,11 @@ jobs:
       - name: Install dependencies
         working-directory: api/api-python
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: api/api-python
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -255,11 +255,11 @@ jobs:
       - name: Install dependencies
         working-directory: api/api-rust/scripts
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: api/api-rust/scripts
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -307,11 +307,11 @@ jobs:
       - name: Install dependencies
         working-directory: load-testing/hm-locust
         run: |
-          uv sync --dev
+          uv sync --locked --dev
       - name: Test
         working-directory: load-testing/hm-locust
         run: |
-          uv run poe test-coverage
+          uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
