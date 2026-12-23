@@ -34,4 +34,5 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           PULL_REQUEST_URL: ${{ github.event.pull_request.html_url }}
         run: |
-          gh pr merge "$PULL_REQUEST_URL" --auto --squash
+          # GitHub refuses auto-merge once the required checks have passed
+          gh pr merge "$PULL_REQUEST_URL" --auto --squash || gh pr merge "$PULL_REQUEST_URL" --squash
