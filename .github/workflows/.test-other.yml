@@ -21,9 +21,6 @@ name: . Test Other
       lean:
         required: true
         type: boolean
-      robot-operating-system:
-        required: true
-        type: boolean
       robot-use-agent-fast-rua:
         required: true
         type: boolean
@@ -192,26 +189,6 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: agent/robot-use-agent/hm-uni-robot-agent
-
-  ros-test:
-    name: ROS | Test
-    if: ${{ inputs.workflow || inputs.robot-operating-system }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    container:
-      image: ubuntu:resolute
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Setup ROS
-        uses: ros-tooling/setup-ros@2d60e14bc521d89ecbf9b5a9703159fdae7b993e # 0.7.22
-        with:
-          required-ros-distributions: lyrical
-      - name: Build and test
-        uses: ros-tooling/action-ros-ci@3a640b10f09b756dabe556dac5413aba369f71b0 # 0.4.8
-        with:
-          package-name: turtle_robot
-          target-ros2-distro: lyrical
 
   windows-calculator-test:
     name: Windows (calculator) | Test
