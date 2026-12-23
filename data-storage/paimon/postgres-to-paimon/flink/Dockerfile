@@ -1,4 +1,4 @@
-FROM docker.io/flink:1.20.5-java11
+FROM docker.io/flink:1.20.6-java11
 
 # Flink 1.20 is not incidental. Paimon's CDC actions, postgres_sync_table among them, only
 # exist in the paimon-flink-1.x bundles: paimon-flink-1.20 carries 183 action/cdc classes
