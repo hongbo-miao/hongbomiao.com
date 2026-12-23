@@ -13,7 +13,7 @@ libraryDependencies ++= Seq(
 
   "org.apache.spark" %% "spark-avro" % sparkVersion,
   "org.apache.spark" %% "spark-sql-kafka-0-10" % sparkVersion,
-  "io.delta" %% "delta-spark_4.1" % "4.5.0",
+  "io.delta" %% "delta-spark_4.3" % "4.5.0",
   "za.co.absa" %% "abris" % "7.0.0-RC1"
 )
 
