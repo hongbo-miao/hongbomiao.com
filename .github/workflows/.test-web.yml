@@ -52,7 +52,7 @@ jobs:
   web-end-to-end-test:
     name: Web | End-to-End Test
     if: ${{ inputs.workflow || inputs.api-node || inputs.web || inputs.web-playwright }}
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -101,7 +101,7 @@ jobs:
   web-lighthouse:
     name: Web | Lighthouse
     if: ${{ inputs.workflow || inputs.web }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - name: Checkout
