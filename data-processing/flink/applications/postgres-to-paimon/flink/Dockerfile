@@ -1,4 +1,4 @@
-FROM docker.io/flink:2.2.1-java17
+FROM docker.io/flink:2.2.2-java17
 
 # Flink CDC publishes each release twice, once per supported Flink minor, so the distribution
 # and both pipeline connectors all carry the 3.6.0-2.2 suffix. 2.2 is the newest Flink the
