@@ -645,7 +645,10 @@ async fn publish_transcript_to_pulsar(
     avro_record.put("device_id", segment.device_id.clone());
     avro_record.put("text", segment.text.clone());
     avro_record.put("timestamp_ns", segment.timestamp_ns);
-    let pulsar_bytes = apache_avro::to_avro_datum(&TRANSCRIPT_AVRO_SCHEMA, avro_record)?;
+    let pulsar_bytes =
+        apache_avro::writer::datum::GenericDatumWriter::builder(&TRANSCRIPT_AVRO_SCHEMA)
+            .build()?
+            .write_value_to_vec(avro_record)?;
 
     transcript_producer
         .send_non_blocking(TranscriptMessage {
