@@ -10,6 +10,6 @@ RUN uv sync --frozen --no-dev
 
 FROM docker.io/python:3.15.3-slim-trixie AS release
 WORKDIR /opt/prefect/workflow
-COPY --from=builder /usr/local/lib/python3.14/site-packages/ /usr/local/lib/python3.14/site-packages/
+COPY --from=builder /usr/local/lib/python3.15/site-packages/ /usr/local/lib/python3.15/site-packages/
 COPY --from=builder /usr/local/bin/prefect /usr/local/bin/prefect
 COPY ["src/", "/opt/prefect/workflow/src/"]
