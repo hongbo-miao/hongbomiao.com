@@ -3,7 +3,7 @@
     <a href="https://www.hongbomiao.com"><img width="100" src="web/public/favicon.png" alt="Jellyfish" /></a>
   </p>
   <h2>Lab</h2>
-  <p>I build things to find out how they work.</p>
+  <p>Making magic happen</p>
   <p>
     <a href="https://github.com/hongbo-miao/lab/actions"><img alt="GitHub Actions" src="https://img.shields.io/github/actions/workflow/status/hongbo-miao/lab/build.yml?branch=main" /></a>
     <a href="https://depfu.com/github/hongbo-miao/lab"><img alt="Depfu" src="https://img.shields.io/depfu/dependencies/github/hongbo-miao%2Flab" /></a>
