@@ -1,4 +1,4 @@
-FROM docker.io/ubuntu:24.04
+FROM docker.io/ubuntu:26.04
 
 # charon-systemd runs the strongSwan IKE daemon in the foreground, logging to stderr -- the one
 # entry point that works in a container with no init system. libstrongswan-standard-plugins is
