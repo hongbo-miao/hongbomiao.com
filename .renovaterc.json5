@@ -420,13 +420,14 @@
     // Group Spark-related packages
     {
       groupName: 'spark-related packages',
-      matchDepNames: [
+      // `_*` matches the Scala version, e.g., org.apache.spark:spark-core_2.13
+      matchPackageNames: [
         'docker.io/apache/spark',
-        'io.delta:delta-spark',
-        'org.apache.spark:spark-avro',
-        'org.apache.spark:spark-core',
-        'org.apache.spark:spark-sql-kafka-0-10',
-        'org.apache.spark:spark-sql',
+        'io.delta:delta-spark_*',
+        'org.apache.spark:spark-avro_*',
+        'org.apache.spark:spark-core_*',
+        'org.apache.spark:spark-sql-kafka-0-10_*',
+        'org.apache.spark:spark-sql_*',
         'pyspark',
         'pyspark-client',
       ],
