@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 
 import httpx
-from shared.lance_db.models.document_lance_db_context import DocumentLanceDbContext
+from shared.lance_db.types.document_lance_db_context import DocumentLanceDbContext
 
 
 @dataclass

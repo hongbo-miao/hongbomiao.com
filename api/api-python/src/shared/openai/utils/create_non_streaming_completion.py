@@ -1,6 +1,6 @@
 import httpx
 from mem0 import Memory
-from shared.lance_db.models.document_lance_db_context import DocumentLanceDbContext
+from shared.lance_db.types.document_lance_db_context import DocumentLanceDbContext
 from shared.memory.utils.add_conversation_to_memory import add_conversation_to_memory
 from shared.openai.types.chat_completion_choice import ChatCompletionChoice
 from shared.openai.types.chat_completion_request import ChatCompletionRequest

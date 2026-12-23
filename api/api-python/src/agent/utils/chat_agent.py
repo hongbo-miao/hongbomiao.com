@@ -1,7 +1,7 @@
 import textwrap
 
-from agent.models.chat_dependencies import ChatAgentDependencies
-from agent.models.chat_response import ChatResponse
+from agent.types.chat_dependencies import ChatAgentDependencies
+from agent.types.chat_response import ChatResponse
 from agent.utils.retrieve_relevant_context import retrieve_relevant_context
 from config import config
 from pydantic_ai import Agent

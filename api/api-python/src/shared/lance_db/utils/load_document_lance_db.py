@@ -2,7 +2,7 @@ import logging
 from pathlib import Path
 
 import lancedb
-from shared.lance_db.models.document_lance_db_context import DocumentLanceDbContext
+from shared.lance_db.types.document_lance_db_context import DocumentLanceDbContext
 from shared.llm_model.utils.load_embedding_model import load_embedding_model
 
 logger = logging.getLogger(__name__)

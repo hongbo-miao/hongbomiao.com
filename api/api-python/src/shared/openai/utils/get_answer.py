@@ -1,11 +1,11 @@
 import logging
 
 import httpx
-from agent.models.chat_dependencies import ChatAgentDependencies
-from agent.models.chat_response import ChatResponse
+from agent.types.chat_dependencies import ChatAgentDependencies
+from agent.types.chat_response import ChatResponse
 from agent.utils.chat_agent import chat_agent
 from mem0 import Memory
-from shared.lance_db.models.document_lance_db_context import DocumentLanceDbContext
+from shared.lance_db.types.document_lance_db_context import DocumentLanceDbContext
 from shared.openai.utils.build_prompt import build_prompt
 
 logger = logging.getLogger(__name__)
