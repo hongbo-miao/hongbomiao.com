@@ -880,7 +880,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "skypilot", extras = ["aws", "gcp", "lambda", "nebius", "runpod", "vast"], specifier = "==0.14.3" }]
+requires-dist = [{ name = "skypilot", extras = ["aws", "gcp", "lambda", "nebius", "runpod", "vast"], specifier = "==0.15.0" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -2164,25 +2164,20 @@ wheels = [
 
 [[package]]
 name = "skypilot"
-version = "0.14.3"
+version = "0.15.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiofiles" },
     { name = "aiohttp" },
-    { name = "aiosqlite" },
-    { name = "alembic" },
     { name = "anyio" },
-    { name = "asyncpg" },
     { name = "bcrypt" },
     { name = "cachetools" },
-    { name = "casbin" },
     { name = "click" },
     { name = "colorama" },
     { name = "cryptography" },
     { name = "fastapi" },
     { name = "filelock" },
     { name = "gitpython" },
-    { name = "greenlet" },
     { name = "httpx" },
     { name = "ijson" },
     { name = "jinja2" },
@@ -2198,7 +2193,6 @@ dependencies = [
     { name = "prettytable" },
     { name = "prometheus-client" },
     { name = "psutil" },
-    { name = "psycopg2-binary" },
     { name = "pulp" },
     { name = "pydantic" },
     { name = "pyjwt" },
@@ -2209,8 +2203,6 @@ dependencies = [
     { name = "rich" },
     { name = "setproctitle" },
     { name = "setuptools" },
-    { name = "sqlalchemy" },
-    { name = "sqlalchemy-adapter" },
     { name = "tabulate" },
     { name = "tqdm" },
     { name = "types-paramiko" },
@@ -2218,91 +2210,121 @@ dependencies = [
     { name = "uvicorn", extra = ["standard"] },
     { name = "wheel" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/11/f2/36b86d8903d71b693b1dacda160c4e4472c9bf342b925641848688101130/skypilot-0.14.3.tar.gz", hash = "sha256:9d228f1932008ba7eaefa271f7902d5f1244f3c5654d514d3fdd3b8712b61f94", size = 4002715, upload-time = "2026-11-16T19:30:20Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/09/21/acfc6e0f85884310452a09893463aa6754e1aaf1f9ab361aa2fc4345dce3/skypilot-0.15.0.tar.gz", hash = "sha256:4aa6a13d33a7fa3742eaff8536eef870807f27062b6f61f0abff517e2c525466", size = 4764411, upload-time = "2026-12-16T22:04:17.584Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a5/2c/11807bcb20e18c376d9e182323afb3906013068043377a570c8c78401c89/skypilot-0.14.3-py3-none-any.whl", hash = "sha256:8ff60b16ff13c80a9a2a6fbe133fb23955834bbe493739f8e8ff3d9f6294de1b", size = 4365878, upload-time = "2026-11-16T19:30:16.617Z" },
+    { url = "https://files.pythonhosted.org/packages/09/49/b63fb84ab8ec4351fe323e4d87752723202a5ac7bc73650725c35905d8c8/skypilot-0.15.0-py3-none-any.whl", hash = "sha256:830c0f3ad5e4ef9a32ba7cb0a9b66d22c94a1e804c63cd99685e2eab5424b39c", size = 5151765, upload-time = "2026-12-16T22:04:15.222Z" },
 ]
 
 [package.optional-dependencies]
 aws = [
     { name = "aiohttp" },
     { name = "aiosqlite" },
+    { name = "alembic" },
     { name = "anyio" },
+    { name = "asyncpg" },
     { name = "awscli" },
     { name = "boto3" },
     { name = "botocore" },
     { name = "casbin" },
     { name = "colorama" },
+    { name = "greenlet" },
     { name = "grpcio" },
     { name = "passlib" },
     { name = "protobuf" },
+    { name = "psycopg2-binary" },
     { name = "pyjwt" },
+    { name = "sqlalchemy" },
     { name = "sqlalchemy-adapter" },
 ]
 gcp = [
     { name = "aiohttp" },
     { name = "aiosqlite" },
+    { name = "alembic" },
     { name = "anyio" },
+    { name = "asyncpg" },
     { name = "casbin" },
     { name = "google-api-python-client" },
     { name = "google-cloud-storage" },
+    { name = "greenlet" },
     { name = "grpcio" },
     { name = "passlib" },
     { name = "protobuf" },
+    { name = "psycopg2-binary" },
     { name = "pyjwt" },
     { name = "pyopenssl" },
+    { name = "sqlalchemy" },
     { name = "sqlalchemy-adapter" },
 ]
 lambda = [
     { name = "aiohttp" },
     { name = "aiosqlite" },
+    { name = "alembic" },
     { name = "anyio" },
+    { name = "asyncpg" },
     { name = "casbin" },
+    { name = "greenlet" },
     { name = "grpcio" },
     { name = "passlib" },
     { name = "protobuf" },
+    { name = "psycopg2-binary" },
     { name = "pyjwt" },
+    { name = "sqlalchemy" },
     { name = "sqlalchemy-adapter" },
 ]
 nebius = [
     { name = "aiohttp" },
     { name = "aiosqlite" },
+    { name = "alembic" },
     { name = "anyio" },
+    { name = "asyncpg" },
     { name = "awscli" },
     { name = "boto3" },
     { name = "botocore" },
     { name = "casbin" },
     { name = "colorama" },
+    { name = "greenlet" },
     { name = "grpcio" },
     { name = "nebius" },
     { name = "passlib" },
     { name = "protobuf" },
+    { name = "psycopg2-binary" },
     { name = "pyjwt" },
+    { name = "sqlalchemy" },
     { name = "sqlalchemy-adapter" },
 ]
 runpod = [
     { name = "aiohttp" },
     { name = "aiosqlite" },
+    { name = "alembic" },
     { name = "anyio" },
+    { name = "asyncpg" },
     { name = "casbin" },
+    { name = "greenlet" },
     { name = "grpcio" },
     { name = "passlib" },
     { name = "protobuf" },
+    { name = "psycopg2-binary" },
     { name = "pycares" },
     { name = "pyjwt" },
     { name = "runpod" },
+    { name = "sqlalchemy" },
     { name = "sqlalchemy-adapter" },
     { name = "tomli" },
 ]
 vast = [
     { name = "aiohttp" },
     { name = "aiosqlite" },
+    { name = "alembic" },
     { name = "anyio" },
+    { name = "asyncpg" },
     { name = "casbin" },
+    { name = "greenlet" },
     { name = "grpcio" },
     { name = "passlib" },
     { name = "protobuf" },
+    { name = "psycopg2-binary" },
     { name = "pyjwt" },
+    { name = "sqlalchemy" },
     { name = "sqlalchemy-adapter" },
     { name = "vastai-sdk" },
 ]
