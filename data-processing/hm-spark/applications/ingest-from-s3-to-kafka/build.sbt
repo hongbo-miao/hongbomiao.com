@@ -19,6 +19,7 @@ libraryDependencies ++= Seq(
 
 ThisBuild / assemblyMergeStrategy := {
   // https://stackoverflow.com/a/67937671/2000548
+  case PathList("META-INF", "FastDoubleParser-NOTICE") => MergeStrategy.concat
   case PathList("module-info.class") => MergeStrategy.discard
   case x if x.endsWith("/module-info.class") => MergeStrategy.discard
   case PathList("META-INF", "proguard", _*) => MergeStrategy.discard
