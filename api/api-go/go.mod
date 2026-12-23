@@ -16,7 +16,7 @@ require (
 	github.com/gin-contrib/logger v1.2.12
 	github.com/gin-gonic/gin v1.12.0
 	github.com/go-resty/resty/v2 v2.17.2
-	github.com/golang-jwt/jwt/v5 v5.3.1
+	github.com/golang-jwt/jwt/v5 v5.4.0
 	github.com/graphql-go/graphql v0.8.1
 	github.com/graphql-go/handler v0.2.4
 	github.com/grpc-ecosystem/go-grpc-middleware/v2 v2.3.4
