@@ -49,7 +49,7 @@ pub async fn publish_transcription(
     let mut headers = async_nats::HeaderMap::new();
     headers.insert(
         HeaderName::from_static("Nats-Msg-Id"),
-        HeaderValue::from(message_id),
+        HeaderValue::try_from(message_id)?,
     );
 
     match jetstream_context
