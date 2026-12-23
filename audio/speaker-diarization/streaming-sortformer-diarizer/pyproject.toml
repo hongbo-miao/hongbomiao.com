@@ -1,9 +1,11 @@
 [project]
 name = "streaming-sortformer-diarizer"
 version = "1.0.0"
-requires-python = "==3.14.11"
+requires-python = "==3.15.3"
 dependencies = [
   "nemo-toolkit[asr]==2.7.3",
+  # NeMo uses torch.jit.script, removed in PyTorch 2.16.
+  "torch==2.15.0",
 ]
 
 [dependency-groups]
