@@ -95,13 +95,13 @@ services:
       - mqtt-on-pulsar-data:/pulsar/protocols
     entrypoint: >
       sh -c "apk add --no-cache curl &&
-      curl --silent --fail --show-error --location --retry 3 --retry-delay 5 --output /pulsar/protocols/pulsar-protocol-handler-mqtt.nar https://github.com/streamnative/mop/releases/download/v4.2.0.1/pulsar-protocol-handler-mqtt-4.2.0.1.nar &&
-      curl --silent --fail --show-error --location --retry 3 --retry-delay 5 --output /pulsar/protocols/pulsar-protocol-handler-mqtt-common.jar https://github.com/streamnative/mop/releases/download/v4.2.0.1/pulsar-protocol-handler-mqtt-common-4.2.0.1.jar &&
+      curl --silent --fail --show-error --location --retry 3 --retry-delay 5 --output /pulsar/protocols/pulsar-protocol-handler-mqtt.nar https://github.com/streamnative/mop/releases/download/v5.0.0.3/pulsar-protocol-handler-mqtt-5.0.0.3.nar &&
+      curl --silent --fail --show-error --location --retry 3 --retry-delay 5 --output /pulsar/protocols/pulsar-protocol-handler-mqtt-common.jar https://github.com/streamnative/mop/releases/download/v5.0.0.3/pulsar-protocol-handler-mqtt-common-5.0.0.3.jar &&
       curl --silent --fail --show-error --location --retry 3 --retry-delay 5 --output /pulsar/protocols/netty-codec-mqtt.jar https://repo1.maven.org/maven2/io/netty/netty-codec-mqtt/4.1.131.Final/netty-codec-mqtt-4.1.131.Final.jar"
     restart: "no"
 
   pulsar:
-    image: docker.io/apachepulsar/pulsar:4.2.5
+    image: docker.io/apachepulsar/pulsar:5.0.1
     depends_on:
       connector-download:
         condition: service_completed_successfully
@@ -143,7 +143,7 @@ services:
       start_period: 30s
 
   topic-initialize:
-    image: docker.io/apachepulsar/pulsar:4.2.5
+    image: docker.io/apachepulsar/pulsar:5.0.1
     depends_on:
       pulsar:
         condition: service_healthy
@@ -154,7 +154,7 @@ services:
     restart: "no"
 
   sink-initialize:
-    image: docker.io/apachepulsar/pulsar:4.2.5
+    image: docker.io/apachepulsar/pulsar:5.0.1
     depends_on:
       pulsar:
         condition: service_healthy
@@ -177,7 +177,7 @@ services:
     restart: "no"
 
   jdbc-sink-initialize:
-    image: docker.io/apachepulsar/pulsar:4.2.5
+    image: docker.io/apachepulsar/pulsar:5.0.1
     depends_on:
       pulsar:
         condition: service_healthy
@@ -200,7 +200,7 @@ services:
     restart: "no"
 
   jdbc-batch-results-sink-initialize:
-    image: docker.io/apachepulsar/pulsar:4.2.5
+    image: docker.io/apachepulsar/pulsar:5.0.1
     depends_on:
       pulsar:
         condition: service_healthy
