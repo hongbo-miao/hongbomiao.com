@@ -2,9 +2,8 @@
   <p>
     <a href="https://www.hongbomiao.com"><img width="100" src="web/public/favicon.png" alt="Jellyfish" /></a>
   </p>
-  <h2>Personal R&D Lab</h2>
-  <p>Making magic happen</p>
-  <br />
+  <h2>lab</h2>
+  <p>research &amp; development</p>
   <p>
     <a href="https://github.com/hongbo-miao/lab/actions"><img alt="GitHub Actions" src="https://img.shields.io/github/actions/workflow/status/hongbo-miao/lab/build.yml?branch=main" /></a>
     <a href="https://depfu.com/github/hongbo-miao/lab"><img alt="Depfu" src="https://img.shields.io/depfu/dependencies/github/hongbo-miao%2Flab" /></a>
@@ -45,16 +44,16 @@
 
 <img align="right" width="50%" src="https://repobeats.axiom.co/api/embed/5ea3f5ccba6439bdc337ee75ade22bc3525e3d9c.svg" alt="Repobeats" title="Repobeats" />
 
-A personal research and development (R&D) lab for exploring ideas and sharing knowledge.
+Exploring ideas, experimenting, and sharing knowledge.
 
 <br><br><br>
 
 # 🚀 Architecture
 
-This repository is a playground for exploring different technologies and architectural approaches. Some setups may be more experimental or complex than what's needed in a production environment. Feel free to explore, experiment, and consider the tradeoffs when choosing technologies for your own projects!
+Some experiments go beyond what's practical in production. Take what works for you and leave the rest.
 
 > [!NOTE]
-> The diagram may take a moment to load. Thanks for your patience!
+> The diagram may take a moment to load.
 
 ![Architecture](https://github.com/user-attachments/assets/9d557c5a-cf45-4392-b2d5-ac76f98baecf)
 
