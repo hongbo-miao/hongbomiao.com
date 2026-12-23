@@ -50,10 +50,10 @@ Exploring ideas, experimenting, and sharing knowledge.
 
 # 🚀 Architecture
 
-This repository is a playground for exploring different technologies and architectural approaches. Some setups may be more experimental or complex than what's needed in a production environment. Feel free to explore, experiment, and consider the tradeoffs when choosing technologies for your own projects!
+Some experiments go beyond what's practical in production. Take what works for you and leave the rest.
 
 > [!NOTE]
-> The diagram may take a moment to load. Thanks for your patience!
+> The diagram may take a moment to load.
 
 ![Architecture](https://github.com/user-attachments/assets/9d557c5a-cf45-4392-b2d5-ac76f98baecf)
 
