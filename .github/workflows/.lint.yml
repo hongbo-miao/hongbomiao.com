@@ -228,7 +228,7 @@ jobs:
           python-version-file: infrastructure/ansible/.python-version
       - name: Install dependencies
         working-directory: infrastructure/ansible
-        run: uv sync --dev --locked
+        run: uv sync --locked --dev
       - name: Install dependencies from Ansible Galaxy
         working-directory: infrastructure/ansible
         run: |
@@ -291,7 +291,7 @@ jobs:
           python-version-file: .python-version
       - name: Install dependencies
         run: |
-          uv sync --dev --locked
+          uv sync --locked --dev
       - name: Lint C, C++ (cpplint)
         run: |
           uv run --locked poe lint-c-cpp-cpplint --repository=compiler-infrastructure/llvm --extensions=cpp,hpp --recursive compiler-infrastructure/llvm
@@ -327,7 +327,7 @@ jobs:
           python-version-file: .python-version
       - name: Install dependencies
         run: |
-          uv sync --dev --locked
+          uv sync --locked --dev
       - name: Lint CMake
         run: |
           uv run --locked poe lint-cmake
@@ -435,7 +435,7 @@ jobs:
           python-version-file: .python-version
       - name: Install dependencies
         run: |
-          uv sync --dev --locked
+          uv sync --locked --dev
       - name: Lint EditorConfig
         run: |
           uv run --locked poe lint-editorconfig
@@ -662,7 +662,7 @@ jobs:
           python-version-file: .python-version
       - name: Install dependencies
         run: |
-          uv sync --dev --locked
+          uv sync --locked --dev
       - name: Lint justfile
         run: |
           uv run --locked poe lint-justfile
@@ -754,7 +754,7 @@ jobs:
           python-version-file: .python-version
       - name: Install dependencies
         run: |
-          uv sync --dev --locked
+          uv sync --locked --dev
       - name: Lint MATLAB
         run: |
           uv run --locked poe lint-matlab
@@ -848,7 +848,7 @@ jobs:
           python-version-file: .python-version
       - name: Install dependencies
         run: |
-          uv sync --dev --locked
+          uv sync --locked --dev
       - name: Lint Python
         run: |
           uv run --locked poe lint-python
@@ -1836,7 +1836,7 @@ jobs:
           python-version-file: .python-version
       - name: Install dependencies
         run: |
-          uv sync --dev --locked
+          uv sync --locked --dev
       - name: Lint SQL
         run: |
           uv run --locked poe lint-sql --dialect=athena cloud-platform/aws/amazon-athena/queries
@@ -1946,7 +1946,7 @@ jobs:
           python-version-file: .python-version
       - name: Install dependencies
         run: |
-          uv sync --dev --locked
+          uv sync --locked --dev
       - name: Lint VHDL
         run: |
           uv run --locked poe lint-vhdl
@@ -1993,7 +1993,7 @@ jobs:
           python-version-file: .python-version
       - name: Install dependencies
         run: |
-          uv sync --dev --locked
+          uv sync --locked --dev
       - name: Lint YAML
         run: |
           uv run --locked poe lint-yaml

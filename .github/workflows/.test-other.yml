@@ -78,7 +78,7 @@ jobs:
         working-directory: matlab/call-matlab-function-in-python
         run: |
           export LD_LIBRARY_PATH="$(dirname "$(readlink --canonicalize "$(command -v matlab)")")/glnxa64"
-          uv sync --dev --locked
+          uv sync --locked --dev
       - name: Test
         working-directory: matlab/call-matlab-function-in-python
         run: |
@@ -144,7 +144,7 @@ jobs:
       - name: Install dependencies
         working-directory: agent/robot-use-agent/hm-fast-rua
         run: |
-          uv sync --dev --locked
+          uv sync --locked --dev
       - name: Test
         working-directory: agent/robot-use-agent/hm-fast-rua
         run: |
@@ -178,7 +178,7 @@ jobs:
       - name: Install dependencies
         working-directory: agent/robot-use-agent/hm-uni-robot-agent
         run: |
-          uv sync --dev --locked
+          uv sync --locked --dev
       - name: Test
         working-directory: agent/robot-use-agent/hm-uni-robot-agent
         run: |
@@ -234,7 +234,7 @@ jobs:
       - name: Install dependencies
         working-directory: system-tool/hm-xxhash
         run: |
-          uv sync --dev --locked
+          uv sync --locked --dev
       - name: Test
         working-directory: system-tool/hm-xxhash
         run: |
