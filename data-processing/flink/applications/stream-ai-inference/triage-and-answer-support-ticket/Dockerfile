@@ -1,4 +1,4 @@
-FROM docker.io/maven:3.10.0-amazoncorretto-17 AS builder
+FROM docker.io/maven:3.10.2-amazoncorretto-17 AS builder
 WORKDIR /usr/src/app
 COPY ["src/", "./src/"]
 COPY ["pom.xml", "./"]
