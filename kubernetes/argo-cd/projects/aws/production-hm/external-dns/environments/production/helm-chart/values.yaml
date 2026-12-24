@@ -1,8 +1,7 @@
-# https://github.com/bitnami/charts/blob/main/bitnami/external-dns/values.yaml
+# https://github.com/kubernetes-sigs/external-dns/blob/master/charts/external-dns/values.yaml
 ---
 image:
-  registry: public.ecr.aws
-  repository: bitnami/external-dns
+  repository: registry.k8s.io/external-dns/external-dns
 sources:
   - service
   - ingress
@@ -11,21 +10,27 @@ sources:
   # - gateway-tlsroute
   # - gateway-tcproute
   # - gateway-udproute
-provider: aws
-aws:
-  region: us-west-2
-  zoneType: public
-  txtOwnerId: Z1XXXXXXXXXXXXXXXXXXX
-  domainFilters:
-    - hongbomiao.com
-  registry: txt
+provider:
+  name: aws
+env:
+  - name: AWS_DEFAULT_REGION
+    value: us-west-2
+extraArgs:
+  - --aws-zone-type=public
+domainFilters:
+  - hongbomiao.com
 policy: upsert-only
+registry: txt
+txtOwnerId: default
 # https://github.com/aws/karpenter-provider-aws/issues/5631#issuecomment-2259779729
 dnsPolicy: Default
 serviceAccount:
   create: true
+  name: hm-external-dns
   annotations:
     eks.amazonaws.com/role-arn: arn:aws:iam::272394222652:role/ExternalDNSRole-hm-external-dns-6c0
+deploymentStrategy:
+  type: RollingUpdate
 resources:
   requests:
     cpu: 10m
