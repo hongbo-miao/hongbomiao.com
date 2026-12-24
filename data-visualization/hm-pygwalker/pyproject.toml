@@ -16,6 +16,8 @@ dev = [
 [tool.uv]
 package = false
 required-version = ">=0.11.0"
+# Polars 2 removed NUMERIC_DTYPES, which PyGWalker uses
+constraint-dependencies = ["polars<2.0.0"]
 
 [tool.poe.tasks]
 dev = "python src/main.py"
