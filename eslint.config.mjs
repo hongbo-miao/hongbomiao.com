@@ -97,6 +97,7 @@ export default [
       'data-processing/flink/applications/**/.classpath',
       'data-processing/flink/applications/**/.project',
       'data-processing/flink/applications/**/.settings/**/*',
+      'data-processing/flink/applications/*/src/main/resources/*.properties',
       'data-processing/hm-spark/applications/*/.bsp/**/*',
       'data-processing/kafka/kafka-client/kafka-c/*/config.ini',
       'data-transformation/dbt/projects/*/dbt_packages/**/*',
