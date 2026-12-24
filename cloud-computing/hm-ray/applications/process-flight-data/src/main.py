@@ -10,7 +10,7 @@ from config import config
 logger = logging.getLogger(__name__)
 
 
-@ray.remote(num_cpus=1, memory=1**9)  # memory: 1 GB
+@ray.remote(num_cpus=1, memory=10**9)  # memory: 1 GB
 def process_flight_data(
     mlflow_tracking_server_host: str,
     mlflow_tracking_server_user_name: str,
@@ -26,12 +26,14 @@ def process_flight_data(
 
     df = pl.DataFrame(flight_data)
 
-    df["total_flight_hours"] = df["flight_duration_hours"] * df["number_of_flights"]
-    df = df[df["total_flight_hours"] > 500]
+    df = df.with_columns(
+        total_flight_hours=pl.col("flight_duration_hours")
+        * pl.col("number_of_flights"),
+    ).filter(pl.col("total_flight_hours") > 500)
 
     with tempfile.TemporaryDirectory() as tmp_dir:
         file_path = Path(tmp_dir) / Path(f"flight_data_{experiment_number}.csv")
-        df.to_csv(file_path, index=False)
+        df.write_csv(file_path)
         with mlflow.start_run():
             mlflow.log_artifact(str(file_path))
             return df.head()
