@@ -12,15 +12,12 @@ WORKDIR /build
 COPY . .
 RUN cargo build --locked --release
 
-FROM docker.io/debian:trixie-slim
-
-# The Anthropic client dials api.anthropic.com over TLS, which needs the
-# system CA bundle to validate the certificate.
-RUN apt-get update \
-    && apt-get install --yes --no-install-recommends ca-certificates \
-    && rm --recursive --force /var/lib/apt/lists/*
+# Minimal image without shell or package manager
+FROM gcr.io/distroless/cc-debian13:nonroot
 
 COPY --from=builder /build/target/release/agent /usr/local/bin/agent
 
 EXPOSE 8083
+# Distroless nonroot user
+USER 65532
 ENTRYPOINT ["/usr/local/bin/agent"]
