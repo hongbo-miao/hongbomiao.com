@@ -499,7 +499,7 @@ jobs:
             hm-flax:
               - 'machine-learning/hm-flax/**'
             hm-genesis:
-              - 'physics/hm-genesis/**'
+              - 'robotics/hm-genesis/**'
             hm-geopandas:
               - 'data-analytics/hm-geopandas/**'
             hm-gliner:
@@ -1634,7 +1634,6 @@ jobs:
       hm-diart: ${{ needs.detect-changes.outputs.hm-diart == 'true' }}
       hm-faster-whisper: ${{ needs.detect-changes.outputs.hm-faster-whisper == 'true' }}
       hm-flax: ${{ needs.detect-changes.outputs.hm-flax == 'true' }}
-      hm-genesis: ${{ needs.detect-changes.outputs.hm-genesis == 'true' }}
       hm-gliner: ${{ needs.detect-changes.outputs.hm-gliner == 'true' }}
       hm-gradio-classify-image: ${{ needs.detect-changes.outputs.hm-gradio-classify-image == 'true' }}
       hm-hydra-zen: ${{ needs.detect-changes.outputs.hm-hydra-zen == 'true' }}
@@ -1791,6 +1790,7 @@ jobs:
       # Workflows
       workflow: ${{ needs.detect-changes.outputs.workflow-test-robotics == 'true' }}
       # Applications
+      hm-genesis: ${{ needs.detect-changes.outputs.hm-genesis == 'true' }}
       robot-operating-system: ${{ needs.detect-changes.outputs.robot-operating-system == 'true' }}
       robot-simulators-genesis-world: ${{ needs.detect-changes.outputs.robot-simulators-genesis-world == 'true' }}
       robot-simulators-mujoco: ${{ needs.detect-changes.outputs.robot-simulators-mujoco == 'true' }}

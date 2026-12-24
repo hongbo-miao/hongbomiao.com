@@ -714,9 +714,9 @@ static-type-check-python:
     uv run poe static-type-check-python --project=parallel-computing/hm-taichi/count-primes
     uv run poe static-type-check-python --project=parallel-computing/hm-taichi/fluid-solver
     uv run poe static-type-check-python --project=parallel-computing/hm-triton
-    uv run poe static-type-check-python --project=physics/hm-genesis
     uv run poe static-type-check-python --project=quantum-computing
     uv run poe static-type-check-python --project=reinforcement-learning/q-learning
+    uv run poe static-type-check-python --project=robotics/hm-genesis
     uv run poe static-type-check-python --project=scientific-computing/hm-sunpy
     uv run poe static-type-check-python --project=scientific-computing/surrogate-model
     uv run poe static-type-check-python --project=security/hm-opal-client
