@@ -544,6 +544,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=api/api-rust/scripts
     uv run poe static-type-check-python --project=audio/audio-signal-analysis/hm-librosa
     uv run poe static-type-check-python --project=audio/automatic-speech-recognition-evaluation/hm-jiwer
+    uv run poe static-type-check-python --project=audio/automatic-speech-recognition-fine-tuning/fine-tune-whisper
     uv run poe static-type-check-python --project=audio/automatic-speech-recognition-inference/hm-faster-whisper
     uv run poe static-type-check-python --project=audio/automatic-speech-recognition-inference/hm-whisperx
     uv run poe static-type-check-python --project=audio/automatic-speech-recognition-inference/nvidia-nemo
@@ -631,6 +632,8 @@ static-type-check-python:
     uv run poe static-type-check-python --project=data-visualization/hm-dash/parquet-visualizer
     uv run poe static-type-check-python --project=data-visualization/hm-plotly/heatmap
     uv run poe static-type-check-python --project=data-visualization/hm-pygwalker
+    uv run poe static-type-check-python --project=data-visualization/hm-streamlit/applications/live-line-chart
+    uv run poe static-type-check-python --project=data-visualization/hm-streamlit/applications/map
     uv run poe static-type-check-python --project=data-visualization/iads/iads-data-manager/iads-config-reader
     uv run poe static-type-check-python --project=data-visualization/iads/iads-data-manager/iads-data-reader
     uv run poe static-type-check-python --project=embedded-system/decode-can-blf-data
@@ -666,7 +669,6 @@ static-type-check-python:
     uv run poe static-type-check-python --project=large-language-model-inference/kv-caching
     uv run poe static-type-check-python --project=large-language-model-inference/speculative-decoding
     uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation
-    uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/fine-tune-whisper
     uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation
     uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/hm-axolotl
     uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/hm-llama-factory
@@ -696,8 +698,6 @@ static-type-check-python:
     uv run poe static-type-check-python --project=machine-learning/hm-mlflow/experiments/classify-mnist
     uv run poe static-type-check-python --project=machine-learning/hm-nvidia-modulus
     uv run poe static-type-check-python --project=machine-learning/hm-scikit-learn
-    uv run poe static-type-check-python --project=machine-learning/hm-streamlit/applications/live-line-chart
-    uv run poe static-type-check-python --project=machine-learning/hm-streamlit/applications/map
     uv run poe static-type-check-python --project=machine-learning/hyperparameter-optimization/hm-optuna
     uv run poe static-type-check-python --project=machine-learning/neural-forecasting/forecast-air-passenger-number
     uv run poe static-type-check-python --project=machine-learning/nvidia-dali
@@ -714,9 +714,9 @@ static-type-check-python:
     uv run poe static-type-check-python --project=parallel-computing/hm-taichi/count-primes
     uv run poe static-type-check-python --project=parallel-computing/hm-taichi/fluid-solver
     uv run poe static-type-check-python --project=parallel-computing/hm-triton
-    uv run poe static-type-check-python --project=physics/hm-genesis
     uv run poe static-type-check-python --project=quantum-computing
     uv run poe static-type-check-python --project=reinforcement-learning/q-learning
+    uv run poe static-type-check-python --project=robotics/hm-genesis
     uv run poe static-type-check-python --project=scientific-computing/hm-sunpy
     uv run poe static-type-check-python --project=scientific-computing/surrogate-model
     uv run poe static-type-check-python --project=security/hm-opal-client

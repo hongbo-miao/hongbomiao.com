@@ -114,7 +114,7 @@ deploy-gateway: build-sensor-gateway load-sensor-gateway-image
     kubectl --context={{ EAST_CONTEXT }} --namespace={{ NAMESPACE }} rollout status deployment/sensor-gateway
 
 # Stands in for a Cloudflare Load Balancer sitting in front of both clouds' gateways --
-# same pattern as cloud-platform/cilium/cluster-mesh's edge tier.
+# same pattern as kubernetes/cilium/cluster-mesh's edge tier.
 edge-up:
     docker run --detach \
         --name={{ EDGE_CONTAINER_NAME }} \
