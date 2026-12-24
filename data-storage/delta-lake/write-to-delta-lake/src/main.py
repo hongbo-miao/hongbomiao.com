@@ -36,9 +36,8 @@ def main(row_count: int) -> None:
     )
     write_deltalake(
         config.S3_PATH,
-        df,
+        pa.Table.from_pandas(df, schema=schema),
         mode="append",
-        schema=schema,
         storage_options=storage_options,
     )
 
