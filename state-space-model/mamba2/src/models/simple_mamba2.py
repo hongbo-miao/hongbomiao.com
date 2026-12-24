@@ -146,8 +146,8 @@ class SimpleMamba2(nn.Module):
         # Reshape back: (batch, seq, inner_dim)
         y = y.reshape(batch_size, sequence_length, self.inner_dimension)
 
-        # Step 5: Output normalization
-        y = self.output_norm(y.transpose(1, 2)).transpose(1, 2)
+        # Step 5: Output normalization per token, so no future token leaks in
+        y = self.output_norm(y.flatten(0, 1)).view_as(y)
 
         # Step 6: Gating with z
         output = y * F.silu(z)
