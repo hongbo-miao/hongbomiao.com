@@ -11,7 +11,7 @@ name: Renovate
         type: choice
         options:
           - Update dependencies
-          - Update dependencies and refresh lock files
+          - Refresh lock files
 
 concurrency:
   group: ${{ github.workflow }}
@@ -57,8 +57,19 @@ jobs:
         env:
           LOG_LEVEL: debug
           RENOVATE_REPOSITORIES: ${{ github.repository }}
-          # Lock files otherwise refresh only on Mondays
-          RENOVATE_FORCE: ${{ inputs.task == 'Update dependencies and refresh lock files' && '{"schedule":null}' || '' }}
+          # Refresh lock files on any day, skip other updates, and keep their open pull requests
+          RENOVATE_FORCE: >-
+            ${{ inputs.task == 'Refresh lock files' && '{
+            "schedule": null,
+            "pruneStaleBranches": false,
+            "major": { "enabled": false },
+            "minor": { "enabled": false },
+            "patch": { "enabled": false },
+            "pin": { "enabled": false },
+            "pinDigest": { "enabled": false },
+            "digest": { "enabled": false },
+            "replacement": { "enabled": false }
+            }' || '' }}
           # Docker Hub refuses anonymous tag requests past page 10
           RENOVATE_DOCKER_MAX_PAGES: 10
           # Allow updating the Gradle wrapper files
