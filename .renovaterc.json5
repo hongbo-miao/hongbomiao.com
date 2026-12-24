@@ -528,6 +528,11 @@
         'dotnet-sdk',
       ],
     },
+    // Doris FE compiles against Ranger 2.8
+    {
+      matchPackageNames: ['docker.io/apache/ranger'],
+      allowedVersions: '/^2\\.8\\./',
+    },
     // Disable updates for Docker images from Harbor registry
     {
       matchDatasources: ['docker'],
