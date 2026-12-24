@@ -26,10 +26,20 @@ spec:
       labels:
         app: multimedia-publisher
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       enableServiceLinks: false
       containers:
         - name: multimedia-publisher
           image: multimedia-publisher
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           ports:
             - containerPort: 8080
           env:
