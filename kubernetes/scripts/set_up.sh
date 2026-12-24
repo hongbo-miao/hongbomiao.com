@@ -6,11 +6,7 @@ is_debug=false
 
 export ORG_DOMAIN="k8s-hongbomiao.com"
 
-if [ $is_debug = false ]; then
-  CLUSTERS=("west" "east")
-else
-  CLUSTERS=("west")
-fi
+CLUSTERS=("west")
 
 source kubernetes/bin/utils/set_up_k3d.sh "${CLUSTERS[@]}"
 
@@ -35,11 +31,6 @@ if [ $is_debug = false ]; then
 fi
 sleep 30
 
-if [ $is_debug = false ]; then
-  source kubernetes/bin/utils/install_linkerd_multicluster.sh "${CLUSTERS[@]}"
-fi
-
-
 echo "# West cluster"
 kubectl config use-context k3d-west
 echo "=================================================="
@@ -47,12 +38,6 @@ echo "=================================================="
 
 if [ $is_debug = false ]; then
   source kubernetes/bin/utils/install_linkerd_viz.sh
-fi
-
-if [ $is_debug = false ]; then
-  echo "# List gateways"
-  linkerd multicluster gateways
-  echo "=================================================="
 fi
 
 if [ $is_debug = false ]; then
@@ -73,18 +58,3 @@ source kubernetes/bin/utils/install_postgres.sh
 source kubernetes/bin/utils/install_west_cluster_apps.sh
 source kubernetes/bin/utils/secure_opal_server.sh
 source kubernetes/bin/utils/secure_config_loader.sh
-
-if [ $is_debug = false ]; then
-  sleep 120
-
-  echo "# East cluster"
-  kubectl config use-context k3d-east
-  echo "=================================================="
-
-  source kubernetes/bin/utils/install_east_cluster_apps.sh
-  # source kubernetes/bin/utils/verify_linkerd_multicluster.sh
-
-  echo "# West cluster"
-  kubectl config use-context k3d-west
-  echo "=================================================="
-fi

@@ -22,5 +22,4 @@ echo "# Remove services"
 rm -f kubernetes/manifests/west/grpc-server-configmap.yaml
 rm -f kubernetes/manifests/west/grpc-server-deployment.yaml
 rm -f kubernetes/manifests/west/grpc-server-service.yaml
-rm -f kubernetes/manifests/west/grpc-server-trafficsplit.yaml
 echo "=================================================="
