@@ -24,8 +24,8 @@ def generate_iot_tdms(data_dirname: str, tdms_filename: str, row_count: int) -> 
     )
 
     # Generate timestamp data with a 10 ms interval
-    # For past timestamps, use time.time() + (i - row_count) * 0.01
     rng = np.random.default_rng()
+    # For past timestamps, replace `i * 0.01` with `(i - row_count) * 0.01` in timestamp_data
     timestamp_data = np.array([time.time() + i * 0.01 for i in range(row_count)])
     current_data = rng.random(row_count) * 10
     voltage_data = rng.random(row_count) * 20
