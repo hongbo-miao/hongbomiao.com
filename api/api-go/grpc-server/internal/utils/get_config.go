@@ -7,10 +7,8 @@ import (
 )
 
 type Config struct {
-	AppEnv              string
-	Port                string
-	OpenCensusAgentHost string
-	OpenCensusAgentPort string
+	AppEnv string
+	Port   string
 }
 
 func GetConfig() *Config {
@@ -25,9 +23,7 @@ func GetConfig() *Config {
 	_ = godotenv.Load(path + ".env." + appEnv)
 
 	return &Config{
-		AppEnv:              appEnv,
-		Port:                os.Getenv("PORT"),
-		OpenCensusAgentHost: os.Getenv("OPEN_CENSUS_AGENT_HOST"),
-		OpenCensusAgentPort: os.Getenv("OPEN_CENSUS_AGENT_PORT"),
+		AppEnv: appEnv,
+		Port:   os.Getenv("PORT"),
 	}
 }

@@ -29,8 +29,6 @@ func main() {
 	log.Info().
 		Str("AppEnv", config.AppEnv).
 		Str("Port", config.Port).
-		Str("OpenCensusAgentHost", config.OpenCensusAgentHost).
-		Str("OpenCensusAgentPort", config.OpenCensusAgentPort).
 		Msg("main")
 
 	lis, err := net.Listen("tcp", ":"+config.Port)
