@@ -6,7 +6,6 @@
   "main": "index.js",
   "scripts": {
     "build": "tsc && swc src --out-dir build/ --extensions=.ts && cp -R public/ build/public/",
-    "build-scripts": "tsc && swc scripts --out-dir build/scripts --extensions .ts",
     "build-web": "bash scripts/build_web.sh",
     "debug": "npm run build && NODE_ENV=development node --inspect-brk build/src/index.js",
     "dev": "nodemon --ext ts --exec 'npm run build && NODE_ENV=development node build/src/index.js -- --hideHttpLog --prettifyLog'",
@@ -18,10 +17,7 @@
     "test-watch": "NODE_OPTIONS='--experimental-vm-modules' jest --watch",
     "test-coverage": "NODE_OPTIONS='--experimental-vm-modules' jest --coverage",
     "test-stryker": "NODE_OPTIONS='--experimental-vm-modules' stryker run",
-    "autocannon": "autocannon http://localhost:58136",
-    "profile-bubbleprof": "npm run build-scripts && NODE_ENV=production clinic bubbleprof --on-port 'bash scripts/profile.sh' -- node build/src/index.js",
-    "profile-doctor": "npm run build-scripts && NODE_ENV=production clinic doctor --on-port 'bash scripts/profile.sh' -- node build/src/index.js",
-    "profile-flame": "npm run build-scripts && NODE_ENV=production clinic flame --on-port 'bash scripts/profile.sh' -- node build/src/index.js"
+    "autocannon": "autocannon http://localhost:58136"
   },
   "dependencies": {
     "@faker-js/faker": "10.6.0",
@@ -88,7 +84,6 @@
     "@swc/cli": "0.8.2",
     "@swc/core": "1.16.31",
     "@swc/jest": "0.2.39",
-    "@types/autocannon": "7.12.7",
     "@types/bcrypt": "6.0.0",
     "@types/connect-timeout": "1.9.0",
     "@types/cookie-parser": "1.4.10",
@@ -127,7 +122,6 @@
     "typescript": "6.0.3"
   },
   "optionalDependencies": {
-    "autocannon": "9.0.0",
-    "clinic": "13.0.0"
+    "autocannon": "9.0.0"
   }
 }

@@ -71,7 +71,6 @@ export default [
       '**/target/**/*',
 
       // Directories
-      '.clinic/**',
       '.stryker-tmp/**',
       'build/**',
       'coverage/**',

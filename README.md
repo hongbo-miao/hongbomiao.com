@@ -1616,9 +1616,3 @@ WebP is almost half the size of JPEG, and AVIF is under half the size of WebP.
 Below is the [Mozilla HTTP observatory report](https://developer.mozilla.org/en-US/observatory/analyze?host=www.hongbomiao.com) for the website.
 
 [![Mozilla HTTP Observatory Report screenshot](https://github.com/user-attachments/assets/9a68f1b0-0e0c-4e83-be46-10272902aad1)](https://developer.mozilla.org/en-US/observatory/analyze?host=www.hongbomiao.com)
-
-### profiling
-
-Profiling result by Clinic.js and autocannon.
-
-![Profiling screenshot](https://github.com/hongbo-miao/lab/assets/3375461/7e498a57-2c86-4762-8f5b-70af2054d2a7)
