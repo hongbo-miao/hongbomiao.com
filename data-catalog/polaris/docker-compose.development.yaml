@@ -38,7 +38,7 @@ services:
     restart: "no"
 
   polaris:
-    image: docker.io/apache/polaris:1.3.0-incubating
+    image: docker.io/apache/polaris:1.9.1
     container_name: polaris
     depends_on:
       rustfs:
@@ -65,7 +65,7 @@ services:
       start_period: 180s
 
   polaris-bootstrap:
-    image: docker.io/apache/polaris-admin-tool:1.3.0-incubating
+    image: docker.io/apache/polaris-admin-tool:1.9.1
     container_name: polaris-bootstrap
     depends_on:
       polaris-postgres:
@@ -96,6 +96,7 @@ services:
     container_name: polaris-postgres
     volumes:
       - polaris-postgres-data:/var/lib/postgresql
+      - ./postgres/initialize.sql:/docker-entrypoint-initdb.d/initialize.sql:ro
     environment:
       POSTGRES_USER: postgres_admin
       POSTGRES_PASSWORD: postgres_passw0rd
