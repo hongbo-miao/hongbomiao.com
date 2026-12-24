@@ -2,11 +2,12 @@
 set -e
 
 echo "# Install InfluxDB"
-# https://github.com/bitnami/charts/tree/main/bitnami/influxdb
+# https://github.com/influxdata/helm-charts/tree/master/charts/influxdb2
 helm upgrade \
   influxdb \
-  oci://registry-1.docker.io/bitnamicharts/influxdb \
+  influxdb2 \
   --install \
+  --repo=https://helm.influxdata.com \
   --namespace=hm-influxdb \
   --create-namespace \
   --values=kubernetes/manifests/influxdb/helm/my-values.yaml
