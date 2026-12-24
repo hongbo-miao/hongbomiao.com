@@ -512,16 +512,6 @@
       matchPackageNames: ['transformers'],
       allowedVersions: '<5.18.0',
     },
-    // Paimon CDC actions and the Pulsar connector only support Flink 1.20
-    {
-      matchFileNames: [
-        'data-storage/doris/storage-compute-decoupled/flink/Dockerfile',
-        'data-storage/paimon/postgres-to-paimon/flink/Dockerfile',
-        'kubernetes/cilium/multi-cloud-data-pipeline/flink/Dockerfile',
-      ],
-      matchPackageNames: ['docker.io/flink'],
-      allowedVersions: '/^1\\.20\\./',
-    },
     // Only allow Node.js to upgrade to LTS versions
     {
       allowedVersions: '/^(\\d*[02468])\\..+$/',
