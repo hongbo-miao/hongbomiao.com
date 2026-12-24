@@ -103,7 +103,6 @@ if (WEB_SOCKET_PROTOCOL == null || WEB_SOCKET_PROTOCOL === '') {
 
 const sharedCspConnectSrc = [
   `${WEB_SOCKET_PROTOCOL}://${HOST}:${PORT}`, // For Safari, "'self'" is not enough for WebSocket.
-  'https://ingest.lightstep.com', // Lightstep
 ];
 const sharedCORSAllowOrigins = [
   `${HTTP_PROTOCOL}://${HOST}:${PORT}`,
@@ -129,10 +128,6 @@ type Config = {
   redisOptions: RedisOptions;
   postgresConnection: Knex.StaticConnectionConfig;
   seedUser: PostgresInputUser;
-  lightstep: {
-    token: string;
-    traceUrl: string;
-  };
   sentryOptions: Sentry.NodeOptions;
   swapiUrl: string;
 };
@@ -189,10 +184,6 @@ const config: Config = {
     firstName: SEED_USER_FIRST_NAME,
     lastName: SEED_USER_LAST_NAME,
     bio: SEED_USER_BIO,
-  },
-  lightstep: {
-    token: '+vWuQYt3zPOA+eurdLSoF5ksPKxwso69BKMecNlBUj+JkdAts+nwEOOVYHMG0AWIUUPbFX3JM/Z3MkaA9bWU/+16mluwwryRtmIz3Gnx',
-    traceUrl: 'https://ingest.lightstep.com/api/v2/otel/trace',
   },
   sentryOptions: {
     dsn: 'https://2f46725646834700b4c2675abbc2da6a@o379185.ingest.sentry.io/5375232',
