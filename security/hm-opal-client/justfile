@@ -4,3 +4,6 @@ docker-build:
 
 docker-push:
     docker push ghcr.io/hongbo-miao/hm-opal-client:latest
+
+test:
+    docker compose --file=docker-compose.test.yaml up --build --exit-code-from=test
