@@ -642,8 +642,6 @@ jobs:
               - 'data-processing/hm-spark/applications/recommend-movies/**'
             hm-spark-spark-connect:
               - 'data-processing/hm-spark/applications/spark-connect/**'
-            hm-speaches:
-              - 'audio/automatic-speech-recognition-inference/hm-speaches/**'
             hm-streamlit-live-line-chart:
               - 'machine-learning/hm-streamlit/applications/live-line-chart/**'
             hm-streamlit-map:
@@ -1116,7 +1114,6 @@ jobs:
       hm-spark-ingest-from-s3-to-kafka: ${{ steps.filter.outputs.hm-spark-ingest-from-s3-to-kafka }}
       hm-spark-recommend-movies: ${{ steps.filter.outputs.hm-spark-recommend-movies }}
       hm-spark-spark-connect: ${{ steps.filter.outputs.hm-spark-spark-connect }}
-      hm-speaches: ${{ steps.filter.outputs.hm-speaches }}
       hm-streamlit-live-line-chart: ${{ steps.filter.outputs.hm-streamlit-live-line-chart }}
       hm-streamlit-map: ${{ steps.filter.outputs.hm-streamlit-map }}
       hm-sunpy: ${{ steps.filter.outputs.hm-sunpy }}
@@ -1662,7 +1659,6 @@ jobs:
       hm-scikit-learn: ${{ needs.detect-changes.outputs.hm-scikit-learn == 'true' }}
       hm-sglang: ${{ needs.detect-changes.outputs.hm-sglang == 'true' }}
       hm-silero-vad: ${{ needs.detect-changes.outputs.hm-silero-vad == 'true' }}
-      hm-speaches: ${{ needs.detect-changes.outputs.hm-speaches == 'true' }}
       hm-streamlit-live-line-chart: ${{ needs.detect-changes.outputs.hm-streamlit-live-line-chart == 'true' }}
       hm-streamlit-map: ${{ needs.detect-changes.outputs.hm-streamlit-map == 'true' }}
       hm-swift: ${{ needs.detect-changes.outputs.hm-swift == 'true' }}

@@ -11,7 +11,7 @@ pub struct AppConfig {
     pub openai_api_base_url: String,
     pub openai_api_key: String,
     pub openai_model: String,
-    pub speaches_base_url: String,
+    pub transcription_api_base_url: String,
     pub transcription_model: String,
     pub server_cors_allowed_origins: Vec<String>,
     pub server_rate_limit_per_second: u16,
@@ -79,8 +79,8 @@ impl AppConfig {
                 .context("OPENAI_API_KEY must be set")?,
             openai_model: std::env::var("OPENAI_MODEL")
                 .context("OPENAI_MODEL must be set")?,
-            speaches_base_url: std::env::var("SPEACHES_BASE_URL")
-                .context("SPEACHES_BASE_URL must be set")?,
+            transcription_api_base_url: std::env::var("TRANSCRIPTION_API_BASE_URL")
+                .context("TRANSCRIPTION_API_BASE_URL must be set")?,
             transcription_model: std::env::var("TRANSCRIPTION_MODEL")
                 .context("TRANSCRIPTION_MODEL must be set")?,
             server_cors_allowed_origins: std::env::var("SERVER_CORS_ALLOWED_ORIGINS")

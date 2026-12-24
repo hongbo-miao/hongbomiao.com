@@ -2,7 +2,7 @@ use reqwest::Client;
 
 pub async fn transcribe_audio(
     reqwest_client: &Client,
-    speaches_base_url: &str,
+    transcription_api_base_url: &str,
     audio_data: &[u8],
     model: &str,
 ) -> Result<String, Box<dyn std::error::Error + Send + Sync>> {
@@ -21,7 +21,9 @@ pub async fn transcribe_audio(
         .text("timestamp_granularities[]", "word");
 
     let response = reqwest_client
-        .post(format!("{speaches_base_url}/v1/audio/transcriptions"))
+        .post(format!(
+            "{transcription_api_base_url}/v1/audio/transcriptions"
+        ))
         .multipart(form)
         .send()
         .await?;

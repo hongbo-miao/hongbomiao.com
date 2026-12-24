@@ -3,7 +3,7 @@ use tracing::info;
 
 use crate::config::AppConfig;
 use crate::shared::server_sent_event::utils::broadcast_transcription_result::broadcast_transcription_result;
-use crate::shared::speaches::services::transcribe_audio::transcribe_audio;
+use crate::shared::transcription::services::transcribe_audio::transcribe_audio;
 
 pub fn spawn_transcription_and_broadcast(
     reqwest_client: reqwest::Client,
@@ -18,7 +18,7 @@ pub fn spawn_transcription_and_broadcast(
     tokio::spawn(async move {
         match transcribe_audio(
             &reqwest_client,
-            &config_clone.speaches_base_url,
+            &config_clone.transcription_api_base_url,
             &audio_data,
             &config_clone.transcription_model,
         )

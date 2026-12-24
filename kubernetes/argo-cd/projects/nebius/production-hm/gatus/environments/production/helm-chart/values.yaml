@@ -305,13 +305,6 @@ config:
       conditions:
         - "[STATUS] == 200"
         - "[RESPONSE_TIME] < 5000"
-    - name: Speaches
-      group: staging
-      url: https://speaches.hongbomiao.com/health
-      interval: 60s
-      conditions:
-        - "[STATUS] == 200"
-        - "[RESPONSE_TIME] < 5000"
     - name: Traefik
       group: production
       url: http://traefik.production-hm-traefik.svc:8080/ping

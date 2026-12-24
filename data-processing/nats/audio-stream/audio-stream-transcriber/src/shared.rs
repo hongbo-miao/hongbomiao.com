@@ -18,7 +18,7 @@ pub mod nats {
     }
 }
 
-pub mod speaches {
+pub mod transcription {
     pub mod services {
         pub mod transcribe_audio;
     }

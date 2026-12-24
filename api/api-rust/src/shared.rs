@@ -74,7 +74,7 @@ pub mod police_audio_stream {
         pub mod spawn_transcription_and_broadcast;
     }
 }
-pub mod speaches {
+pub mod transcription {
     pub mod services {
         pub mod transcribe_audio;
     }
