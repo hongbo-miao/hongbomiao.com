@@ -1,10 +1,9 @@
-# https://github.com/grafana/loki/blob/main/production/helm/loki/values.yaml
-# https://github.com/grafana/loki/blob/main/production/helm/loki/distributed-values.yaml
+# https://github.com/grafana-community/helm-charts/blob/main/charts/loki/values.yaml
+# https://github.com/grafana-community/helm-charts/blob/main/charts/loki/distributed-values.yaml
 # https://grafana.com/docs/loki/latest/setup/install/helm/install-microservices/
 ---
 global:
-  image:
-    registry: harbor.hongbomiao.com/docker-hub-proxy-cache
+  imageRegistry: harbor.hongbomiao.com/docker-hub-proxy-cache
 deploymentMode: Distributed
 serviceAccount:
   create: true
@@ -75,6 +74,8 @@ loki:
       ruler: production-hm-loki-ruler
 gateway:
   enabled: true
+  metrics:
+    enabled: false
   replicas: 3
   nginxConfig:
     resolver: coredns.kube-system.svc.cluster.local.
@@ -300,8 +301,6 @@ bloomBuilder:
   replicas: 0
 bloomGateway:
   replicas: 0
-minio:
-  enabled: false
 # Zero out replica counts of monolithic deployment mode
 singleBinary:
   replicas: 0
