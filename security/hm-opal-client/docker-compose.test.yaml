@@ -1,0 +1,25 @@
+# https://docs.docker.com/reference/compose-file/
+---
+name: hm-opal-client-test
+services:
+  opal-client:
+    build:
+      context: ../..
+      dockerfile: security/hm-opal-client/Dockerfile
+    environment:
+      OPAL_FETCH_PROVIDER_MODULES: opal_common.fetcher.providers,opal_fetcher_postgres.provider
+  test:
+    image: docker.io/curlimages/curl:8.21.0
+    depends_on:
+      - opal-client
+    command:
+      - curl
+      - --silent
+      - --show-error
+      - --fail
+      - --retry
+      - '10'
+      - --retry-all-errors
+      - --retry-delay
+      - '3'
+      - http://opal-client:8181/health
