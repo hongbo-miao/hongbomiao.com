@@ -17,6 +17,8 @@ dev = [
 [tool.uv]
 package = false
 required-version = ">=0.11.0"
+# Newer versions removed APIs that diart and pyannote.audio 3 use
+constraint-dependencies = ["matplotlib<3.11.0", "torchaudio<2.9.0"]
 
 [tool.poe.tasks]
 dev = { cmd = "python src/main.py", env = { ENVIRONMENT = "development" } }
