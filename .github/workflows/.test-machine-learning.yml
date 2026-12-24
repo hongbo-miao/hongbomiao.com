@@ -2781,17 +2781,17 @@ jobs:
           version: 0.13.17
           enable-cache: true
           prune-cache: true
-          cache-dependency-glob: large-language-model-post-training/fine-tuning/fine-tune-whisper/uv.lock
+          cache-dependency-glob: audio/automatic-speech-recognition-fine-tuning/fine-tune-whisper/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-post-training/fine-tuning/fine-tune-whisper/.python-version
+          python-version-file: audio/automatic-speech-recognition-fine-tuning/fine-tune-whisper/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-post-training/fine-tuning/fine-tune-whisper
+        working-directory: audio/automatic-speech-recognition-fine-tuning/fine-tune-whisper
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-post-training/fine-tuning/fine-tune-whisper
+        working-directory: audio/automatic-speech-recognition-fine-tuning/fine-tune-whisper
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -2799,7 +2799,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-post-training/fine-tuning/fine-tune-whisper
+          directory: audio/automatic-speech-recognition-fine-tuning/fine-tune-whisper
 
   core-ml-tools-test:
     name: Core ML Tools | Test
