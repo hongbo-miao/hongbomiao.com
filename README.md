@@ -870,7 +870,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ### cloud cost monitoring
 
-- **Komiser** - Cloud cost monitoring
 
 ### infrastructure
 
