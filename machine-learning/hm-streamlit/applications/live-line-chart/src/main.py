@@ -10,7 +10,11 @@ import streamlit as st
 def get_data() -> pl.DataFrame:
     return pl.DataFrame(
         {"timestamp": [], "value1": [], "value2": []},
-        schema={"timestamp": pl.Datetime, "value1": pl.Float64, "value2": pl.Float64},
+        schema={
+            "timestamp": pl.Datetime(time_zone="UTC"),
+            "value1": pl.Float64,
+            "value2": pl.Float64,
+        },
     )
 
 
