@@ -10,10 +10,20 @@ spec:
   backoffLimit: 10
   template:
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       restartPolicy: OnFailure
       initContainers:
         - name: wait-for-broker
           image: docker.io/apachepulsar/pulsar:4.0.12
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10000
+            runAsGroup: 0
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           command:
             - sh
             - -c
@@ -21,6 +31,13 @@ spec:
       containers:
         - name: geo-replication-initialize
           image: docker.io/apachepulsar/pulsar:4.0.12
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10000
+            runAsGroup: 0
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           command:
             - sh
             - -c
