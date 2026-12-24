@@ -16,9 +16,16 @@ spec:
       labels:
         app: hm-alpine
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: hm-alpine
           image: ghcr.io/hongbo-miao/hm-alpine:latest
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           command:
             - sleep
             - "31536000"

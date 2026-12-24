@@ -14,9 +14,20 @@ spec:
       labels:
         app: sensor-stream-publisher
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: sensor-stream-publisher
           image: sensor-stream-publisher
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           env:
             - name: FLUSS_BOOTSTRAP_SERVERS
               value: coordinator-server-hs.real-time-ai-agent.svc.cluster.local:9124

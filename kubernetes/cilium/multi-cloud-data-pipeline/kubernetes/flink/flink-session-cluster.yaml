@@ -33,9 +33,19 @@ spec:
         app: flink
         component: jobmanager
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: jobmanager
           image: telemetry-flink:local
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 9999
+            runAsGroup: 9999
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           imagePullPolicy: IfNotPresent
           args: ["jobmanager"]
           env:
@@ -69,9 +79,19 @@ spec:
         app: flink
         component: taskmanager
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: taskmanager
           image: telemetry-flink:local
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 9999
+            runAsGroup: 9999
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           imagePullPolicy: IfNotPresent
           args: ["taskmanager"]
           env:

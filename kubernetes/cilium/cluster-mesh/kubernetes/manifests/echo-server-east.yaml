@@ -30,9 +30,20 @@ spec:
       labels:
         app: echo-server
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: echo-server
           image: docker.io/caddy:2.10-alpine
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
+            allowPrivilegeEscalation: false
+            capabilities:
+              add: ["NET_BIND_SERVICE"]
+              drop: ["ALL"]
           ports:
             - containerPort: 80
           volumeMounts:

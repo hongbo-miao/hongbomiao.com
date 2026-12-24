@@ -29,9 +29,20 @@ spec:
       labels:
         app: ranger-admin
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       initContainers:
         - name: wait-for-ranger-db
           image: docker.io/curlimages/curl:8.21.0
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 100
+            runAsGroup: 101
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           command:
             - sh
             - -c
@@ -39,6 +50,13 @@ spec:
       containers:
         - name: ranger-admin
           image: doris-ranger-admin
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1001
+            runAsGroup: 1001
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           env:
             - name: KERBEROS_ENABLED
               value: "false"

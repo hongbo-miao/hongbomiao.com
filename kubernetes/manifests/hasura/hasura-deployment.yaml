@@ -19,10 +19,20 @@ spec:
       labels:
         app: hasura
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       shareProcessNamespace: true
       containers:
         - image: docker.io/hasura/graphql-engine:v2.25.1-ce.cli-migrations-v3
           name: hasura-graphql-engine
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           # https://hasura.io/docs/latest/graphql/core/deployment/graphql-engine-flags/reference/
           env:
             - name: HASURA_GRAPHQL_METADATA_DATABASE_URL
@@ -117,6 +127,14 @@ spec:
               mountPath: /tmp/log
         - image: ghcr.io/afitzek/hasura-metric-adapter:v0.2.1
           name: hasura-metric-adapter
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           env:
             - name: LOG_FILE
               valueFrom:
@@ -148,6 +166,14 @@ spec:
         # - image: ghcr.io/hongbo-miao/hm-traefik:latest
         - image: docker.io/traefik:v2.10.1
           name: traefik
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           ports:
             - name: traefik-hasura
               protocol: TCP

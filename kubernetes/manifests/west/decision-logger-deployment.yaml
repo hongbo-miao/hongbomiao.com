@@ -16,9 +16,20 @@ spec:
       labels:
         app: decision-logger
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: decision-logger
           image: ghcr.io/hongbo-miao/hm-decision-logger:latest
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           env:
             - name: ENVIRONMENT
               valueFrom:

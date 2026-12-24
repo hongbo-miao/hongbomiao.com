@@ -26,10 +26,21 @@ spec:
       labels:
         app: livekit
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       enableServiceLinks: false
       containers:
         - name: livekit
           image: docker.io/livekit/livekit-server:v1.11.0
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           args: ["--config", "/etc/livekit/livekit.yaml"]
           ports:
             - containerPort: 7880

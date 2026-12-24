@@ -16,9 +16,20 @@ spec:
       labels:
         app: telegraf
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: telegraf
           image: docker.io/telegraf:1.26.2
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 999
+            runAsGroup: 999
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           env:
             - name: INFLUXDB_API_TOKEN
               valueFrom:

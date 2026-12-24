@@ -14,9 +14,20 @@ spec:
       labels:
         app: worker
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: worker
           image: worker
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           env:
             - name: TEMPORAL_SERVER_URL
               value: http://temporal-frontend.hm-temporal.svc.cluster.local:7233
