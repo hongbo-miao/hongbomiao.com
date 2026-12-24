@@ -12,14 +12,11 @@ WORKDIR /build
 COPY . .
 RUN cargo build --locked --release
 
-FROM docker.io/debian:trixie-slim
-
-# fluss-rs dials the coordinator over TLS-capable rustls, which still needs
-# the system CA bundle to validate certificates when TLS is turned on.
-RUN apt-get update \
-    && apt-get install --yes --no-install-recommends ca-certificates \
-    && rm --recursive --force /var/lib/apt/lists/*
+# Minimal image without shell or package manager
+FROM gcr.io/distroless/cc-debian13:nonroot
 
 COPY --from=builder /build/target/release/sensor-stream-publisher /usr/local/bin/sensor-stream-publisher
 
+# Distroless nonroot user
+USER 65532
 ENTRYPOINT ["/usr/local/bin/sensor-stream-publisher"]

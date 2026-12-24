@@ -1,4 +1,4 @@
-use rand::Rng;
+use rand::RngExt;
 
 use crate::sensor::types::sensor_reading::SensorReading;
 use crate::sensor::utils::current_unix_timestamp_milliseconds::current_unix_timestamp_milliseconds;
