@@ -90,6 +90,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: matlab/call-matlab-function-in-python
+          flags: ${{ github.job }}
 
   lean-test:
     name: Lean | Test
@@ -155,6 +156,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: agent/robot-use-agent/hm-fast-rua
+          flags: ${{ github.job }}
 
   robot-use-agent-uni-robot-agent-test:
     name: Robot Use Agent (uni-robot-agent) | Test
@@ -189,6 +191,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: agent/robot-use-agent/hm-uni-robot-agent
+          flags: ${{ github.job }}
 
   windows-calculator-test:
     name: Windows (calculator) | Test
@@ -245,3 +248,4 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: system-tool/hm-xxhash
+          flags: ${{ github.job }}

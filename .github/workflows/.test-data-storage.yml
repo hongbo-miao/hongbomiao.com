@@ -89,6 +89,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-storage/turso
+          flags: ${{ github.job }}
 
   duckdb-query-duckdb-test:
     name: DuckDB (query-duckdb) | Test
@@ -123,6 +124,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-storage/hm-duckdb/query-duckdb
+          flags: ${{ github.job }}
 
   duckdb-query-lance-test:
     name: DuckDB (query-lance) | Test
@@ -157,6 +159,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-storage/hm-duckdb/query-lance
+          flags: ${{ github.job }}
 
   duckdb-query-parquet-test:
     name: DuckDB (query-parquet) | Test
@@ -191,6 +194,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-storage/hm-duckdb/query-parquet
+          flags: ${{ github.job }}
 
   duckdb-query-protobuf-test:
     name: DuckDB (query-protobuf) | Test
@@ -225,8 +229,9 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-storage/hm-duckdb/query-protobuf
+          flags: ${{ github.job }}
 
-  delta-lake-read-delta-lake-by-amazon-athena-test:
+  delta-lake-read-by-amazon-athena-test:
     name: Delta Lake (read-delta-lake-by-amazon-athena) | Test
     if: ${{ inputs.workflow || inputs.delta-lake-read-delta-lake-by-amazon-athena }}
     runs-on: ubuntu-26.04-arm
@@ -259,6 +264,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-storage/delta-lake/read-delta-lake-by-amazon-athena
+          flags: ${{ github.job }}
 
   delta-lake-read-delta-lake-by-trino-test:
     name: Delta Lake (read-delta-lake-by-trino) | Test
@@ -293,6 +299,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-storage/delta-lake/read-delta-lake-by-trino
+          flags: ${{ github.job }}
 
   delta-lake-write-to-delta-lake-test:
     name: Delta Lake (write-to-delta-lake) | Test
@@ -327,6 +334,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-storage/delta-lake/write-to-delta-lake
+          flags: ${{ github.job }}
 
   lance-test:
     name: Lance | Test
@@ -361,6 +369,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-storage/lance
+          flags: ${{ github.job }}
 
   lancedb-test:
     name: LanceDB | Test
@@ -395,6 +404,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-storage/hm-lancedb
+          flags: ${{ github.job }}
 
   protobuf-test:
     name: Protobuf | Test
@@ -429,6 +439,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-storage/hm-protobuf
+          flags: ${{ github.job }}
 
   vortex-test:
     name: Vortex | Test
@@ -463,6 +474,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-storage/hm-vortex
+          flags: ${{ github.job }}
 
   hdf5-test:
     name: HDF5 | Test
@@ -497,6 +509,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-storage/hm-hdf5
+          flags: ${{ github.job }}
 
   prometheus-test:
     name: Prometheus | Test
