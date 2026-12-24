@@ -890,7 +890,6 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **Simple KRR Dashboard** - KRR dashboard
 - **Goldilocks** - Kubernetes resource recommendation based on Vertical Pod Autoscaler (VPA)
 - **Polaris** - Kubernetes best practices validation
-- **Sloop** - Kubernetes history visualization
 - **OpenCost** - Kubernetes cost monitoring
 - **Kubecost** - Kubernetes cost monitoring
 - **Diun** - Container image update notifier
