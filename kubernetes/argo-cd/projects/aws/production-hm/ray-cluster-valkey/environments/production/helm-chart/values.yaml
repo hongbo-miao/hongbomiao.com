@@ -1,36 +1,26 @@
-# https://github.com/bitnami/charts/blob/main/bitnami/valkey/values.yaml
+# https://github.com/valkey-io/valkey-helm/blob/main/valkey/values.yaml
 ---
 global:
   imageRegistry: harbor.hongbomiao.com/docker-hub-proxy-cache
-  security:
-    allowInsecureImages: true
 auth:
   enabled: true
-  sentinel: false
-  existingSecret: hm-ray-cluster-valkey-secret
-primary:
-  replicaCount: 1
-  persistence:
-    accessModes: ["ReadWriteOnce"]
-    size: 5Gi
-    storageClass: production-hm-ray-cluster-valkey-storage-class
-  resources:
-    requests:
-      cpu: 100m
-      memory: 128Mi
-    limits:
-      memory: 1Gi
+  usersExistingSecret: hm-ray-cluster-valkey-secret
+  aclUsers:
+    default:
+      permissions: "~* &* +@all"
+      passwordKey: valkey-password
 replica:
-  replicaCount: 3
-  persistence:
-    accessModes: ["ReadWriteOnce"]
-    size: 5Gi
-    storageClass: production-hm-ray-cluster-valkey-storage-class
-  resources:
-    requests:
-      cpu: 100m
-      memory: 128Mi
-    limits:
-      memory: 1Gi
-sentinel:
-  enabled: false
+  enabled: true
+  replicas: 4
+persistence:
+  enabled: true
+  size: 5Gi
+  storageClass: production-hm-ray-cluster-valkey-storage-class
+  accessModes:
+    - ReadWriteOnce
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    memory: 1Gi
