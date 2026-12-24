@@ -4,11 +4,3 @@ seal-secret:
         --cert=https://sealed-secrets.hongbomiao.com/v1/cert.pem \
         --format=yaml \
         > kubernetes-manifests/hm-odoo-secret.yaml
-
-# Only for a new, empty database
-initialize-odoo-database:
-    kubectl exec --stdin --namespace=production-hm-odoo deployment/hm-odoo-deployment -- \
-        /entrypoint.sh odoo --database=odoo_db --init=base --stop-after-init --no-http
-    echo 'import os; env.ref("base.user_admin").password = os.environ["ODOO_ADMIN_PASSWORD"]; env.cr.commit()' | \
-    kubectl exec --stdin --namespace=production-hm-odoo deployment/hm-odoo-deployment -- \
-        bash -c 'odoo shell --database=odoo_db --no-http --db_host="$HOST" --db_port="$PORT" --db_user="$USER" --db_password="$PASSWORD"'
