@@ -18,7 +18,7 @@ name: . Test Data Storage
       delta-lake-write-to-delta-lake:
         required: true
         type: boolean
-      flink-paimon:
+      doris-storage-compute-decoupled-flink:
         required: true
         type: boolean
       hm-duckdb-query-duckdb:
@@ -46,6 +46,12 @@ name: . Test Data Storage
         required: true
         type: boolean
       lance:
+        required: true
+        type: boolean
+      multi-cloud-data-pipeline-flink:
+        required: true
+        type: boolean
+      paimon-postgres-to-paimon-flink:
         required: true
         type: boolean
       prometheus:
@@ -514,23 +520,42 @@ jobs:
           directory: data-storage/hm-hdf5
           flags: ${{ github.job }}
 
-  flink-paimon-test:
-    name: Flink Paimon (${{ matrix.directory }}) | Test
-    if: ${{ inputs.workflow || inputs.flink-paimon }}
-    strategy:
-      fail-fast: false
-      matrix:
-        directory:
-          - data-storage/doris/storage-compute-decoupled/flink
-          - data-storage/paimon/postgres-to-paimon/flink
-          - kubernetes/cilium/multi-cloud-data-pipeline/flink
+  doris-storage-compute-decoupled-flink-test:
+    name: Doris Storage Compute Decoupled Flink | Test
+    if: ${{ inputs.workflow || inputs.doris-storage-compute-decoupled-flink }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Test
-        working-directory: ${{ matrix.directory }}
+        working-directory: data-storage/doris/storage-compute-decoupled/flink
+        run: |
+          docker compose --file=docker-compose.test.yaml up --build --exit-code-from=test
+
+  multi-cloud-data-pipeline-flink-test:
+    name: Multi-Cloud Data Pipeline Flink | Test
+    if: ${{ inputs.workflow || inputs.multi-cloud-data-pipeline-flink }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test
+        working-directory: kubernetes/cilium/multi-cloud-data-pipeline/flink
+        run: |
+          docker compose --file=docker-compose.test.yaml up --build --exit-code-from=test
+
+  paimon-postgres-to-paimon-flink-test:
+    name: Paimon Postgres to Paimon Flink | Test
+    if: ${{ inputs.workflow || inputs.paimon-postgres-to-paimon-flink }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test
+        working-directory: data-storage/paimon/postgres-to-paimon/flink
         run: |
           docker compose --file=docker-compose.test.yaml up --build --exit-code-from=test
 

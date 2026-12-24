@@ -419,6 +419,8 @@ jobs:
               - 'computer-vision/vision-transformer/dinov3/**'
             direct-preference-optimization-low-rank-adaptation:
               - 'large-language-model-post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation/**'
+            doris-storage-compute-decoupled-flink:
+              - 'data-storage/doris/storage-compute-decoupled/flink/**'
             export-yolo-to-onnx:
               - 'computer-vision/export-yolo-to-onnx/**'
             feature-store:
@@ -427,10 +429,6 @@ jobs:
               - 'api/foreign-function-interface/ffi-rust-calculator/**'
             fine-tune-whisper:
               - 'audio/automatic-speech-recognition-fine-tuning/fine-tune-whisper/**'
-            flink-paimon:
-              - 'data-storage/doris/storage-compute-decoupled/flink/**'
-              - 'data-storage/paimon/postgres-to-paimon/flink/**'
-              - 'kubernetes/cilium/multi-cloud-data-pipeline/flink/**'
             flow-matching:
               - 'generative-model/flow-matching/**'
             gaussian-splatting:
@@ -743,6 +741,8 @@ jobs:
               - 'data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-subscriber/**'
             nats-postgres-bridge:
               - 'data-processing/nats/audio-stream/nats-postgres-bridge/**'
+            multi-cloud-data-pipeline-flink:
+              - 'kubernetes/cilium/multi-cloud-data-pipeline/flink/**'
             nats-telemetry-stream-publisher:
               - 'data-processing/nats/telemetry-stream/telemetry-stream-publisher/**'
             nats-telemetry-stream-subscriber:
@@ -767,6 +767,8 @@ jobs:
               - 'multimodal-model/vision-language-action-model/openvla/**'
             pack-unpack-data:
               - 'embedded-system/pack-unpack-data/**'
+            paimon-postgres-to-paimon-flink:
+              - 'data-storage/paimon/postgres-to-paimon/flink/**'
             plotly-heatmap:
               - 'data-visualization/hm-plotly/heatmap/**'
             post-training-quantization:
@@ -1005,6 +1007,7 @@ jobs:
       development-aws-glue-spark-scripts: ${{ steps.filter.outputs.development-aws-glue-spark-scripts }}
       dinov3: ${{ steps.filter.outputs.dinov3 }}
       direct-preference-optimization-low-rank-adaptation: ${{ steps.filter.outputs.direct-preference-optimization-low-rank-adaptation }}
+      doris-storage-compute-decoupled-flink: ${{ steps.filter.outputs.doris-storage-compute-decoupled-flink }}
       dust-dds-publisher: ${{ steps.filter.outputs.dust-dds-publisher }}
       dust-dds-subscriber: ${{ steps.filter.outputs.dust-dds-subscriber }}
       embassy-stm32: ${{ steps.filter.outputs.embassy-stm32 }}
@@ -1014,7 +1017,6 @@ jobs:
       ffi-rust-calculator: ${{ steps.filter.outputs.ffi-rust-calculator }}
       fine-tune-whisper: ${{ steps.filter.outputs.fine-tune-whisper }}
       flightradar24: ${{ steps.filter.outputs.flightradar24 }}
-      flink-paimon: ${{ steps.filter.outputs.flink-paimon }}
       flow-matching: ${{ steps.filter.outputs.flow-matching }}
       format-can-data: ${{ steps.filter.outputs.format-can-data }}
       gaussian-splatting: ${{ steps.filter.outputs.gaussian-splatting }}
@@ -1172,6 +1174,7 @@ jobs:
       nats-sticky-telemetry-stream-publisher: ${{ steps.filter.outputs.nats-sticky-telemetry-stream-publisher }}
       nats-sticky-telemetry-stream-subscriber: ${{ steps.filter.outputs.nats-sticky-telemetry-stream-subscriber }}
       nats-postgres-bridge: ${{ steps.filter.outputs.nats-postgres-bridge }}
+      multi-cloud-data-pipeline-flink: ${{ steps.filter.outputs.multi-cloud-data-pipeline-flink }}
       nats-telemetry-stream-publisher: ${{ steps.filter.outputs.nats-telemetry-stream-publisher }}
       nats-telemetry-stream-subscriber: ${{ steps.filter.outputs.nats-telemetry-stream-subscriber }}
       neo-bert: ${{ steps.filter.outputs.neo-bert }}
@@ -1184,6 +1187,7 @@ jobs:
       open-clip: ${{ steps.filter.outputs.open-clip }}
       openvla: ${{ steps.filter.outputs.openvla }}
       pack-unpack-data: ${{ steps.filter.outputs.pack-unpack-data }}
+      paimon-postgres-to-paimon-flink: ${{ steps.filter.outputs.paimon-postgres-to-paimon-flink }}
       plotly-heatmap: ${{ steps.filter.outputs.plotly-heatmap }}
       post-training-quantization: ${{ steps.filter.outputs.post-training-quantization }}
       production-aws-glue-spark-scripts: ${{ steps.filter.outputs.production-aws-glue-spark-scripts }}
@@ -1506,7 +1510,7 @@ jobs:
       delta-lake-read-delta-lake-by-amazon-athena: ${{ needs.detect-changes.outputs.delta-lake-read-delta-lake-by-amazon-athena == 'true' }}
       delta-lake-read-delta-lake-by-trino: ${{ needs.detect-changes.outputs.delta-lake-read-delta-lake-by-trino == 'true' }}
       delta-lake-write-to-delta-lake: ${{ needs.detect-changes.outputs.delta-lake-write-to-delta-lake == 'true' }}
-      flink-paimon: ${{ needs.detect-changes.outputs.flink-paimon == 'true' }}
+      doris-storage-compute-decoupled-flink: ${{ needs.detect-changes.outputs.doris-storage-compute-decoupled-flink == 'true' }}
       hm-duckdb-query-duckdb: ${{ needs.detect-changes.outputs.hm-duckdb-query-duckdb == 'true' }}
       hm-duckdb-query-lance: ${{ needs.detect-changes.outputs.hm-duckdb-query-lance == 'true' }}
       hm-duckdb-query-parquet: ${{ needs.detect-changes.outputs.hm-duckdb-query-parquet == 'true' }}
@@ -1516,6 +1520,8 @@ jobs:
       hm-protobuf: ${{ needs.detect-changes.outputs.hm-protobuf == 'true' }}
       hm-vortex: ${{ needs.detect-changes.outputs.hm-vortex == 'true' }}
       lance: ${{ needs.detect-changes.outputs.lance == 'true' }}
+      multi-cloud-data-pipeline-flink: ${{ needs.detect-changes.outputs.multi-cloud-data-pipeline-flink == 'true' }}
+      paimon-postgres-to-paimon-flink: ${{ needs.detect-changes.outputs.paimon-postgres-to-paimon-flink == 'true' }}
       prometheus: ${{ needs.detect-changes.outputs.prometheus == 'true' }}
       relate: ${{ needs.detect-changes.outputs.relate == 'true' }}
       turso: ${{ needs.detect-changes.outputs.turso == 'true' }}
