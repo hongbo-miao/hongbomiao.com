@@ -25,8 +25,6 @@ type Config struct {
 	S3SecretAccessKey            string
 	TorchServeGRPCHost           string
 	TorchServeGRPCPort           string
-	OpenCensusAgentHost          string
-	OpenCensusAgentPort          string
 	JWTSecret                    string
 	EnableOpenTelemetryStdoutLog string
 }
@@ -61,8 +59,6 @@ func GetConfig() *Config {
 		S3SecretAccessKey:            os.Getenv("S3_SECRET_ACCESS_KEY"),
 		TorchServeGRPCHost:           os.Getenv("TORCH_SERVE_GRPC_HOST"),
 		TorchServeGRPCPort:           os.Getenv("TORCH_SERVE_GRPC_PORT"),
-		OpenCensusAgentHost:          os.Getenv("OPEN_CENSUS_AGENT_HOST"),
-		OpenCensusAgentPort:          os.Getenv("OPEN_CENSUS_AGENT_PORT"),
 		JWTSecret:                    os.Getenv("JWT_SECRET"),
 		EnableOpenTelemetryStdoutLog: os.Getenv("ENABLE_OPEN_TELEMETRY_STDOUT_LOG"),
 	}

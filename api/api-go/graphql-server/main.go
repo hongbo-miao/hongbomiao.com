@@ -8,7 +8,6 @@ import (
 	"github.com/hongbo-miao/lab/api/api-go/graphql-server/internal/utils"
 	"github.com/rs/zerolog/log"
 	"github.com/valkey-io/valkey-go"
-	"go.opencensus.io/plugin/ochttp"
 	"net/http"
 	"strconv"
 )
@@ -31,8 +30,6 @@ func main() {
 		Str("S3EndpointURL", config.S3EndpointURL).
 		Str("S3Region", config.S3Region).
 		Str("S3AccessKeyID", config.S3AccessKeyID).
-		Str("OpenCensusAgentHost", config.OpenCensusAgentHost).
-		Str("OpenCensusAgentPort", config.OpenCensusAgentPort).
 		Str("EnableOpenTelemetryStdoutLog", config.EnableOpenTelemetryStdoutLog).
 		Msg("main")
 
@@ -50,8 +47,6 @@ func main() {
 	}
 	defer valkeyClient.Close()
 
-	utils.InitOpenCensusTracer(config.OpenCensusAgentHost, config.OpenCensusAgentPort, "graphql_server")
-
 	s3Client := s3.New(s3.Options{
 		BaseEndpoint: aws.String(config.S3EndpointURL),
 		Credentials:  credentials.NewStaticCredentialsProvider(config.S3AccessKeyID, config.S3SecretAccessKey, ""),
@@ -60,10 +55,5 @@ func main() {
 	})
 
 	r := routes.SetupRouter(config.AppEnv, valkeyClient, s3Client)
-	_ = http.ListenAndServe(
-		":"+config.Port,
-		&ochttp.Handler{
-			Handler: r,
-		},
-	)
+	_ = http.ListenAndServe(":"+config.Port, r)
 }

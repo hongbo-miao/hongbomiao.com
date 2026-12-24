@@ -5,7 +5,6 @@ import (
 	greet "github.com/hongbo-miao/lab/api/api-go/graphql-server/proto/greet/v1"
 	"github.com/rs/zerolog/log"
 	"go.elastic.co/apm/module/apmgrpc/v2"
-	"go.opencensus.io/plugin/ocgrpc"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 )
@@ -24,7 +23,6 @@ func GetGreeting(firstName string, lastName string) (*Greeting, error) {
 	conn, err := grpc.NewClient(
 		config.GRPCServerHost+":"+config.GRPCServerPort,
 		grpc.WithUnaryInterceptor(apmgrpc.NewUnaryClientInterceptor()),
-		grpc.WithStatsHandler(new(ocgrpc.ClientHandler)),
 		grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
 		log.Error().Err(err).Msg("grpc.NewClient")

@@ -6,7 +6,6 @@ import (
 	torchserve "github.com/hongbo-miao/lab/api/api-go/graphql-server/proto/torchserve/v1"
 	"github.com/rs/zerolog/log"
 	"go.elastic.co/apm/module/apmgrpc/v2"
-	"go.opencensus.io/plugin/ocgrpc"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 	"io"
@@ -40,7 +39,6 @@ func GetPrediction(fileHeader *multipart.FileHeader) (*Prediction, error) {
 	conn, err := grpc.NewClient(
 		config.TorchServeGRPCHost+":"+config.TorchServeGRPCPort,
 		grpc.WithUnaryInterceptor(apmgrpc.NewUnaryClientInterceptor()),
-		grpc.WithStatsHandler(new(ocgrpc.ClientHandler)),
 		grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
 		log.Error().Err(err).Msg("grpc.NewClient")
