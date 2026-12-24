@@ -48,27 +48,6 @@ Exploring ideas, experimenting, and sharing knowledge. The current focus is AI a
 
 <br><br><br>
 
-# 🪼 featured projects
-
-## AI agents
-
-- **[Real-Time AI Agent](agent/real-time-ai-agent)** - Agent that answers questions about live sensor streams, built with Rust, Rig, and Apache Fluss
-- **[Robot-Use Agent](agent/robot-use-agent/hm-fast-rua)** - Local 4B model that controls a simulated robot by writing Python
-- **[OpenShell](agent/sandbox/openshell)**, **[OpenSandbox](agent/sandbox/opensandbox)** - Agent sandboxes on Kubernetes with deny-by-default network policies
-- **[Firecracker](agent/virtualization/firecracker)** - MicroVM that boots, snapshots, and restores with its memory intact
-
-## AI models
-
-- **[Group Relative Policy Optimization (GRPO)](large-language-model-post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation)** - Language model that learns from rewards on its own answers
-- **[Proximal Policy Optimization (PPO)](large-language-model-post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation)** - Reinforcement learning fine-tuning with LoRA
-- **[Dense Transformer](large-language-model-architecture/dense-transformer)**, **[Mixture of Experts (MoE)](large-language-model-architecture/mixture-of-experts)** - Model architectures implemented in PyTorch
-- **[Vision-Language-Action (VLA)](multimodal-model/vision-language-action-model/vision-language-action)** - Flow matching policy that turns camera images and instructions into quadrotor actions
-- **[NVIDIA Cosmos](world-foundation-model/nvidia-cosmos)** - World foundation model that generates video from text
-
-## autonomy
-
-- **[Camera-Radar-Lidar Fusion](autonomy/camera-radar-lidar-fusion)** - Sensor fusion in Rust
-
 # 🪸 architecture
 
 Some experiments go beyond what's practical in production. Take what works for you and leave the rest.
