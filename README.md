@@ -20,7 +20,7 @@
   </p>
   <p>
     <a href="https://developer.mozilla.org/en-US/observatory/analyze?host=www.hongbomiao.com"><img alt="Mozilla HTTP observatory grade" src="https://img.shields.io/mozilla-observatory/grade/www.hongbomiao.com" /></a>
-    <a href="https://app.codacy.com/gh/hongbo-miao/lab/dashboard"><img alt="Codacy grade" src="https://img.shields.io/codacy/grade/dc922acc14014b4abc978afd0810e56b" /></a>
+    <a href="https://app.codacy.com/gh/hongbo-miao/lab/dashboard"><img alt="Codacy grade" src="https://img.shields.io/codacy/grade/5e62043bd61143a4b78c89e86162db48" /></a>
     <a href="https://codecov.io/gh/hongbo-miao/lab"><img alt="Codecov" src="https://img.shields.io/codecov/c/github/hongbo-miao/lab" /></a>
     <a href="https://github.com/hongbo-miao/lab/releases"><img alt="Release" src="https://img.shields.io/github/v/release/hongbo-miao/lab" /></a>
   </p>
