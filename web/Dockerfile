@@ -5,8 +5,7 @@ FROM base AS builder
 COPY ["web/package.json", "web/package-lock.json", "web/.npmrc", "./"]
 RUN npm ci
 COPY web ./
-RUN npm run build \
-  && npm prune --production
+RUN npm run build
 
 FROM docker.io/nginx:1.31.11-alpine AS release
 COPY --from=builder /usr/src/app/dist /usr/share/nginx/html
