@@ -9,7 +9,7 @@ from transformers import (
     AutoModelForSequenceClassification,
     AutoTokenizer,
 )
-from trl import PPOConfig, PPOTrainer
+from trl.experimental.ppo import PPOConfig, PPOTrainer
 
 logger = logging.getLogger(__name__)
 
