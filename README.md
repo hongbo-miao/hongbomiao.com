@@ -194,6 +194,8 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ## machine learning (ML)
 
+### frameworks and libraries
+
 - **scikit-learn** - Machine learning library
   - **cuML** - GPU-accelerated machine learning library
 - **PyTorch** - Machine learning
@@ -206,6 +208,11 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **NeuralForecast** - Neural forecasting
 - **AutoGluon** - Automated machine learning (AutoML) library
 - **OGB** - Open graph benchmark
+- **NVIDIA Data Loading Library (DALI)** - GPU-accelerated data loading and preprocessing pipeline
+- **NVIDIA Modulus** - Physics-informed machine learning framework
+
+### machine learning operations (MLOps)
+
 - **Optuna** - Hyperparameter optimization framework
 - **hydra-zen** - Pythonic configuration management built on Hydra
 - **DVC** - Data version control
@@ -215,15 +222,37 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **TensorBoard** - Experiment tracking and visualization
 - **MLflow** - Experiment tracking, model registry, model deployment
 - **Weights & Biases** - Experiment tracking, model registry
-- **NVIDIA Data Loading Library (DALI)** - GPU-accelerated data loading and preprocessing pipeline
 - **NVIDIA Triton Inference Server** - Inference server
-- **NVIDIA Modulus** - Physics-informed machine learning framework
 
 ### reinforcement learning (RL)
 
 - **Gymnasium** - Reinforcement learning environment toolkit
 - **Q-Learning** - Model-free reinforcement learning algorithm for learning optimal actions
 - **Actor-Critic Algorithm** - Policy gradient method combining actor (policy) and critic (value) networks
+
+### convolutional neural networks (CNNs)
+
+- **Convolutional Neural Network (CNN)** - A deep learning architecture that uses learnable convolutional filters to automatically detect spatial hierarchies and local patterns in data, primarily used for image recognition, computer vision, and spatial data processing
+
+### graph neural networks (GNNs)
+
+- **Graph Neural Network (GNN)** - A neural network architecture designed to process graph-structured data by iteratively aggregating information from neighboring nodes, enabling learning on non-Euclidean domains like social networks, molecules, and knowledge graphs
+
+### liquid neural networks (LNNs)
+
+- **Liquid Neural Network (LNN)** - A continuous-time recurrent neural architecture with adaptive, dynamic behavior inspired by biological neurons, optimized for robust time-series modeling, control, and robotics
+
+### ensemble learning
+
+- Bagging
+- Boosting
+  - Adaptive boosting
+    - AdaBoost
+  - Gradient boosting
+    - XGBoost
+    - LightGBM
+    - CatBoost
+- Stacking
 
 ### regression analysis
 
@@ -239,35 +268,11 @@ Some experiments go beyond what's practical in production. Take what works for y
 - Ecological regression
 - Quantile regression
 
-### ensemble learning
-
-- Bagging
-- Boosting
-  - Adaptive boosting
-    - AdaBoost
-  - Gradient boosting
-    - XGBoost
-    - LightGBM
-    - CatBoost
-- Stacking
-
-### convolutional neural networks (CNNs)
-
-- **Convolutional Neural Network (CNN)** - A deep learning architecture that uses learnable convolutional filters to automatically detect spatial hierarchies and local patterns in data, primarily used for image recognition, computer vision, and spatial data processing
-
-### graph neural networks (GNNs)
-
-- **Graph Neural Network (GNN)** - A neural network architecture designed to process graph-structured data by iteratively aggregating information from neighboring nodes, enabling learning on non-Euclidean domains like social networks, molecules, and knowledge graphs
-
-### liquid neural networks (LNNs)
-
-- **Liquid Neural Network (LNN)** - A continuous-time recurrent neural architecture with adaptive, dynamic behavior inspired by biological neurons, optimized for robust time-series modeling, control, and robotics
-
 ### evolutionary algorithms (EAs)
 
 - **Genetic Algorithm (GA)** - Optimization algorithm inspired by natural selection, using mutation, crossover, and selection
 
-### computer vision
+## computer vision
 
 - **OpenCV** - Computer vision library
 - **supervision** - Computer vision library
@@ -280,7 +285,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - Vision Transformer (ViT)
   - **DINOv3** - Self-supervised vision transformer (ViT) model
 
-### media
+## audio and video
 
 - Live Coding
   - **Strudel** - JavaScript port of Tidal Cycles for live coding dynamic music patterns
@@ -325,8 +330,16 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **MediaMTX** - Zero-dependency, protocol-agnostic media server and proxy used for publishing, routing, recording, and playing back streams across multiple protocols (RTSP, RTMP, HLS, WebRTC, SRT)
   - **LiveKit** - WebRTC Selective Forwarding Unit (SFU) infrastructure designed for highly scalable, sub-second latency audio, video, and data applications (e.g., video calls, voice agents, and live conferencing)
 
-## autonomy
+## robotics and autonomy
 
+- **ROS** - Robot operating system
+- **CoppeliaSim** - Multi-engine robotics simulator for prototyping
+- **Genesis World** - GPU multiphysics simulator for robotics and physical AI
+- **MuJoCo** - Physics engine for robotics, biomechanics, and control
+- **Newton** - Warp-based GPU physics engine for robotics
+- **NVIDIA Omniverse** - OpenUSD platform for physical AI and digital twins
+  - **NVIDIA Isaac Sim** - Robotics simulator for robot testing and synthetic data
+    - **NVIDIA Isaac Lab** - Robot learning framework for reinforcement and imitation learning
 - **nuscenes-devkit** - nuScenes autonomous driving dataset toolkit
 
 ## simulation
@@ -336,10 +349,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **AnyLogic** - Simulation modeling tool
 - **LabVIEW** - Graphical programming environment
 - **VeriStand** - Real-time testing and simulation
-- **OpenFOAM** - Computational fluid dynamics (CFD)
-- **SimScale** - Computational fluid dynamics (CFD), finite element analysis (FEA), thermal simulation
-- **BlueSky** - Air traffic simulator
-- **AeroSandbox** - Aircraft design and optimization
 - **MATLAB** - Programming and numeric computing platform
   - Runtime
     - **RunMat** - High-performance MATLAB-compatible runtime with JIT compilation and GPU acceleration
@@ -357,13 +366,6 @@ Some experiments go beyond what's practical in production. Take what works for y
     - **Signal Processing Toolbox** - Signal processing and analysis
     - **Simulink** - Simulation and model-based designing
       - **Simscape** - Multidomain physical systems simulation
-- **CoppeliaSim** - Multi-engine robotics simulator for prototyping
-- **Genesis World** - GPU multiphysics simulator for robotics and physical AI
-- **MuJoCo** - Physics engine for robotics, biomechanics, and control
-- **Newton** - Warp-based GPU physics engine for robotics
-- **NVIDIA Omniverse** - OpenUSD platform for physical AI and digital twins
-  - **NVIDIA Isaac Sim** - Robotics simulator for robot testing and synthetic data
-    - **NVIDIA Isaac Lab** - Robot learning framework for reinforcement and imitation learning
 
 ## aerospace
 
@@ -378,6 +380,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **CubeSat** - Miniaturized satellite
 - **QGroundControl** - Ground control station (GCS) for unmanned aerial vehicles (UAVs)
 - **X-Plane** - Flight simulator
+- **BlueSky** - Air traffic simulator
 
 ## embedded systems
 
@@ -386,10 +389,8 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **python-can** - Controller Area Network (CAN) bus library
 - **Yocto Project** - Linux distribution creating
 - **Mender** - Over-the-air (OTA) software update and fleet management platform
-- **ROS** - Robot operating system
 - **FreeRTOS** - Real-time operating system
 - **ASTERIOS** - Real-time, safety-critical applications development
-- **OpenSCAD** - 3D CAD Modeller
 - **Arduino Uno** - Microcontroller board
 - **BeagleBone Black** - Microcontroller board
 - **Raspberry Pi 4 Model B** - Single-board computer (SBC)
@@ -397,6 +398,113 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Jetson TX2** - Single-board computer (SBC)
 - **RISC-V** - Open standard instruction set architecture (ISA)
 - **Embassy** - Asynchronous Rust framework for bare-metal embedded systems
+
+## digital design
+
+- **Verilog** - Hardware description language
+- **VHDL** - Hardware description language
+
+## wireless
+
+### software-defined radio (SDR)
+
+- **SoapySDR** - Vendor-neutral software-defined radio (SDR) hardware abstraction library
+- **SDR++** - Cross-platform software-defined radio (SDR) receiver software
+- **RTLSDR-Airband** - Multichannel AM/narrowband-FM voice demodulator and audio streamer
+- **GNU Radio** - Signal processing runtime and software development toolkit for software-defined radio (SDR)
+- **Liquid-DSP** - Digital signal processing (DSP) library for software-defined radio (SDR)
+- **redsea** - Radio data system (RDS) decoder for FM broadcast
+- **Airspy R2** - High-performance software-defined radio (SDR) receiver
+- **LimeSDR Mini 2.0** - LMS7002M-based full-duplex software-defined radio (SDR) transceiver
+- **RTL-SDR Blog V4** - RTL2832U-based software-defined radio (SDR) receiver
+
+### wireless networking standards
+
+- **1G**
+- **2G**
+- **3G**
+- **3.9G** - Long-Term Evolution (LTE)
+- **4G** - Long-Term Evolution (LTE) Advanced
+- **4.5G** - Long-Term Evolution (LTE) Advanced Pro
+- **5G** - 5G New Radio (NR)
+- **5.5G** - 5G Advanced
+- **6G**
+
+## networking
+
+### network programmability
+
+- **P4** - Programming Protocol-independent Packet Processors
+
+### network analysis
+
+- **TShark** - Network protocol analyzer
+
+### network security
+
+- **strongSwan** - Internet Protocol Security (IPsec) virtual private network (VPN) daemon with Internet Key Exchange version 2 (IKEv2)
+
+### communication protocols and standards
+
+- **Open Systems Interconnection (OSI) model**
+  - Layer 1: Physical layer
+    - Serial protocols
+      - **Inter-Integrated Circuit (I²C)**
+      - **Serial Peripheral Interface (SPI)**
+      - **Controller Area Network (CAN)**
+  - Layer 2: Data link layer
+    - Ethernet
+    - Wi-Fi
+  - Layer 3: Network layer
+    - **The Internet Protocol (IP)**
+      - **IPv4**
+      - **IPv6**
+    - Time protocols
+      - **Network Time Protocol (NTP)**
+      - **Precision Time Protocol (PTP)**
+      - **IRIG-B Time Protocol**
+  - Layer 4: Transport layer
+    - **User Datagram Protocol (UDP)**
+    - **Transmission Control Protocol (TCP)**
+    - **QUIC**
+  - Layer 5: Session layer
+    - **WebSocket**
+    - **Web Real-Time Communication (WebRTC)**
+    - **WebTransport**
+  - Layer 6: Presentation layer
+    - **Remote Procedure Call (RPC)**
+      - RPC frameworks
+        - **Apache Avro**
+        - **Apache Thrift**
+        - **gRPC Remote Procedure Calls (gRPC)**
+      - Binary data serialization formats
+        - **Avro**
+        - **Thrift**
+        - **Protocol Buffers (Protobuf)**
+        - **FlatBuffers**
+        - **Cap'n Proto**
+          - **pycapnp** - Python bindings for Cap'n Proto C++ runtime library
+          - **capnp-stub-gen** - Cap'n Proto Python type stub generator
+          - **capnp** - Cap'n Proto Rust runtime library
+          - **capnpc** - Cap'n Proto schema compiler for Rust
+  - Layer 7: Application layer
+    - **Hypertext Transfer Protocol (HTTP)**
+      - **Hypertext Transfer Protocol Secure (HTTPS)**
+      - **HTTP/0.9** - TCP/IP
+      - **HTTP/1.0** - TCP/IP
+      - **HTTP/1.1** - TCP/IP
+      - **HTTP/2** - TCP/IP
+      - **HTTP/3** - QUIC + UDP
+    - File transfer protocols
+      - **File Transfer Protocol (FTP)**
+        - **Secure File Transfer Protocol (SFTP)**
+      - **Server Message Block (SMB)**
+      - **Web Distributed Authoring and Versioning (WebDAV)**
+    - Email protocols
+      - **Post Office Protocol (POP)**
+      - **Simple Mail Transfer Protocol (SMTP)**
+      - **Internet Message Access Protocol (IMAP)**
+    - **MQTT**
 
 ## computing
 
@@ -522,6 +630,15 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 - **dbt** - Data transformation
 
+### data transport
+
+- **Arrow Flight** - High-performance data transport framework
+- **ZeroMQ** - High-performance asynchronous messaging library
+  - **NetMQ** - C# implementation of ZeroMQ
+  - **zmq.rs** - Rust implementation of ZeroMQ
+- **RTI Connext DDS** - Data distribution service (DDS) middleware framework
+- **Dust DDS** - Data distribution service (DDS) middleware framework
+
 ### data formats
 
 - **Apache Parquet** - On-disk columnar format
@@ -583,7 +700,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Apache Doris** - High-performance analytical database
 - **StarRocks** - High-performance analytical database
 - **Snowflake** - Data warehouse
-- **Odoo** - Enterprise resource planning (ERP) and customer relationship management (CRM)
 - **golang-migrate/migrate** - Database migrations
 
 ### data catalogs
@@ -593,36 +709,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Lakekeeper** - Apache Iceberg REST catalog
 - **Apache Polaris** - Apache Iceberg REST catalog
 - **Nimtable** - Apache Iceberg observability and control plane (table inspection, compaction, and optimization)
-
-### data visualization
-
-- **Plotly** - Interactive scientific, engineering, and business data visualization
-- **Grafana** - Monitoring, observability, and real-time data visualization
-- **Metabase** - Business intelligence (BI) data visualization
-- **Apache Superset** - Business intelligence (BI) data visualization
-- **Tableau** - Business intelligence (BI) data visualization
-- **IADS** - Flight test data visualization
-- **Rerun** - Multimodal data visualization for computer vision and robotics
-
-### data analytics
-
-- **NumPy** - Array computation library
-  - **Numba** - NumPy-aware Just-in-time (JIT) compiler
-  - **CuPy** - GPU-accelerated array computation library
-- **pandas** - Data analysis library
-  - **GeoPandas** - Spatial data library
-  - **AWS SDK for pandas** - pandas integration with AWS services
-  - **cuDF** - GPU-powered DataFrame library
-  - **Polars** - High-performance DataFrame library
-  - **Modin** - Distributed DataFrame library
-  - **Daft** - Distributed DataFrame library
-- **Narwhals** - Compatibility layer between DataFrame libraries
-- **NetworkX** - Network analysis library
-- **marimo** - Reactive Python notebook
-- **JupyterLab** - Web-based interactive computing platform
-  - **nb-clean** - Jupyter notebook cleaning
-- **Databricks** - Data analytics platform
-- **Palantir** - Data analytics platform
 
 ### data quality
 
@@ -653,45 +739,61 @@ Some experiments go beyond what's practical in production. Take what works for y
     - Recall
     - F1 score
 
+### data analytics
+
+- **NumPy** - Array computation library
+  - **Numba** - NumPy-aware Just-in-time (JIT) compiler
+  - **CuPy** - GPU-accelerated array computation library
+- **pandas** - Data analysis library
+  - **GeoPandas** - Spatial data library
+  - **AWS SDK for pandas** - pandas integration with AWS services
+  - **cuDF** - GPU-powered DataFrame library
+  - **Polars** - High-performance DataFrame library
+  - **Modin** - Distributed DataFrame library
+  - **Daft** - Distributed DataFrame library
+- **Narwhals** - Compatibility layer between DataFrame libraries
+- **NetworkX** - Network analysis library
+- **marimo** - Reactive Python notebook
+- **JupyterLab** - Web-based interactive computing platform
+  - **nb-clean** - Jupyter notebook cleaning
+- **Databricks** - Data analytics platform
+- **Palantir** - Data analytics platform
+
+### data visualization
+
+- **Plotly** - Interactive scientific, engineering, and business data visualization
+- **Grafana** - Monitoring, observability, and real-time data visualization
+- **Metabase** - Business intelligence (BI) data visualization
+- **Apache Superset** - Business intelligence (BI) data visualization
+- **Tableau** - Business intelligence (BI) data visualization
+- **IADS** - Flight test data visualization
+- **Rerun** - Multimodal data visualization for computer vision and robotics
+
 ### data applications
 
 - **PyGWalker** - Data exploration
 - **Gradio** - Machine learning application building
 - **Streamlit** - Data application building
 - **Dash** - Data application and dashboard building
-
-### data transport
-
-- **Arrow Flight** - High-performance data transport framework
-- **ZeroMQ** - High-performance asynchronous messaging library
-  - **NetMQ** - C# implementation of ZeroMQ
-  - **zmq.rs** - Rust implementation of ZeroMQ
-- **RTI Connext DDS** - Data distribution service (DDS) middleware framework
-- **Dust DDS** - Data distribution service (DDS) middleware framework
+- **Odoo** - Enterprise resource planning (ERP) and customer relationship management (CRM)
 
 ## cloud native
 
-- **Sealed Secrets** - Kubernetes secret encrypting
 - **CoreDNS** - DNS server
 - **ExternalDNS** - Kubernetes services and Ingresses with external DNS providers synchronizing
 - **cert-manager** - Kubernetes X.509 certificate management
 - **Harbor** - Container image registry
 - **Velero** - Kubernetes backup and disaster recovery
 - **CSI for S3** - Container Storage Interface (CSI) driver for S3 and S3-compatible storage
-- **Hasura** - GraphQL Engine
-  - **hasura-metric-adapter** - Hasura GraphQL Engine metric adapter
 - **Cilium** - eBPF-based networking, observability, security
   - **Hubble** - Network and security observability platform
 - **Linkerd** - Service mesh
 - **Caddy** - Web server, reverse proxy, load balancer
 - **Traefik** - Web server, reverse proxy, load balancer
 - **nginx** - Web server, reverse proxy, load balancer
-- **Metrics Server** - Kubernetes metrics
-- **Telegraf** - Plugin-driven server agent
 - **Docker** - Container
 - **Tilt** - Local Kubernetes development and live-reload tool
 - **Kustomize** - Template-free customization of Kubernetes manifests
-- **Multipass** - Virtual machine management
 - **Cloudflare Tunnel** - Tunneling
 - **Vertical Pod Autoscaler** - Kubernetes vertical pod autoscaler
 - **Karpenter** - Kubernetes node autoscaler
@@ -759,6 +861,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Ansible** - Configuration management and automation
 - **Vagrant** - Development environments building and distributing
 - **Packer** - Machine image building
+- **Multipass** - Virtual machine management
 
 ## monitoring
 
@@ -769,7 +872,6 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **Grafana Mimir** - Prometheus metrics storage
   - **Grafana Tempo** - Distributed tracing backend
   - **Grafana Pyroscope** - Continuous profiling platform
-  - **Grafana k6** - Load testing
 - **Vector** - Log collector
 - **Fluent Bit** - Log collector
 - **Prometheus** - Time-series database
@@ -785,6 +887,8 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Gatus** - Health dashboard
 - **Elastic APM** - Application performance monitoring
 - **Kibana** - Elasticsearch visualization
+- **Metrics Server** - Kubernetes metrics
+- **Telegraf** - Plugin-driven server agent
 
 ## operations
 
@@ -818,6 +922,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Gitleaks** - Git secret scanning
 - **GitGuardian** - Git secret scanning
 - **SOPS** - Secrets encryption and management
+- **Sealed Secrets** - Kubernetes secret encrypting
 
 ## API servers
 
@@ -928,6 +1033,11 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Node.js** - JavaScript runtime
 - **npm** - JavaScript package management
 
+### GraphQL engine
+
+- **Hasura** - GraphQL Engine
+  - **hasura-metric-adapter** - Hasura GraphQL Engine metric adapter
+
 ## web
 
 - **React** - Web framework
@@ -993,42 +1103,71 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Qt Quick** - Cross-platform application development framework
 - **QML** - Qt modeling language
 
-## load testing
-
-- **Grafana k6** - Load testing
-- **Locust** - Load testing
-
-## system tools
-
-- **Ouch!** - Compressing and decompressing program
-- **s5cmd** - S3 and cloud object storage command-line tool
-- **Rclone** - Cloud storage sync program
-- **restic** - Encrypted backup program
-- **Vim** - Terminal-based text editor
-- **Zellij** - Terminal multiplexer
-- **Just** - Command runner for managing project-specific tasks
-- **xxHash** - Hash algorithm
-- **Valgrind** - Memory debugging and profiling
-- **Bazel** - Multi-language build system
-- **Nix** - Package manager and reproducible build system
-
-## reverse engineering
-
-- **hexedit** - File viewing and editing in hexadecimal and ASCII
-- **xxd** - File viewing and editing in hexadecimal and ASCII
-- **strings** - Strings of printable characters viewing
-- **objdump** - Disassembler
-- **IDA** - Disassembler
-
 ## Ethereum
 
 - **Solidity** - Contract-oriented programming language
 - **solc-js** - JavaScript bindings for the Solidity compiler
 
-## digital design
+## design
 
-- **Verilog** - Hardware description language
-- **VHDL** - Hardware description language
+- **Fusion 360** - Industrial design
+- **Blender** - 3D graphic design
+- **Figma** - UX design
+- **OpenSCAD** - 3D CAD Modeller
+
+## testing
+
+- **Unit testing**
+- **Snapshot testing**
+- **Visual testing**
+- **Instrumented testing**
+- **Smoke testing**
+- **Sanity testing**
+- **Compatibility testing**
+- **Integration testing**
+- **End-to-end testing**
+- **Contract testing**
+- **Mutation testing**
+- **Penetration testing**
+- **Ethical testing**
+- **Performance testing**
+- **Permutation testing**
+- **Holdout testing**
+- **Bias testing**
+- **Duck testing**
+- **Bus testing**
+- **Load testing**
+- **Durability testing**
+- **Fault injection testing**
+- **Parallel testing**
+- **Acceptance testing**
+- **Model-in-the-loop (MIL) testing**
+- **Hardware-in-the-loop (HIL) testing**
+- **Environmental testing**
+  - **Vibration testing**
+  - **Shock testing**
+    - **Drop testing**
+  - **Temperature testing**
+  - **Humidity testing**
+  - **Altitude testing**
+  - **Icing testing**
+  - **Rain testing**
+  - **Fungus testing**
+  - **Salt fog testing**
+  - **Lightning testing**
+- **Structural testing**
+- **Battery drop testing**
+- **Battery vibration testing**
+- **Dyno testing**
+- **Flammability testing**
+- **Wind tunnel testing**
+- **Ground testing**
+- **Flight testing**
+
+### load testing
+
+- **Grafana k6** - Load testing
+- **Locust** - Load testing
 
 ## code quality and tooling
 
@@ -1085,12 +1224,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **[Depfu](https://depfu.com/github/hongbo-miao/lab?project_id=29781)** - Dependency monitoring
 - **[FOSSA](https://app.fossa.io/projects/git%2Bgithub.com%2Fhongbo-miao%2Fhongbomiao.com)** - License compliance
 
-## design
-
-- **Fusion 360** - Industrial design
-- **Blender** - 3D graphic design
-- **Figma** - UX design
-
 ## bots
 
 - **Renovate** - Dependency updating
@@ -1098,54 +1231,27 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Stale** - Stale issues and pull requests closing
 - **semantic-release** - Version management and package publishing
 
-## testing
+## system tools
 
-- **Unit testing**
-- **Snapshot testing**
-- **Visual testing**
-- **Instrumented testing**
-- **Smoke testing**
-- **Sanity testing**
-- **Compatibility testing**
-- **Integration testing**
-- **End-to-end testing**
-- **Contract testing**
-- **Mutation testing**
-- **Penetration testing**
-- **Ethical testing**
-- **Performance testing**
-- **Permutation testing**
-- **Holdout testing**
-- **Bias testing**
-- **Duck testing**
-- **Bus testing**
-- **Load testing**
-- **Durability testing**
-- **Fault injection testing**
-- **Parallel testing**
-- **Acceptance testing**
-- **Model-in-the-loop (MIL) testing**
-- **Hardware-in-the-loop (HIL) testing**
-- **Environmental testing**
-  - **Vibration testing**
-  - **Shock testing**
-    - **Drop testing**
-  - **Temperature testing**
-  - **Humidity testing**
-  - **Altitude testing**
-  - **Icing testing**
-  - **Rain testing**
-  - **Fungus testing**
-  - **Salt fog testing**
-  - **Lightning testing**
-- **Structural testing**
-- **Battery drop testing**
-- **Battery vibration testing**
-- **Dyno testing**
-- **Flammability testing**
-- **Wind tunnel testing**
-- **Ground testing**
-- **Flight testing**
+- **Ouch!** - Compressing and decompressing program
+- **s5cmd** - S3 and cloud object storage command-line tool
+- **Rclone** - Cloud storage sync program
+- **restic** - Encrypted backup program
+- **Vim** - Terminal-based text editor
+- **Zellij** - Terminal multiplexer
+- **Just** - Command runner for managing project-specific tasks
+- **xxHash** - Hash algorithm
+- **Valgrind** - Memory debugging and profiling
+- **Bazel** - Multi-language build system
+- **Nix** - Package manager and reproducible build system
+
+## reverse engineering
+
+- **hexedit** - File viewing and editing in hexadecimal and ASCII
+- **xxd** - File viewing and editing in hexadecimal and ASCII
+- **strings** - Strings of printable characters viewing
+- **objdump** - Disassembler
+- **IDA** - Disassembler
 
 ## programming languages
 
@@ -1204,108 +1310,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **XML**
 - **YAML**
 
-## networking
-
-### network programmability
-
-- **P4** - Programming Protocol-independent Packet Processors
-
-### network analysis
-
-- **TShark** - Network protocol analyzer
-
-### network security
-
-- **strongSwan** - Internet Protocol Security (IPsec) virtual private network (VPN) daemon with Internet Key Exchange version 2 (IKEv2)
-
-### communication protocols and standards
-
-- **Open Systems Interconnection (OSI) model**
-  - Layer 1: Physical layer
-    - Serial protocols
-      - **Inter-Integrated Circuit (I²C)**
-      - **Serial Peripheral Interface (SPI)**
-      - **Controller Area Network (CAN)**
-  - Layer 2: Data link layer
-    - Ethernet
-    - Wi-Fi
-  - Layer 3: Network layer
-    - **The Internet Protocol (IP)**
-      - **IPv4**
-      - **IPv6**
-    - Time protocols
-      - **Network Time Protocol (NTP)**
-      - **Precision Time Protocol (PTP)**
-      - **IRIG-B Time Protocol**
-  - Layer 4: Transport layer
-    - **User Datagram Protocol (UDP)**
-    - **Transmission Control Protocol (TCP)**
-    - **QUIC**
-  - Layer 5: Session layer
-    - **WebSocket**
-    - **Web Real-Time Communication (WebRTC)**
-    - **WebTransport**
-  - Layer 6: Presentation layer
-    - **Remote Procedure Call (RPC)**
-      - RPC frameworks
-        - **Apache Avro**
-        - **Apache Thrift**
-        - **gRPC Remote Procedure Calls (gRPC)**
-      - Binary data serialization formats
-        - **Avro**
-        - **Thrift**
-        - **Protocol Buffers (Protobuf)**
-        - **FlatBuffers**
-        - **Cap'n Proto**
-          - **pycapnp** - Python bindings for Cap'n Proto C++ runtime library
-          - **capnp-stub-gen** - Cap'n Proto Python type stub generator
-          - **capnp** - Cap'n Proto Rust runtime library
-          - **capnpc** - Cap'n Proto schema compiler for Rust
-  - Layer 7: Application layer
-    - **Hypertext Transfer Protocol (HTTP)**
-      - **Hypertext Transfer Protocol Secure (HTTPS)**
-      - **HTTP/0.9** - TCP/IP
-      - **HTTP/1.0** - TCP/IP
-      - **HTTP/1.1** - TCP/IP
-      - **HTTP/2** - TCP/IP
-      - **HTTP/3** - QUIC + UDP
-    - File transfer protocols
-      - **File Transfer Protocol (FTP)**
-        - **Secure File Transfer Protocol (SFTP)**
-      - **Server Message Block (SMB)**
-      - **Web Distributed Authoring and Versioning (WebDAV)**
-    - Email protocols
-      - **Post Office Protocol (POP)**
-      - **Simple Mail Transfer Protocol (SMTP)**
-      - **Internet Message Access Protocol (IMAP)**
-    - **MQTT**
-
-## wireless
-
-### software-defined radio (SDR)
-
-- **SoapySDR** - Vendor-neutral software-defined radio (SDR) hardware abstraction library
-- **SDR++** - Cross-platform software-defined radio (SDR) receiver software
-- **RTLSDR-Airband** - Multichannel AM/narrowband-FM voice demodulator and audio streamer
-- **GNU Radio** - Signal processing runtime and software development toolkit for software-defined radio (SDR)
-- **Liquid-DSP** - Digital signal processing (DSP) library for software-defined radio (SDR)
-- **redsea** - Radio data system (RDS) decoder for FM broadcast
-- **Airspy R2** - High-performance software-defined radio (SDR) receiver
-- **LimeSDR Mini 2.0** - LMS7002M-based full-duplex software-defined radio (SDR) transceiver
-- **RTL-SDR Blog V4** - RTL2832U-based software-defined radio (SDR) receiver
-
-### wireless networking standards
-
-- **1G**
-- **2G**
-- **3G**
-- **3.9G** - Long-Term Evolution (LTE)
-- **4G** - Long-Term Evolution (LTE) Advanced
-- **4.5G** - Long-Term Evolution (LTE) Advanced Pro
-- **5G** - 5G New Radio (NR)
-- **5.5G** - 5G Advanced
-- **6G**
-
 ## standards and guidelines
 
 - **Avionics Systems**
@@ -1335,10 +1339,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 ### ComfyUI - node-based interface for diffusion model workflows
 
 ![ComfyUI screenshot](https://github.com/user-attachments/assets/1c3e5b19-e261-48c9-94bf-6e8daedfece4)
-
-### Qdrant - distributed vector database
-
-![Qdrant screenshot](https://github.com/user-attachments/assets/9cf6fda0-65e3-45fe-90ac-6937a06bfabe)
 
 ### Vertex AI - AutoML
 
@@ -1392,6 +1392,30 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ![MATLAB lidar toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/32796b6c-330d-4da3-9fcb-c3cfd78ca50f)
 
+## simulation
+
+### LabVIEW - graphical programming environment
+
+![LabVIEW screenshot](https://github.com/hongbo-miao/lab/assets/3375461/acf44d58-a3f4-433b-9045-f4d913b05dfd)
+
+### VeriStand - real-time testing and simulation
+
+![VeriStand screenshot](https://github.com/hongbo-miao/lab/assets/3375461/dc7d0c92-7d55-4251-9d39-c53eaac699e2)
+
+### MATLAB
+
+#### MATLAB 5G Toolbox - 5G simulation, analysis, and testing
+
+![MATLAB 5G toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/acd927ee-3296-4139-9ea6-1ddcb2cb0e96)
+
+#### MATLAB Bioinformatics Toolbox - genomic and proteomic data analysis and visualization
+
+![MATLAB bioinformatics toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/cee09bb5-4633-4e81-82c7-d2dbcf99e49b)
+
+#### MATLAB Simscape - physical system modeling and simulation
+
+![MATLAB Simscape screenshot](https://github.com/hongbo-miao/lab/assets/3375461/53574809-fe05-46c3-b2fa-633b5516b2e0)
+
 ## aerospace
 
 ### X-Plane - flight simulator
@@ -1436,30 +1460,6 @@ The toroidal propeller allows a small multirotor aircraft to operate more quietl
 
 ![OpenSCAD screenshot](https://github.com/hongbo-miao/lab/assets/3375461/00b3e679-66a7-4d9c-8d68-c31c124e0a54)
 
-## simulation
-
-### LabVIEW - graphical programming environment
-
-![LabVIEW screenshot](https://github.com/hongbo-miao/lab/assets/3375461/acf44d58-a3f4-433b-9045-f4d913b05dfd)
-
-### VeriStand - real-time testing and simulation
-
-![VeriStand screenshot](https://github.com/hongbo-miao/lab/assets/3375461/dc7d0c92-7d55-4251-9d39-c53eaac699e2)
-
-### MATLAB
-
-#### MATLAB 5G Toolbox - 5G simulation, analysis, and testing
-
-![MATLAB 5G toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/acd927ee-3296-4139-9ea6-1ddcb2cb0e96)
-
-#### MATLAB Bioinformatics Toolbox - genomic and proteomic data analysis and visualization
-
-![MATLAB bioinformatics toolbox screenshot](https://github.com/hongbo-miao/lab/assets/3375461/cee09bb5-4633-4e81-82c7-d2dbcf99e49b)
-
-#### MATLAB Simscape - physical system modeling and simulation
-
-![MATLAB Simscape screenshot](https://github.com/hongbo-miao/lab/assets/3375461/53574809-fe05-46c3-b2fa-633b5516b2e0)
-
 ## embedded systems
 
 ### ASTERIOS - real-time software for safety-critical systems
@@ -1492,7 +1492,11 @@ The VHDL waveforms are displayed in GTKWave.
 
 ![Ray screenshot](https://github.com/hongbo-miao/lab/assets/3375461/a7d77743-2a96-4fb0-b075-d2ec48ab655a)
 
-## graph databases
+## data
+
+### Qdrant - distributed vector database
+
+![Qdrant screenshot](https://github.com/user-attachments/assets/9cf6fda0-65e3-45fe-90ac-6937a06bfabe)
 
 ### Dgraph - distributed graph database
 
@@ -1502,14 +1506,6 @@ The VHDL waveforms are displayed in GTKWave.
 
 ![Redis screenshot](https://github.com/hongbo-miao/lab/assets/3375461/c366b78c-90e2-441a-943b-4be59e0bea6c)
 
-## data cleaning
-
-### Dataprep - data cleaning
-
-![Dataprep screenshot](https://github.com/hongbo-miao/lab/assets/3375461/0fea3642-3c55-4f6a-94f3-e62faa41be2a)
-
-## data orchestration
-
 ### Prefect - orchestration platform
 
 ![Prefect screenshot](https://github.com/hongbo-miao/lab/assets/3375461/7880b5a4-9b0b-40c8-ad35-a3e5e26da0aa)
@@ -1518,11 +1514,17 @@ The VHDL waveforms are displayed in GTKWave.
 
 ![Airflow screenshot](https://github.com/hongbo-miao/lab/assets/3375461/449d08dc-08fe-4646-bf7e-8d1f6eb246ee)
 
-## data processing
-
 ### Flink - data processing
 
 ![Flink screenshot](https://github.com/hongbo-miao/lab/assets/3375461/df4d0cd7-86da-4682-b097-88ca7ee1b7a7)
+
+### Dataprep - data cleaning
+
+![Dataprep screenshot](https://github.com/hongbo-miao/lab/assets/3375461/0fea3642-3c55-4f6a-94f3-e62faa41be2a)
+
+### Tableau - data visualization
+
+![Tableau screenshot](https://github.com/hongbo-miao/lab/assets/3375461/c2f7b368-9b2c-4d69-a422-31779269097d)
 
 ## cloud native
 
@@ -1568,16 +1570,6 @@ The VHDL waveforms are displayed in GTKWave.
 
 ![Kibana screenshot](https://github.com/hongbo-miao/lab/assets/3375461/160f8d1b-6f2b-4e18-af35-c6081612eeff)
 
-### Tableau - data visualization
-
-![Tableau screenshot](https://github.com/hongbo-miao/lab/assets/3375461/c2f7b368-9b2c-4d69-a422-31779269097d)
-
-## testing
-
-### Locust - load testing
-
-![Locust screenshot](https://github.com/hongbo-miao/lab/assets/3375461/bbec7be9-b7b8-418c-9c18-badba9a3e6e0)
-
 ## operations
 
 ### Argo CD - GitOps
@@ -1603,6 +1595,12 @@ The VHDL waveforms are displayed in GTKWave.
 ### Goldilocks - Kubernetes resource recommendations
 
 ![Goldilocks screenshot](https://github.com/hongbo-miao/lab/assets/3375461/68d82f43-a4f0-41c5-8e94-87864bed4795)
+
+## testing
+
+### Locust - load testing
+
+![Locust screenshot](https://github.com/hongbo-miao/lab/assets/3375461/bbec7be9-b7b8-418c-9c18-badba9a3e6e0)
 
 ## web
 
