@@ -531,7 +531,7 @@ jobs:
       - name: Test
         working-directory: data-storage/doris/storage-compute-decoupled/flink
         run: |
-          docker compose --file=docker-compose.test.yaml up --build --exit-code-from=integration-test
+          docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
 
   multi-cloud-data-pipeline-flink-integration-test:
     name: Multi-Cloud Data Pipeline Flink | Integration Test
@@ -544,7 +544,7 @@ jobs:
       - name: Test
         working-directory: kubernetes/cilium/multi-cloud-data-pipeline/flink
         run: |
-          docker compose --file=docker-compose.test.yaml up --build --exit-code-from=integration-test
+          docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
 
   paimon-postgres-to-paimon-flink-integration-test:
     name: Paimon Postgres to Paimon Flink | Integration Test
@@ -557,7 +557,7 @@ jobs:
       - name: Test
         working-directory: data-storage/paimon/postgres-to-paimon/flink
         run: |
-          docker compose --file=docker-compose.test.yaml up --build --exit-code-from=integration-test
+          docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
 
   prometheus-test:
     name: Prometheus | Test

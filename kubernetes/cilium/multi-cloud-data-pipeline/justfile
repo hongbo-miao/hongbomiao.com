@@ -282,4 +282,4 @@ doris-count:
     kubectl --context={{ EAST_CONTEXT }} --namespace={{ NAMESPACE }} exec --stdin statefulset/doris-fe -- mysql -h127.0.0.1 -P9030 -uroot < queries/doris-telemetry-count.sql
 
 paimon-flink-integration-test:
-    docker compose --file=flink/docker-compose.test.yaml up --build --exit-code-from=integration-test
+    docker compose --file=flink/docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
