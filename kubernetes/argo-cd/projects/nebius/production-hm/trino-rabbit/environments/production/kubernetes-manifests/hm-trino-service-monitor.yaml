@@ -1,0 +1,25 @@
+# https://trino.io/docs/current/admin/openmetrics.html
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: hm-trino-coordinator
+  namespace: production-hm-trino-rabbit
+  labels:
+    app.kubernetes.io/name: trino
+    app.kubernetes.io/part-of: production-hm-trino-rabbit
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: trino
+      app.kubernetes.io/instance: trino
+      app.kubernetes.io/component: coordinator
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 30s
+      metricRelabelings:
+        # Used by the KEDA trigger in helm-chart/values.yaml
+        - action: keep
+          sourceLabels: [__name__]
+          regex: trino_execution_name_ClusterSizeMonitor_RequiredWorkers
