@@ -156,7 +156,7 @@ jobs:
           directory: agent/model-context-protocol
           flags: ${{ github.job }}
 
-  opal-client-test:
+  opal-client-integration-test:
     name: OPAL Client | Integration Test
     if: ${{ inputs.workflow || inputs.hm-opal-client }}
     runs-on: ubuntu-26.04-arm
@@ -167,7 +167,7 @@ jobs:
       - name: Test
         working-directory: security/hm-opal-client
         run: |
-          docker compose --file=docker-compose.test.yaml up --build --exit-code-from=test
+          docker compose --file=docker-compose.test.yaml up --build --exit-code-from=integration-test
 
   robot-use-agent-fast-rua-test:
     name: Robot Use Agent (Fast-RUA) | Test
