@@ -16,9 +16,17 @@ spec:
       labels:
         app: web
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: web
           image: ghcr.io/hongbo-miao/hm-web:latest
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              add: ["CHOWN", "NET_BIND_SERVICE", "SETGID", "SETUID"]
+              drop: ["ALL"]
           ports:
             - name: web
               protocol: TCP

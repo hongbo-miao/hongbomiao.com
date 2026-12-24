@@ -16,9 +16,19 @@ spec:
       labels:
         app: grpc-server
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: grpc-server
           image: ghcr.io/hongbo-miao/hm-grpc-server:latest
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           env:
             - name: ENVIRONMENT
               valueFrom:

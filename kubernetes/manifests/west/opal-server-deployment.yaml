@@ -16,9 +16,19 @@ spec:
       labels:
         app: opal-server
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: opal-server
           image: docker.io/permitio/opal-server:0.3.1
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           env:
             - name: OPAL_BROADCAST_URI
               valueFrom:
