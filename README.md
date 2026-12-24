@@ -52,10 +52,19 @@ Exploring ideas, experimenting, and sharing knowledge. The current focus is AI a
 
 Some experiments go beyond what's practical in production. Take what works for you and leave the rest.
 
-> [!NOTE]
-> The diagram may take a moment to load.
+```mermaid
+flowchart TB
+    agents["<b>AI agents</b><br>Real-time and robot-use<br>Frameworks and protocols<br>Sandboxes"]
+    models["<b>AI models</b><br>Training and evaluation<br>Inference<br>World models"]
+    perception["<b>Audio, video, and vision</b><br>Speech recognition<br>Speaker diarization<br>Computer vision"]
+    robotics["<b>Robotics and simulation</b><br>Robot Operating System<br>Robot simulators<br>Aerospace"]
+    data["<b>Data</b><br>Streaming and processing<br>Orchestration<br>Storage and catalogs"]
+    infrastructure["<b>Infrastructure</b><br>Kubernetes<br>Cloud platforms<br>Infrastructure as code"]
 
-![Architecture](https://github.com/user-attachments/assets/9d557c5a-cf45-4392-b2d5-ac76f98baecf)
+    agents --> models & perception & robotics
+    models & perception & robotics --> data
+    data --> infrastructure
+```
 
 # 🐚 tech stack
 
