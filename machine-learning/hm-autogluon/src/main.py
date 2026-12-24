@@ -28,7 +28,6 @@ if __name__ == "__main__":
         level=logging.INFO,
         format="%(asctime)s - %(levelname)s - %(message)s",
     )
-    # pd.set_option("display.max_rows", None)
     pd.set_option("display.max_columns", None)
     dataset_url = (
         "https://raw.githubusercontent.com/mli/ag-docs/main/knot_theory/train.csv"
