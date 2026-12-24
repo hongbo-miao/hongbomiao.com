@@ -11,6 +11,8 @@ logger = logging.getLogger(__name__)
 
 MODULATION = "wbfm"
 CENTER_FREQUENCY_HZ = 94_900_000
+# MODULATION = "am"
+# CENTER_FREQUENCY_HZ = 126_950_000
 
 TUNER_GAIN_DB = 40.0
 DEVICE_ARGUMENTS = "driver=rtlsdr"
