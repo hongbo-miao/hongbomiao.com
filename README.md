@@ -85,20 +85,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ### large language models (LLMs)
 
-- Data Annotation
-  - **Label Studio** - Data annotation
-- Data Crawling
-  - **Crawl4AI** - Web data scraping, crawling
-  - **Firecrawl** - Web data scraping, crawling, extraction
-- Data Extraction
-  - Document Data Extraction
-    - **MinerU** - Document data extraction
-    - **olmOCR** - Document data extraction
-    - **Docling** - Document data extraction
-    - **pypdf** - PDF manipulation
-  - Named Entity Recognition (NER)
-    - **BERT** - General-purpose language model (fine-tuned for named entity recognition)
-    - **GLiNER** - Named entity recognition
 - Tokenization
   - **Byte-Pair Encoding (BPE)** - Subword tokenization
 - Embedding
@@ -158,18 +144,6 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **Speculative Decoding** - Acceleration technique using draft models
 - Large Language Model (LLM) Evaluation
   - **DeepEval** - Large language model (LLM) evaluation framework
-- Large Language Model (LLM) Gateway
-  - **LiteLLM** - Large language model (LLM) gateway
-- Large Language Model (LLM) Application
-  - **LlamaIndex** - Large language model (LLM) data framework
-- AI Chat Interface
-  - **Open WebUI** - AI chat interface
-    - **Open WebUI Pipelines** - OpenAI API plugin framework
-- Vector Database
-  - **Faiss** - Vector search and similarity library
-  - **LanceDB** - Embedded vector database
-  - **Qdrant** - Distributed vector database
-  - **Chroma** - Distributed vector database
 
 ### small language models (SLMs)
 
@@ -208,11 +182,15 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Diffusers** - Diffusion models for image, video, and audio generation
 - **ComfyUI** - Node-based interface for diffusion model workflows
 
-### reinforcement learning (RL)
+## AI applications
 
-- **Gymnasium** - Reinforcement learning environment toolkit
-- **Q-Learning** - Model-free reinforcement learning algorithm for learning optimal actions
-- **Actor-Critic Algorithm** - Policy gradient method combining actor (policy) and critic (value) networks
+- Large Language Model (LLM) Application
+  - **LlamaIndex** - Large language model (LLM) data framework
+- Large Language Model (LLM) Gateway
+  - **LiteLLM** - Large language model (LLM) gateway
+- AI Chat Interface
+  - **Open WebUI** - AI chat interface
+    - **Open WebUI Pipelines** - OpenAI API plugin framework
 
 ## machine learning (ML)
 
@@ -240,6 +218,38 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **NVIDIA Data Loading Library (DALI)** - GPU-accelerated data loading and preprocessing pipeline
 - **NVIDIA Triton Inference Server** - Inference server
 - **NVIDIA Modulus** - Physics-informed machine learning framework
+
+### reinforcement learning (RL)
+
+- **Gymnasium** - Reinforcement learning environment toolkit
+- **Q-Learning** - Model-free reinforcement learning algorithm for learning optimal actions
+- **Actor-Critic Algorithm** - Policy gradient method combining actor (policy) and critic (value) networks
+
+### regression analysis
+
+- Linear regression
+- Polynomial regression
+- Lasso regression (L1 regularization)
+- Ridge regression (L2 regularization)
+- Elastic net (L1 + L2 regularization)
+- Logistic regression
+- Bayesian regression
+- Stepwise regression
+- Robust regression
+- Ecological regression
+- Quantile regression
+
+### ensemble learning
+
+- Bagging
+- Boosting
+  - Adaptive boosting
+    - AdaBoost
+  - Gradient boosting
+    - XGBoost
+    - LightGBM
+    - CatBoost
+- Stacking
 
 ### convolutional neural networks (CNNs)
 
@@ -432,6 +442,26 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Apache SeaTunnel** - Distributed batch & streaming data sync framework
 - **Airbyte** - Data integration and extract-load-transform (ELT) platform
 
+### data crawling
+
+- **Crawl4AI** - Web data scraping, crawling
+- **Firecrawl** - Web data scraping, crawling, extraction
+
+### data extraction
+
+- Document Data Extraction
+  - **MinerU** - Document data extraction
+  - **olmOCR** - Document data extraction
+  - **Docling** - Document data extraction
+  - **pypdf** - PDF manipulation
+- Named Entity Recognition (NER)
+  - **BERT** - General-purpose language model (fine-tuned for named entity recognition)
+  - **GLiNER** - Named entity recognition
+
+### data annotation
+
+- **Label Studio** - Data annotation
+
 ### data orchestration
 
 - **Prefect** - Python-native workflow orchestration platform
@@ -622,28 +652,6 @@ Some experiments go beyond what's practical in production. Take what works for y
     - Precision
     - Recall
     - F1 score
-- Regression analysis
-  - Linear regression
-  - Polynomial regression
-  - Lasso regression (L1 regularization)
-  - Ridge regression (L2 regularization)
-  - Elastic net (L1 + L2 regularization)
-  - Logistic regression
-  - Bayesian regression
-  - Stepwise regression
-  - Robust regression
-  - Ecological regression
-  - Quantile regression
-- Ensemble learning
-  - Bagging
-  - Boosting
-    - Adaptive boosting
-      - AdaBoost
-    - Gradient boosting
-      - XGBoost
-      - LightGBM
-      - CatBoost
-  - Stacking
 
 ### data applications
 
