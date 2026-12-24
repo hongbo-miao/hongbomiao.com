@@ -16,9 +16,19 @@ spec:
       labels:
         app: config-loader
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: config-loader
           image: ghcr.io/hongbo-miao/hm-config-loader:latest
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           env:
             - name: ENVIRONMENT
               valueFrom:

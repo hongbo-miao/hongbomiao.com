@@ -16,9 +16,19 @@ spec:
       labels:
         app: graphql-server
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: graphql-server
           image: ghcr.io/hongbo-miao/hm-graphql-server:latest
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           env:
             - name: ENVIRONMENT
               valueFrom:
@@ -170,6 +180,13 @@ spec:
         # ---- OPA BEGIN ----
         - name: opal-client
           image: ghcr.io/hongbo-miao/hm-opal-client:latest
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           env:
             - name: OPAL_CLIENT_TOKEN
               valueFrom:
