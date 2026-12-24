@@ -230,7 +230,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Stryker** - Mutation testing
 - **SuperTest** - HTTP testing
 - **autocannon** - HTTP benchmarking
-- **Clinic.js** - Performance profiling
 - **Node.js** - JavaScript runtime
 - **npm** - JavaScript package management
 
