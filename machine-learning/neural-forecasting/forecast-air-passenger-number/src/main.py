@@ -11,7 +11,9 @@ def main() -> None:
     models = [
         LSTM(
             h=horizon,
+            input_size=2 * horizon,
             max_steps=500,
+            num_lr_decays=1,
             scaler_type="standard",
             encoder_hidden_size=64,
             decoder_hidden_size=64,
@@ -23,7 +25,7 @@ def main() -> None:
             n_freq_downsample=[2, 1, 1],
         ),
     ]
-    nf = NeuralForecast(models=models, freq="M")
+    nf = NeuralForecast(models=models, freq="ME")
     nf.fit(df=y_df)
     y_hat_df = nf.predict()
     y_hat_df = y_hat_df.reset_index()
