@@ -1,6 +1,6 @@
 module github.com/hongbo-miao/lab/api/api-go/decision-logger
 
-go 1.26.10
+go 1.26.12
 
 require (
 	github.com/gin-contrib/gzip v1.2.10

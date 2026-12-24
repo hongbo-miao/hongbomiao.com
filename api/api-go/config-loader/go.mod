@@ -1,6 +1,6 @@
 module github.com/hongbo-miao/lab/api/api-go/config-loader
 
-go 1.26.10
+go 1.26.12
 
 require (
 	github.com/Masterminds/squirrel v1.5.4

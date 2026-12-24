@@ -1,6 +1,6 @@
 module github.com/hongbo-miao/lab/api/api-go/grpc-server
 
-go 1.26.10
+go 1.26.12
 
 require (
 	github.com/grpc-ecosystem/go-grpc-middleware/v2 v2.3.4
