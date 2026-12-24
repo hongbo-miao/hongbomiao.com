@@ -18,6 +18,9 @@ name: . Test Computer Vision
       export-yolo-to-onnx:
         required: true
         type: boolean
+      gaussian-splatting:
+        required: true
+        type: boolean
       hm-open3d:
         required: true
         type: boolean
@@ -167,6 +170,41 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: computer-vision/export-yolo-to-onnx
+          flags: ${{ github.job }}
+
+  gaussian-splatting-test:
+    name: Gaussian Splatting | Test
+    if: ${{ inputs.workflow || inputs.gaussian-splatting }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.13.17
+          enable-cache: true
+          prune-cache: true
+          cache-dependency-glob: computer-vision/gaussian-splatting/uv.lock
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: computer-vision/gaussian-splatting/.python-version
+      - name: Install dependencies
+        working-directory: computer-vision/gaussian-splatting
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: computer-vision/gaussian-splatting
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: computer-vision/gaussian-splatting
           flags: ${{ github.job }}
 
   open3d-test:
