@@ -16,9 +16,19 @@ spec:
       labels:
         app: sensor-gateway
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: sensor-gateway
           image: sensor-gateway:local
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
