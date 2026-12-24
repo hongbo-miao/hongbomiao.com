@@ -16,6 +16,8 @@ dev = [
 [tool.uv]
 package = false
 required-version = ">=0.11.0"
+# openpi requires NumPy 1, which newer PyArrow dropped
+constraint-dependencies = ["pyarrow<26.0.0"]
 
 [tool.uv.sources]
 openpi = { git = "https://github.com/Physical-Intelligence/openpi.git" }
