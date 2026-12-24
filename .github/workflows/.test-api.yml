@@ -9,7 +9,16 @@ name: . Test API
         required: true
         type: boolean
       # Applications
-      api-go:
+      api-go-config-loader:
+        required: true
+        type: boolean
+      api-go-decision-logger:
+        required: true
+        type: boolean
+      api-go-graphql-server:
+        required: true
+        type: boolean
+      api-go-grpc-server:
         required: true
         type: boolean
       api-node:
@@ -41,9 +50,9 @@ name: . Test API
         type: boolean
 
 jobs:
-  api-go-test:
-    name: API - Go | Test
-    if: ${{ inputs.workflow || inputs.api-go }}
+  api-go-config-loader-test:
+    name: API - Go (Config Loader) | Test
+    if: ${{ inputs.workflow || inputs.api-go-config-loader }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -52,10 +61,10 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: api/api-go/go.mod
-          cache-dependency-path: api/api-go/go.sum
+          go-version-file: api/api-go/config-loader/go.mod
+          cache-dependency-path: api/api-go/config-loader/go.sum
       - name: Test
-        working-directory: api/api-go
+        working-directory: api/api-go/config-loader
         run: |
           go test ./... -race -coverprofile=coverage.txt -covermode=atomic
       - name: Upload coverage to Codecov
@@ -63,11 +72,83 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: api/api-go
+          directory: api/api-go/config-loader
+
+  api-go-decision-logger-test:
+    name: API - Go (Decision Logger) | Test
+    if: ${{ inputs.workflow || inputs.api-go-decision-logger }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: api/api-go/decision-logger/go.mod
+          cache-dependency-path: api/api-go/decision-logger/go.sum
+      - name: Test
+        working-directory: api/api-go/decision-logger
+        run: |
+          go test ./... -race -coverprofile=coverage.txt -covermode=atomic
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: api/api-go/decision-logger
+
+  api-go-graphql-server-test:
+    name: API - Go (GraphQL Server) | Test
+    if: ${{ inputs.workflow || inputs.api-go-graphql-server }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: api/api-go/graphql-server/go.mod
+          cache-dependency-path: api/api-go/graphql-server/go.sum
+      - name: Test
+        working-directory: api/api-go/graphql-server
+        run: |
+          go test ./... -race -coverprofile=coverage.txt -covermode=atomic
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: api/api-go/graphql-server
+
+  api-go-grpc-server-test:
+    name: API - Go (gRPC Server) | Test
+    if: ${{ inputs.workflow || inputs.api-go-grpc-server }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: api/api-go/grpc-server/go.mod
+          cache-dependency-path: api/api-go/grpc-server/go.sum
+      - name: Test
+        working-directory: api/api-go/grpc-server
+        run: |
+          go test ./... -race -coverprofile=coverage.txt -covermode=atomic
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: api/api-go/grpc-server
 
   opa-test:
     name: OPA | Test
-    if: ${{ inputs.workflow || inputs.api-go }}
+    if: ${{ inputs.workflow || inputs.api-go-graphql-server }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -79,7 +160,7 @@ jobs:
           version: 1.13.2
       - name: Test
         run: |
-          opa test api/api-go/internal/graphql_server/policies/*.rego -v
+          opa test api/api-go/graphql-server/internal/policies/*.rego -v
 
   api-node-test:
     name: API - Node.js | Test

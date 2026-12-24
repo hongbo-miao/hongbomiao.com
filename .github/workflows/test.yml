@@ -333,8 +333,14 @@ jobs:
               - 'machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/infer/**'
             anyup:
               - 'computer-vision/anyup/**'
-            api-go:
-              - 'api/api-go/**'
+            api-go-config-loader:
+              - 'api/api-go/config-loader/**'
+            api-go-decision-logger:
+              - 'api/api-go/decision-logger/**'
+            api-go-graphql-server:
+              - 'api/api-go/graphql-server/**'
+            api-go-grpc-server:
+              - 'api/api-go/grpc-server/**'
             api-node:
               - 'api/api-node/**'
             api-python:
@@ -961,7 +967,10 @@ jobs:
       amazon-sagemaker-triton-resnet-50-deploy: ${{ steps.filter.outputs.amazon-sagemaker-triton-resnet-50-deploy }}
       amazon-sagemaker-triton-resnet-50-infer: ${{ steps.filter.outputs.amazon-sagemaker-triton-resnet-50-infer }}
       anyup: ${{ steps.filter.outputs.anyup }}
-      api-go: ${{ steps.filter.outputs.api-go }}
+      api-go-config-loader: ${{ steps.filter.outputs.api-go-config-loader }}
+      api-go-decision-logger: ${{ steps.filter.outputs.api-go-decision-logger }}
+      api-go-graphql-server: ${{ steps.filter.outputs.api-go-graphql-server }}
+      api-go-grpc-server: ${{ steps.filter.outputs.api-go-grpc-server }}
       api-node: ${{ steps.filter.outputs.api-node }}
       api-python: ${{ steps.filter.outputs.api-python }}
       api-rust-scripts: ${{ steps.filter.outputs.api-rust-scripts }}
@@ -1268,7 +1277,10 @@ jobs:
       xml: ${{ needs.detect-changes.outputs.xml == 'true' }}
       yaml: ${{ needs.detect-changes.outputs.yaml == 'true' }}
       # Applications
-      api-go: ${{ needs.detect-changes.outputs.api-go == 'true' }}
+      api-go-config-loader: ${{ needs.detect-changes.outputs.api-go-config-loader == 'true' }}
+      api-go-decision-logger: ${{ needs.detect-changes.outputs.api-go-decision-logger == 'true' }}
+      api-go-graphql-server: ${{ needs.detect-changes.outputs.api-go-graphql-server == 'true' }}
+      api-go-grpc-server: ${{ needs.detect-changes.outputs.api-go-grpc-server == 'true' }}
       api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
       api-rust: ${{ needs.detect-changes.outputs.api-rust == 'true' }}
       bazel: ${{ needs.detect-changes.outputs.bazel == 'true' }}
@@ -1338,7 +1350,6 @@ jobs:
       opentofu-production-trino-gateway: ${{ needs.detect-changes.outputs.opentofu-production-trino-gateway == 'true' }}
       opentofu-production-zitadel: ${{ needs.detect-changes.outputs.opentofu-production-zitadel == 'true' }}
       # Applications
-      api-go: ${{ needs.detect-changes.outputs.api-go == 'true' }}
       api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
       ethereum: ${{ needs.detect-changes.outputs.ethereum == 'true' }}
       grafana-hm-panel-plugin: ${{ needs.detect-changes.outputs.grafana-hm-panel-plugin == 'true' }}
@@ -1382,7 +1393,10 @@ jobs:
       # Workflows
       workflow: ${{ needs.detect-changes.outputs.workflow-test-api == 'true' }}
       # Applications
-      api-go: ${{ needs.detect-changes.outputs.api-go == 'true' }}
+      api-go-config-loader: ${{ needs.detect-changes.outputs.api-go-config-loader == 'true' }}
+      api-go-decision-logger: ${{ needs.detect-changes.outputs.api-go-decision-logger == 'true' }}
+      api-go-graphql-server: ${{ needs.detect-changes.outputs.api-go-graphql-server == 'true' }}
+      api-go-grpc-server: ${{ needs.detect-changes.outputs.api-go-grpc-server == 'true' }}
       api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
       api-python: ${{ needs.detect-changes.outputs.api-python == 'true' }}
       api-rust: ${{ needs.detect-changes.outputs.api-rust == 'true' }}
@@ -1823,7 +1837,10 @@ jobs:
       # Languages
       dockerignore: ${{ needs.detect-changes.outputs.dockerignore == 'true' }}
       # Applications
-      api-go: ${{ needs.detect-changes.outputs.api-go == 'true' }}
+      api-go-config-loader: ${{ needs.detect-changes.outputs.api-go-config-loader == 'true' }}
+      api-go-decision-logger: ${{ needs.detect-changes.outputs.api-go-decision-logger == 'true' }}
+      api-go-graphql-server: ${{ needs.detect-changes.outputs.api-go-graphql-server == 'true' }}
+      api-go-grpc-server: ${{ needs.detect-changes.outputs.api-go-grpc-server == 'true' }}
       api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
       api-python: ${{ needs.detect-changes.outputs.api-python == 'true' }}
       api-rust: ${{ needs.detect-changes.outputs.api-rust == 'true' }}

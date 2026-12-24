@@ -1,0 +1,40 @@
+run:
+    go run main.go
+
+go-mod-initialize:
+    go mod init github.com/hongbo-miao/lab/api/api-go/config-loader
+
+go-mod-tidy:
+    go mod tidy
+
+go-test:
+    go test ./...
+
+go-test-coverage:
+    go test ./... -race -coverprofile=coverage.txt -covermode=atomic
+
+lint-go-fmt:
+    gofmt -l .
+
+lint-go-fmt-fix:
+    gofmt -w .
+
+lint-go:
+    golangci-lint run ./...
+
+lint-go-fix:
+    golangci-lint run ./... --fix
+
+generate-cert-and-key:
+    openssl req -x509 -newkey=rsa:4096 -nodes -out=config/server.crt -keyout=config/server.key -days=3650 -subj="/C=US/ST=CA/CN=hongbomiao.com"
+
+# Docker
+docker-build:
+    cd ../../.. && \
+    docker build --file=api/api-go/config-loader/Dockerfile --tag=ghcr.io/hongbo-miao/hm-config-loader:latest .
+
+docker-push:
+    docker push ghcr.io/hongbo-miao/hm-config-loader:latest
+
+docker-run:
+    docker run --publish=0.0.0.0:26660:26660 --name=hm-config-loader --rm --env=ENVIRONMENT=production ghcr.io/hongbo-miao/hm-config-loader
