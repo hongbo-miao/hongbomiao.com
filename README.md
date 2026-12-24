@@ -44,7 +44,7 @@
 
 <img align="right" width="50%" src="https://repobeats.axiom.co/api/embed/5ea3f5ccba6439bdc337ee75ade22bc3525e3d9c.svg" alt="Repobeats" title="Repobeats" />
 
-Exploring ideas, experimenting, and sharing knowledge. The current focus is AI agents, recursive self-improvement (RSI), and AI models.
+Exploring ideas, experimenting, and sharing knowledge. The current focus is AI agents and AI models.
 
 <br><br><br>
 
@@ -57,13 +57,10 @@ Exploring ideas, experimenting, and sharing knowledge. The current focus is AI a
 - **[OpenShell](agent/sandbox/openshell)**, **[OpenSandbox](agent/sandbox/opensandbox)** - Agent sandboxes on Kubernetes with deny-by-default network policies
 - **[Firecracker](agent/virtualization/firecracker)** - MicroVM that boots, snapshots, and restores with its memory intact
 
-## recursive self-improvement (RSI)
+## AI models
 
 - **[Group Relative Policy Optimization (GRPO)](large-language-model-post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation)** - Language model that learns from rewards on its own answers
 - **[Proximal Policy Optimization (PPO)](large-language-model-post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation)** - Reinforcement learning fine-tuning with LoRA
-
-## AI models
-
 - **[Dense Transformer](large-language-model-architecture/dense-transformer)**, **[Mixture of Experts (MoE)](large-language-model-architecture/mixture-of-experts)** - Model architectures implemented in PyTorch
 - **[Vision-Language-Action (VLA)](multimodal-model/vision-language-action-model/vision-language-action)** - Flow matching policy that turns camera images and instructions into quadrotor actions
 - **[NVIDIA Cosmos](world-foundation-model/nvidia-cosmos)** - World foundation model that generates video from text
@@ -104,20 +101,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - Robot-Use Agent (RUA)
   - **Fast-RUA** - Real-time robot-use agent with an open-source SFT and reinforcement learning pipeline
   - **uni-robot-agent** - Unified harness for robot-use agents across simulators and physical robots
-
-## recursive self-improvement (RSI)
-
-Building blocks for AI that improves itself.
-
-### reinforcement learning (RL)
-
-- **Gymnasium** - Reinforcement learning environment toolkit
-- **Q-Learning** - Model-free reinforcement learning algorithm for learning optimal actions
-- **Actor-Critic Algorithm** - Policy gradient method combining actor (policy) and critic (value) networks
-
-### evolutionary algorithms (EAs)
-
-- **Genetic Algorithm (GA)** - Optimization algorithm inspired by natural selection, using mutation, crossover, and selection
 
 ## AI models
 
@@ -246,6 +229,12 @@ Building blocks for AI that improves itself.
 - **Diffusers** - Diffusion models for image, video, and audio generation
 - **ComfyUI** - Node-based interface for diffusion model workflows
 
+### reinforcement learning (RL)
+
+- **Gymnasium** - Reinforcement learning environment toolkit
+- **Q-Learning** - Model-free reinforcement learning algorithm for learning optimal actions
+- **Actor-Critic Algorithm** - Policy gradient method combining actor (policy) and critic (value) networks
+
 ## machine learning (ML)
 
 - **scikit-learn** - Machine learning library
@@ -284,6 +273,10 @@ Building blocks for AI that improves itself.
 ### liquid neural networks (LNNs)
 
 - **Liquid Neural Network (LNN)** - A continuous-time recurrent neural architecture with adaptive, dynamic behavior inspired by biological neurons, optimized for robust time-series modeling, control, and robotics
+
+### evolutionary algorithms (EAs)
+
+- **Genetic Algorithm (GA)** - Optimization algorithm inspired by natural selection, using mutation, crossover, and selection
 
 ### computer vision
 
