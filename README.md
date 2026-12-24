@@ -868,9 +868,6 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **Looker Studio** - Data visualization
   - **Vertex AI** - Machine learning platform
 
-### cloud cost monitoring
-
-
 ### infrastructure
 
 - **OpenTofu** - Infrastructure as code (IaC)
