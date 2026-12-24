@@ -11,14 +11,14 @@ k8s_resource("zookeeper", labels=["zookeeper"])
 
 helm_repo(
     "fluss-charts",
-    "https://downloads.apache.org/incubator/fluss/helm-chart",
+    "https://downloads.apache.org/fluss/helm-chart",
     labels=["fluss"],
 )
 helm_resource(
     "fluss",
     "fluss-charts/fluss",
     namespace="real-time-ai-agent",
-    flags=["--version=0.9.1-incubating", "--values=kubernetes/fluss/helm-chart/values.yaml"],
+    flags=["--version=1.0.0", "--values=kubernetes/fluss/helm-chart/values.yaml"],
     deps=["kubernetes/fluss/helm-chart/values.yaml"],
     labels=["fluss"],
     resource_deps=["fluss-charts", "zookeeper"],
