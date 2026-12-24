@@ -1,8 +1,8 @@
-use crate::shared::speaches::types::transcription_response::TranscriptionResponse;
+use crate::shared::transcription::types::transcription_response::TranscriptionResponse;
 
 pub async fn transcribe_audio(
     reqwest_client: &reqwest::Client,
-    speaches_base_url: &str,
+    transcription_api_base_url: &str,
     audio_data: &[u8],
     model: &str,
     file_name: &str,
@@ -22,7 +22,9 @@ pub async fn transcribe_audio(
         .text("word_timestamps", "true".to_string());
 
     let response = reqwest_client
-        .post(format!("{speaches_base_url}/v1/audio/transcriptions"))
+        .post(format!(
+            "{transcription_api_base_url}/v1/audio/transcriptions"
+        ))
         .multipart(form)
         .send()
         .await?;

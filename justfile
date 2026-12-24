@@ -544,7 +544,6 @@ static-type-check-python:
     uv run poe static-type-check-python --project=audio/audio-signal-analysis/hm-librosa
     uv run poe static-type-check-python --project=audio/automatic-speech-recognition-evaluation/hm-jiwer
     uv run poe static-type-check-python --project=audio/automatic-speech-recognition-inference/hm-faster-whisper
-    uv run poe static-type-check-python --project=audio/automatic-speech-recognition-inference/hm-speaches
     uv run poe static-type-check-python --project=audio/automatic-speech-recognition-inference/hm-whisperx
     uv run poe static-type-check-python --project=audio/automatic-speech-recognition-inference/nvidia-nemo
     uv run poe static-type-check-python --project=audio/automatic-speech-recognition-inference/qwen3-asr

@@ -768,7 +768,6 @@ Some experiments go beyond what's practical in production. Take what works for y
   - Automatic Speech Recognition (ASR) Inference
     - **Faster Whisper** - Fast Whisper inference using CTranslate2
     - **WhisperX** - Whisper-based transcription with word-level timestamps and speaker diarization
-    - **Speaches** - OpenAI-compatible inference server for streaming transcription, translation, and speech generation
     - **WhisperKit** - On-device Whisper for Apple
     - **whisper.cpp** - High-performance Whisper inference in C/C++
     - **NVIDIA NeMo** - Conversational AI toolkit for building, training, and fine-tuning speech AI models (automatic speech recognition (ASR), text-to-speech (TTS)) and large language models (LLMs)

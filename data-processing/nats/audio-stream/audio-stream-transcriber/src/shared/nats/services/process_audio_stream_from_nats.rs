@@ -12,7 +12,7 @@ use crate::shared::audio::utils::decode_flac_bytes_to_pcm_i16::decode_flac_bytes
 use crate::shared::audio::utils::encode_pcm_i16_to_flac_bytes::encode_pcm_i16_to_flac_bytes;
 use crate::shared::nats::types::audio_metadata::AudioMetadata;
 use crate::shared::nats::utils::publish_transcription::publish_transcription;
-use crate::shared::speaches::services::transcribe_audio::transcribe_audio;
+use crate::shared::transcription::services::transcribe_audio::transcribe_audio;
 use crate::shared::webrtc_vad::services::webrtc_vad_processor::WebRtcVadProcessor;
 use crate::shared::webrtc_vad::states::speech_state::SpeechState;
 use crate::shared::webrtc_vad::types::speech_segment::SpeechSegment;
@@ -88,7 +88,7 @@ fn spawn_transcription_task(
     tokio::spawn(async move {
         match transcribe_audio(
             &reqwest_client_clone,
-            &config_clone.speaches_base_url,
+            &config_clone.transcription_api_base_url,
             &flac_data,
             &config_clone.transcription_model,
             "audio.flac",

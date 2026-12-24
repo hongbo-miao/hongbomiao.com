@@ -5,7 +5,7 @@ use tracing::{error, info};
 
 use crate::shared::nats::types::audio_metadata::AudioMetadata;
 use crate::shared::nats::utils::build_deterministic_message_id::build_deterministic_message_id;
-use crate::shared::speaches::types::transcription_response::TranscriptionResponse;
+use crate::shared::transcription::types::transcription_response::TranscriptionResponse;
 use crate::transcription_capnp;
 
 pub async fn publish_transcription(
