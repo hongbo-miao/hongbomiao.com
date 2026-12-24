@@ -8,10 +8,20 @@ spec:
   backoffLimit: 10
   template:
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       restartPolicy: OnFailure
       initContainers:
         - name: wait-for-pulsar
           image: docker.io/apachepulsar/pulsar:4.2.0
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10000
+            runAsGroup: 0
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           command:
             - sh
             - -c
@@ -19,6 +29,13 @@ spec:
       containers:
         - name: pulsar-topic-initialize
           image: docker.io/apachepulsar/pulsar:4.2.0
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10000
+            runAsGroup: 0
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           command:
             - sh
             - -c
