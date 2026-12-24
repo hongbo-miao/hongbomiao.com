@@ -15,7 +15,7 @@ from docling.datamodel.pipeline_options import (
 from docling.document_converter import DocumentConverter, PdfFormatOption
 from pydantic import BaseModel, ConfigDict
 from pydantic_ai import Agent, RunContext
-from pydantic_ai.models.openai import OpenAIModel
+from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.providers.openai import OpenAIProvider
 from sentence_transformers import SentenceTransformer
 
@@ -36,8 +36,8 @@ class ChatResponse(BaseModel):
     confidence_scores: list[float] = []
 
 
-def create_openai_model() -> OpenAIModel:
-    return OpenAIModel(
+def create_openai_model() -> OpenAIChatModel:
+    return OpenAIChatModel(
         model_name="claude-opus-4-6",
         provider=OpenAIProvider(
             base_url="https://litellm.hongbomiao.com/v1",
