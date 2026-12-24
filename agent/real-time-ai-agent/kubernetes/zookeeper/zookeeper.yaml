@@ -27,9 +27,19 @@ spec:
       labels:
         app: zookeeper
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: zookeeper
           image: docker.io/zookeeper:3.9.2
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           ports:
             - containerPort: 2181
           readinessProbe:
