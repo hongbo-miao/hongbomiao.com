@@ -8,10 +8,20 @@ spec:
   backoffLimit: 0
   template:
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       restartPolicy: Never
       containers:
         - name: union-read-report
           image: stream-ai-inference
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 9999
+            runAsGroup: 9999
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           # Bare `java`, same as knowledge-base-loader.yaml — the fluss-flink connector jars live
           # in Flink's own lib/, and this reporter never runs through Flink's own launcher. That also
           # means the Dockerfile's env.java.opts.all does not reach this JVM, so the --add-opens
