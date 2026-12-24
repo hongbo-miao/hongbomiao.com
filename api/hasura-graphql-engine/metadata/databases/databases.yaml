@@ -7,12 +7,3 @@
         from_env: HASURA_GRAPHQL_OPA_DB_URL
       isolation_level: read-committed
   tables: "!include opa_db/tables/tables.yaml"
-- name: twitter_db
-  kind: postgres
-  configuration:
-    connection_info:
-      use_prepared_statements: false
-      database_url:
-        from_env: HASURA_GRAPHQL_TWITTER_DB_URL
-      isolation_level: read-committed
-  tables: "!include twitter_db/tables/tables.yaml"

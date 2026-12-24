@@ -434,7 +434,6 @@ lint-sql:
     uv run poe lint-sql --dialect=postgres api/hasura-graphql-engine/migrations
     uv run poe lint-sql --dialect=postgres api/hasura-graphql-engine/seeds
     uv run poe lint-sql --dialect=postgres data-ingestion/airbyte/sources/postgres/production-iot
-    uv run poe lint-sql --dialect=postgres data-processing/flink/applications/stream-tweets/migrations
     uv run poe lint-sql --dialect=postgres data-storage/hm-pgbackrest/sql
     uv run poe lint-sql --dialect=postgres data-storage/timescaledb/dummy_iot/migrations
     uv run poe lint-sql --dialect=postgres data-storage/timescaledb/motor/migrations
@@ -454,7 +453,6 @@ lint-sql-fix:
     uv run poe lint-sql-fix --dialect=postgres api/hasura-graphql-engine/migrations
     uv run poe lint-sql-fix --dialect=postgres api/hasura-graphql-engine/seeds
     uv run poe lint-sql-fix --dialect=postgres data-ingestion/airbyte/sources/postgres/production-iot
-    uv run poe lint-sql-fix --dialect=postgres data-processing/flink/applications/stream-tweets/migrations
     uv run poe lint-sql-fix --dialect=postgres data-storage/hm-pgbackrest/sql
     uv run poe lint-sql-fix --dialect=postgres data-storage/timescaledb/dummy_iot/migrations
     uv run poe lint-sql-fix --dialect=postgres data-storage/timescaledb/motor/migrations

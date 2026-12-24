@@ -420,8 +420,6 @@ jobs:
               - 'api/foreign-function-interface/ffi-rust-calculator/**'
             fine-tune-whisper:
               - 'large-language-model-post-training/fine-tuning/fine-tune-whisper/**'
-            flink-stream-tweets:
-              - 'data-processing/flink/applications/stream-tweets/**'
             flow-matching:
               - 'generative-model/flow-matching/**'
             gemma:
@@ -1004,7 +1002,6 @@ jobs:
       ffi-rust-calculator: ${{ steps.filter.outputs.ffi-rust-calculator }}
       fine-tune-whisper: ${{ steps.filter.outputs.fine-tune-whisper }}
       flightradar24: ${{ steps.filter.outputs.flightradar24 }}
-      flink-stream-tweets: ${{ steps.filter.outputs.flink-stream-tweets }}
       flow-matching: ${{ steps.filter.outputs.flow-matching }}
       format-can-data: ${{ steps.filter.outputs.format-can-data }}
       gemma: ${{ steps.filter.outputs.gemma }}
@@ -1425,7 +1422,6 @@ jobs:
       convert-lerobot-to-lance: ${{ needs.detect-changes.outputs.convert-lerobot-to-lance == 'true' }}
       convert-mcap-to-lance: ${{ needs.detect-changes.outputs.convert-mcap-to-lance == 'true' }}
       convert-rrd-to-lance: ${{ needs.detect-changes.outputs.convert-rrd-to-lance == 'true' }}
-      flink-stream-tweets: ${{ needs.detect-changes.outputs.flink-stream-tweets == 'true' }}
       hm-cocoindex-embed-markdown-to-postgres: ${{ needs.detect-changes.outputs.hm-cocoindex-embed-markdown-to-postgres == 'true' }}
       hm-crawl4ai: ${{ needs.detect-changes.outputs.hm-crawl4ai == 'true' }}
       hm-docling: ${{ needs.detect-changes.outputs.hm-docling == 'true' }}
@@ -1831,7 +1827,6 @@ jobs:
       api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
       api-python: ${{ needs.detect-changes.outputs.api-python == 'true' }}
       api-rust: ${{ needs.detect-changes.outputs.api-rust == 'true' }}
-      flink-stream-tweets: ${{ needs.detect-changes.outputs.flink-stream-tweets == 'true' }}
       hm-alpine: ${{ needs.detect-changes.outputs.hm-alpine == 'true' }}
       hm-confluent-schema-registry: ${{ needs.detect-changes.outputs.hm-confluent-schema-registry == 'true' }}
       hm-dash-parquet-visualizer: ${{ needs.detect-changes.outputs.hm-dash-parquet-visualizer == 'true' }}

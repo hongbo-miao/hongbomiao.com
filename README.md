@@ -324,9 +324,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Apache Sedona** - Spatial data processing framework
 - **Apache Flink** - Data processing framework
   - **flink-streaming-java** - Flink
-  - **flink-connector-twitter** - Flink Twitter connector
-  - **flink-connector-jdbc** - Flink JDBC Connector
-  - **flink-connector-redis** - Flink Redis connector
   - **flink-model-openai** - Flink OpenAI model provider
   - **Flink CDC** - Distributed real-time and batch change data capture (CDC) data integration tool
 - **Apache Fluss** - Streaming storage for real-time analytics
