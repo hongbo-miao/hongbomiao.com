@@ -41,7 +41,7 @@ echo "# Link the cluster"
 # Unfortunately, the credentials have the API server IP as addressed from localhost and not the docker network, so we have to patch that up.
 EAST_IP=$(kubectl get service \
   --context="k3d-east" \
-  --namespace=ingress-nginx ingress-nginx-controller \
+  --namespace=hm-traefik traefik \
   --output="go-template={{ (index .status.loadBalancer.ingress 0).ip }}")
 linkerd multicluster link \
   --cluster-name=k3d-east \
@@ -50,7 +50,7 @@ linkerd multicluster link \
 
 WEST_IP=$(kubectl get service \
   --context="k3d-west" \
-  --namespace=ingress-nginx ingress-nginx-controller \
+  --namespace=hm-traefik traefik \
   --output="go-template={{ (index .status.loadBalancer.ingress 0).ip }}")
 linkerd multicluster link \
   --cluster-name=k3d-west \
