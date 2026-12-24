@@ -8,10 +8,20 @@ spec:
   backoffLimit: 10
   template:
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       restartPolicy: OnFailure
       initContainers:
         - name: wait-for-flink-jobmanager
           image: docker.io/curlimages/curl:8.19.0
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 100
+            runAsGroup: 101
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           command:
             - sh
             - -c
@@ -19,6 +29,13 @@ spec:
       containers:
         - name: submit-sync-tables
           image: flink-paimon-cdc
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 9999
+            runAsGroup: 9999
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           # The entrypoint is bypassed so it cannot rewrite the configuration baked into
           # the image.
           command:
