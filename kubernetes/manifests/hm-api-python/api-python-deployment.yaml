@@ -30,11 +30,21 @@ spec:
             capabilities:
               drop: ["ALL"]
           env:
+            - name: ENVIRONMENT
+              valueFrom:
+                configMapKeyRef:
+                  name: api-python-configmap
+                  key: app_env
             - name: KAFKA_BOOTSTRAP_SERVERS
               valueFrom:
                 configMapKeyRef:
                   name: api-python-configmap
                   key: kafka_bootstrap_servers
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: api-python-secret
+                  key: openai_api_key
           ports:
             - name: api-python
               protocol: TCP
