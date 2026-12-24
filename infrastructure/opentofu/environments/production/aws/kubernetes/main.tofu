@@ -894,14 +894,7 @@ module "odoo_postgres_parameter_group" {
   source               = "../../../../modules/aws/amazon_rds_parameter_group"
   family               = "postgres17"
   parameter_group_name = "${local.odoo_postgres_name}-parameter-group"
-  parameters = [
-    # https://github.com/bitnami/charts/issues/32256
-    {
-      name  = "rds.force_ssl"
-      value = "0"
-    }
-  ]
-  common_tags = var.common_tags
+  common_tags          = var.common_tags
 }
 module "odoo_postgres_instance" {
   providers                 = { aws = aws.production }
