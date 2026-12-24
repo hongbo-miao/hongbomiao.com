@@ -9,9 +9,11 @@ RUN apt-get update && apt-get install --yes --no-install-recommends \
     && echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] https://apt.llvm.org/trixie/ llvm-toolchain-trixie-21 main" > /etc/apt/sources.list.d/llvm.list \
     && apt-get update && apt-get install --yes --no-install-recommends \
     clang-21 \
+    cmake \
     libglib2.0-dev \
     libopus-dev \
     libssl-dev \
+    make \
     pkg-config \
     protobuf-compiler \
     && rm -rf /var/lib/apt/lists/*
@@ -32,4 +34,5 @@ RUN apt-get update && apt-get install --yes --no-install-recommends \
 COPY --from=builder /usr/src/app/pulsar-livekit-bridge/target/release/pulsar-livekit-bridge ./
 COPY pulsar-livekit-bridge/.env.development ./
 COPY pulsar-livekit-bridge/.env.production ./
+USER 65532
 CMD ["./pulsar-livekit-bridge"]

@@ -35,7 +35,11 @@ class TrcUtil:
                 field_name = f"{message.name}.{signal.name}"
                 if signal.choices:
                     field_type = pa.string()
-                elif signal.is_float:
+                elif (
+                    signal.is_float
+                    or isinstance(signal.scale, float)
+                    or isinstance(signal.offset, float)
+                ):
                     field_type = pa.float64()
                 else:
                     field_type = pa.int64()

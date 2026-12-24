@@ -61,16 +61,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 
 ## AI agents
 
-- Agent Framework
-  - **Rig** - Large language model (LLM) application framework
-  - **PydanticAI** - Large language model (LLM) agent framework
-  - **LangGraph** - Large language model (LLM) workflow library
-- Agent Memory
-  - **Mem0** - Memory layer
-- Agent Communication Protocol
-  - **Model Context Protocol (MCP)**
-  - **Agent Communication Protocol (ACP)**
-  - **Agent2Agent Protocol (A2A)**
 - Agent Sandbox
   - **Agent Sandbox** - Kubernetes-native controller for managing isolated, stateful workloads for AI agents and reinforcement learning
   - **OpenShell** - Secure runtime for AI agents with sandboxing and policy-enforced access to network and filesystem resources
@@ -80,6 +70,16 @@ Some experiments go beyond what's practical in production. Take what works for y
 - Robot-Use Agent (RUA)
   - **Fast-RUA** - Real-time robot-use agent with an open-source SFT and reinforcement learning pipeline
   - **uni-robot-agent** - Unified harness for robot-use agents across simulators and physical robots
+- Agent Memory
+  - **Mem0** - Memory layer
+- Agent Framework
+  - **Rig** - Large language model (LLM) application framework
+  - **PydanticAI** - Large language model (LLM) agent framework
+  - **LangGraph** - Large language model (LLM) workflow library
+- Agent Communication Protocol
+  - **Model Context Protocol (MCP)**
+  - **Agent Communication Protocol (ACP)**
+  - **Agent2Agent Protocol (A2A)**
 
 ## AI models
 

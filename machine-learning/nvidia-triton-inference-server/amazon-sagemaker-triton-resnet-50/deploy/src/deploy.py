@@ -2,8 +2,8 @@ import logging
 import time
 
 import boto3
-import sagemaker
 from botocore.client import BaseClient
+from sagemaker.core.helper.session_helper import Session
 
 logger = logging.getLogger(__name__)
 
@@ -28,7 +28,7 @@ def deploy() -> None:
     aws_account_id = boto3.client("sts").get_caller_identity()["Account"]
     sagemaker_execution_role = f"arn:aws:iam::{aws_account_id}:role/AmazonSageMakerExecutionRole-hm-sagemaker-notebook"
 
-    sagemaker_session = sagemaker.Session(boto_session=boto3.Session())
+    sagemaker_session = Session(boto_session=boto3.Session())
     sagemaker_model_name = f"{model_name}-model"
     sagemaker_endpoint_config_name = f"{model_name}-endpoint-config"
     sagemaker_endpoint_name = f"{model_name}-endpoint"

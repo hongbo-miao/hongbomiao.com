@@ -1,7 +1,7 @@
+import boto3
 import daft
 import ray
-from daft import DataCatalogType
-from daft.io.catalog import DataCatalogTable
+from daft.catalog import Catalog
 
 TRINO_URL = "trino://trino_user@trino.hongbomiao.com:443/?source=trino-sqlalchemy"
 
@@ -31,12 +31,8 @@ def analyze(event_name: str) -> None:
         "voltage",
         "temperature",
     ]
-    table = DataCatalogTable(
-        catalog=DataCatalogType.GLUE,
-        database_name=database_name,
-        table_name=table_name,
-    )
-    df = daft.read_deltalake(table)
+    catalog = Catalog.from_glue(database_name, client=boto3.client("glue"))
+    df = catalog.get_table(f"{database_name}.{table_name}").read()
     result_df = df.where(df["_event_id"] == event_id).select(*column_names)
     result_df.show(5)
 

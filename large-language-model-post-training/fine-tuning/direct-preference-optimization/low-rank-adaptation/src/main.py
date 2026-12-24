@@ -89,8 +89,6 @@ def main() -> None:
         # Maximum sequence length $T$ for tokenization. Sequences longer than this are truncated.
         # Memory scales as $O(T^2)$ for attention. 1024 is reasonable for most conversational data.
         max_length=1024,
-        # Maximum length for the prompt portion. Prompts longer than this are truncated.
-        max_prompt_length=512,
         # Micro-batch size $b$ per GPU before gradient update. Larger = more stable gradients but more memory.
         # DPO processes chosen and rejected pairs together, so effective samples = batch_size * 2.
         per_device_train_batch_size=4,

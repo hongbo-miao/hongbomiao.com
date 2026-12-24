@@ -5,7 +5,7 @@ from qiskit import QuantumCircuit
 from qiskit.quantum_info import SparsePauliOp
 from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 from qiskit_ibm_runtime import EstimatorV2 as Estimator
-from qiskit_ibm_runtime.fake_provider import FakeAlmadenV2
+from qiskit_ibm_runtime.fake_provider import FakeManilaV2
 
 logger = logging.getLogger(__name__)
 
@@ -23,7 +23,7 @@ def main() -> None:
     observables_labels = ["IZ", "IX", "ZI", "XI", "ZZ", "XX"]
     observables = [SparsePauliOp(label) for label in observables_labels]
 
-    backend = FakeAlmadenV2()
+    backend = FakeManilaV2()
     estimator = Estimator(backend)
 
     # Convert to an ISA circuit and layout-mapped observables.

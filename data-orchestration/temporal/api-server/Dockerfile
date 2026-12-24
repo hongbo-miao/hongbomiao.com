@@ -11,15 +11,12 @@ WORKDIR /build
 COPY . .
 RUN cargo build --locked --release --package=api-server
 
-FROM docker.io/debian:trixie-slim
-
-# The Temporal client dials the frontend over gRPC, which may be TLS-wrapped
-# in production; the system CA bundle is needed to validate certificates.
-RUN apt-get update \
-    && apt-get install --yes --no-install-recommends ca-certificates \
-    && rm --recursive --force /var/lib/apt/lists/*
+# Minimal image without shell or package manager
+FROM gcr.io/distroless/cc-debian13:nonroot
 
 COPY --from=builder /build/target/release/api-server /usr/local/bin/api-server
 
 EXPOSE 8085
+# Distroless nonroot user
+USER 65532
 ENTRYPOINT ["/usr/local/bin/api-server"]

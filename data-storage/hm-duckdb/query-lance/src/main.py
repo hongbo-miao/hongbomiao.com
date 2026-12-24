@@ -37,7 +37,7 @@ def main(database_path: Path) -> None:
             from product_table
             order by average_review_score desc
         """
-        df = conn.execute(query).pl()
+        df = conn.sql(query).pl()
         logger.info(df)
 
 

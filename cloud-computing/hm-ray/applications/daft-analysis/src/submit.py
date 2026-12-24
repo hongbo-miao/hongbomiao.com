@@ -6,7 +6,7 @@ client.submit_job(
     runtime_env={
         "working_dir": "./",
         "pip": [
-            "daft[aws,deltalake,sql]==0.4.7",
+            "daft[aws,deltalake,sql]==0.7.26",
             "trino[sqlalchemy]==0.333.0",
         ],
     },
