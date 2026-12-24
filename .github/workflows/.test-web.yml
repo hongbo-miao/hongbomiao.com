@@ -71,9 +71,6 @@ jobs:
         working-directory: api/api-node
         run: |
           docker compose --file=docker-compose.playwright.yaml pull
-      - name: Cache Docker images
-        uses: jpribyl/action-docker-layer-caching@c632825d12ec837065f49726ea27ddd40bcc7894 # v0.1.1
-        continue-on-error: true
       - name: Start Docker Compose
         working-directory: api/api-node
         run: |
