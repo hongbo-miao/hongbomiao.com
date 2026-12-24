@@ -26,9 +26,19 @@ spec:
       labels:
         app: pulsar-livekit-bridge
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: pulsar-livekit-bridge
           image: pulsar-livekit-bridge
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           ports:
             - containerPort: 8080
           env:
