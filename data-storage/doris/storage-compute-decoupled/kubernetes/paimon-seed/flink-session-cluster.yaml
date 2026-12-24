@@ -33,9 +33,19 @@ spec:
         app: flink
         component: jobmanager
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: jobmanager
           image: doris-paimon-seed
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 9999
+            runAsGroup: 9999
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           args: ["jobmanager"]
           env:
             - name: JOB_MANAGER_RPC_ADDRESS
@@ -68,9 +78,19 @@ spec:
         app: flink
         component: taskmanager
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: taskmanager
           image: doris-paimon-seed
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 9999
+            runAsGroup: 9999
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           args: ["taskmanager"]
           env:
             - name: JOB_MANAGER_RPC_ADDRESS
