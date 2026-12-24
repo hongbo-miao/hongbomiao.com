@@ -41,7 +41,6 @@ class WebsiteUser(HttpUser):
         query = """
             query Me {
                 me {
-                    id
                     name
                     bio
                 }

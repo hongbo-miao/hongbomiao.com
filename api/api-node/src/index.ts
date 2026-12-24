@@ -14,7 +14,8 @@ import initSentry from './log/utils/initSentry.js';
 import logger from './log/utils/logger.js';
 
 initSentry();
-await initPostgres();
+// The site works without PostgreSQL, only sign-in and user queries need it
+initPostgres().catch((err) => logger.error({ err }, 'initPostgres'));
 
 const { nodeEnv, port } = config;
 
