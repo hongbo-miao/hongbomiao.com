@@ -7,10 +7,12 @@ def main() -> None:
         .config(
             "spark.jars.packages",
             # https://mvnrepository.com/artifact/org.datasyslab/geotools-wrapper
-            "org.datasyslab:geotools-wrapper:1.5.1-28.2",
-            # https://mvnrepository.https://mvnrepository.com/artifact/org.apache.sedona
-            "org.apache.sedona:sedona-spark-shaded-3.5_2.12:1.5.1,",
+            "org.datasyslab:geotools-wrapper:1.9.1-33.5,"
+            # https://mvnrepository.com/artifact/org.apache.sedona
+            "org.apache.sedona:sedona-spark-shaded-4.1_2.13:1.9.1",
         )
+        # The Sedona index cannot use the JTS version bundled with Spark 4.1
+        .config("spark.sedona.global.index", "false")
         .getOrCreate()
     )
     sedona = SedonaContext.create(sedona_config)
