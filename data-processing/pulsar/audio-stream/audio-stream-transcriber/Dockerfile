@@ -1,12 +1,8 @@
 FROM docker.io/rust:1.100.0-slim-trixie AS builder
 WORKDIR /usr/src/app
 # clang 21+ is for webrtc-sys (livekit)
-RUN apt-get update && apt-get install --yes --no-install-recommends \
-    ca-certificates \
-    curl \
-    gpg \
-    && curl --fail --silent --show-error --location https://apt.llvm.org/llvm-snapshot.gpg.key | gpg --dearmor --output /usr/share/keyrings/llvm.gpg \
-    && echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] https://apt.llvm.org/trixie/ llvm-toolchain-trixie-21 main" > /etc/apt/sources.list.d/llvm.list \
+ADD --chmod=644 https://apt.llvm.org/llvm-snapshot.gpg.key /usr/share/keyrings/llvm.asc
+RUN echo "deb [signed-by=/usr/share/keyrings/llvm.asc] https://apt.llvm.org/trixie/ llvm-toolchain-trixie-21 main" > /etc/apt/sources.list.d/llvm.list \
     && apt-get update && apt-get install --yes --no-install-recommends \
     clang-21 \
     cmake \
