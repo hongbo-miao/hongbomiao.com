@@ -2,16 +2,16 @@ import logging
 from pathlib import Path
 
 from config import config
-from firecrawl.firecrawl import FirecrawlApp
+from firecrawl import Firecrawl
 
 logger = logging.getLogger(__name__)
 
 
 def main() -> None:
-    app = FirecrawlApp(api_key=config.FIRECRAWL_API_KEY)
+    app = Firecrawl(api_key=config.FIRECRAWL_API_KEY)
 
     # Scrape a website:
-    res = app.scrape_url(
+    res = app.scrape(
         "https://firecrawl.dev",
         formats=["markdown"],
     )
