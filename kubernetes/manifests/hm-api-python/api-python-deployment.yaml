@@ -16,9 +16,19 @@ spec:
       labels:
         app: api-python
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: api-python
           image: ghcr.io/hongbo-miao/hm-api-python:latest
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           env:
             - name: KAFKA_BOOTSTRAP_SERVERS
               valueFrom:
