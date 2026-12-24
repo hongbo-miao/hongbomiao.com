@@ -15,4 +15,5 @@ ENV GIN_MODE=release
 COPY --from=builder /usr/src/app/out/main ./main
 
 EXPOSE 31800
+USER 65534
 CMD ["./main"]
