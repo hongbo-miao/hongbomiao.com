@@ -5,7 +5,7 @@ COPY ["api/api-go/config-loader/go.mod", "api/api-go/config-loader/go.sum", "./"
 RUN go mod download
 
 COPY api/api-go/config-loader ./
-# Static binary without debug symbols
+# CGO_ENABLED=0: static binary, -trimpath: no local paths, -s -w: no debug symbols
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o ./out/main ./main.go
 
 

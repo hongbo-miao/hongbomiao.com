@@ -5,7 +5,7 @@ COPY ["api/api-go/decision-logger/go.mod", "api/api-go/decision-logger/go.sum", 
 RUN go mod download
 
 COPY api/api-go/decision-logger ./
-# Static binary without debug symbols
+# CGO_ENABLED=0: static binary, -trimpath: no local paths, -s -w: no debug symbols
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o ./out/main ./main.go
 
 
