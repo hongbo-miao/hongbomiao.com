@@ -16,10 +16,10 @@ echo "=================================================="
 
 echo "# Install Ingress"
 helm upgrade \
-  ingress-nginx \
-  ingress-nginx \
+  traefik \
+  traefik \
   --install \
-  --repo=https://kubernetes.github.io/ingress-nginx \
-  --namespace=ingress-nginx \
+  --repo=https://traefik.github.io/charts \
+  --namespace=hm-traefik \
   --create-namespace
 echo "=================================================="

@@ -186,13 +186,6 @@ config:
       conditions:
         - "[STATUS] == 200"
         - "[RESPONSE_TIME] < 5000"
-    - name: Ingress NGINX
-      group: production
-      url: http://ingress-nginx-controller-metrics.production-hm-ingress-nginx.svc:10254/healthz
-      interval: 60s
-      conditions:
-        - "[STATUS] == 200"
-        - "[RESPONSE_TIME] < 5000"
     - name: Simple KRR Dashboard
       group: production
       url: https://krr.hongbomiao.com/healthz

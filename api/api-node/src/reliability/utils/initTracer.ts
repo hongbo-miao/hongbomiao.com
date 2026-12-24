@@ -12,9 +12,7 @@ import { PinoInstrumentation } from '@opentelemetry/instrumentation-pino';
 import { resourceFromAttributes } from '@opentelemetry/resources';
 import { BatchSpanProcessor, ConsoleSpanExporter, TracerProvider } from '@opentelemetry/sdk-trace';
 import { ATTR_SERVICE_NAME } from '@opentelemetry/semantic-conventions';
-import config from '../../config.js';
 import isDevelopment from '../../shared/utils/isDevelopment.js';
-import isProduction from '../../shared/utils/isProduction.js';
 
 const initTracer = (): void => {
   const spanProcessors = [];
@@ -23,20 +21,6 @@ const initTracer = (): void => {
     spanProcessors.push(
       new BatchSpanProcessor({ exporter: new ConsoleSpanExporter() }),
       new BatchSpanProcessor({ exporter: new OTLPTraceExporter() }),
-    );
-  }
-
-  if (isProduction()) {
-    const { token, traceUrl } = config.lightstep;
-    spanProcessors.push(
-      new BatchSpanProcessor({
-        exporter: new OTLPTraceExporter({
-          url: traceUrl,
-          headers: {
-            'Lightstep-Access-Token': token,
-          },
-        }),
-      }),
     );
   }
 

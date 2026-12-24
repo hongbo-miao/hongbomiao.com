@@ -21,12 +21,12 @@ fi
 for cluster in "${CLUSTERS[@]}"; do
   echo "# Install Ingress on: k3d-${cluster}"
   helm upgrade \
-    ingress-nginx \
-    ingress-nginx \
+    traefik \
+    traefik \
     --install \
-    --repo=https://kubernetes.github.io/ingress-nginx \
+    --repo=https://traefik.github.io/charts \
     --kube-context="k3d-${cluster}" \
-    --namespace=ingress-nginx \
+    --namespace=hm-traefik \
     --create-namespace
   echo "=================================================="
 done

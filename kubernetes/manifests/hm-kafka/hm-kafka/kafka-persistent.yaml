@@ -18,26 +18,20 @@ spec:
         tls: true
       - name: external
         port: 9094
-        type: ingress
+        type: nodeport
         tls: true
         configuration:
           bootstrap:
-            host: kafka-bootstrap.10.10.8.135.nip.io
-            annotations:
-              kubernetes.io/ingress.class: nginx
+            nodePort: 32094
+            alternativeNames:
+              - kafka-bootstrap.10.10.8.135.nip.io
           brokers:
             - broker: 0
-              host: kafka-broker-0.10.10.8.135.nip.io
-              annotations:
-                kubernetes.io/ingress.class: nginx
+              advertisedHost: kafka-broker-0.10.10.8.135.nip.io
             - broker: 1
-              host: kafka-broker-1.10.10.8.135.nip.io
-              annotations:
-                kubernetes.io/ingress.class: nginx
+              advertisedHost: kafka-broker-1.10.10.8.135.nip.io
             - broker: 2
-              host: kafka-broker-2.10.10.8.135.nip.io
-              annotations:
-                kubernetes.io/ingress.class: nginx
+              advertisedHost: kafka-broker-2.10.10.8.135.nip.io
     config:
       offsets.topic.replication.factor: 3
       transaction.state.log.replication.factor: 3
