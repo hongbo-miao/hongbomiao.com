@@ -53,11 +53,9 @@ minikube-ip:
 # kind
 kind-create:
     kind create cluster --name=west --config=kind/west-cluster-config.yaml
-    kind create cluster --name=east --config=kind/east-cluster-config.yaml
 
 kind-delete:
     kind delete cluster --name=west
-    kind delete cluster --name=east
 
 kind-list-clusters:
     kind get clusters
@@ -65,12 +63,10 @@ kind-list-clusters:
 # k3d
 k3d-cluster-create:
     k3d cluster create west --config=k3d/west-cluster-config.yaml
-    k3d cluster create east --config=k3d/west-cluster-config.yaml
     k3d cluster create dev --config=k3d/dev-cluster-config.yaml
 
 k3d-cluster-delete:
     k3d cluster delete west
-    k3d cluster delete east
     k3d cluster delete dev
 
 k3d-cluster-list:
@@ -446,9 +442,6 @@ linkerd-viz-top:
 
 linkerd-viz-stat-deployments:
     linkerd viz stat deployments --namespace=hm
-
-linkerd-viz-stat-trafficsplit:
-    linkerd viz stat trafficsplit --context=k3d-west --namespace=hm
 
 linkerd-viz-stat-wide:
     linkerd viz stat deployments --namespace=hm --output=wide

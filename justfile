@@ -237,7 +237,6 @@ lint-kotlin-fix:
 lint-kubernetes-manifest:
     kubeconform \
         -kubernetes-version=1.34.0 \
-        -ignore-filename-pattern='.*trafficsplit.yaml' \
         -ignore-filename-pattern='.*my-values.yaml' \
         -ignore-filename-pattern=kubernetes/manifests/argocd/ \
         -ignore-filename-pattern=kubernetes/manifests/elastic/ \
