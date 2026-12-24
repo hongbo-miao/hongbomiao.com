@@ -1,14 +1,38 @@
-FROM docker.io/ubuntu:resolute
+FROM docker.io/ubuntu:resolute AS builder
 WORKDIR /usr/src/app
-SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # https://pgbackrest.org/user-guide.html
-# hadolint ignore=DL3015
-RUN mkdir --parents /usr/src/app/build \
-  && apt-get update --yes \
-  && apt-get install --yes wget make gcc libpq-dev libssl-dev libxml2-dev pkg-config liblz4-dev libzstd-dev libbz2-dev libz-dev libyaml-dev \
-  && apt-get clean \
-  && rm -r -f /var/lib/apt/lists/* \
-  && wget --quiet --output-document=- https://github.com/pgbackrest/pgbackrest/archive/release/2.43.tar.gz | tar -x -z -C /usr/src/app/build \
-  && cd /usr/src/app/build/pgbackrest-release-2.43/src/ \
+RUN apt-get update \
+  && apt-get install --yes --no-install-recommends \
+    gcc \
+    libbz2-dev \
+    liblz4-dev \
+    libpq-dev \
+    libssl-dev \
+    libxml2-dev \
+    libyaml-dev \
+    libzstd-dev \
+    make \
+    pkg-config \
+    zlib1g-dev \
+  && rm -r -f /var/lib/apt/lists/*
+ADD https://github.com/pgbackrest/pgbackrest/archive/release/2.43.tar.gz pgbackrest.tar.gz
+RUN tar -x -z -f pgbackrest.tar.gz --strip-components=1 \
+  && cd src \
   && ./configure \
   && make
+
+FROM docker.io/ubuntu:resolute AS release
+RUN apt-get update \
+  && apt-get install --yes --no-install-recommends \
+    ca-certificates \
+    libbz2-1.0 \
+    liblz4-1 \
+    libpq5 \
+    libssl3t64 \
+    libxml2-16 \
+    libyaml-0-2 \
+    libzstd1 \
+    zlib1g \
+  && rm -r -f /var/lib/apt/lists/*
+COPY --from=builder /usr/src/app/src/pgbackrest /usr/bin/pgbackrest
+USER 65532
