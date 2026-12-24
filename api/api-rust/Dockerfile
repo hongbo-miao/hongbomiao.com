@@ -16,10 +16,13 @@ WORKDIR /usr/src/app
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends \
         ca-certificates \
+        dumb-init \
+        ffmpeg \
         libopencv-imgcodecs410 \
         libpython3.13 \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=builder /usr/src/app/target/release/api-rust ./
 COPY api/api-rust/.env.production /usr/src/app/.env.production
 EXPOSE 36147
-CMD ["./api-rust"]
+USER 65532
+CMD ["dumb-init", "./api-rust"]
