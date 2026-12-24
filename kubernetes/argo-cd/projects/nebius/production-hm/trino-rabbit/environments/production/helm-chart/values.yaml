@@ -83,7 +83,7 @@ server:
           serverAddress: http://prometheus-kube-prometheus-prometheus.production-hm-prometheus.svc:9090
           threshold: "1"
           metricName: required_workers
-          query: max(trino_execution_clustersizemonitor_requiredworkers{namespace="production-hm-trino-rabbit"})
+          query: max(trino_execution_name_ClusterSizeMonitor_RequiredWorkers{namespace="production-hm-trino-rabbit"})
   coordinatorExtraConfig: |
     http-server.authentication.oauth2.client-id=xxxxxxxxxxxx-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.apps.googleusercontent.com
     http-server.authentication.oauth2.client-secret=${ENV:GOOGLE_CLIENT_SECRET}
@@ -100,6 +100,8 @@ server:
       file.password-file=/etc/trino/auth/password.db
 additionalConfigProperties:
   - internal-communication.shared-secret=${ENV:INTERNAL_COMMUNICATION_SHARED_SECRET}
+  # https://trino.io/docs/current/admin/openmetrics.html
+  - management.user=prometheus
 auth:
   passwordAuthSecret: hm-trino-secret
 serviceAccount:
@@ -108,41 +110,6 @@ serviceAccount:
 envFrom:
   - secretRef:
       name: hm-trino-secret
-serviceMonitor:
-  enabled: true
-jmx:
-  enabled: true
-  exporter:
-    enabled: true
-    image: harbor.hongbomiao.com/docker-hub-proxy-cache/bitnamilegacy/jmx-exporter:1.4.0
-    resources:
-      requests:
-        cpu: 30m
-        memory: 1400Mi
-      limits:
-        memory: 1600Mi
-    # https://github.com/prometheus/jmx_exporter?tab=readme-ov-file#configuration
-    # https://trino.io/docs/current/admin/jmx.html
-    configProperties: |
-      hostPort: localhost:9080
-      ssl: false
-      lowercaseOutputName: true
-      lowercaseOutputLabelNames: true
-      whitelistObjectNames:
-        - "trino.execution:name=ClusterSizeMonitor"
-      rules:
-        # Pattern: JMX MBean ObjectName format (domain<property=value><>attribute)
-        #   - trino.execution: JMX domain
-        #   - <name=ClusterSizeMonitor>: MBean property
-        #   - <>: no additional properties
-        #   - RequiredWorkers: attribute from @Managed annotation
-        # Source: https://github.com/trinodb/trino/blob/master/core/trino-main/src/main/java/io/trino/execution/ClusterSizeMonitor.java
-        #
-        # Name: Prometheus metric name (lowercase due to lowercaseOutputName: true)
-        # Discover metrics: kubectl run --namespace=production-hm-trino-rabbit curl-tmp --rm --stdin --restart=Never --image=curlimages/curl -- curl --silent http://trino:5556/metrics | grep trino
-        - pattern: trino.execution<name=ClusterSizeMonitor><>RequiredWorkers
-          name: trino_execution_clustersizemonitor_requiredworkers
-          type: GAUGE
 catalogs:
   development_iceberg: |
     connector.name=iceberg
