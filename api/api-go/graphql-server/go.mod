@@ -1,6 +1,6 @@
 module github.com/hongbo-miao/lab/api/api-go/graphql-server
 
-go 1.26.10
+go 1.26.12
 
 require (
 	github.com/aws/aws-sdk-go-v2 v1.51.0
