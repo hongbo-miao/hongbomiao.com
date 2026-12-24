@@ -19,7 +19,17 @@ spec:
       labels:
         app: internal-client
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: internal-client
           image: docker.io/curlimages/curl:8.11.0
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 100
+            runAsGroup: 101
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           command: ["sleep", "infinity"]
