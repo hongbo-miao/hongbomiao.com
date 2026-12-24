@@ -12,7 +12,7 @@ def main(parquet_path: Path) -> None:
             select *
             from read_parquet('{parquet_path}')
         """  # noqa: S608
-        df = conn.execute(query).pl()
+        df = conn.sql(query).pl()
         logger.info(df)
 
 
