@@ -1,0 +1,11 @@
+---
+services:
+  integration-test:
+    build: .
+    volumes:
+      - ./integration-test.sql:/integration-test.sql:ro
+    command:
+      - bash
+      - -c
+      # The SQL client exits with 0 even when a statement fails
+      - bin/sql-client.sh -f /integration-test.sql | tee /tmp/output.txt && grep --quiet '2 rows in set' /tmp/output.txt
