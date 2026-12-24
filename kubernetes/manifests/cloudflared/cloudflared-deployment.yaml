@@ -17,9 +17,19 @@ spec:
       labels:
         app: cloudflared
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: cloudflared
           image: docker.io/cloudflare/cloudflared:2023.3.1
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           args:
             - tunnel
             # Points cloudflared to the config file, which configures what
