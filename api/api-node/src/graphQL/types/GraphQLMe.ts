@@ -1,6 +1,6 @@
 import GraphQLUser from './GraphQLUser.js';
 
-type GraphQLMe = GraphQLUser & {
+type GraphQLMe = Omit<GraphQLUser, 'id'> & {
   email: string;
 };
 

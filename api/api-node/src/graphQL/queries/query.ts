@@ -22,9 +22,7 @@ const query = new GraphQLObjectType({
     },
     me: {
       type: MeGraphQLType,
-      resolve: async () => {
-        return getMe();
-      },
+      resolve: () => getMe(),
     },
     user: {
       type: UserGraphQLType,

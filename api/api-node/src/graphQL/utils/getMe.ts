@@ -1,11 +1,15 @@
 import config from '../../config.js';
-import findUserByEmail from '../../dataSources/postgres/utils/findUserByEmail.js';
-import formatUser from '../../dataSources/postgres/utils/formatUser.js';
 import GraphQLMe from '../types/GraphQLMe.js';
 
-const getMe = async (): Promise<GraphQLMe | null> => {
-  const { email } = config.seedUser;
-  return formatUser(await findUserByEmail(email)) as GraphQLMe | null;
+const getMe = (): GraphQLMe => {
+  const { email, firstName, lastName, bio } = config.seedUser;
+  return {
+    name: `${firstName} ${lastName}`,
+    firstName,
+    lastName,
+    email,
+    bio: bio ?? null,
+  };
 };
 
 export default getMe;
