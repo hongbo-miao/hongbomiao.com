@@ -393,7 +393,6 @@ Some experiments go beyond what's practical in production. Take what works for y
     - **pg_graphql** - GraphQL
 - **MySQL** - Relational database
   - **MariaDB** - Fork of MySQL
-- **Hydra** - Column-oriented SQL database
 - **ClickHouse** - Column-oriented SQL database
 - **YugabyteDB** - Distributed SQL database
 - **TimescaleDB** - Time-series SQL database
