@@ -643,9 +643,9 @@ jobs:
             hm-spark-spark-connect:
               - 'data-processing/hm-spark/applications/spark-connect/**'
             hm-streamlit-live-line-chart:
-              - 'machine-learning/hm-streamlit/applications/live-line-chart/**'
+              - 'data-visualization/hm-streamlit/applications/live-line-chart/**'
             hm-streamlit-map:
-              - 'machine-learning/hm-streamlit/applications/map/**'
+              - 'data-visualization/hm-streamlit/applications/map/**'
             hm-sunpy:
               - 'scientific-computing/hm-sunpy/**'
             hm-supervision-detect-objects:
@@ -1545,6 +1545,8 @@ jobs:
       hm-dash-csv-visualizer: ${{ needs.detect-changes.outputs.hm-dash-csv-visualizer == 'true' }}
       hm-dash-parquet-visualizer: ${{ needs.detect-changes.outputs.hm-dash-parquet-visualizer == 'true' }}
       hm-pygwalker: ${{ needs.detect-changes.outputs.hm-pygwalker == 'true' }}
+      hm-streamlit-live-line-chart: ${{ needs.detect-changes.outputs.hm-streamlit-live-line-chart == 'true' }}
+      hm-streamlit-map: ${{ needs.detect-changes.outputs.hm-streamlit-map == 'true' }}
       iads-config-reader: ${{ needs.detect-changes.outputs.iads-config-reader == 'true' }}
       iads-data-producer: ${{ needs.detect-changes.outputs.iads-data-producer == 'true' }}
       iads-data-reader: ${{ needs.detect-changes.outputs.iads-data-reader == 'true' }}
@@ -1659,8 +1661,6 @@ jobs:
       hm-scikit-learn: ${{ needs.detect-changes.outputs.hm-scikit-learn == 'true' }}
       hm-sglang: ${{ needs.detect-changes.outputs.hm-sglang == 'true' }}
       hm-silero-vad: ${{ needs.detect-changes.outputs.hm-silero-vad == 'true' }}
-      hm-streamlit-live-line-chart: ${{ needs.detect-changes.outputs.hm-streamlit-live-line-chart == 'true' }}
-      hm-streamlit-map: ${{ needs.detect-changes.outputs.hm-streamlit-map == 'true' }}
       hm-swift: ${{ needs.detect-changes.outputs.hm-swift == 'true' }}
       hm-text-processing-rs: ${{ needs.detect-changes.outputs.hm-text-processing-rs == 'true' }}
       hm-tinker: ${{ needs.detect-changes.outputs.hm-tinker == 'true' }}
