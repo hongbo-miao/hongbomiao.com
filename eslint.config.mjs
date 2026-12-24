@@ -88,7 +88,6 @@ export default [
       'api/api-node/public/**/*',
       'api/api-node/reports/**/*',
       'ensemble-learning/boosting/hm-catboost/catboost_info/**/*',
-      'cloud-cost/komiser/komiser.db',
       'cloud-platform/aws/aws-secrets-manager/secrets/*-credentials.json',
       'computational-fluid-dynamics/openfoam/simulations/*/0.*/**/*',
       'computational-fluid-dynamics/openfoam/simulations/*/constant/polyMesh/**/*',
