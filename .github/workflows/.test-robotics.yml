@@ -9,6 +9,9 @@ name: . Test Robotics
         required: true
         type: boolean
       # Applications
+      hm-genesis:
+        required: true
+        type: boolean
       robot-operating-system:
         required: true
         type: boolean
@@ -29,6 +32,40 @@ name: . Test Robotics
         type: boolean
 
 jobs:
+  genesis-test:
+    name: Genesis | Test
+    if: ${{ inputs.workflow || inputs.hm-genesis }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.13.17
+          enable-cache: true
+          prune-cache: true
+          cache-dependency-glob: robotics/hm-genesis/uv.lock
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: robotics/hm-genesis/.python-version
+      - name: Install dependencies
+        working-directory: robotics/hm-genesis
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: robotics/hm-genesis
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: robotics/hm-genesis
+
   ros-test:
     name: ROS | Test
     if: ${{ inputs.workflow || inputs.robot-operating-system }}
