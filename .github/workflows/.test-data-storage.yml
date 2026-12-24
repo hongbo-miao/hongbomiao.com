@@ -21,6 +21,9 @@ name: . Test Data Storage
       doris-storage-compute-decoupled-flink:
         required: true
         type: boolean
+      doris-storage-compute-decoupled-ranger:
+        required: true
+        type: boolean
       hm-duckdb-query-duckdb:
         required: true
         type: boolean
@@ -530,6 +533,19 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Test
         working-directory: data-storage/doris/storage-compute-decoupled/flink
+        run: |
+          docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
+
+  doris-storage-compute-decoupled-ranger-integration-test:
+    name: Doris Storage Compute Decoupled Ranger | Integration Test
+    if: ${{ inputs.workflow || inputs.doris-storage-compute-decoupled-ranger }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test
+        working-directory: data-storage/doris/storage-compute-decoupled/ranger
         run: |
           docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
 
