@@ -31,9 +31,20 @@ spec:
       labels:
         app: ranger-db
     spec:
+      securityContext:
+        fsGroup: 999
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: ranger-db
           image: docker.io/apache/ranger-db:2.8.0
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 999
+            runAsGroup: 999
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           env:
             - name: POSTGRES_PASSWORD
               value: Passw0rd1
@@ -45,6 +56,6 @@ spec:
             - containerPort: 5432
           readinessProbe:
             exec:
-              command: ["su", "-c", "pg_isready -q", "postgres"]
+              command: ["pg_isready", "--quiet"]
             initialDelaySeconds: 10
             periodSeconds: 5

@@ -28,9 +28,19 @@ spec:
       labels:
         app: ranger-solr
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: ranger-solr
           image: docker.io/apache/ranger-solr:2.8.0
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 8983
+            runAsGroup: 8983
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           args:
             - solr-precreate
             - ranger_audits
