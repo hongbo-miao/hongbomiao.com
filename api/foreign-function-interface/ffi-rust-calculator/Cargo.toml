@@ -13,3 +13,6 @@ crate-type = ["lib", "staticlib", "cdylib"]
 [features]
 default = ["ffi"]
 ffi = []          # C ABI layer; off for pure-Rust consumers who do not need it
+
+[profile.release]
+strip = true
