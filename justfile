@@ -632,6 +632,8 @@ static-type-check-python:
     uv run poe static-type-check-python --project=data-visualization/hm-dash/parquet-visualizer
     uv run poe static-type-check-python --project=data-visualization/hm-plotly/heatmap
     uv run poe static-type-check-python --project=data-visualization/hm-pygwalker
+    uv run poe static-type-check-python --project=data-visualization/hm-streamlit/applications/live-line-chart
+    uv run poe static-type-check-python --project=data-visualization/hm-streamlit/applications/map
     uv run poe static-type-check-python --project=data-visualization/iads/iads-data-manager/iads-config-reader
     uv run poe static-type-check-python --project=data-visualization/iads/iads-data-manager/iads-data-reader
     uv run poe static-type-check-python --project=embedded-system/decode-can-blf-data
@@ -696,8 +698,6 @@ static-type-check-python:
     uv run poe static-type-check-python --project=machine-learning/hm-mlflow/experiments/classify-mnist
     uv run poe static-type-check-python --project=machine-learning/hm-nvidia-modulus
     uv run poe static-type-check-python --project=machine-learning/hm-scikit-learn
-    uv run poe static-type-check-python --project=machine-learning/hm-streamlit/applications/live-line-chart
-    uv run poe static-type-check-python --project=machine-learning/hm-streamlit/applications/map
     uv run poe static-type-check-python --project=machine-learning/hyperparameter-optimization/hm-optuna
     uv run poe static-type-check-python --project=machine-learning/neural-forecasting/forecast-air-passenger-number
     uv run poe static-type-check-python --project=machine-learning/nvidia-dali
