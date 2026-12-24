@@ -13,4 +13,5 @@ WORKDIR /usr/src/app
 COPY --from=builder /usr/local/lib/python3.15/site-packages/ /usr/local/lib/python3.15/site-packages/
 COPY schemas/ ../schemas/
 COPY sticky-telemetry-stream-publisher/src/ src/
+USER 65532
 CMD ["python", "src/main.py"]
