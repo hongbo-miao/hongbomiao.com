@@ -15,5 +15,6 @@ spec:
     database.dbname: opa_db
     database.user: "${file:/opt/kafka/external-configuration/hm-opa-db-credentials-volume/opa-db-credentials.properties:postgres_user}"
     database.password: "${file:/opt/kafka/external-configuration/hm-opa-db-credentials-volume/opa-db-credentials.properties:postgres_password}"
-    database.server.name: opa_db_server
+    topic.prefix: opa_db_server
+    plugin.name: pgoutput
     table.include.list: public.role
