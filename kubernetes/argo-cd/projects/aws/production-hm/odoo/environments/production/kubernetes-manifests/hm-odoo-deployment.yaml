@@ -1,0 +1,100 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hm-odoo-deployment
+  namespace: production-hm-odoo
+  labels:
+    app.kubernetes.io/name: odoo
+    app.kubernetes.io/part-of: production-hm-odoo
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: odoo
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: odoo
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: odoo
+          image: harbor.hongbomiao.com/docker-hub-proxy-cache/library/odoo:18.0-20261215
+          args:
+            - odoo
+            - --database=odoo_db
+            - --no-database-list
+            - --proxy-mode
+          env:
+            - name: HOST
+              value: production-hm-odoo-postgres.xxxxxxxxxxxx.us-west-2.rds.amazonaws.com
+            - name: PORT
+              value: "5432"
+            - name: USER
+              valueFrom:
+                secretKeyRef:
+                  name: hm-odoo-secret
+                  key: POSTGRES_USER_NAME
+            - name: PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: hm-odoo-secret
+                  key: POSTGRES_PASSWORD
+            - name: ODOO_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: hm-odoo-secret
+                  key: odoo-password
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 100
+            runAsGroup: 101
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - name: http
+              protocol: TCP
+              containerPort: 8069
+          volumeMounts:
+            - name: odoo-volume
+              mountPath: /var/lib/odoo
+              # Existing data from the Bitnami image is in "data"
+              subPath: data
+          resources:
+            requests:
+              cpu: 2
+              memory: 2Gi
+              ephemeral-storage: 1Gi
+            limits:
+              memory: 16Gi
+              ephemeral-storage: 4Gi
+          startupProbe:
+            httpGet:
+              path: /web/health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 60
+          livenessProbe:
+            httpGet:
+              path: /web/health
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /web/health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+      volumes:
+        - name: odoo-volume
+          persistentVolumeClaim:
+            claimName: odoo
