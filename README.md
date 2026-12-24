@@ -275,6 +275,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **supervision** - Computer vision library
 - **Ultralytics YOLOv12** - Object detection model
 - **Open3D** - 3D data processing
+- **3D Gaussian Splatting (3DGS)** - 3D scene reconstruction from photos, using millions of small Gaussians that render in real time
 - **PyVista** - 3D plotting and mesh analysis
 - **Visualization Toolkit (VTK)** - Image processing, 3D graphics, volume rendering and visualization
 - **GStreamer** - Pipeline-based multimedia framework

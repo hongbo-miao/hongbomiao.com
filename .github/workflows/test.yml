@@ -429,6 +429,8 @@ jobs:
               - 'audio/automatic-speech-recognition-fine-tuning/fine-tune-whisper/**'
             flow-matching:
               - 'generative-model/flow-matching/**'
+            gaussian-splatting:
+              - 'computer-vision/gaussian-splatting/**'
             gemma:
               - 'small-language-model/gemma/**'
             genetic-algorithm:
@@ -1010,6 +1012,7 @@ jobs:
       flightradar24: ${{ steps.filter.outputs.flightradar24 }}
       flow-matching: ${{ steps.filter.outputs.flow-matching }}
       format-can-data: ${{ steps.filter.outputs.format-can-data }}
+      gaussian-splatting: ${{ steps.filter.outputs.gaussian-splatting }}
       gemma: ${{ steps.filter.outputs.gemma }}
       genetic-algorithm: ${{ steps.filter.outputs.genetic-algorithm }}
       gnu-radio-receiver: ${{ steps.filter.outputs.gnu-radio-receiver }}
@@ -1711,6 +1714,7 @@ jobs:
       anyup: ${{ needs.detect-changes.outputs.anyup == 'true' }}
       dinov3: ${{ needs.detect-changes.outputs.dinov3 == 'true' }}
       export-yolo-to-onnx: ${{ needs.detect-changes.outputs.export-yolo-to-onnx == 'true' }}
+      gaussian-splatting: ${{ needs.detect-changes.outputs.gaussian-splatting == 'true' }}
       hm-open3d: ${{ needs.detect-changes.outputs.hm-open3d == 'true' }}
       hm-pyvista-mount-saint-helens: ${{ needs.detect-changes.outputs.hm-pyvista-mount-saint-helens == 'true' }}
       hm-supervision-detect-objects: ${{ needs.detect-changes.outputs.hm-supervision-detect-objects == 'true' }}

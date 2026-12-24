@@ -562,6 +562,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=cloud-platform/aws/amazon-sagemaker/pytorch-mnist
     uv run poe static-type-check-python --project=cloud-platform/aws/aws-parallelcluster/pcluster
     uv run poe static-type-check-python --project=computer-vision/anyup
+    uv run poe static-type-check-python --project=computer-vision/gaussian-splatting
     uv run poe static-type-check-python --project=computer-vision/hm-open3d
     uv run poe static-type-check-python --project=computer-vision/hm-pyvista/mount-saint-helens
     uv run poe static-type-check-python --project=computer-vision/hm-supervision/detect-objects
