@@ -20,8 +20,6 @@ def main() -> None:
     # Perform a controlled-X gate on qubit 1, controlled by qubit 0
     qc.cx(0, 1)
 
-    # qc.draw("mpl")
-
     observables_labels = ["IZ", "IX", "ZI", "XI", "ZZ", "XX"]
     observables = [SparsePauliOp(label) for label in observables_labels]
 

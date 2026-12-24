@@ -35,13 +35,6 @@ class TestTelemetryToPostgres:
                     f"Expected at least 2 distinct publishers, got {publisher_count}"
                 )
 
-                # mqtt_publisher_count = await connection.fetchval(
-                #     "select count(distinct publisher_id) from telemetry where publisher_id like 'mqtt-%'",
-                # )
-                # assert mqtt_publisher_count >= 1, (
-                #     f"Expected at least 1 mqtt publisher, got {mqtt_publisher_count}"
-                # )
-
                 pulsar_publisher_count = await connection.fetchval(
                     "select count(distinct publisher_id) from telemetry where publisher_id like 'pulsar-%'",
                 )

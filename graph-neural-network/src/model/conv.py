@@ -51,7 +51,6 @@ class GCNConv(MessagePassing):
 
         n1, n2 = edge_index  # [E], [E]
 
-        # edge_weight = torch.ones((edge_index.size(1), ), device=edge_index.device)
         deg = degree(n1, x.size(0), dtype=x.dtype) + 1  # [N]
         deg_inv_sqrt = deg.pow(-0.5)  # [N]
         deg_inv_sqrt[deg_inv_sqrt == float("inf")] = 0
