@@ -512,16 +512,6 @@
       matchPackageNames: ['transformers'],
       allowedVersions: '<5.18.0',
     },
-    // Kokoro only works with matching MLX Swift versions, so update these together by hand
-    {
-      matchFileNames: ['mobile/mobile-ios/Tuist/Package.swift'],
-      matchPackageNames: [
-        'huggingface/swift-transformers',
-        'ml-explore/mlx-swift-lm',
-        'mlalma/kokoro-ios',
-      ],
-      enabled: false,
-    },
     // Only allow Node.js to upgrade to LTS versions
     {
       allowedVersions: '/^(\\d*[02468])\\..+$/',
