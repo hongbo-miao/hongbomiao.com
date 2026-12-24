@@ -1,25 +1,45 @@
-# https://github.com/bitnami/charts/blob/main/bitnami/clickhouse/values.yaml
+# https://github.com/Altinity/helm-charts/blob/main/charts/clickhouse/values.yaml
 ---
-global:
-  imageRegistry: harbor.hongbomiao.com/docker-hub-proxy-cache
-  security:
-    allowInsecureImages: true
-auth:
-  username: admin
-  existingSecret: hm-clickhouse-secret
-  existingSecretKey: CLICKHOUSE_ADMIN_PASSWORD
-persistence:
-  enabled: true
-  accessModes: ["ReadWriteOnce"]
-  size: 100Gi
-  storageClass: production-hm-clickhouse-storage-class
+clickhouse:
+  image:
+    repository: harbor.hongbomiao.com/docker-hub-proxy-cache/altinity/clickhouse-server
+  defaultUser:
+    password_secret_name: hm-clickhouse-secret
+  users:
+    - name: admin
+      password_secret_name: hm-clickhouse-secret
+      accessManagement: 1
+      hostIP: 0.0.0.0/0
+  clusterSecret:
+    enabled: true
+    auto: true
+  shardsCount: 2
+  replicasCount: 3
+  persistence:
+    enabled: true
+    accessMode: ReadWriteOnce
+    size: 100Gi
+    storageClass: production-hm-clickhouse-storage-class
+  resources:
+    requests:
+      cpu: 200m
+      memory: 2Gi
+    limits:
+      memory: 8Gi
 keeper:
   enabled: true
-zookeeper:
-  enabled: false
-resources:
-  requests:
-    cpu: 200m
-    memory: 2Gi
-  limits:
-    memory: 8Gi
+  replicaCount: 3
+  image: harbor.hongbomiao.com/docker-hub-proxy-cache/altinity/clickhouse-keeper
+  localStorage:
+    size: 5Gi
+    storageClass: production-hm-clickhouse-storage-class
+operator:
+  enabled: true
+  crdHook:
+    enabled: false
+  operator:
+    image:
+      registry: harbor.hongbomiao.com/docker-hub-proxy-cache
+  metrics:
+    image:
+      registry: harbor.hongbomiao.com/docker-hub-proxy-cache
