@@ -84,7 +84,6 @@ export default [
       'api/api-go/config-loader/config/server.crt',
       'api/api-go/config-loader/config/server.key',
       'api/api-go/*/coverage.txt',
-      'api/api-node/.clinic/**/*',
       'api/api-node/.stryker-tmp/**/*',
       'api/api-node/public/**/*',
       'api/api-node/reports/**/*',
