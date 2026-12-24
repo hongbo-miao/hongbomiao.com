@@ -12,4 +12,5 @@ FROM docker.io/python:3.14.11-slim-trixie AS release
 WORKDIR /usr/src/app
 COPY --from=builder /usr/local/lib/python3.14/site-packages/ /usr/local/lib/python3.14/site-packages/
 COPY sticky-telemetry-stream-subscriber/src/ src/
+USER 65532
 CMD ["python", "src/main.py"]
