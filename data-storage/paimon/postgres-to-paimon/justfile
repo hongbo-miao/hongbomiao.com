@@ -45,3 +45,6 @@ postgres-count:
 
 paimon-schemas:
     kubectl --context=kind-paimon-postgres-to-paimon --namespace=postgres-to-paimon exec deploy/rustfs -- sh -c 'find /data/paimon-warehouse -path "*schema*" -type f | sort'
+
+flink-test:
+    docker compose --file=flink/docker-compose.test.yaml up --build --exit-code-from=test

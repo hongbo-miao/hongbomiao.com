@@ -1,18 +1,18 @@
 ---
 services:
-  ranger-db:
-    image: docker.io/apache/ranger-db:2.8.0
-    environment:
-      POSTGRES_PASSWORD: Passw0rd1
-      RANGER_DB_USER: rangeradmin
-      RANGER_DB_PASSWORD: Passw0rd1
   ranger-admin:
     build: .
     depends_on:
       - ranger-db
     environment:
-      KERBEROS_ENABLED: "false"
+      KERBEROS_ENABLED: 'false'
       RANGER_DB_TYPE: postgres
+      POSTGRES_PASSWORD: Passw0rd1
+      RANGER_DB_USER: rangeradmin
+      RANGER_DB_PASSWORD: Passw0rd1
+  ranger-db:
+    image: docker.io/apache/ranger-db:2.8.0
+    environment:
       POSTGRES_PASSWORD: Passw0rd1
       RANGER_DB_USER: rangeradmin
       RANGER_DB_PASSWORD: Passw0rd1
