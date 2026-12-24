@@ -224,22 +224,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # librdkafka is for confluent-kafka
-      - name: Install librdkafka
-        env:
-          LIBRDKAFKA_VERSION: 2.11.0
-        run: |
-          # https://github.com/confluentinc/librdkafka#build-from-source
-          wget --no-verbose --output-document=librdkafka.tar.gz "https://github.com/edenhill/librdkafka/archive/refs/tags/v${LIBRDKAFKA_VERSION}.tar.gz"
-          tar -x -f librdkafka.tar.gz
-          rm -f librdkafka.tar.gz
-          cd "librdkafka-${LIBRDKAFKA_VERSION}"
-          ./configure
-          make
-          sudo make install
-          sudo ldconfig
-          cd ..
-          rm -r -f "librdkafka-${LIBRDKAFKA_VERSION}/"
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:

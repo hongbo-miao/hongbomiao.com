@@ -14,6 +14,7 @@ dependencies = [
   "pydantic-settings==2.16.4",
   "sentence-transformers==6.3.0",
   "sentry-sdk[fastapi]==3.1.0",
+  "torch==2.16.0",
   "uvicorn==0.58.0",
 ]
 
@@ -27,6 +28,14 @@ dev = [
 [tool.uv]
 package = false
 required-version = ">=0.11.0"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.poe.tasks]
 dev = { cmd = "python src/main.py", env = { ENVIRONMENT = "development" } }
