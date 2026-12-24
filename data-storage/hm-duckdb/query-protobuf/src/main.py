@@ -18,7 +18,7 @@ def main() -> None:
             )
             order by timestamp_ns
         """
-        df = conn.execute(query).pl()
+        df = conn.sql(query).pl()
         logger.info(df)
 
 
