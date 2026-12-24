@@ -21,8 +21,8 @@ require (
 	github.com/prometheus/client_golang v1.25.0
 	github.com/rs/zerolog v1.35.1
 	github.com/stretchr/testify v1.12.1
-	github.com/valkey-io/valkey-go v1.0.80
-	github.com/valkey-io/valkey-go/mock v1.0.80
+	github.com/valkey-io/valkey-go v1.0.81
+	github.com/valkey-io/valkey-go/mock v1.0.81
 	go.elastic.co/apm/module/apmgin/v2 v2.7.12
 	go.elastic.co/apm/module/apmgrpc/v2 v2.7.12
 	go.opentelemetry.io/contrib/instrumentation/github.com/gin-gonic/gin/otelgin v0.73.0
