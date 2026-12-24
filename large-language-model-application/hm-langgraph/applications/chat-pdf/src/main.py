@@ -1,5 +1,6 @@
 import logging
 from pathlib import Path
+from typing import TypedDict
 
 import faiss
 from config import config
@@ -10,11 +11,18 @@ from docling.datamodel.pipeline_options import (
     TableStructureOptions,
 )
 from docling.document_converter import DocumentConverter, PdfFormatOption
-from langgraph.graph import Graph, MessagesState
+from langgraph.graph import StateGraph
+from langgraph.graph.state import CompiledStateGraph
 from openai import OpenAI
 from sentence_transformers import SentenceTransformer
 
 logger = logging.getLogger(__name__)
+
+
+class ChatState(TypedDict):
+    question: str
+    context: str
+    answer: str
 
 
 def create_openai_client() -> OpenAI:
@@ -80,11 +88,11 @@ def setup_vector_store(
 
 
 def retrieve_context(
-    state: MessagesState,
+    state: ChatState,
     index: faiss.IndexFlatIP,
     chunks: list[str],
     model: SentenceTransformer,
-) -> MessagesState:
+) -> ChatState:
     try:
         logger.info("Starting context retrieval")
         query_embedding = model.encode([state["question"]])
@@ -103,7 +111,7 @@ def retrieve_context(
         return state
 
 
-def generate_answer(state: MessagesState) -> MessagesState:
+def generate_answer(state: ChatState) -> ChatState:
     try:
         client = create_openai_client()
         response = client.chat.completions.create(
@@ -135,17 +143,17 @@ def create_graph(
     index: faiss.IndexFlatIP,
     chunks: list[str],
     model: SentenceTransformer,
-) -> Graph:
+) -> CompiledStateGraph:
     graph = (
-        Graph()
+        StateGraph(ChatState)
         .add_node(
             "retrieve",
             lambda state: retrieve_context(state, index, chunks, model),
         )
-        .add_node("answer", generate_answer)
-        .add_edge("retrieve", "answer")
+        .add_node("generate", generate_answer)
+        .add_edge("retrieve", "generate")
         .set_entry_point("retrieve")
-        .set_finish_point("answer")
+        .set_finish_point("generate")
     )
     return graph.compile()
 
@@ -157,15 +165,13 @@ def chat_with_pdf(pdf_path: Path, question: str) -> str:
         index, _embeddings, model = setup_vector_store(chunks)
 
         # Create initial state
-        initial_state = MessagesState(
-            {"question": question, "context": "", "answer": ""},
-        )
+        initial_state = ChatState(question=question, context="", answer="")
 
         # Create and run graph
         graph = create_graph(index, chunks, model)
         for event in graph.stream(initial_state):
-            if "answer" in event:
-                return event["answer"]
+            if "generate" in event:
+                return event["generate"]["answer"]
     except Exception:
         logger.exception("Error in chat_with_pdf")
         raise
