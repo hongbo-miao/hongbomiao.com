@@ -521,7 +521,7 @@ jobs:
           flags: ${{ github.job }}
 
   doris-storage-compute-decoupled-flink-test:
-    name: Doris Storage Compute Decoupled Flink | Test
+    name: Doris Storage Compute Decoupled Flink | Integration Test
     if: ${{ inputs.workflow || inputs.doris-storage-compute-decoupled-flink }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
@@ -531,10 +531,10 @@ jobs:
       - name: Test
         working-directory: data-storage/doris/storage-compute-decoupled/flink
         run: |
-          docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
+          docker compose --file=docker-compose.test.yaml up --build --exit-code-from=test
 
   multi-cloud-data-pipeline-flink-test:
-    name: Multi-Cloud Data Pipeline Flink | Test
+    name: Multi-Cloud Data Pipeline Flink | Integration Test
     if: ${{ inputs.workflow || inputs.multi-cloud-data-pipeline-flink }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
@@ -544,10 +544,10 @@ jobs:
       - name: Test
         working-directory: kubernetes/cilium/multi-cloud-data-pipeline/flink
         run: |
-          docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
+          docker compose --file=docker-compose.test.yaml up --build --exit-code-from=test
 
   paimon-postgres-to-paimon-flink-test:
-    name: Paimon Postgres to Paimon Flink | Test
+    name: Paimon Postgres to Paimon Flink | Integration Test
     if: ${{ inputs.workflow || inputs.paimon-postgres-to-paimon-flink }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
@@ -557,7 +557,7 @@ jobs:
       - name: Test
         working-directory: data-storage/paimon/postgres-to-paimon/flink
         run: |
-          docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
+          docker compose --file=docker-compose.test.yaml up --build --exit-code-from=test
 
   prometheus-test:
     name: Prometheus | Test

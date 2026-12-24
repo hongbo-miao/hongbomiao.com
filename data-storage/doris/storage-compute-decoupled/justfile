@@ -69,5 +69,5 @@ row-filter-and-masking-application-a:
 row-filter-and-masking-application-b:
     kubectl --context=kind-doris-storage-compute-decoupled --namespace=doris exec --stdin deploy/doris-arrow-flight-sql-client -- env DORIS_USER=application_b_user DORIS_PASSWORD=passw0rd /usr/local/bin/arrow-flight-sql-client < queries/row-filter-and-masking.sql
 
-flink-integration-test:
-    docker compose --file=flink/docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
+flink-test:
+    docker compose --file=flink/docker-compose.test.yaml up --build --exit-code-from=test
