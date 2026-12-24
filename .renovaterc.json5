@@ -19,7 +19,7 @@
   lockFileMaintenance: {
     enabled: true,
     schedule: ['* * * * 1'],
-    commitMessageExtra: '({{packageFile}})',
+    updateNotScheduled: false,
   },
   additionalBranchPrefix: '{{packageFileDir}}-',
   semanticCommitScope: '{{#if parentDir}}{{parentDir}}{{else}}deps{{/if}}',
@@ -59,6 +59,12 @@
       // e.g., data-processing/nats/audio-stream/audio-stream-publisher -> nats-audio-stream
       additionalBranchPrefix: "{{{replace '^.*?([^/]+)/([^/]+)(?:/(?:(?:apps|libs)/.+|[^/]+))?$' '$1-$2' packageFileDir}}}-",
       semanticCommitScope: "{{{replace '^.*?([^/]+)/([^/]+)(?:/(?:(?:apps|libs)/.+|[^/]+))?$' '$1-$2' packageFileDir}}}",
+    },
+    // Group lock file refreshes across all projects
+    {
+      matchUpdateTypes: ['lockFileMaintenance'],
+      additionalBranchPrefix: '',
+      semanticCommitScope: 'deps',
     },
     // Group Android-related packages
     {
