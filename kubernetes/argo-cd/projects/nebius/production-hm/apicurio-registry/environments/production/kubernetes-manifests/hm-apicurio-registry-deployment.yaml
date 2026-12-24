@@ -17,6 +17,9 @@ spec:
       labels:
         app: apicurio-registry
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       nodeSelector:
         environment: production
       tolerations:
@@ -27,6 +30,13 @@ spec:
       containers:
         - name: apicurio-registry
           image: harbor.hongbomiao.com/docker-hub-proxy-cache/apicurio/apicurio-registry:3.2.4
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1001
+            runAsGroup: 0
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           ports:
             - containerPort: 8080
           env:
