@@ -537,6 +537,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=aerospace/hm-openaerostruct
     uv run poe static-type-check-python --project=aerospace/x-plane/rest-api
     uv run poe static-type-check-python --project=aerospace/x-plane/udp
+    uv run poe static-type-check-python --project=agent/model-context-protocol
     uv run poe static-type-check-python --project=agent/robot-use-agent/hm-fast-rua
     uv run poe static-type-check-python --project=agent/robot-use-agent/hm-uni-robot-agent
     uv run poe static-type-check-python --project=api/api-python
@@ -698,7 +699,6 @@ static-type-check-python:
     uv run poe static-type-check-python --project=machine-learning/hm-streamlit/applications/live-line-chart
     uv run poe static-type-check-python --project=machine-learning/hm-streamlit/applications/map
     uv run poe static-type-check-python --project=machine-learning/hyperparameter-optimization/hm-optuna
-    uv run poe static-type-check-python --project=machine-learning/model-context-protocol
     uv run poe static-type-check-python --project=machine-learning/neural-forecasting/forecast-air-passenger-number
     uv run poe static-type-check-python --project=machine-learning/nvidia-dali
     uv run poe static-type-check-python --project=machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
