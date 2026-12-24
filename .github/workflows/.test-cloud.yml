@@ -63,6 +63,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: cloud-platform/aws/amazon-sagemaker/pytorch-mnist
+          flags: ${{ github.job }}
 
   # Cloud Infrastructure
   aws-parallelcluster-test:
@@ -98,6 +99,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: cloud-platform/aws/aws-parallelcluster/pcluster
+          flags: ${{ github.job }}
 
   pulumi-test:
     name: Pulumi | Test
@@ -132,6 +134,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: infrastructure/hm-pulumi
+          flags: ${{ github.job }}
 
   production-aws-glue-spark-scripts-test:
     name: AWS Glue (production spark-scripts) | Test
@@ -166,6 +169,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: infrastructure/opentofu/environments/production/aws/general/files/aws-glue/spark-scripts
+          flags: ${{ github.job }}
 
   # Cloud Security
   prowler-test:
@@ -201,3 +205,4 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: security/hm-prowler
+          flags: ${{ github.job }}

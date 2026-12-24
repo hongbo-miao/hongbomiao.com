@@ -65,6 +65,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: robotics/hm-genesis
+          flags: ${{ github.job }}
 
   ros-test:
     name: ROS | Test
@@ -119,6 +120,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: robotics/robot-simulators/genesis-world
+          flags: ${{ github.job }}
 
   robot-simulators-mujoco-test:
     name: Robot Simulators (MuJoCo) | Test
@@ -153,6 +155,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: robotics/robot-simulators/mujoco
+          flags: ${{ github.job }}
 
   robot-simulators-newton-test:
     name: Robot Simulators (Newton) | Test
@@ -187,6 +190,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: robotics/robot-simulators/newton
+          flags: ${{ github.job }}
 
   robot-simulators-report-test:
     name: Robot Simulators (Report) | Test
@@ -221,6 +225,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: robotics/robot-simulators/report
+          flags: ${{ github.job }}
 
   robot-simulators-rerun-server-test:
     name: Robot Simulators (Rerun Server) | Test
@@ -255,3 +260,4 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: robotics/robot-simulators/rerun-server
+          flags: ${{ github.job }}

@@ -182,6 +182,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/ingest-flac-to-parquet
+          flags: ${{ github.job }}
 
   convert-lerobot-to-lance-test:
     name: convert-lerobot-to-lance | Test
@@ -221,6 +222,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance
+          flags: ${{ github.job }}
 
   convert-mcap-to-lance-test:
     name: convert-mcap-to-lance | Test
@@ -260,6 +262,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/convert-robot-data-to-lance/convert-mcap-to-lance
+          flags: ${{ github.job }}
 
   convert-rrd-to-lance-test:
     name: convert-rrd-to-lance | Test
@@ -299,6 +302,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/convert-robot-data-to-lance/convert-rrd-to-lance
+          flags: ${{ github.job }}
 
   cocoindex-embed-markdown-to-postgres-test:
     name: CocoIndex (embed-markdown-to-postgres) | Test
@@ -333,6 +337,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/hm-cocoindex/flows/embed-markdown-to-postgres
+          flags: ${{ github.job }}
 
   pathway-aggregate-hourly-events-test:
     name: Pathway (aggregate-hourly-events) | Test
@@ -367,6 +372,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/hm-pathway/pipelines/aggregate-hourly-events
+          flags: ${{ github.job }}
 
   recording-lance-test:
     name: recording-lance | Test
@@ -410,6 +416,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/convert-robot-data-to-lance/recording-lance
+          flags: ${{ github.job }}
 
   spark-analyze-coffee-customers-test:
     name: Spark (analyze-coffee-customers) | Test
@@ -449,6 +456,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/hm-spark/applications/analyze-coffee-customers
+          flags: ${{ github.job }}
 
   spark-find-retired-people-python-test:
     name: Spark (find-retired-people-python) | Test
@@ -483,6 +491,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/hm-spark/applications/find-retired-people-python
+          flags: ${{ github.job }}
 
   spark-find-retired-people-scala-test:
     name: Spark (find-retired-people-scala) | Test
@@ -538,6 +547,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/hm-spark/applications/find-taxi-top-routes
+          flags: ${{ github.job }}
 
   spark-find-taxi-top-routes-sql-test:
     name: Spark (find-taxi-top-routes-sql) | Test
@@ -572,6 +582,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/hm-spark/applications/find-taxi-top-routes-sql
+          flags: ${{ github.job }}
 
   spark-ingest-from-s3-to-kafka-test:
     name: Spark (ingest-from-s3-to-kafka) | Test
@@ -627,6 +638,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/hm-spark/applications/recommend-movies
+          flags: ${{ github.job }}
 
   spark-spark-connect-test:
     name: Spark (spark-connect) | Test
@@ -661,6 +673,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/hm-spark/applications/spark-connect
+          flags: ${{ github.job }}
 
   kafka-sticky-telemetry-stream-publisher-test:
     name: Kafka (sticky-telemetry-stream-publisher) | Test
@@ -695,6 +708,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-publisher
+          flags: ${{ github.job }}
 
   kafka-sticky-telemetry-stream-subscriber-test:
     name: Kafka (sticky-telemetry-stream-subscriber) | Test
@@ -729,6 +743,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
+          flags: ${{ github.job }}
 
   kafka-rust-proto-consumer-test:
     name: Kafka Rust (proto-consumer) | Test
@@ -987,6 +1002,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-publisher
+          flags: ${{ github.job }}
 
   nats-sticky-telemetry-stream-subscriber-test:
     name: NATS (sticky-telemetry-stream-subscriber) | Test
@@ -1021,6 +1037,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
+          flags: ${{ github.job }}
 
   nats-telemetry-stream-publisher-test:
     name: NATS (telemetry-stream-publisher) | Test
@@ -1055,6 +1072,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/nats/telemetry-stream/telemetry-stream-publisher
+          flags: ${{ github.job }}
 
   nats-telemetry-stream-subscriber-test:
     name: NATS (telemetry-stream-subscriber) | Test
@@ -1089,8 +1107,9 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/nats/telemetry-stream/telemetry-stream-subscriber
+          flags: ${{ github.job }}
 
-  pulsar-sticky-telemetry-stream-flink-compute-test:
+  pulsar-sticky-stream-flink-compute-test:
     name: Pulsar (sticky-telemetry-stream-flink-compute) | Test
     if: ${{ inputs.workflow || inputs.pulsar-sticky-telemetry-stream-flink-compute }}
     runs-on: ubuntu-26.04-arm
@@ -1123,6 +1142,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-flink-compute
+          flags: ${{ github.job }}
 
   pulsar-sticky-telemetry-stream-integration-test:
     name: Pulsar (sticky-telemetry-stream) | Integration Test
@@ -1171,7 +1191,7 @@ jobs:
         run: |
           cargo test --all-features
 
-  pulsar-sticky-telemetry-stream-pulsar-publisher-test:
+  pulsar-sticky-stream-pulsar-publisher-test:
     name: Pulsar (sticky-telemetry-stream-pulsar-publisher) | Test
     if: ${{ inputs.workflow || inputs.pulsar-sticky-telemetry-stream-pulsar-publisher }}
     runs-on: ubuntu-26.04-arm
@@ -1204,8 +1224,9 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-pulsar-publisher
+          flags: ${{ github.job }}
 
-  pulsar-sticky-telemetry-stream-subscriber-test:
+  pulsar-sticky-stream-subscriber-test:
     name: Pulsar (sticky-telemetry-stream-subscriber) | Test
     if: ${{ inputs.workflow || inputs.pulsar-sticky-telemetry-stream-subscriber }}
     runs-on: ubuntu-26.04-arm
@@ -1238,8 +1259,9 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
+          flags: ${{ github.job }}
 
-  pulsar-sticky-telemetry-stream-validate-function-test:
+  pulsar-sticky-stream-validate-function-test:
     name: Pulsar (sticky-telemetry-stream-validate-function) | Test
     if: ${{ inputs.workflow || inputs.pulsar-sticky-telemetry-stream-validate-function }}
     runs-on: ubuntu-26.04-arm
@@ -1272,6 +1294,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-validate-function
+          flags: ${{ github.job }}
 
   pulsar-audio-stream-flink-compute-test:
     name: Pulsar (audio-stream-flink-compute) | Test
@@ -1306,6 +1329,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/pulsar/audio-stream/audio-stream-flink-compute
+          flags: ${{ github.job }}
 
   pulsar-audio-stream-grpc-server-test:
     name: Pulsar (audio-stream-grpc-server) | Test
@@ -1492,6 +1516,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-crawling/hm-crawl4ai
+          flags: ${{ github.job }}
 
   firecrawl-test:
     name: Firecrawl | Test
@@ -1526,6 +1551,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-crawling/hm-firecrawl
+          flags: ${{ github.job }}
 
   mineru-test:
     name: MinerU | Test
@@ -1560,6 +1586,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-extraction/hm-mineru
+          flags: ${{ github.job }}
 
   olmocr-test:
     name: olmOCR | Test
@@ -1594,6 +1621,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-extraction/hm-olmocr
+          flags: ${{ github.job }}
 
   docling-test:
     name: Docling | Test
@@ -1628,3 +1656,4 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-extraction/hm-docling
+          flags: ${{ github.job }}

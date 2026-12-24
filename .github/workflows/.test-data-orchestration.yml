@@ -65,6 +65,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-orchestration/hm-airflow
+          flags: ${{ github.job }}
 
   dbos-test:
     name: DBOS | Test
@@ -99,6 +100,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-orchestration/hm-dbos
+          flags: ${{ github.job }}
 
   temporal-api-server-test:
     name: Temporal (api-server) | Test
@@ -161,6 +163,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-orchestration/hm-prefect/workflows/calculate
+          flags: ${{ github.job }}
 
   prefect-daft-analysis-test:
     name: Prefect (daft-analysis) | Test
@@ -195,6 +198,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-orchestration/hm-prefect/workflows/daft-analysis
+          flags: ${{ github.job }}
 
   prefect-greet-test:
     name: Prefect (greet) | Test
@@ -229,6 +233,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-orchestration/hm-prefect/workflows/greet
+          flags: ${{ github.job }}
 
   prefect-ingest-parquet-to-iceberg-test:
     name: Prefect (ingest-parquet-to-iceberg) | Test
@@ -263,3 +268,4 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
+          flags: ${{ github.job }}
