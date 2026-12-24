@@ -16,7 +16,8 @@ def predict_action(
     image: Image.Image,
     instruction: str,
 ) -> list[float]:
-    prompt = f"In: What action should the robot take to {instruction}?\nOut:"
+    # The trailing space becomes the empty token that OpenVLA expects last
+    prompt = f"In: What action should the robot take to {instruction}?\nOut: "
     inputs = processor(prompt, image).to(model.device, dtype=torch.bfloat16)
 
     action = model.predict_action(**inputs, unnorm_key="bridge_orig", do_sample=False)
