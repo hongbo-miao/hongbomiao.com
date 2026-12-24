@@ -565,22 +565,6 @@ migrate-down:
         -database "postgresql://admin:passw0rd@localhost:5432/opa_db?sslmode=disable&search_path=public" \
         -path data/postgres/opa_db/migrations down
 
-# TorchServe
-torchserve-start:
-    torchserve --start --model-store=data/model-server/model-store --models=densenet161=densenet161.mar
-
-torchserve-stop:
-    torchserve --stop
-
-curl-list-models:
-    curl http://localhost:8081/models
-
-curl-download-cat:
-    curl https://raw.githubusercontent.com/pytorch/serve/master/docs/images/kitten_small.jpg > kitten_small.jpg
-
-curl-cat:
-    curl http://127.0.0.1:8080/predictions/densenet161 --upload-file kitten_small.jpg
-
 # Cloudflare
 cloudflared-install:
     brew install cloudflared

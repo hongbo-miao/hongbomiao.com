@@ -24,7 +24,6 @@ func SetupRouter(env string, valkeyClient valkey.Client, s3Client *s3.Client) *g
 	r.POST("/graphql", handlers.GraphQLHandler(valkeyClient))
 	r.POST("/hasura/update-seed", controllers.UpdateSeed)
 	r.POST("/hasura/role-event-trigger", controllers.RoleEventTrigger)
-	r.POST("/predict", controllers.Predict)
 	r.POST("/upload", controllers.Upload(s3Client))
 	return r
 }
