@@ -505,13 +505,6 @@
         'tracing-subscriber',
       ],
     },
-    // Use custom regex versioning for Bitnami Docker images
-    {
-      versioning: 'regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(:?-(?<compatibility>.+)(?<build>\\d+)-r(?<revision>\\d+))?$',
-      matchPackageNames: [
-        'docker.io/bitnami/spark',
-      ],
-    },
     // Isaac Sim 5.1 pins Click 8.1.7. Transformers 5.18+ requires Click 8.4.2+ through Hugging Face Hub.
     {
       matchFileNames: ['multimodal-model/vision-language-action-model/vision-language-action/infer/pyproject.toml'],
