@@ -1,4 +1,4 @@
-FROM docker.io/flink:2.3.1-java11
+FROM docker.io/flink:1.20.6-java11
 
 # Paimon's Flink connector bundle only exists for the paimon-flink-1.x line (see the sibling
 # postgres-to-paimon demo's Dockerfile for the full explanation), so this stays on Flink 1.20
