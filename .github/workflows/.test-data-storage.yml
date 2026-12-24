@@ -529,26 +529,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Build
-        env:
-          DIRECTORY: ${{ matrix.directory }}
-        run: |
-          docker build --tag=flink-paimon "${DIRECTORY}"
       - name: Test
+        working-directory: ${{ matrix.directory }}
         run: |
-          cat > test.sql << 'EOF'
-          SET 'execution.target' = 'local';
-          SET 'execution.runtime-mode' = 'batch';
-          SET 'table.dml-sync' = 'true';
-          SET 'sql-client.execution.result-mode' = 'tableau';
-          CREATE CATALOG paimon WITH ('type' = 'paimon', 'warehouse' = 'file:/tmp/paimon');
-          CREATE TABLE paimon.`default`.readings (id INT PRIMARY KEY NOT ENFORCED, reading DOUBLE);
-          INSERT INTO paimon.`default`.readings VALUES (1, 20.5), (2, 21.5);
-          SELECT * FROM paimon.`default`.readings;
-          EOF
-          docker run --rm --volume="${PWD}/test.sql:/test.sql:ro" flink-paimon bin/sql-client.sh -f /test.sql | tee output.txt
-          # The SQL client exits with 0 even when a statement fails
-          grep --quiet '2 rows in set' output.txt
+          docker compose --file=docker-compose.test.yaml up --build --exit-code-from=test
 
   prometheus-test:
     name: Prometheus | Test
