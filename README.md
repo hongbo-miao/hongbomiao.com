@@ -320,7 +320,6 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **Spark Connect** - Decoupled client-server architecture for remote Spark connectivity
   - **Spark ML** - Spark machine learning
   - **pyspark** - Spark API library
-  - **Delight** - Spark UI and history server
 - **Apache Sedona** - Spatial data processing framework
 - **Apache Flink** - Data processing framework
   - **flink-streaming-java** - Flink
