@@ -1,21 +1,6 @@
 #!/usr/bin/env bash
 set -e
 
-echo "# Install Ingress"
-# Note `enable-ssl-passthrough: true` in kubernetes/manifests/ingress-nginx/helm/my-values.yaml
-# is required to make Kakfa accessible for clients running outside of Kubernetes
-helm upgrade \
-  ingress-nginx \
-  ingress-nginx \
-  --install \
-  --repo=https://kubernetes.github.io/ingress-nginx \
-  --namespace=ingress-nginx \
-  --create-namespace \
-  --values=kubernetes/manifests/ingress-nginx/helm/my-values.yaml
-# helm uninstall ingress-nginx --namespace=ingress-nginx
-# kubectl delete namespace ingress-nginx
-echo "=================================================="
-
 echo "# Get IP address by EXTERNAL-IP"
 # kubectl get nodes
 # kubectl get node lima-rancher-desktop --output=wide
@@ -67,7 +52,7 @@ echo "=================================================="
 
 echo "# Produce messages to Kafka"
 kafka-console-producer \
-  --broker-list=kafka-bootstrap.10.10.8.135.nip.io:443 \
+  --broker-list=kafka-bootstrap.10.10.8.135.nip.io:32094 \
   --producer-property=security.protocol=SSL \
   --producer-property=ssl.truststore.location="${KAFKA_DATA_PATH}/kafka-truststore.jks" \
   --producer-property=ssl.truststore.password="${KAFKA_TRUSTSTORE_PASSWORD}" \
