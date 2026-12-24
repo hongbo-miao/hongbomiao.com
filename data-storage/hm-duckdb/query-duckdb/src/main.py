@@ -21,7 +21,10 @@ def main(duckdb_path: Path) -> None:
         conn.execute("create table if not exists people as select * from people")
 
         age = 25
-        df = conn.execute("select name, age from people where age > ?", [age]).pl()
+        df = conn.sql(
+            "select name, age from people where age > ?",
+            params=[age],
+        ).pl()
         logger.info(df)
 
 
