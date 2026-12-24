@@ -16,6 +16,8 @@ dev = [
 [tool.uv]
 package = false
 required-version = ">=0.11.0"
+# Pillow 10 has no Python 3.14 wheels
+constraint-dependencies = ["pillow>=11.3.0"]
 
 [tool.poe.tasks]
 test = "pytest --verbose --verbose"
