@@ -34,7 +34,7 @@ function useEmergencyAudioStream(): EmergencyAudioStreamControls {
       void (async () => {
         if (transportRef.current) {
           try {
-            await transportRef.current.close();
+            transportRef.current.close();
           } catch {
             // intentionally ignore close errors during cleanup
           }
@@ -191,7 +191,7 @@ function useEmergencyAudioStream(): EmergencyAudioStreamControls {
 
     if (transportRef.current) {
       try {
-        await transportRef.current.close();
+        transportRef.current.close();
       } catch {
         // intentionally ignore close errors during disconnect
       }
