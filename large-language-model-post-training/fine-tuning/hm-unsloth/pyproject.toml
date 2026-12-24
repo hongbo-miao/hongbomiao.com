@@ -3,8 +3,7 @@ name = "hm-unsloth"
 version = "1.0.0"
 requires-python = "==3.12.16"
 dependencies = [
-  "unsloth[cu128-torch270]==2026.12.10",
-  "torch",
+  "unsloth==2026.12.10",
 ]
 
 [dependency-groups]
@@ -17,16 +16,6 @@ dev = [
 [tool.uv]
 package = false
 required-version = ">=0.11.0"
-# Newer torchao needs a newer PyTorch than the cu128-torch270 extra
-constraint-dependencies = ["torchao<0.14.0"]
-
-[tool.uv.sources]
-torch = [{ index = "pytorch-cu128" }]
-
-[[tool.uv.index]]
-name = "pytorch-cu128"
-url = "https://download.pytorch.org/whl/cu128"
-explicit = true
 
 [tool.poe.tasks]
 dev = "python src/main.py"
