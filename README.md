@@ -546,7 +546,6 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **torchvision** - PyTorch computer vision models and utilities
   - **TorchAudio** - PyTorch audio and signal processing
   - **PyTorch Geometric** - PyTorch geometric deep learning extension
-  - **TorchServe** - PyTorch models serving
 - **Flax** - Neural network for JAX
   - **Optax** - Gradient processing and optimization for JAX
 - **Lightning** - Deep Learning framework

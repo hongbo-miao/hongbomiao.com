@@ -23,9 +23,4 @@ rm -f kubernetes/manifests/west/grpc-server-configmap.yaml
 rm -f kubernetes/manifests/west/grpc-server-deployment.yaml
 rm -f kubernetes/manifests/west/grpc-server-service.yaml
 rm -f kubernetes/manifests/west/grpc-server-trafficsplit.yaml
-rm -f kubernetes/manifests/west/hm-cnn-namespace.yaml
-rm -f kubernetes/manifests/west/model-server-pv.yaml
-rm -f kubernetes/manifests/west/model-server-pvc.yaml
-rm -f kubernetes/manifests/west/torchserve-deployment.yaml
-rm -f kubernetes/manifests/west/torchserve-service.yaml
 echo "=================================================="
