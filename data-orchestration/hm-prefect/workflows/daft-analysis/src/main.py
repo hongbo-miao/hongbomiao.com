@@ -1,7 +1,7 @@
+import boto3
 import daft
 import ray
-from daft import DataCatalogType
-from daft.io.catalog import DataCatalogTable
+from daft.catalog import Catalog
 from prefect import flow
 
 
@@ -12,18 +12,14 @@ def hm_daft_analysis() -> None:
         ray_address,
         runtime_env={
             "pip": [
-                "daft[aws,deltalake,ray]==0.4.7",
+                "daft[aws,deltalake,ray]==0.7.26",
             ],
         },
     )
-    daft.context.set_runner_ray(ray_address)
+    daft.set_runner_ray(ray_address)
 
-    table = DataCatalogTable(
-        catalog=DataCatalogType.GLUE,
-        database_name="production_motor_db",
-        table_name="motor_data",
-    )
-
-    df = daft.read_deltalake(table)
+    database_name = "production_motor_db"
+    catalog = Catalog.from_glue(database_name, client=boto3.client("glue"))
+    df = catalog.get_table(f"{database_name}.motor_data").read()
     df = df.where(df["_event_id"] == "ad7953cd-6d49-4929-8180-99555bebc255")
     df.show(5)
