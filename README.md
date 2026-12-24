@@ -621,7 +621,6 @@ Some experiments go beyond what's practical in production. Take what works for y
     - **PEFT** - Hugging Face library implementing parameter-efficient fine-tuning methods including Low-Rank Adaptation (LoRA), prefix tuning, and adapters
     - **TRL** - Hugging Face library for training large language models with reinforcement learning including Supervised Fine-Tuning (SFT), Proximal Policy Optimization (PPO), and Direct Preference Optimization (DPO)
     - **Unsloth** - Efficient large language model (LLM) fine-tuning on single GPU via custom Triton kernels
-    - **torchtune** - PyTorch-native, modular distributed large language model (LLM) fine-tuning
     - **Axolotl** - YAML-driven distributed large language model (LLM) fine-tuning
     - **LLaMA-Factory** - Distributed large language model (LLM) fine-tuning with optional web interface
     - **SWIFT** - Distributed large language model (LLM) fine-tuning with support for multiple algorithms and optimization techniques
