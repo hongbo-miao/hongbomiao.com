@@ -1,32 +1,26 @@
-import importlib
-from unittest.mock import MagicMock
+import asyncio
+from pathlib import Path
+from unittest.mock import AsyncMock, MagicMock
 
-import cocoindex
+import main
 import pytest
 
 
-class TestEmbedMarkdownToPostgres:
-    def test_exports_embedded_chunks(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        # Keep the plain function, because building a real flow needs Postgres
-        monkeypatch.setattr(
-            cocoindex,
-            "flow_def",
-            lambda **_: lambda function: function,
-        )
-        main = importlib.import_module("main")
-        flow_builder = MagicMock()
-        data_scope = MagicMock()
+class TestEmbedFile:
+    def test_embeds_each_chunk(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        embedder = AsyncMock()
+        embedder.embed.side_effect = len
+        monkeypatch.setattr(main.coco, "use_context", lambda _: embedder)
+        text = "# Title\n\n" + "word " * 800
+        file = MagicMock(read_text=AsyncMock(return_value=text))
+        file.file_path.path = Path("note.md")
+        table = MagicMock()
 
-        main.embed_markdown_to_postgres(flow_builder, data_scope)
+        asyncio.run(main.embed_file(file, table))
 
-        source = flow_builder.add_source.call_args.args[0]
-        assert source.path == "data"
-        embeddings = data_scope.add_collector.return_value
-        assert set(embeddings.collect.call_args.kwargs) == {
-            "filename",
-            "location",
-            "text",
-            "embedding",
-        }
-        vector_index = embeddings.export.call_args.kwargs["vector_indexes"][0]
-        assert vector_index.field_name == "embedding"
+        rows = [call.kwargs["row"] for call in table.declare_row.call_args_list]
+        assert len(rows) > 1
+        for row in rows:
+            assert row.filename == "note.md"
+            assert row.text == text[row.chunk_start : row.chunk_end]
+            assert row.embedding == len(row.text)
