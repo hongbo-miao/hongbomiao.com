@@ -29,4 +29,5 @@ RUN apt-get update && apt-get install --yes --no-install-recommends \
 COPY --from=builder /usr/src/app/target/release/multimedia-publisher ./
 COPY .env.development ./
 COPY .env.production ./
+USER 65532
 CMD ["./multimedia-publisher"]
