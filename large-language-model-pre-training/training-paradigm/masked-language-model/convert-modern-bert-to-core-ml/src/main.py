@@ -4,12 +4,23 @@ from pathlib import Path
 import coremltools as ct
 import numpy as np
 import torch
+from coremltools.converters.mil import Builder, register_torch_op
+from coremltools.converters.mil.frontend.torch.converter import TranscriptionContext
+from coremltools.converters.mil.frontend.torch.internal_graph import (
+    InternalTorchIRNode,
+)
 from coremltools.models.model import MLModel
 from transformers import AutoModelForMaskedLM, AutoTokenizer
 from transformers.modeling_outputs import MaskedLMOutput
 from transformers.tokenization_utils_base import BatchEncoding, PreTrainedTokenizerBase
 
 logger = logging.getLogger(__name__)
+
+
+# Core ML Tools lacks this op, which Transformers uses for a scalar mask of True
+@register_torch_op
+def new_ones(context: TranscriptionContext, node: InternalTorchIRNode) -> None:
+    context.add(Builder.const(val=True, name=node.name))
 
 
 class ModernBertMaskedLanguageModelWrapper(torch.nn.Module):
