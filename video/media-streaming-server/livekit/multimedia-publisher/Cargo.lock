@@ -544,7 +544,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -1224,7 +1224,7 @@ dependencies = [
  "livekit-common",
  "livekit-data-stream",
  "livekit-datatrack",
- "livekit-protocol 0.12.0",
+ "livekit-protocol",
  "livekit-rpc",
  "livekit-signaling",
  "log",
@@ -1247,7 +1247,7 @@ dependencies = [
  "base64 0.21.7",
  "chrono",
  "http",
- "livekit-protocol 0.12.0",
+ "livekit-protocol",
  "livekit-region",
  "livekit-token",
  "log",
@@ -1266,18 +1266,18 @@ dependencies = [
 
 [[package]]
 name = "livekit-common"
-version = "0.2.4"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6b237a7adaceb23f900b98e10889dca033996e074d1e07ffc544c919f9fa36f5"
+checksum = "eb60ce43830e4c5b92c3d1b0b1d2dd29e3ec958c07f15d99c6a51781f8cca446"
 dependencies = [
- "livekit-protocol 0.13.0",
+ "livekit-protocol",
 ]
 
 [[package]]
 name = "livekit-data-stream"
-version = "0.3.4"
+version = "0.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3a556821134d2cd1aacd58513f4519adf0f3e57746cc1ef94680201f434a5e90"
+checksum = "394c7d299f8ea797fac35c37a293c9481d2ff12e9f94b9580e4d91def592fc68"
 dependencies = [
  "async-compression",
  "bmrng",
@@ -1286,7 +1286,7 @@ dependencies = [
  "from_variants",
  "futures-util",
  "livekit-common",
- "livekit-protocol 0.13.0",
+ "livekit-protocol",
  "log",
  "parking_lot",
  "prost",
@@ -1308,7 +1308,7 @@ dependencies = [
  "from_variants",
  "futures-core",
  "indexmap",
- "livekit-protocol 0.12.0",
+ "livekit-protocol",
  "log",
  "rand 0.9.5",
  "thiserror 2.0.24",
@@ -1348,18 +1348,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "livekit-protocol"
-version = "0.13.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2ed973389537c0e7008b7f5d19ce21cf5e40a96ce110d6fc2e68444e20835df7"
-dependencies = [
- "pbjson",
- "pbjson-types",
- "prost",
- "serde",
-]
-
-[[package]]
 name = "livekit-region"
 version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1370,13 +1358,13 @@ dependencies = [
 
 [[package]]
 name = "livekit-rpc"
-version = "0.4.4"
+version = "0.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "74f68347062a4f96cc7c46f85c6a99d07141e4b99895cdfcf7a2ad7ae3a50882"
+checksum = "ff4d6a318b640617c51d0a7e6f9af4f29de473b9d31295a25cb86bd0531650b0"
 dependencies = [
  "livekit-common",
  "livekit-data-stream",
- "livekit-protocol 0.13.0",
+ "livekit-protocol",
  "log",
  "parking_lot",
  "semver",
@@ -1387,9 +1375,9 @@ dependencies = [
 
 [[package]]
 name = "livekit-signaling"
-version = "0.4.3"
+version = "0.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3826622763d4f8d7842a75649a0bf2bccb6cef3a125da0b12368992c524922af"
+checksum = "530948d7830540cb95ee00595808b8a158175646e8c7de1330eae93cb54edbaa"
 dependencies = [
  "base64 0.21.7",
  "device-info",
@@ -1397,7 +1385,7 @@ dependencies = [
  "http",
  "livekit-common",
  "livekit-net",
- "livekit-protocol 0.13.0",
+ "livekit-protocol",
  "livekit-region",
  "log",
  "os_info",
@@ -1412,13 +1400,13 @@ dependencies = [
 
 [[package]]
 name = "livekit-token"
-version = "0.6.3"
+version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8d70147fd25b20b43ffa58f723cd52cd7b6a6b97c68f8a2f65c7c022c1ad958f"
+checksum = "ab803f1870acda94ed86d5d5ab5f697381c2563716a7215421da276ed230fcb1"
 dependencies = [
  "hmac",
  "jsonwebtoken",
- "livekit-protocol 0.13.0",
+ "livekit-protocol",
  "serde",
  "serde_json",
  "sha2",
@@ -1510,7 +1498,7 @@ dependencies = [
  "dotenvy",
  "livekit",
  "livekit-api",
- "livekit-protocol 0.12.0",
+ "livekit-protocol",
  "serde",
  "serde_json",
  "tokio",
@@ -1993,7 +1981,7 @@ dependencies = [
  "once_cell",
  "socket2",
  "tracing",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -2230,7 +2218,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.101.0",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -2584,7 +2572,7 @@ dependencies = [
  "fastrand",
  "once_cell",
  "rustix",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -3120,7 +3108,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
