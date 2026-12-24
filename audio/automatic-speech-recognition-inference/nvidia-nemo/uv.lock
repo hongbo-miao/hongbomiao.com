@@ -7,9 +7,6 @@ resolution-markers = [
     "sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
-[manifest]
-constraints = [{ name = "torch", specifier = "<2.15.0" }]
-
 [[package]]
 name = "absl-py"
 version = "2.5.1"
@@ -1460,6 +1457,7 @@ version = "1.0.0"
 source = { virtual = "." }
 dependencies = [
     { name = "nemo-toolkit", extra = ["asr"] },
+    { name = "torch" },
 ]
 
 [package.dev-dependencies]
@@ -1470,7 +1468,10 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "nemo-toolkit", extras = ["asr"], specifier = "==3.0.0" }]
+requires-dist = [
+    { name = "nemo-toolkit", extras = ["asr"], specifier = "==3.0.0" },
+    { name = "torch", specifier = "==2.14.1" },
+]
 
 [package.metadata.requires-dev]
 dev = [
