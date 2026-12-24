@@ -544,6 +544,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=api/api-rust/scripts
     uv run poe static-type-check-python --project=audio/audio-signal-analysis/hm-librosa
     uv run poe static-type-check-python --project=audio/automatic-speech-recognition-evaluation/hm-jiwer
+    uv run poe static-type-check-python --project=audio/automatic-speech-recognition-fine-tuning/fine-tune-whisper
     uv run poe static-type-check-python --project=audio/automatic-speech-recognition-inference/hm-faster-whisper
     uv run poe static-type-check-python --project=audio/automatic-speech-recognition-inference/hm-whisperx
     uv run poe static-type-check-python --project=audio/automatic-speech-recognition-inference/nvidia-nemo
@@ -666,7 +667,6 @@ static-type-check-python:
     uv run poe static-type-check-python --project=large-language-model-inference/kv-caching
     uv run poe static-type-check-python --project=large-language-model-inference/speculative-decoding
     uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation
-    uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/fine-tune-whisper
     uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation
     uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/hm-axolotl
     uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/hm-llama-factory
