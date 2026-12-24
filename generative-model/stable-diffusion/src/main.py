@@ -82,7 +82,7 @@ class StableDiffusionGenerator:
                 num_images_per_prompt=image_number,
                 width=width,
                 height=height,
-                inference_step_number=inference_step_number,
+                num_inference_steps=inference_step_number,
                 guidance_scale=guidance_scale,
                 generator=generator,
             )
