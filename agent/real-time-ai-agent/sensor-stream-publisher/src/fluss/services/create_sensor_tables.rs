@@ -40,7 +40,7 @@ pub async fn create_sensor_tables(connection: &FlussConnection) -> Result<()> {
                 .column("latest_pressure_kilopascal", DataTypes::double())
                 .column("reading_count", DataTypes::bigint())
                 .column("updated_timestamp", DataTypes::bigint())
-                .primary_key(vec!["sensor_id"])
+                .primary_key(vec!["sensor_id"])?
                 .build()?,
         )
         .build()?;
