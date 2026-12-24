@@ -94,7 +94,16 @@ name: . Lint
         required: true
         type: boolean
       # Applications
-      api-go:
+      api-go-config-loader:
+        required: true
+        type: boolean
+      api-go-decision-logger:
+        required: true
+        type: boolean
+      api-go-graphql-server:
+        required: true
+        type: boolean
+      api-go-grpc-server:
         required: true
         type: boolean
       api-node:
@@ -440,9 +449,9 @@ jobs:
         run: |
           uv run --locked poe lint-editorconfig
 
-  lint-go-api-go:
-    name: Go (api-go)
-    if: ${{ inputs.workflow || inputs.api-go }}
+  lint-go-api-go-config-loader:
+    name: Go (api-go-config-loader)
+    if: ${{ inputs.workflow || inputs.api-go-config-loader }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -451,13 +460,73 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: api/api-go/go.mod
-          cache-dependency-path: api/api-go/go.sum
+          go-version-file: api/api-go/config-loader/go.mod
+          cache-dependency-path: api/api-go/config-loader/go.sum
       - name: Lint Go
         uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
           version: latest
-          working-directory: api/api-go
+          working-directory: api/api-go/config-loader
+          args: --timeout=10m
+
+  lint-go-api-go-decision-logger:
+    name: Go (api-go-decision-logger)
+    if: ${{ inputs.workflow || inputs.api-go-decision-logger }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: api/api-go/decision-logger/go.mod
+          cache-dependency-path: api/api-go/decision-logger/go.sum
+      - name: Lint Go
+        uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
+        with:
+          version: latest
+          working-directory: api/api-go/decision-logger
+          args: --timeout=10m
+
+  lint-go-api-go-graphql-server:
+    name: Go (api-go-graphql-server)
+    if: ${{ inputs.workflow || inputs.api-go-graphql-server }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: api/api-go/graphql-server/go.mod
+          cache-dependency-path: api/api-go/graphql-server/go.sum
+      - name: Lint Go
+        uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
+        with:
+          version: latest
+          working-directory: api/api-go/graphql-server
+          args: --timeout=10m
+
+  lint-go-api-go-grpc-server:
+    name: Go (api-go-grpc-server)
+    if: ${{ inputs.workflow || inputs.api-go-grpc-server }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: api/api-go/grpc-server/go.mod
+          cache-dependency-path: api/api-go/grpc-server/go.sum
+      - name: Lint Go
+        uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
+        with:
+          version: latest
+          working-directory: api/api-go/grpc-server
           args: --timeout=10m
 
   lint-html:
@@ -809,16 +878,34 @@ jobs:
         run: |
           packer fmt -check -diff .
 
-  lint-protocol-buffers-api-go:
-    name: Protocol Buffers (api-go)
-    if: ${{ inputs.workflow || inputs.api-go }}
+  lint-protocol-buffers-api-go-graphql-server:
+    name: Protocol Buffers (api-go-graphql-server)
+    if: ${{ inputs.workflow || inputs.api-go-graphql-server }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Lint Protocol Buffers
-        working-directory: api/api-go
+        working-directory: api/api-go/graphql-server
+        run: |
+          docker run \
+            --rm \
+            --volume="$(pwd):/workspace" \
+            --workdir=/workspace \
+            bufbuild/buf \
+            lint
+
+  lint-protocol-buffers-api-go-grpc-server:
+    name: Protocol Buffers (api-go-grpc-server)
+    if: ${{ inputs.workflow || inputs.api-go-grpc-server }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Lint Protocol Buffers
+        working-directory: api/api-go/grpc-server
         run: |
           docker run \
             --rm \

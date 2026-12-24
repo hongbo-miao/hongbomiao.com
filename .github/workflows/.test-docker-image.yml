@@ -13,7 +13,16 @@ name: . Test Docker Image
         required: true
         type: boolean
       # Applications
-      api-go:
+      api-go-config-loader:
+        required: true
+        type: boolean
+      api-go-decision-logger:
+        required: true
+        type: boolean
+      api-go-graphql-server:
+        required: true
+        type: boolean
+      api-go-grpc-server:
         required: true
         type: boolean
       api-node:
@@ -126,13 +135,13 @@ jobs:
 
   hm-config-loader-build:
     name: hm-config-loader | Build
-    if: ${{ inputs.dockerignore || inputs.api-go }}
+    if: ${{ inputs.dockerignore || inputs.api-go-config-loader }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yml
     with:
       image: hm-config-loader
-      file: ./api/api-go/deployment/config_loader/Dockerfile
+      file: ./api/api-go/config-loader/Dockerfile
       push: false
 
   hm-confluent-schema-registry-build:
@@ -160,35 +169,35 @@ jobs:
 
   hm-decision-logger-build:
     name: hm-decision-logger | Build
-    if: ${{ inputs.dockerignore || inputs.api-go }}
+    if: ${{ inputs.dockerignore || inputs.api-go-decision-logger }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yml
     with:
       image: hm-decision-logger
-      file: ./api/api-go/deployment/decision_logger/Dockerfile
+      file: ./api/api-go/decision-logger/Dockerfile
       push: false
 
   hm-graphql-server-build:
     name: hm-graphql-server | Build
-    if: ${{ inputs.dockerignore || inputs.api-go }}
+    if: ${{ inputs.dockerignore || inputs.api-go-graphql-server }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yml
     with:
       image: hm-graphql-server
-      file: ./api/api-go/deployment/graphql_server/Dockerfile
+      file: ./api/api-go/graphql-server/Dockerfile
       push: false
 
   hm-grpc-server-build:
     name: hm-grpc-server | Build
-    if: ${{ inputs.dockerignore || inputs.api-go }}
+    if: ${{ inputs.dockerignore || inputs.api-go-grpc-server }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yml
     with:
       image: hm-grpc-server
-      file: ./api/api-go/deployment/grpc_server/Dockerfile
+      file: ./api/api-go/grpc-server/Dockerfile
       push: false
 
   hm-kafka-iot-kafka-connect-build:

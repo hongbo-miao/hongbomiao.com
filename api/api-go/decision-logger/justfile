@@ -1,0 +1,40 @@
+run:
+    go run main.go
+
+go-mod-initialize:
+    go mod init github.com/hongbo-miao/lab/api/api-go/decision-logger
+
+go-mod-tidy:
+    go mod tidy
+
+go-test:
+    go test ./...
+
+go-test-coverage:
+    go test ./... -race -coverprofile=coverage.txt -covermode=atomic
+
+lint-go-fmt:
+    gofmt -l .
+
+lint-go-fmt-fix:
+    gofmt -w .
+
+lint-go:
+    golangci-lint run ./...
+
+lint-go-fix:
+    golangci-lint run ./... --fix
+
+gzip-call:
+    echo '{"foo": "bar"}' | gzip | curl --verbose --include --data-binary @- -H "Content-Encoding: gzip" http://localhost:41797/logs
+
+# Docker
+docker-build:
+    cd ../../.. && \
+    docker build --file=api/api-go/decision-logger/Dockerfile --tag=ghcr.io/hongbo-miao/hm-decision-logger:latest .
+
+docker-push:
+    docker push ghcr.io/hongbo-miao/hm-decision-logger:latest
+
+docker-run:
+    docker run --publish=0.0.0.0:41797:41797 --name=hm-decision-logger --rm --env=ENVIRONMENT=production ghcr.io/hongbo-miao/hm-decision-logger

@@ -1,0 +1,62 @@
+run:
+    go run main.go
+
+go-mod-initialize:
+    go mod init github.com/hongbo-miao/lab/api/api-go/graphql-server
+
+go-mod-tidy:
+    go mod tidy
+
+go-test:
+    go test ./...
+
+go-test-coverage:
+    go test ./... -race -coverprofile=coverage.txt -covermode=atomic
+
+lint-go-fmt:
+    gofmt -l .
+
+lint-go-fmt-fix:
+    gofmt -w .
+
+lint-go:
+    golangci-lint run ./...
+
+lint-go-fix:
+    golangci-lint run ./... --fix
+
+# Protocol Buffers
+proto-generate:
+    protoc proto/greet/v1/greet.proto --go_out=plugins=grpc:.
+    protoc proto/torchserve/v1/inference.proto --go_out=plugins=grpc:.
+    protoc proto/torchserve/v1/management.proto --go_out=plugins=grpc:.
+
+lint-protocol-buffers:
+    buf lint
+
+# OPA
+opa-test:
+    opa test internal/policies/*.rego --verbose
+
+opa-test-coverage:
+    opa test internal/policies/*.rego --coverage --format=json
+
+lint-opa-fmt:
+    opa fmt -l internal/policies/*.rego
+
+lint-opa-fmt-fix:
+    opa fmt -w internal/policies/*.rego
+
+static-type-check-opa:
+    opa check internal/policies/*.rego
+
+# Docker
+docker-build:
+    cd ../../.. && \
+    docker build --file=api/api-go/graphql-server/Dockerfile --tag=ghcr.io/hongbo-miao/hm-graphql-server:latest .
+
+docker-push:
+    docker push ghcr.io/hongbo-miao/hm-graphql-server:latest
+
+docker-run:
+    docker run --publish=0.0.0.0:31800:31800 --name=hm-graphql-server --rm --env=ENVIRONMENT=production ghcr.io/hongbo-miao/hm-graphql-server

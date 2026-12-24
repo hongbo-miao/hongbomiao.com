@@ -27,11 +27,26 @@ jobs:
         id: filter
         with:
           filters: |
-            api-go:
+            api-go-config-loader:
               - '.dockerignore'
               - '.github/workflows/.build-docker-image.yml'
               - '.github/workflows/build.yml'
-              - 'api/api-go/**'
+              - 'api/api-go/config-loader/**'
+            api-go-decision-logger:
+              - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
+              - '.github/workflows/build.yml'
+              - 'api/api-go/decision-logger/**'
+            api-go-graphql-server:
+              - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
+              - '.github/workflows/build.yml'
+              - 'api/api-go/graphql-server/**'
+            api-go-grpc-server:
+              - '.dockerignore'
+              - '.github/workflows/.build-docker-image.yml'
+              - '.github/workflows/build.yml'
+              - 'api/api-go/grpc-server/**'
             api-node:
               - '.dockerignore'
               - '.github/workflows/.build-docker-image.yml'
@@ -130,7 +145,10 @@ jobs:
               - '.github/workflows/build.yml'
               - 'web/**'
     outputs:
-      api-go: ${{ steps.filter.outputs.api-go }}
+      api-go-config-loader: ${{ steps.filter.outputs.api-go-config-loader }}
+      api-go-decision-logger: ${{ steps.filter.outputs.api-go-decision-logger }}
+      api-go-graphql-server: ${{ steps.filter.outputs.api-go-graphql-server }}
+      api-go-grpc-server: ${{ steps.filter.outputs.api-go-grpc-server }}
       api-node: ${{ steps.filter.outputs.api-node }}
       api-python: ${{ steps.filter.outputs.api-python }}
       api-rust: ${{ steps.filter.outputs.api-rust }}
@@ -195,41 +213,41 @@ jobs:
   build-hm-graphql-server:
     name: Build hm-graphql-server
     needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.api-go == 'true' }}
+    if: ${{ needs.detect-changes.outputs.api-go-graphql-server == 'true' }}
     uses: ./.github/workflows/.build-docker-image.yml
     with:
       image: hm-graphql-server
-      file: ./api/api-go/deployment/graphql_server/Dockerfile
+      file: ./api/api-go/graphql-server/Dockerfile
       push: true
 
   build-hm-grpc-server:
     name: Build hm-grpc-server
     needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.api-go == 'true' }}
+    if: ${{ needs.detect-changes.outputs.api-go-grpc-server == 'true' }}
     uses: ./.github/workflows/.build-docker-image.yml
     with:
       image: hm-grpc-server
-      file: ./api/api-go/deployment/grpc_server/Dockerfile
+      file: ./api/api-go/grpc-server/Dockerfile
       push: true
 
   build-hm-config-loader:
     name: Build hm-config-loader
     needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.api-go == 'true' }}
+    if: ${{ needs.detect-changes.outputs.api-go-config-loader == 'true' }}
     uses: ./.github/workflows/.build-docker-image.yml
     with:
       image: hm-config-loader
-      file: ./api/api-go/deployment/config_loader/Dockerfile
+      file: ./api/api-go/config-loader/Dockerfile
       push: true
 
   build-hm-decision-logger:
     name: Build hm-decision-logger
     needs: detect-changes
-    if: ${{ needs.detect-changes.outputs.api-go == 'true' }}
+    if: ${{ needs.detect-changes.outputs.api-go-decision-logger == 'true' }}
     uses: ./.github/workflows/.build-docker-image.yml
     with:
       image: hm-decision-logger
-      file: ./api/api-go/deployment/decision_logger/Dockerfile
+      file: ./api/api-go/decision-logger/Dockerfile
       push: true
 
   build-hm-prefect-calculate:
