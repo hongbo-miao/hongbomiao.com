@@ -5,11 +5,6 @@ name: Renovate
   schedule:
     - cron: 17 */4 * * *
   workflow_dispatch:
-    inputs:
-      ignore-schedule:
-        description: Ignore schedules, so lock files refresh on any day
-        type: boolean
-        default: false
 
 concurrency:
   group: ${{ github.workflow }}
@@ -55,7 +50,8 @@ jobs:
         env:
           LOG_LEVEL: debug
           RENOVATE_REPOSITORIES: ${{ github.repository }}
-          RENOVATE_FORCE: ${{ inputs.ignore-schedule && '{"schedule":null}' || '' }}
+          # Refresh lock files on manual runs too, not only on Mondays
+          RENOVATE_FORCE: ${{ github.event_name == 'workflow_dispatch' && '{"schedule":null}' || '' }}
           # Docker Hub refuses anonymous tag requests past page 10
           RENOVATE_DOCKER_MAX_PAGES: 10
           # Allow updating the Gradle wrapper files
