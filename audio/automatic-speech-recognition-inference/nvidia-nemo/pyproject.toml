@@ -4,6 +4,7 @@ version = "1.0.0"
 requires-python = "==3.13.18"
 dependencies = [
   "nemo-toolkit[asr]==3.0.0",
+  "torch==2.14.1",
 ]
 
 [dependency-groups]
@@ -16,8 +17,6 @@ dev = [
 [tool.uv]
 package = false
 required-version = ">=0.11.0"
-# PyTorch 2.15 removed torch.jit.script, which NeMo uses
-constraint-dependencies = ["torch<2.15.0"]
 
 [tool.poe.tasks]
 dev = "python src/main.py"

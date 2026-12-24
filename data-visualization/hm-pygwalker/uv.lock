@@ -7,9 +7,6 @@ resolution-markers = [
     "sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
-[manifest]
-constraints = [{ name = "polars", specifier = "<2.0.0" }]
-
 [[package]]
 name = "annotated-types"
 version = "0.8.0"
@@ -224,6 +221,7 @@ name = "hm-pygwalker"
 version = "1.0.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "polars" },
     { name = "pygwalker", extra = ["polars"] },
 ]
 
@@ -235,7 +233,10 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "pygwalker", extras = ["polars"], specifier = "==0.5.0.5" }]
+requires-dist = [
+    { name = "polars", specifier = "==1.44.2" },
+    { name = "pygwalker", extras = ["polars"], specifier = "==0.5.0.5" },
+]
 
 [package.metadata.requires-dev]
 dev = [

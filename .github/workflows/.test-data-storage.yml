@@ -18,6 +18,9 @@ name: . Test Data Storage
       delta-lake-write-to-delta-lake:
         required: true
         type: boolean
+      flink-paimon:
+        required: true
+        type: boolean
       hm-duckdb-query-duckdb:
         required: true
         type: boolean
@@ -510,6 +513,42 @@ jobs:
           slug: hongbo-miao/lab
           directory: data-storage/hm-hdf5
           flags: ${{ github.job }}
+
+  flink-paimon-test:
+    name: Flink Paimon (${{ matrix.directory }}) | Test
+    if: ${{ inputs.workflow || inputs.flink-paimon }}
+    strategy:
+      fail-fast: false
+      matrix:
+        directory:
+          - data-storage/doris/storage-compute-decoupled/flink
+          - data-storage/paimon/postgres-to-paimon/flink
+          - kubernetes/cilium/multi-cloud-data-pipeline/flink
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build
+        env:
+          DIRECTORY: ${{ matrix.directory }}
+        run: |
+          docker build --tag=flink-paimon "${DIRECTORY}"
+      - name: Test
+        run: |
+          cat > test.sql << 'EOF'
+          SET 'execution.target' = 'local';
+          SET 'execution.runtime-mode' = 'batch';
+          SET 'table.dml-sync' = 'true';
+          SET 'sql-client.execution.result-mode' = 'tableau';
+          CREATE CATALOG paimon WITH ('type' = 'paimon', 'warehouse' = 'file:/tmp/paimon');
+          CREATE TABLE paimon.`default`.readings (id INT PRIMARY KEY NOT ENFORCED, reading DOUBLE);
+          INSERT INTO paimon.`default`.readings VALUES (1, 20.5), (2, 21.5);
+          SELECT * FROM paimon.`default`.readings;
+          EOF
+          docker run --rm --volume="${PWD}/test.sql:/test.sql:ro" flink-paimon bin/sql-client.sh -f /test.sql | tee output.txt
+          # The SQL client exits with 0 even when a statement fails
+          grep --quiet '2 rows in set' output.txt
 
   prometheus-test:
     name: Prometheus | Test
