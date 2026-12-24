@@ -47,11 +47,6 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Create placeholder properties
-        if: ${{ inputs.image == 'hm-flink-stream-tweets' }}
-        working-directory: data-processing/flink/applications/stream-tweets/src/main/resources
-        run: |
-          cp application-production.properties.template application-production.properties
       - name: Build Docker image
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:

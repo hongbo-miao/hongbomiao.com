@@ -7,17 +7,15 @@ import (
 var query = graphql.NewObject(graphql.ObjectConfig{
 	Name: "Query",
 	Fields: graphql.Fields{
-		"seed":                    &seedGraphQLField,
-		"debouncedSeed":           &debouncedSeedGraphQLField,
-		"currentTime":             &currentTimeGraphQLField,
-		"opa":                     &opaGraphQLField,
-		"opal":                    &opalGraphQLField,
-		"me":                      &meGraphQLField,
-		"user":                    &userGraphQLField,
-		"greeting":                &greetingGraphQLField,
-		"dog":                     &dogGraphQLField,
-		"twitterHashtag":          &twitterHashtagGraphQLField,
-		"trendingTwitterHashtags": &trendingTwitterHashtagsGraphQLField,
+		"seed":          &seedGraphQLField,
+		"debouncedSeed": &debouncedSeedGraphQLField,
+		"currentTime":   &currentTimeGraphQLField,
+		"opa":           &opaGraphQLField,
+		"opal":          &opalGraphQLField,
+		"me":            &meGraphQLField,
+		"user":          &userGraphQLField,
+		"greeting":      &greetingGraphQLField,
+		"dog":           &dogGraphQLField,
 	},
 })
 

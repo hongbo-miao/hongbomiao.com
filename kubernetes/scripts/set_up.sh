@@ -87,6 +87,4 @@ if [ $is_debug = false ]; then
   echo "# West cluster"
   kubectl config use-context k3d-west
   echo "=================================================="
-
-  # source kubernetes/bin/utils/install_hm_streaming.sh
 fi

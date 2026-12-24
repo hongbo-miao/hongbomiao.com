@@ -18,9 +18,6 @@ name: . Test Data Processing
       convert-rrd-to-lance:
         required: true
         type: boolean
-      flink-stream-tweets:
-        required: true
-        type: boolean
       hm-cocoindex-embed-markdown-to-postgres:
         required: true
         type: boolean
@@ -659,25 +656,6 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-processing/hm-spark/applications/spark-connect
-
-  flink-stream-tweets-test:
-    name: Flink (stream-tweets) | Test
-    if: ${{ inputs.workflow || inputs.flink-stream-tweets }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Java
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: corretto
-          cache: maven
-          java-version-file: data-processing/flink/applications/stream-tweets/.java-version
-      - name: Test
-        working-directory: data-processing/flink/applications/stream-tweets
-        run: |
-          mvn test
 
   kafka-sticky-telemetry-stream-publisher-test:
     name: Kafka (sticky-telemetry-stream-publisher) | Test

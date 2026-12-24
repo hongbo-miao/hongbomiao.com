@@ -25,9 +25,6 @@ name: . Test Docker Image
       api-rust:
         required: true
         type: boolean
-      flink-stream-tweets:
-        required: true
-        type: boolean
       hm-alpine:
         required: true
         type: boolean
@@ -170,17 +167,6 @@ jobs:
     with:
       image: hm-decision-logger
       file: ./api/api-go/deployment/decision_logger/Dockerfile
-      push: false
-
-  hm-flink-stream-tweets-build:
-    name: hm-flink-stream-tweets | Build
-    if: ${{ inputs.dockerignore || inputs.flink-stream-tweets }}
-    permissions:
-      contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
-    with:
-      image: hm-flink-stream-tweets
-      file: ./data-processing/flink/applications/stream-tweets/Dockerfile
       push: false
 
   hm-graphql-server-build:
