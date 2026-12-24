@@ -14,9 +14,19 @@ spec:
       labels:
         app: audio-stream-transcriber
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: audio-stream-transcriber
           image: audio-stream-transcriber
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           env:
             - name: ENVIRONMENT
               value: development
