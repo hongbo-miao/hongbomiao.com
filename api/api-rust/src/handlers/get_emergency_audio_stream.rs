@@ -13,16 +13,16 @@ use crate::shared::emergency_audio_stream::utils::handle_emergency_audio_websock
 #[derive(Deserialize, ToSchema, utoipa::IntoParams)]
 #[into_params(parameter_in = Query)]
 pub struct WebSocketParams {
-    /// ID of the fire stream to connect to
+    /// ID of the emergency stream to connect to
     pub emergency_stream_id: String,
 }
 
-/// WebSocket endpoint for fire audio streaming
+/// WebSocket endpoint for emergency audio streaming
 #[utoipa::path(
     get,
     path = "/ws/emergency-audio-stream",
     params(
-        ("emergency_stream_id" = String, Query, description = "ID of the fire stream to connect to")
+        ("emergency_stream_id" = String, Query, description = "ID of the emergency stream to connect to")
     ),
     responses(
         (status = 101, description = "WebSocket connection established"),
