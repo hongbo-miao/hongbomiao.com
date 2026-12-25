@@ -2,6 +2,8 @@
 #include <nvtx3/nvToolsExt.h>
 
 #include <algorithm>
+#include <cstdio>
+#include <cstdlib>
 #include <vector>
 
 constexpr int kSize = 8192;
@@ -26,23 +28,30 @@ __global__ void transposeTiled(float* output, const float* input) {
   output[y * kSize + x] = tile[threadIdx.x][threadIdx.y];
 }
 
+void check(cudaError_t error) {
+  if (error != cudaSuccess) {
+    fprintf(stderr, "CUDA error: %s\n", cudaGetErrorString(error));
+    exit(EXIT_FAILURE);
+  }
+}
+
 int main() {
   size_t bytes = sizeof(float) * kSize * kSize;
   std::vector<float> pageable(kSize * kSize, 1.0f);
   float* pinned;
   float* input;
   float* output;
-  cudaMallocHost(&pinned, bytes);
-  cudaMalloc(&input, bytes);
-  cudaMalloc(&output, bytes);
+  check(cudaMallocHost(&pinned, bytes));
+  check(cudaMalloc(&input, bytes));
+  check(cudaMalloc(&output, bytes));
   std::copy(pageable.begin(), pageable.end(), pinned);
 
   nvtxRangePushA("copy pageable");
-  cudaMemcpy(input, pageable.data(), bytes, cudaMemcpyHostToDevice);
+  check(cudaMemcpy(input, pageable.data(), bytes, cudaMemcpyHostToDevice));
   nvtxRangePop();
 
   nvtxRangePushA("copy pinned");
-  cudaMemcpy(input, pinned, bytes, cudaMemcpyHostToDevice);
+  check(cudaMemcpy(input, pinned, bytes, cudaMemcpyHostToDevice));
   nvtxRangePop();
 
   dim3 grid(kSize / kTile, kSize / kTile);
@@ -50,15 +59,17 @@ int main() {
 
   nvtxRangePushA("transpose naive");
   transposeNaive<<<grid, block>>>(output, input);
-  cudaDeviceSynchronize();
+  check(cudaGetLastError());
+  check(cudaDeviceSynchronize());
   nvtxRangePop();
 
   nvtxRangePushA("transpose tiled");
   transposeTiled<<<grid, block>>>(output, input);
-  cudaDeviceSynchronize();
+  check(cudaGetLastError());
+  check(cudaDeviceSynchronize());
   nvtxRangePop();
 
-  cudaFree(input);
-  cudaFree(output);
-  cudaFreeHost(pinned);
+  check(cudaFree(input));
+  check(cudaFree(output));
+  check(cudaFreeHost(pinned));
 }
