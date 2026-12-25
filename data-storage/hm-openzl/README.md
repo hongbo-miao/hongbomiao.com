@@ -17,6 +17,19 @@ The number after each name is the compression level: zstd's default (3) and high
 - **OpenZL -1 is the fast option.** It compresses nearly as fast as zstd -3, with less than half the size. It also beats OpenZL's default, -6, on both size and compression speed.
 - **Layout explains part of the gap.** OpenZL gets each field separately, while zstd here gets the original records. With separate fields, zstd reaches up to x2.99, still half of OpenZL -7's ratio.
 
+## Real Data
+
+Synthetic data favors OpenZL -7, so the same code was also run on two public datasets. These runs are not part of `just dev`.
+
+| Ratio | zstd -3 (default) | zstd -22 | OpenZL -1 | OpenZL -6 (default) | OpenZL -7 |
+| --- | --- | --- | --- | --- | --- |
+| Synthetic telemetry (21.00 MB) | x1.92 | x2.13 | x4.12 | x4.03 | **x5.92** |
+| [WISDM](https://archive.ics.uci.edu/dataset/507/wisdm+smartphone+and+smartwatch+activity+and+biometrics+dataset) phone accelerometer, first 1,000,000 records (23.00 MB) | x1.52 | x1.66 | x2.69 | **x2.94** | x2.71 |
+| [SAO](https://sun.aei.polsl.pl/~sdeor/index.php?page=silesia) star catalog (7.25 MB) | x1.31 | x1.45 | x1.78 | x1.82 | **x3.08** |
+
+- **OpenZL is smaller than zstd on all three**, but its lead is smaller on the two real datasets.
+- **OpenZL -7 is not always the smallest.** On the WISDM data, the default level 6 beats it.
+
 ## All Levels
 
 ### OpenZL
