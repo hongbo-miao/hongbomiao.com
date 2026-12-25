@@ -48,7 +48,7 @@ __global__ void transposeNaive(float* output, const float* input) {
 
 ## Run it
 
-You need a Linux computer with an NVIDIA GPU, your own or in the cloud. Install the [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads), which includes both tools, and [just](https://just.systems).
+You need a Linux computer with an NVIDIA GPU, your own or in the cloud. Install the [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads), which includes both tools.
 
 In this folder, run:
 
