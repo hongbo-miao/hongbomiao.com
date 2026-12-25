@@ -624,6 +624,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=data-storage/hm-lancedb
     uv run poe static-type-check-python --project=data-storage/hm-protobuf
     uv run poe static-type-check-python --project=data-storage/hm-vortex
+    uv run poe static-type-check-python --project=data-storage/hm-zipnn
     uv run poe static-type-check-python --project=data-storage/lance
     uv run poe static-type-check-python --project=data-storage/turso
     uv run poe static-type-check-python --project=data-transport/arrow-flight/arrow-flight-client

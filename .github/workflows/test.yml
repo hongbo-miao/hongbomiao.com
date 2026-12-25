@@ -605,6 +605,8 @@ jobs:
               - 'kubernetes/hm-traefik/**'
             hm-vortex:
               - 'data-storage/hm-vortex/**'
+            hm-zipnn:
+              - 'data-storage/hm-zipnn/**'
             hm-prowler:
               - 'security/hm-prowler/**'
             hm-pulumi:
@@ -1143,6 +1145,7 @@ jobs:
       hm-whisperx: ${{ steps.filter.outputs.hm-whisperx }}
       hm-xgboost: ${{ steps.filter.outputs.hm-xgboost }}
       hm-xxhash: ${{ steps.filter.outputs.hm-xxhash }}
+      hm-zipnn: ${{ steps.filter.outputs.hm-zipnn }}
       iads-config-reader: ${{ steps.filter.outputs.iads-config-reader }}
       iads-data-producer: ${{ steps.filter.outputs.iads-data-producer }}
       iads-data-reader: ${{ steps.filter.outputs.iads-data-reader }}
@@ -1523,6 +1526,7 @@ jobs:
       hm-lancedb: ${{ needs.detect-changes.outputs.hm-lancedb == 'true' }}
       hm-protobuf: ${{ needs.detect-changes.outputs.hm-protobuf == 'true' }}
       hm-vortex: ${{ needs.detect-changes.outputs.hm-vortex == 'true' }}
+      hm-zipnn: ${{ needs.detect-changes.outputs.hm-zipnn == 'true' }}
       lance: ${{ needs.detect-changes.outputs.lance == 'true' }}
       multi-cloud-data-pipeline-flink: ${{ needs.detect-changes.outputs.multi-cloud-data-pipeline-flink == 'true' }}
       paimon-postgres-to-paimon-flink: ${{ needs.detect-changes.outputs.paimon-postgres-to-paimon-flink == 'true' }}
