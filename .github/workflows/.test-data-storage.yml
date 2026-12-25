@@ -42,9 +42,6 @@ name: . Test Data Storage
       hm-lancedb:
         required: true
         type: boolean
-      hm-openzl:
-        required: true
-        type: boolean
       hm-protobuf:
         required: true
         type: boolean
@@ -454,41 +451,6 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
           directory: data-storage/hm-protobuf
-          flags: ${{ github.job }}
-
-  openzl-test:
-    name: OpenZL | Test
-    if: ${{ inputs.workflow || inputs.hm-openzl }}
-    runs-on: ubuntu-26.04
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: 0.13.17
-          enable-cache: true
-          prune-cache: true
-          cache-dependency-glob: data-storage/hm-openzl/uv.lock
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: data-storage/hm-openzl/.python-version
-      - name: Install dependencies
-        working-directory: data-storage/hm-openzl
-        run: |
-          uv sync --locked --dev
-      - name: Test
-        working-directory: data-storage/hm-openzl
-        run: |
-          uv run --locked poe test-coverage
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: hongbo-miao/lab
-          directory: data-storage/hm-openzl
           flags: ${{ github.job }}
 
   vortex-test:
