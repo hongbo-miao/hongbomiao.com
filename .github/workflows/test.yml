@@ -389,8 +389,6 @@ jobs:
               - 'embedded-system/decode-can-trc-data/**'
             dense-transformer:
               - 'large-language-model-architecture/dense-transformer/**'
-            development-aws-glue-spark-scripts:
-              - 'infrastructure/opentofu/environments/development/aws/general/files/aws-glue/spark-scripts/**'
             dust-dds-publisher:
               - 'data-transport/dust-dds/dust-dds-publisher/**'
             dust-dds-subscriber:
@@ -1008,7 +1006,6 @@ jobs:
       delta-lake-read-delta-lake-by-trino: ${{ steps.filter.outputs.delta-lake-read-delta-lake-by-trino }}
       delta-lake-write-to-delta-lake: ${{ steps.filter.outputs.delta-lake-write-to-delta-lake }}
       dense-transformer: ${{ steps.filter.outputs.dense-transformer }}
-      development-aws-glue-spark-scripts: ${{ steps.filter.outputs.development-aws-glue-spark-scripts }}
       dinov3: ${{ steps.filter.outputs.dinov3 }}
       direct-preference-optimization-low-rank-adaptation: ${{ steps.filter.outputs.direct-preference-optimization-low-rank-adaptation }}
       doris-storage-compute-decoupled-flink: ${{ steps.filter.outputs.doris-storage-compute-decoupled-flink }}
