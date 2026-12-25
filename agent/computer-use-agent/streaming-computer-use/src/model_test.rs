@@ -1,42 +1,41 @@
+use std::time::Duration;
+
 use anyhow::Result;
 
-use crate::board::{all_cells, draw, is_hit, to_half_size};
-use crate::click::{median_ms, parse_click};
-use crate::vision_model::{ANSWER_PREFIX, VisionModel};
+use crate::board::{all_cells, draw, is_hit, middle, to_half_size};
+use crate::click::parse_click;
+use crate::evaluation::Options;
+use crate::vision_model::VisionModel;
+
+#[derive(Default)]
+pub struct ModelResult {
+    pub looks: Vec<Duration>,
+    pub reads: Vec<Duration>,
+    pub writes: Vec<Duration>,
+    pub totals: Vec<Duration>,
+    /// From the click to the middle of the square, in screen pixels
+    pub distances: Vec<f64>,
+    pub hit_count: usize,
+}
 
 /// Time the model alone, on every position of the square.
-pub fn run(vision_model: &mut VisionModel) -> Result<()> {
+pub fn run(model: &mut VisionModel, options: Options) -> Result<ModelResult> {
     // The first answer warms up the model and is not counted
-    let warm_up = vision_model.answer(&to_half_size(&draw((0, 0))))?;
-    println!(
-        "First answer: {ANSWER_PREFIX}{}, {} tokens written",
-        warm_up.text, warm_up.token_count
-    );
+    model.answer(&to_half_size(&draw((0, 0))), options, |_| Ok(()))?;
 
-    let (mut looks, mut reads, mut writes, mut totals) = (vec![], vec![], vec![], vec![]);
-    let mut misses = vec![];
+    let mut result = ModelResult::default();
     for cell in all_cells() {
-        let image = to_half_size(&draw(cell));
-        let answer = vision_model.answer(&image)?;
-        looks.push(answer.look);
-        reads.push(answer.read);
-        writes.push(answer.write);
-        totals.push(answer.look + answer.read + answer.write);
-        if !parse_click(&answer.text).is_some_and(|position| is_hit(cell, position)) {
-            misses.push((cell, answer.text));
-        }
+        let answer = model.answer(&to_half_size(&draw(cell)), options, |_| Ok(()))?;
+        result.looks.push(answer.look);
+        result.reads.push(answer.read);
+        result.writes.push(answer.write);
+        result.totals.push(answer.look + answer.read + answer.write);
+        let click = parse_click(&answer.text);
+        result.hit_count += usize::from(click.is_some_and(|click| is_hit(cell, click)));
+        result.distances.push(click.map_or(f64::INFINITY, |(x, y)| {
+            let (middle_x, middle_y) = middle(cell);
+            (x - middle_x).hypot(y - middle_y)
+        }));
     }
-
-    let cell_count = totals.len();
-    println!("Picture tokens: {}", warm_up.picture_token_count);
-    println!(
-        "Median of {cell_count}: look {:.0} ms, read {:.0} ms, write {:.0} ms, total {:.0} ms, hits {}/{cell_count}",
-        median_ms(looks),
-        median_ms(reads),
-        median_ms(writes),
-        median_ms(totals),
-        cell_count - misses.len(),
-    );
-    println!("Misses: {misses:?}");
-    Ok(())
+    Ok(result)
 }

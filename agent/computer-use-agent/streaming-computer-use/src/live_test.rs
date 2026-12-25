@@ -6,15 +6,16 @@ use std::time::{Duration, Instant};
 use anyhow::{Context, Result, anyhow};
 
 use crate::board::{Board, is_target_visible};
-use crate::click::median_ms;
-use crate::computer::{Command, StepResult, parse_command, run_step, start_next_step};
+pub use crate::computer::StepResult;
+use crate::computer::{Command, parse_command, run_step, start_next_step};
+use crate::evaluation::{EVERYTHING, Options};
 use crate::peer::{Incoming, Outgoing, Peer};
 use crate::video::{FRAME_INTERVAL, NewestFrame, VideoDecoder, film};
 use crate::vision_model::VisionModel;
-use crate::watcher::{Mode, watch};
+use crate::watcher::watch;
 
 pub const SEED: u64 = 0;
-const STEP_COUNT: usize = 20;
+const STEP_COUNT: usize = 10;
 const CHANGE_COUNT: usize = 40;
 const CHANGE_INTERVAL: Duration = Duration::from_millis(100);
 const PICTURE_TIMEOUT: Duration = Duration::from_secs(10);
@@ -116,7 +117,7 @@ fn with_session<T>(board: &Board, test: impl FnOnce(Session) -> Result<T>) -> Re
 }
 
 /// Measure how long a change on the screen takes to reach the model side.
-fn measure_video_delay() -> Result<Vec<Duration>> {
+pub fn measure_video_delay() -> Result<Vec<Duration>> {
     with_session(&Board::new(SEED), |session| {
         let wait_for_target = || {
             let target = session.board.target();
@@ -142,7 +143,7 @@ fn measure_video_delay() -> Result<Vec<Duration>> {
 /// Click until `on_step` returns false.
 fn click_moving_targets(
     model: &mut VisionModel,
-    mode: Mode,
+    options: Options,
     board: &Board,
     mut on_step: impl FnMut(StepResult) -> bool + Send,
 ) -> Result<()> {
@@ -170,7 +171,7 @@ fn click_moving_targets(
             });
             watch(
                 model,
-                mode,
+                options,
                 newest_frame,
                 &done_messages,
                 &to_computer,
@@ -183,34 +184,16 @@ fn click_moving_targets(
     })
 }
 
-pub fn run(model: &mut VisionModel) -> Result<()> {
-    let delays = measure_video_delay()?;
-    println!(
-        "Change to picture over WebRTC: {:.0} ms, median of {CHANGE_COUNT}\n",
-        median_ms(delays)
-    );
-
-    println!("| While the mouse moves | Square moves to click | Clicks on the old place | Hits |");
-    println!("| --- | --- | --- | --- |");
-    for (name, mode) in [("Wait", Mode::Wait), ("Keep watching", Mode::Watch)] {
-        let mut results = Vec::new();
-        click_moving_targets(model, mode, &Board::new(SEED), |result| {
-            results.push(result);
-            results.len() <= STEP_COUNT
-        })?;
-        // The first step warms up and is not counted
-        results.remove(0);
-        println!(
-            "| {name} | {:.0} ms | {} | {}/{STEP_COUNT} |",
-            median_ms(results.iter().map(|result| result.elapsed).collect()),
-            results
-                .iter()
-                .map(|result| result.old_place_click_count)
-                .sum::<usize>(),
-            results.iter().filter(|result| result.is_hit).count(),
-        );
-    }
-    Ok(())
+/// Time everything together: video, network, mouse and model. The same seed moves the square in the same way.
+pub fn run(model: &mut VisionModel, options: Options, seed: u64) -> Result<Vec<StepResult>> {
+    let mut results = Vec::new();
+    click_moving_targets(model, options, &Board::new(seed), |result| {
+        results.push(result);
+        results.len() <= STEP_COUNT
+    })?;
+    // The first step warms up and is not counted
+    results.remove(0);
+    Ok(results)
 }
 
 /// Keep clicking for the window, until it is closed.
@@ -221,7 +204,7 @@ pub fn run_for_window(
 ) -> Result<()> {
     let mut step_count = 0;
     let mut hit_count = 0;
-    click_moving_targets(model, Mode::Watch, board, |result| {
+    click_moving_targets(model, EVERYTHING, board, |result| {
         step_count += 1;
         hit_count += usize::from(result.is_hit);
         let caption = format!(

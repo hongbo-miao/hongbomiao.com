@@ -18,19 +18,19 @@ use pmetal_runtime::CompiledFn;
 use pmetal_runtime::compat::{Array, ops};
 
 use crate::board::{PICTURE_HEIGHT, PICTURE_WIDTH};
+use crate::click::{certain_text, is_box_complete};
+use crate::evaluation::Options;
 
 const CONTEXT_SIZE: usize = 4096;
 const MAX_ANSWER_TOKENS: usize = 30;
 /// A position has a time, a row and a column
 const POSITION_AXES: usize = 3;
 // Qwen's own way to write a box
-pub const ANSWER_PREFIX: &str = "{\"bbox_2d\": [";
+const ANSWER_PREFIX: &str = "{\"bbox_2d\": [";
 
 pub struct Answer {
-    /// What the model wrote after the prefix
+    /// What follows the prefix
     pub text: String,
-    pub token_count: usize,
-    pub picture_token_count: usize,
     pub look: Duration,
     pub read: Duration,
     pub write: Duration,
@@ -76,7 +76,13 @@ impl VisionModel {
         })
     }
 
-    pub fn answer(&mut self, image: &RgbImage) -> Result<Answer> {
+    /// Find the box in the picture. `on_text` gets the unfinished answer after every step.
+    pub fn answer(
+        &mut self,
+        image: &RgbImage,
+        options: Options,
+        mut on_text: impl FnMut(&str) -> Result<()>,
+    ) -> Result<Answer> {
         let look_started_at = Instant::now();
         let picture = self.vision.processor.preprocess_image(image)?;
         let picture_token_count = picture.num_tokens(self.vision.config.vision.spatial_merge_size);
@@ -126,28 +132,52 @@ impl VisionModel {
         let read = read_started_at.elapsed();
 
         let write_started_at = Instant::now();
-        let mut answer_tokens = vec![];
-        for position in (encoded.positions.next_position..).take(MAX_ANSWER_TOKENS) {
-            // The GPU starts on the next token while this one is checked
-            let embeddings = model.embed_tokens(&token)?;
+        let mut text = String::new();
+        let mut token_count = 0;
+        let mut position = encoded.positions.next_position;
+        let mut read_next = |tokens: &Array| -> Result<Array> {
+            let next_position = position + tokens.dim(1);
+            let positions: Vec<_> = (position..next_position).collect();
+            position = next_position;
+            let embeddings = model.embed_tokens(tokens)?;
             let next_token = pick_token(&model.forward_embeddings_last(
                 &embeddings,
-                Some(&Array::from_i32_slice(&[position])),
+                Some(&Array::from_i32_slice(&positions)),
                 Some(&mut self.cache),
                 None,
             )?);
             ops::async_eval([&next_token]);
-            let answer_token = token.item_u32();
-            answer_tokens.push(answer_token);
-            if self.tokenizer.decode(&[answer_token])?.contains(']') {
+            Ok(next_token)
+        };
+        while token_count < MAX_ANSWER_TOKENS {
+            // Without skipping, the GPU can start on the next token before this one is known
+            let early_token = if options.skip_certain_text {
+                None
+            } else {
+                Some(read_next(&token)?)
+            };
+            let mut new_tokens = vec![token.item_u32()];
+            token_count += 1;
+            text += &self.tokenizer.decode(&new_tokens)?;
+            if options.skip_certain_text {
+                // The model reads this together with its last token, instead of writing it step by step
+                let certain = certain_text(&text);
+                if !certain.is_empty() {
+                    new_tokens.extend(self.tokenizer.encode(certain)?);
+                    text += certain;
+                }
+            }
+            on_text(&text)?;
+            if text.contains(']') || (options.skip_certain_text && is_box_complete(&text)) {
                 break;
             }
-            token = next_token;
+            token = match early_token {
+                Some(token) => token,
+                None => read_next(&to_token_array(&new_tokens)?)?,
+            };
         }
         Ok(Answer {
-            text: self.tokenizer.decode(&answer_tokens)?,
-            token_count: answer_tokens.len(),
-            picture_token_count,
+            text,
             look,
             read,
             write: write_started_at.elapsed(),

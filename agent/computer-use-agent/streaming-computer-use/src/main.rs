@@ -1,6 +1,7 @@
 mod board;
 mod click;
 mod computer;
+mod evaluation;
 mod live_test;
 mod model_test;
 mod peer;
@@ -49,15 +50,16 @@ fn run_with_window(model_directory: &Path) -> Result<()> {
 
 fn main() -> Result<()> {
     let mut arguments = env::args().skip(1);
-    let usage =
-        "usage: streaming-computer-use <window|benchmark|benchmark-model> <model directory>";
+    let usage = "usage: streaming-computer-use <window|evaluate> <model directory> [experiment...]";
     let mode = arguments.next().context(usage)?;
     let model_directory = PathBuf::from(arguments.next().context(usage)?);
 
     match mode.as_str() {
         "window" => run_with_window(&model_directory),
-        "benchmark" => live_test::run(&mut load_model(&model_directory)?),
-        "benchmark-model" => model_test::run(&mut load_model(&model_directory)?),
+        "evaluate" => evaluation::run(
+            &mut load_model(&model_directory)?,
+            &arguments.collect::<Vec<_>>(),
+        ),
         _ => bail!(usage),
     }
 }

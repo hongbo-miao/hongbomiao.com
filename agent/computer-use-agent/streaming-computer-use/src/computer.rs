@@ -19,11 +19,14 @@ pub struct StepResult {
 }
 
 struct Mouse {
-    position: Position,
+    /// Unknown while only the rough direction is known
+    click_position: Option<Position>,
     commanded_at: Instant,
 }
 
 pub enum Command {
+    /// Start moving, and wait for the exact place to click
+    Move(Position),
     Click(Position),
     Stop,
 }
@@ -32,11 +35,14 @@ pub fn parse_command(text: &str) -> Option<Command> {
     if text == "stop" {
         return Some(Command::Stop);
     }
-    let mut numbers = text.strip_prefix("click ")?.split(' ');
-    Some(Command::Click((
-        numbers.next()?.parse().ok()?,
-        numbers.next()?.parse().ok()?,
-    )))
+    let (name, numbers) = text.split_once(' ')?;
+    let (x, y) = numbers.split_once(' ')?;
+    let position = (x.parse().ok()?, y.parse().ok()?);
+    match name {
+        "move" => Some(Command::Move(position)),
+        "click" => Some(Command::Click(position)),
+        _ => None,
+    }
 }
 
 /// The computer side: move a simulated mouse, and let a newer command change its course.
@@ -57,6 +63,7 @@ pub fn run_step(
             .map(|commanded_at| commanded_at + moves_after);
         let mouse_arrives_at = mouse
             .as_ref()
+            .filter(|mouse| mouse.click_position.is_some())
             .map(|mouse| mouse.commanded_at + MOUSE_TRAVEL);
         let next_event_at = target_moves_at.into_iter().chain(mouse_arrives_at).min();
 
@@ -69,12 +76,16 @@ pub fn run_step(
                 mouse = None;
                 continue;
             }
-            Ok(Command::Click(position)) => {
-                board.move_mouse(position);
-                let commanded_at = Instant::now();
+            Ok(command @ (Command::Move(position) | Command::Click(position))) => {
+                // A mouse that is already on its way only changes its direction
+                let commanded_at = mouse
+                    .as_ref()
+                    .filter(|mouse| mouse.click_position.is_none())
+                    .map_or_else(Instant::now, |mouse| mouse.commanded_at);
+                board.move_mouse(position, commanded_at + MOUSE_TRAVEL);
                 first_commanded_at.get_or_insert(commanded_at);
                 mouse = Some(Mouse {
-                    position,
+                    click_position: matches!(command, Command::Click(_)).then_some(position),
                     commanded_at,
                 });
                 continue;
@@ -93,7 +104,10 @@ pub fn run_step(
         }
         let arrived_mouse = mouse.take().context("the mouse is not moving")?;
         let moved_at = target_moved_at.context("the square has not moved yet")?;
-        let is_hit = board.click(arrived_mouse.position);
+        let click_position = arrived_mouse
+            .click_position
+            .context("the mouse does not know where to click")?;
+        let is_hit = board.click(click_position);
         if arrived_mouse.commanded_at < moved_at {
             old_place_click_count += 1;
             outgoing.send(Outgoing::Text("done".to_owned()))?;
