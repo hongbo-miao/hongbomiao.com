@@ -38,8 +38,10 @@ let project = Project(
       dependencies: [
         .external(name: "FluidAudio"),
         .external(name: "Hub"),
+        .external(name: "HuggingFace"),
         .external(name: "KokoroSwift"),
         .external(name: "MLXFast"),
+        .external(name: "MLXHuggingFace"),
         .external(name: "MLXLLM"),
         .external(name: "MLXLMCommon"),
         .external(name: "MLXUtilsLibrary"),

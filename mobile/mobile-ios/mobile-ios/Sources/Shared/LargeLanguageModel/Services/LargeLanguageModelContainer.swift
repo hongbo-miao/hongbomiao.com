@@ -1,12 +1,15 @@
 import Foundation
+import HuggingFace
+import MLXHuggingFace
 import MLXLLM
 import MLXLMCommon
+import Tokenizers
 
 enum LargeLanguageModelContainer {
   private static let modelContainerTask = Task<ModelContainer, Error> {
-    try await LLMModelFactory.shared.loadContainer(
+    try await #huggingFaceLoadModelContainer(
       configuration: AppConfig.largeLanguageModelRegistryConfiguration
-    ) { _ in }
+    )
   }
 
   static func loadLargeLanguageModelContainer() async throws -> ModelContainer {
