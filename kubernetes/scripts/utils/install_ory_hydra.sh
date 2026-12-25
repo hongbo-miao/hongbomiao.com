@@ -10,7 +10,6 @@ pgrep kubectl | xargs kill -9
 echo "=================================================="
 
 echo "# Install ORY Hydra"
-kubectl apply --filename=kubernetes/manifests/ory-hydra/hm-ory-hydra-namespace.yaml
 helm upgrade \
   ory-hydra \
   hydra \

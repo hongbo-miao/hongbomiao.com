@@ -16,7 +16,7 @@ echo "=================================================="
 # kubectl logs --namespace=hm-elastic-system statefulset.apps/elastic-operator --follow
 
 # Deploy Elasticsearch
-echo "# Deploy Elasticsearch, Kibana, AMP"
+echo "# Deploy Elasticsearch, Kibana, APM"
 kubectl apply --filename=kubernetes/manifests/elastic/hm-elastic-namespace.yaml
 kubectl apply --filename=kubernetes/manifests/elastic/hm-elasticsearch.yaml
 kubectl apply --filename=kubernetes/manifests/elastic/hm-kibana.yaml
