@@ -643,6 +643,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Apache Arrow** - In-memory columnar format
 - **Vortex** - Arrow-compatible columnar format
 - **Lance** - Columnar file format for machine learning
+- **ZipNN** - Lossless compression for model weights
 - **Protocol Buffers (Protobuf)** - Data serialization format
 - **BLF** - Binary log format
 - **GeoJSON** - Geospatial data interchange format
