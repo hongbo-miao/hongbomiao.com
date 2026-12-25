@@ -599,6 +599,8 @@ jobs:
               - 'data-orchestration/hm-prefect/workflows/greet/**'
             hm-prefect-ingest-parquet-to-iceberg:
               - 'data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/**'
+            hm-openzl:
+              - 'data-storage/hm-openzl/**'
             hm-protobuf:
               - 'data-storage/hm-protobuf/**'
             hm-traefik:
@@ -1105,6 +1107,7 @@ jobs:
       hm-prefect-daft-analysis: ${{ steps.filter.outputs.hm-prefect-daft-analysis }}
       hm-prefect-greet: ${{ steps.filter.outputs.hm-prefect-greet }}
       hm-prefect-ingest-parquet-to-iceberg: ${{ steps.filter.outputs.hm-prefect-ingest-parquet-to-iceberg }}
+      hm-openzl: ${{ steps.filter.outputs.hm-openzl }}
       hm-protobuf: ${{ steps.filter.outputs.hm-protobuf }}
       hm-prowler: ${{ steps.filter.outputs.hm-prowler }}
       hm-pulumi: ${{ steps.filter.outputs.hm-pulumi }}
@@ -1521,6 +1524,7 @@ jobs:
       hm-duckdb-query-protobuf: ${{ needs.detect-changes.outputs.hm-duckdb-query-protobuf == 'true' }}
       hm-hdf5: ${{ needs.detect-changes.outputs.hm-hdf5 == 'true' }}
       hm-lancedb: ${{ needs.detect-changes.outputs.hm-lancedb == 'true' }}
+      hm-openzl: ${{ needs.detect-changes.outputs.hm-openzl == 'true' }}
       hm-protobuf: ${{ needs.detect-changes.outputs.hm-protobuf == 'true' }}
       hm-vortex: ${{ needs.detect-changes.outputs.hm-vortex == 'true' }}
       lance: ${{ needs.detect-changes.outputs.lance == 'true' }}

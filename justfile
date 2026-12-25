@@ -623,6 +623,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=data-storage/hm-duckdb/query-protobuf
     uv run poe static-type-check-python --project=data-storage/hm-hdf5
     uv run poe static-type-check-python --project=data-storage/hm-lancedb
+    uv run poe static-type-check-python --project=data-storage/hm-openzl
     uv run poe static-type-check-python --project=data-storage/hm-protobuf
     uv run poe static-type-check-python --project=data-storage/hm-vortex
     uv run poe static-type-check-python --project=data-storage/lance
