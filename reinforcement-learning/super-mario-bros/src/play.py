@@ -17,7 +17,11 @@ def main() -> None:
     device = get_device()
     network = ActorCriticNetwork(len(SIMPLE_MOVEMENT)).to(device)
     network.load_state_dict(
-        torch.load(OUTPUT_DIRECTORY / "agent.pt", map_location=device),
+        torch.load(
+            OUTPUT_DIRECTORY / "agent.pt",
+            map_location=device,
+            weights_only=True,
+        ),
     )
     evaluate_agent(
         network,
