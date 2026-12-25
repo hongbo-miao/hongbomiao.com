@@ -67,7 +67,6 @@ OpenZL accepts higher numbers, but its own levels stop at 7. Trying 8 to 22 save
 ```sh
 just install-dependencies
 just dev
-just compare-levels
 ```
 
-`just compare-levels` takes about 6 minutes.
+`just dev` runs every level and takes about 6 minutes.
