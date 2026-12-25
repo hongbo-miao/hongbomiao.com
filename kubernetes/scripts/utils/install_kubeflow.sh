@@ -13,13 +13,17 @@ kubectl apply --kustomize="github.com/kubeflow/pipelines/manifests/kustomize/env
 # kubectl delete namespace kubeflow
 echo "=================================================="
 
-echo "# Install Kubeflow Training Operator"
-# https://github.com/kubeflow/training-operator/issues/1841#issuecomment-1635334868
-kubectl apply --kustomize=kubernetes/manifests/kubeflow/kubeflow-training-operator
+echo "# Install Kubeflow Trainer"
+# https://trainer.kubeflow.org/en/latest/operator-guides/installation.html
+kubectl apply --server-side --kustomize=kubernetes/manifests/kubeflow/kubeflow-trainer/manager
+kubectl wait deployment --all --for=condition=available --namespace=kubeflow-system --timeout=300s
+kubectl apply --server-side --kustomize=kubernetes/manifests/kubeflow/kubeflow-trainer/runtimes
+# kubectl delete --kustomize=kubernetes/manifests/kubeflow/kubeflow-trainer/runtimes
+# kubectl delete --kustomize=kubernetes/manifests/kubeflow/kubeflow-trainer/manager
 echo "=================================================="
 
 echo "# Create a PyTorch training job"
-kubectl create --filename=https://raw.githubusercontent.com/kubeflow/training-operator/master/examples/pytorch/simple.yaml
-# kubectl get pytorchjobs --namespace=kubeflow
-# kubectl get pytorchjobs pytorch-simple --namespace=kubeflow --output=yaml
+kubectl create --filename=https://raw.githubusercontent.com/kubeflow/trainer/master/examples/yaml/01-multi-node.yaml
+# kubectl get trainjobs
+# kubectl logs --selector=jobset.sigs.k8s.io/jobset-name=multi-node-example
 echo "=================================================="

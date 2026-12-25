@@ -241,7 +241,7 @@ lint-kubernetes-manifest:
         -ignore-filename-pattern=kubernetes/manifests/argocd/ \
         -ignore-filename-pattern=kubernetes/manifests/elastic/ \
         -ignore-filename-pattern=kubernetes/manifests/hm-kafka/ \
-        -ignore-filename-pattern=kubernetes/manifests/kubeflow/kubeflow-training-operator/ \
+        -ignore-filename-pattern=kubernetes/manifests/kubeflow/kubeflow-trainer/ \
         -ignore-filename-pattern=kubernetes/manifests/postgres-operator/ \
         -ignore-filename-pattern=kubernetes/manifests/prometheus/ \
         -ignore-filename-pattern=kubernetes/manifests/yugabyte/ \
