@@ -80,7 +80,7 @@ jobs:
         working-directory: web-playwright
         run: |
           npx playwright install chromium --with-deps
-      - name: End-to-end test
+      - name: End-to-End Test
         working-directory: web-playwright
         run: |
           npm run end-to-end-test-58136
@@ -152,7 +152,7 @@ jobs:
         run: |
           npm run build
           npm run storybook-build
-      - name: Publish storybook to Chromatic
+      - name: Visual Test
         working-directory: web
         run: |
           npm run storybook-publish -- --project-token=${{ secrets.CHROMATIC_PROJECT_TOKEN }} --exit-zero-on-changes
