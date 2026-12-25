@@ -1,0 +1,31 @@
+zli := "build/openzl/zli"
+zstd := "build/openzl/deps/zstd/zstd"
+profile := "--profile=sddl2 --profile-arg=star.sddl"
+
+install-dependencies:
+    [ -d build/openzl ] || git clone --depth=1 --branch=v0.3.0 https://github.com/meta/openzl.git build/openzl
+    make --directory=build/openzl zli
+    make --directory=build/openzl/deps/zstd zstd
+
+# Skips the 28-byte header, splits the 28-byte stars into blocks of 5,000, and keeps about every fifth block for training
+download-data:
+    rm -rf data
+    mkdir -p data/samples data/blocks
+    curl --silent --fail --show-error --location https://sun.aei.polsl.pl/~sdeor/corpus/sao.bz2 | bunzip2 | tail -c +29 | split -b 140000 - data/blocks/
+    mv data/blocks/*[afkpuz] data/samples/
+    cat data/blocks/* > data/stars
+
+train:
+    {{ zli }} train data/samples {{ profile }} --output=data/star.zlc --force
+
+compress:
+    {{ zli }} compress data/stars --compressor=data/star.zlc --output=data/stars.zl --force
+    {{ zli }} decompress data/stars.zl --output=data/stars.restored --force
+    cmp data/stars data/stars.restored
+
+compare:
+    {{ zli }} benchmark data/stars --compressor=data/star.zlc
+    for level in 1 2 3 4 5 6 7; do {{ zli }} benchmark data/stars {{ profile }} --level=$level; done
+    {{ zstd }} --quiet --ultra -b1 -e22 data/stars
+
+dev: train compress compare
