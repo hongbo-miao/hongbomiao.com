@@ -7,7 +7,7 @@ services:
     volumes:
       - foundationdb-data:/var/fdb
     healthcheck:
-      test: [ "CMD-SHELL", "fdbcli --exec 'configure new single memory' --timeout 5; fdbcli --exec 'status minimal' --timeout 5 | grep --quiet 'The database is available'" ]
+      test: ["CMD-SHELL", "fdbcli --exec 'configure new single memory' --timeout 5; fdbcli --exec 'status minimal' --timeout 5 | grep --quiet 'The database is available'"]
       interval: 5s
       timeout: 15s
       retries: 12
