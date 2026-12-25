@@ -4,6 +4,10 @@ update-lock-file:
 install-dependencies:
     uv sync --dev
 
+download-data:
+    mkdir -p data
+    curl --silent --fail --show-error --location --output data/sao.bz2 https://sun.aei.polsl.pl/~sdeor/corpus/sao.bz2
+
 dev:
     uv run poe dev
 

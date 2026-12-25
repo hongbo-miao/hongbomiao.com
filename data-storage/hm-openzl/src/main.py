@@ -1,6 +1,7 @@
 import logging
 from collections.abc import Callable, Iterable
 from functools import partial
+from pathlib import Path
 
 import numpy as np
 from codec.types.compression_result import CompressionResult
@@ -10,11 +11,11 @@ from codec.utils.create_compressor import create_compressor
 from codec.utils.decompress_records import decompress_records
 from codec.utils.decompress_records_with_zstd import decompress_records_with_zstd
 from codec.utils.measure_compression import measure_compression
-from telemetry.utils.generate_telemetry_records import generate_telemetry_records
+from star_catalog.utils.read_star_catalog import read_star_catalog
 
 logger = logging.getLogger(__name__)
 
-RECORD_COUNT = 1_000_000
+STAR_CATALOG_PATH = Path("data/sao.bz2")
 OPENZL_LEVELS = range(1, 8)
 ZSTD_LEVELS = range(1, 23)
 
@@ -22,13 +23,12 @@ type Codec = tuple[Callable[[np.ndarray], bytes], Callable[[bytes], np.ndarray]]
 
 
 def main(
-    record_count: int = RECORD_COUNT,
+    records: np.ndarray,
     openzl_levels: Iterable[int] = OPENZL_LEVELS,
     zstd_levels: Iterable[int] = ZSTD_LEVELS,
 ) -> dict[str, CompressionResult]:
-    records = generate_telemetry_records(record_count)
     dtype = records.dtype
-    logger.info(f"{record_count} records, {records.nbytes / 1_000_000:.2f} MB")
+    logger.info(f"{len(records)} records, {records.nbytes / 1_000_000:.2f} MB")
 
     codecs: dict[str, Codec] = {
         f"OpenZL, level {level}": (
@@ -69,4 +69,4 @@ if __name__ == "__main__":
         level=logging.INFO,
         format="%(asctime)s - %(levelname)s - %(message)s",
     )
-    main()
+    main(read_star_catalog(STAR_CATALOG_PATH))
