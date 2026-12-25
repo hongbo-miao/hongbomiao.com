@@ -24,8 +24,9 @@ FROM docker.io/debian:trixie-slim AS release
 WORKDIR /app
 RUN apt-get update && apt-get install --yes --no-install-recommends \
     ca-certificates libglib2.0-0 libopus0 && rm -rf /var/lib/apt/lists/*
-COPY --from=builder /usr/src/app/audio-stream-transcriber/target/release/audio-stream-transcriber ./
+COPY --from=builder /usr/src/app/audio-stream-transcriber/target/release/audio-stream-transcriber /usr/src/app/audio-stream-transcriber/target/release/*.so ./
 COPY audio-stream-transcriber/.env.development ./
 COPY audio-stream-transcriber/.env.production ./
+ENV LD_LIBRARY_PATH=/app
 USER 65532
 CMD ["./audio-stream-transcriber"]
