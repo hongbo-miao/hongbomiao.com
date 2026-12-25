@@ -1,6 +1,6 @@
 # Streaming Computer Use
 
-A small vision language model watches live video of a pretend screen, finds a blue square and clicks it. It is written in Rust and shows what makes a computer use agent fast. It never touches the real screen or mouse.
+A small vision language model watches live video of a pretend screen, finds a blue square and clicks it. It can also fill in a form. It is written in Rust and shows what makes a computer use agent fast. It never touches the real screen or mouse.
 
 The two sides run in one program and only talk over WebRTC, through a simulated network with a 40 ms round trip and a 20 Mbit/s upload:
 
@@ -39,13 +39,21 @@ This opens a window that shows the mouse turning around when the square moves, w
 
 ```bash
 just evaluate
+just evaluate form
 just evaluate move-early
 just test
 ```
 
-`just evaluate` runs every experiment on the same squares and compares it with the first one, in about three minutes. With names, it only runs those and the first one. `just test` checks the rules around the model in a moment, without the model.
+Each task tests something else that a computer use agent has to be good at:
 
-To try a new idea, add an option to `Options` in `src/evaluation.rs`, use it where the idea belongs, and add a line to `EXPERIMENTS`.
+| Task | Tests | Counts as right |
+| --- | --- | --- |
+| `square` | Reacting fast when the screen changes | The click is on the square |
+| `form` | Doing many steps in a row | Every field has the right text, and the form was sent once |
+
+`just evaluate` runs every experiment and compares it with the first one of its task, in about eight minutes. All experiments of a task get the same squares or forms, and take turns. With the name of a task or an experiment, it only runs that, and the first one to compare with. `just test` checks the rules around the model in a moment, without the model. It also checks the form checker: a perfect run has to pass, and wrong runs have to fail.
+
+To try a new idea, add an option to `Options` or `FormOptions` in `src/evaluation.rs`, use it where the idea belongs, and add a line to `SQUARE_EXPERIMENTS` or `FORM_EXPERIMENTS`.
 
 ## How each approach works
 
@@ -56,6 +64,8 @@ To try a new idea, add an option to `Options` in `src/evaluation.rs`, use it whe
 | **Watch while moving** | Keep the eyes open while the hand moves. When the screen changes, the mouse stops and turns around, instead of first clicking on the old place. |
 | **Move early** | When someone says "upstairs, in the closet", start climbing the stairs at "upstairs". The model writes `450, 330, 512, 441`, and the first two numbers already are a corner of the box. The mouse starts moving there, and turns to the middle when the other two arrive. |
 | **Skip certain text** | Do not wait for words that can only be one thing. Positions end at 1000, so after `450` only a comma and a space can follow. The program fills them in, and the model reads them together with the last digit instead of writing them one by one. |
+| **Several actions** | Look at the form once and write down everything to do, instead of looking again after every field. Each action is sent as soon as it is written, so the mouse already moves while the model writes the next one. |
+| **Button list** | Tell the model what is on the screen, such as `3. Email`. It answers with the number 3 instead of working out a place in the picture. Real systems can read such a list from the accessibility tree that screen readers use. |
 | **Packed model** | Keep the 4-bit model packed while it runs. PMetal unpacks it by default, and the GPU then has to move more data for every token. |
 | **Reused prompt** | Read the instructions once and remember them, so that only the new picture is read. |
 | **Merged GPU steps** | Give the GPU one long list of work for the picture, instead of many small notes. |
@@ -84,6 +94,23 @@ The square jumps to another place while the simulated mouse is on its way, about
 - A change on the screen reaches the model side in about 50 ms, median of 40.
 - As soon as the screen changes, the model side sends `stop`. Without it, the mouse can still reach the old place while the model is thinking.
 - Both sides run on one computer, and the model still looks at one frame at a time.
+
+### Filling in a form
+
+Four fields and a button. The fields, their order and the texts change from form to form. Median of 20 forms:
+
+| Experiment | Correct forms | Time per form | Compared | Looks |
+| --- | --- | --- | --- | --- |
+| `one-action` | 20/20 | 3808 ms | | 5 |
+| `control-list` | 17/20 | 3322 ms | -486 ms | 5 |
+| `several-actions` | 13/20 | 2345 ms | -1463 ms | 1 |
+| `several-actions-with-list` | 19/20 | 2260 ms | -1548 ms | 1 |
+
+- Writing several actions at once saves the most time, because the model looks once instead of five times. On its own it is not reliable: this small model sometimes types the right text into the wrong field.
+- With the button list, it is about as reliable as one action at a time, and 1.7x as fast.
+- Of each time, 2000 ms is the chosen travel time of the mouse, 400 ms for each of the five actions. Without it, the time goes from 1808 ms to 260 ms.
+- The program keeps track of which steps are done. The agent does not check on the screen whether the text arrived in the right field.
+- The button list comes straight from the pretend screen, so the time to read a real one is left out.
 
 ### The model alone
 

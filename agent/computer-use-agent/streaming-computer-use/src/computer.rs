@@ -28,6 +28,8 @@ pub enum Command {
     /// Start moving, and wait for the exact place to click
     Move(Position),
     Click(Position),
+    /// Click on a field and type into it
+    Fill(Position, String),
     Stop,
 }
 
@@ -36,9 +38,10 @@ pub fn parse_command(text: &str) -> Option<Command> {
         return Some(Command::Stop);
     }
     let (name, numbers) = text.split_once(' ')?;
-    let (x, y) = numbers.split_once(' ')?;
-    let position = (x.parse().ok()?, y.parse().ok()?);
+    let mut parts = numbers.splitn(3, ' ');
+    let position = (parts.next()?.parse().ok()?, parts.next()?.parse().ok()?);
     match name {
+        "fill" => Some(Command::Fill(position, parts.next()?.to_owned())),
         "move" => Some(Command::Move(position)),
         "click" => Some(Command::Click(position)),
         _ => None,
@@ -90,6 +93,7 @@ pub fn run_step(
                 });
                 continue;
             }
+            Ok(Command::Fill(..)) => bail!("the square cannot be filled in"),
             Err(RecvTimeoutError::Timeout) if next_event_at.is_none() => {
                 bail!("the model side sent no command")
             }

@@ -6,11 +6,12 @@ use std::time::{Duration, Instant};
 use anyhow::{Context, Result, anyhow};
 
 use crate::board::{Board, is_target_visible};
+use crate::click::square_instructions;
 pub use crate::computer::StepResult;
 use crate::computer::{Command, parse_command, run_step, start_next_step};
 use crate::evaluation::{EVERYTHING, Options};
 use crate::peer::{Incoming, Outgoing, Peer};
-use crate::video::{FRAME_INTERVAL, NewestFrame, VideoDecoder, film};
+use crate::video::{FRAME_INTERVAL, NewestFrame, Screen, VideoDecoder, film};
 use crate::vision_model::VisionModel;
 use crate::watcher::watch;
 
@@ -23,18 +24,17 @@ const PICTURE_TIMEOUT: Duration = Duration::from_secs(10);
 const CLICK_DISPLAY: Duration = Duration::from_secs(1);
 
 /// Everything the two sides use to talk while they are connected.
-struct Session<'a> {
-    board: &'a Board,
-    newest_frame: &'a NewestFrame,
-    is_stopped: &'a AtomicBool,
-    to_model: Sender<Outgoing>,
-    to_computer: Sender<Outgoing>,
-    commands: Receiver<Command>,
-    done_messages: Receiver<()>,
+pub struct Session<'a> {
+    pub newest_frame: &'a NewestFrame,
+    pub is_stopped: &'a AtomicBool,
+    pub to_model: Sender<Outgoing>,
+    pub to_computer: Sender<Outgoing>,
+    pub commands: Receiver<Command>,
+    pub done_messages: Receiver<()>,
 }
 
 /// Connect both sides, film the screen, and run the test until it returns.
-fn with_session<T>(board: &Board, test: impl FnOnce(Session) -> Result<T>) -> Result<T> {
+pub fn with_session<T>(screen: &impl Screen, test: impl FnOnce(Session) -> Result<T>) -> Result<T> {
     str0m::crypto::from_feature_flags().install_process_default();
     let newest_frame = NewestFrame::default();
     let is_stopped = AtomicBool::new(false);
@@ -89,9 +89,8 @@ fn with_session<T>(board: &Board, test: impl FnOnce(Session) -> Result<T>) -> Re
                 let video_outgoing = to_model.clone();
                 let is_stopped = &is_stopped;
                 let film_thread =
-                    scope.spawn(move || film(board, needs_keyframe, is_stopped, &video_outgoing));
+                    scope.spawn(move || film(screen, needs_keyframe, is_stopped, &video_outgoing));
                 let result = test(Session {
-                    board,
                     newest_frame,
                     is_stopped,
                     to_model: to_model.clone(),
@@ -118,9 +117,10 @@ fn with_session<T>(board: &Board, test: impl FnOnce(Session) -> Result<T>) -> Re
 
 /// Measure how long a change on the screen takes to reach the model side.
 pub fn measure_video_delay() -> Result<Vec<Duration>> {
-    with_session(&Board::new(SEED), |session| {
+    let board = Board::new(SEED);
+    with_session(&board, |session| {
         let wait_for_target = || {
-            let target = session.board.target();
+            let target = board.target();
             session
                 .newest_frame
                 .wait_for(PICTURE_TIMEOUT, |frame| is_target_visible(target, frame))
@@ -131,7 +131,7 @@ pub fn measure_video_delay() -> Result<Vec<Duration>> {
         (0..CHANGE_COUNT)
             .map(|_| {
                 thread::sleep(CHANGE_INTERVAL + FRAME_INTERVAL.mul_f64(rand::random()));
-                session.board.move_target();
+                board.move_target();
                 let moved_at = Instant::now();
                 wait_for_target()?;
                 Ok(moved_at.elapsed())
@@ -149,7 +149,6 @@ fn click_moving_targets(
 ) -> Result<()> {
     with_session(board, |session| {
         let Session {
-            board,
             newest_frame,
             is_stopped,
             to_model,
@@ -202,6 +201,7 @@ pub fn run_for_window(
     board: &Board,
     captions: &Sender<String>,
 ) -> Result<()> {
+    model.read_instructions(&square_instructions())?;
     let mut step_count = 0;
     let mut hit_count = 0;
     click_moving_targets(model, EVERYTHING, board, |result| {
