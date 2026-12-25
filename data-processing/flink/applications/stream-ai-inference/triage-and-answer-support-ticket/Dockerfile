@@ -15,7 +15,7 @@ ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/fluss/fluss-flink-tier
 # Client-side lake connector, needed both by the tiering job above and by any Flink SQL reading a
 # $lake / union-read query against a tiered table (e.g. UnionReadReporter).
 ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/fluss/fluss-lake-paimon/1.0.0/fluss-lake-paimon-1.0.0.jar ${FLINK_HOME}/lib/
-# Paimon must be 2.0.0 — the <paimon.version> fluss-lake-paimon 1.0.0 is compiled against. A
+# Paimon must match the <paimon.version> that fluss-lake-paimon is compiled against. A
 # mismatched Paimon can fail only at tiering commit time, with an AbstractMethodError on
 # PaimonLakeCommitter$PaimonCommitCallback. See README.md — the symptom looks nothing like a
 # version problem.
@@ -25,14 +25,14 @@ ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/paimon/paimon-bundle/2
 # README.md's Streamhouse section.
 ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/paimon/paimon-s3/2.0.0/paimon-s3-2.0.0.jar ${FLINK_HOME}/lib/
 # fluss-lake-paimon's Flink-side catalog resolves lake tables via Paimon's Flink integration
-# (org.apache.paimon.flink.FlinkFileIOLoader), which paimon-bundle does not include. Paimon 2.0.0
-# has no paimon-flink-2.3; -2.2 is used because staying inside one Paimon release is what matters
-# and only the FileIO loader is needed from this jar.
+# (org.apache.paimon.flink.FlinkFileIOLoader), which paimon-bundle does not include. Its
+# Flink version may be older than the image's: only the FileIO loader is needed from this jar, and
+# staying inside one Paimon release is what matters.
 ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/paimon/paimon-flink-2.2/2.0.0/paimon-flink-2.2-2.0.0.jar ${FLINK_HOME}/lib/
 # The Flink-client CatalogContext.create() overload Fluss's LakeFlinkCatalog calls eagerly touches
 # Hadoop's FileSystem SPI list (org.apache.hadoop.hdfs.HdfsConfiguration, org.apache.hadoop.fs.
 # LeaseRecoverable, ...), unlike the Fluss coordinator's own codepath, which doesn't need this. See
-# README.md. hadoop-common must be >= 3.4.0 (LeaseRecoverable, HDFS-17094).
+# README.md. hadoop-common must be new enough to have LeaseRecoverable (HDFS-17094).
 ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-common/3.4.1/hadoop-common-3.4.1.jar ${FLINK_HOME}/lib/
 ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-hdfs-client/3.4.1/hadoop-hdfs-client-3.4.1.jar ${FLINK_HOME}/lib/
 # Reading the Paimon tier goes through parquet-hadoop, whose ParquetFileReader references
@@ -51,7 +51,7 @@ ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/fluss/fluss-flink-2.3/
 # files itself, directly from `remote.data.dir` (an s3:// URI — see kubernetes/fluss/helm-chart/values.yaml).
 ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/fluss/fluss-fs-s3/1.0.0/fluss-fs-s3-1.0.0.jar ${FLINK_HOME}/lib/
 
-# Flink's own S3 filesystem, for checkpoint storage (kubernetes/flink/stream-ai-inference.yaml
+# Flink's own S3 filesystem, for checkpoint storage (kubernetes/flink/triage-and-answer-support-ticket.yaml
 # state.checkpoints.dir) — a separate client from Fluss's fluss-fs-s3 above, and must go in
 # plugins/, not lib/, per Flink's plugin-loading convention.
 RUN mkdir -p "${FLINK_HOME}/plugins/s3-fs-hadoop" \

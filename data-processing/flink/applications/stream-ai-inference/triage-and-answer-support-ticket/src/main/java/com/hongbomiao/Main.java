@@ -137,7 +137,7 @@ public class Main {
     // streamhouse one side by side. See README.md's Streamhouse section for '$lake' union reads.
     //
     // The Paimon snapshot retention these two tables need in order to be union-read safely is not
-    // set here — Fluss 0.9.1 rejects the per-table 'table.datalake.paimon.' prefix — but on the
+    // set here — Fluss rejects the per-table 'table.datalake.paimon.' prefix — but on the
     // Paimon catalog instead, as 'datalake.paimon.table-default.snapshot.*' in
     // kubernetes/fluss/helm-chart/values.yaml. That is creation-time only, so it has to be in place
     // before these tables first appear. See README.md's Streamhouse section for why the stock
@@ -327,7 +327,7 @@ public class Main {
     // FlinkLogicalCorrelate(_, FlinkLogicalTableFunctionScan) — never fires, failing the job with a
     // bare "not enough rules to produce a node with desired properties: convention=STREAM_PHYSICAL".
     //
-    // `SELECT *` is also load-bearing on Flink 2.2.1: *any* projection above this correlate — even
+    // `SELECT *` is also load-bearing: *any* projection above this correlate — even
     // one that keeps the query vector — pushes a Calc down through it, which rewrites the correlate
     // into an uncorrelated FlinkLogicalJoin with a dangling field reference and fails to plan the
     // same way. See README.md; hence the DataStream round trip below rather than a narrowing view.

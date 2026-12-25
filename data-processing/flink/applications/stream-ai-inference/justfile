@@ -31,10 +31,7 @@ union-read-report:
         | kubectl --context=kind-flink-stream-ai-inference --namespace=stream-ai-inference apply --filename=-
     kubectl --context=kind-flink-stream-ai-inference --namespace=stream-ai-inference wait --for=condition=complete --timeout=10m job/union-read-report
     job_log=$(kubectl --context=kind-flink-stream-ai-inference --namespace=stream-ai-inference logs job/union-read-report)
-    # No output filtering here on purpose. The Job runs with `-Dlog4j.root.level=WARN`, so the log
-    # is already just the banner plus the pinned evidence loggers. Filtering by line was the wrong
-    # layer anyway: Flink logs multi-line messages (wrapped SQL, temp-dir lists) where only the
-    # first line carries a level prefix, so continuation lines always leaked through mid-banner.
+    # Drop any remaining log lines, so only the banner is printed
     grep --invert-match --extended-regexp '^[0-9]{2}:[0-9]{2}:[0-9]{2},[0-9]{3} (INFO|WARN|ERROR) ' <<< "$job_log"
     echo " The split the planner resolved — the definitive check:"
     echo "----------------------------------------------------------------"
