@@ -56,7 +56,7 @@ flowchart TD
     subgraph externalServices["Outside the jobs"]
         ollama["ollama<br/><i>Service → Ollama on the macOS host, Metal / MPS</i><br/>qwen3:0.6b · all-minilm:22m"]
         knowledgeBaseLoader["knowledge-base-loader<br/><i>one-shot Kubernetes Job</i>"]
-        zookeeper["zookeeper<br/><i>required by Fluss 0.9.x</i>"]
+        zookeeper["zookeeper<br/><i>required by Fluss</i>"]
 
         subgraph rustfs["rustfs · S3-compatible object storage"]
             lanceDataset[("vector-store<br/><i>/knowledge-base.lance</i>")]
