@@ -494,7 +494,8 @@ jobs:
   zipnn-test:
     name: ZipNN | Test
     if: ${{ inputs.workflow || inputs.hm-zipnn }}
-    runs-on: ubuntu-26.04-arm
+    # ZipNN 0.5.4 crashes on import on Arm Linux
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - name: Checkout
