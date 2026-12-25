@@ -52,7 +52,7 @@ Exploring ideas, experimenting, and sharing knowledge. The current focus is AI a
 
 Some experiments go beyond what's practical in production. Take what works for you and leave the rest.
 
-![Architecture](https://github.com/user-attachments/assets/50176a6a-3e7d-42a2-a578-4a3109ccdf46)
+![Architecture](https://github.com/user-attachments/assets/b2b27614-d7df-41f8-9cc2-bd001e63a532)
 
 # 🐚 tech stack
 
