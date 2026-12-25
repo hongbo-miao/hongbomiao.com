@@ -419,6 +419,9 @@ jobs:
               - 'large-language-model-post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation/**'
             doris-storage-compute-decoupled-flink:
               - 'data-storage/doris/storage-compute-decoupled/flink/**'
+            doris-storage-compute-decoupled-foundationdb:
+              - 'data-storage/doris/storage-compute-decoupled/kubernetes/doris/**'
+              - 'data-storage/doris/storage-compute-decoupled/kubernetes/foundationdb/**'
             doris-storage-compute-decoupled-ranger:
               - 'data-storage/doris/storage-compute-decoupled/ranger/**'
             export-yolo-to-onnx:
@@ -461,6 +464,10 @@ jobs:
               - 'cloud-platform/aws/aws-parallelcluster/pcluster/**'
             hm-catboost:
               - 'ensemble-learning/boosting/hm-catboost/**'
+            flink-postgres-to-paimon:
+              - 'data-processing/flink/applications/postgres-to-paimon/flink/**'
+            flink-stream-ai-inference:
+              - 'data-processing/flink/applications/stream-ai-inference/triage-and-answer-support-ticket/**'
             hm-cocoindex-embed-markdown-to-postgres:
               - 'data-processing/hm-cocoindex/flows/embed-markdown-to-postgres/**'
             hm-confluent-schema-registry:
@@ -771,6 +778,9 @@ jobs:
               - 'multimodal-model/vision-language-action-model/openvla/**'
             pack-unpack-data:
               - 'embedded-system/pack-unpack-data/**'
+            multi-cloud-data-pipeline-foundationdb:
+              - 'kubernetes/cilium/multi-cloud-data-pipeline/kubernetes/doris/**'
+              - 'kubernetes/cilium/multi-cloud-data-pipeline/kubernetes/foundationdb/**'
             paimon-postgres-to-paimon-flink:
               - 'data-storage/paimon/postgres-to-paimon/flink/**'
             plotly-heatmap:
@@ -1011,6 +1021,7 @@ jobs:
       dinov3: ${{ steps.filter.outputs.dinov3 }}
       direct-preference-optimization-low-rank-adaptation: ${{ steps.filter.outputs.direct-preference-optimization-low-rank-adaptation }}
       doris-storage-compute-decoupled-flink: ${{ steps.filter.outputs.doris-storage-compute-decoupled-flink }}
+      doris-storage-compute-decoupled-foundationdb: ${{ steps.filter.outputs.doris-storage-compute-decoupled-foundationdb }}
       doris-storage-compute-decoupled-ranger: ${{ steps.filter.outputs.doris-storage-compute-decoupled-ranger }}
       dust-dds-publisher: ${{ steps.filter.outputs.dust-dds-publisher }}
       dust-dds-subscriber: ${{ steps.filter.outputs.dust-dds-subscriber }}
@@ -1038,6 +1049,8 @@ jobs:
       hm-aws-parallelcluster: ${{ steps.filter.outputs.hm-aws-parallelcluster }}
       hm-axolotl: ${{ steps.filter.outputs.hm-axolotl }}
       hm-catboost: ${{ steps.filter.outputs.hm-catboost }}
+      flink-postgres-to-paimon: ${{ steps.filter.outputs.flink-postgres-to-paimon }}
+      flink-stream-ai-inference: ${{ steps.filter.outputs.flink-stream-ai-inference }}
       hm-cocoindex-embed-markdown-to-postgres: ${{ steps.filter.outputs.hm-cocoindex-embed-markdown-to-postgres }}
       hm-confluent-schema-registry: ${{ steps.filter.outputs.hm-confluent-schema-registry }}
       hm-crawl4ai: ${{ steps.filter.outputs.hm-crawl4ai }}
@@ -1193,6 +1206,7 @@ jobs:
       open-clip: ${{ steps.filter.outputs.open-clip }}
       openvla: ${{ steps.filter.outputs.openvla }}
       pack-unpack-data: ${{ steps.filter.outputs.pack-unpack-data }}
+      multi-cloud-data-pipeline-foundationdb: ${{ steps.filter.outputs.multi-cloud-data-pipeline-foundationdb }}
       paimon-postgres-to-paimon-flink: ${{ steps.filter.outputs.paimon-postgres-to-paimon-flink }}
       plotly-heatmap: ${{ steps.filter.outputs.plotly-heatmap }}
       post-training-quantization: ${{ steps.filter.outputs.post-training-quantization }}
@@ -1449,6 +1463,8 @@ jobs:
       convert-lerobot-to-lance: ${{ needs.detect-changes.outputs.convert-lerobot-to-lance == 'true' }}
       convert-mcap-to-lance: ${{ needs.detect-changes.outputs.convert-mcap-to-lance == 'true' }}
       convert-rrd-to-lance: ${{ needs.detect-changes.outputs.convert-rrd-to-lance == 'true' }}
+      flink-postgres-to-paimon: ${{ needs.detect-changes.outputs.flink-postgres-to-paimon == 'true' }}
+      flink-stream-ai-inference: ${{ needs.detect-changes.outputs.flink-stream-ai-inference == 'true' }}
       hm-cocoindex-embed-markdown-to-postgres: ${{ needs.detect-changes.outputs.hm-cocoindex-embed-markdown-to-postgres == 'true' }}
       hm-crawl4ai: ${{ needs.detect-changes.outputs.hm-crawl4ai == 'true' }}
       hm-docling: ${{ needs.detect-changes.outputs.hm-docling == 'true' }}
@@ -1517,6 +1533,7 @@ jobs:
       delta-lake-read-delta-lake-by-trino: ${{ needs.detect-changes.outputs.delta-lake-read-delta-lake-by-trino == 'true' }}
       delta-lake-write-to-delta-lake: ${{ needs.detect-changes.outputs.delta-lake-write-to-delta-lake == 'true' }}
       doris-storage-compute-decoupled-flink: ${{ needs.detect-changes.outputs.doris-storage-compute-decoupled-flink == 'true' }}
+      doris-storage-compute-decoupled-foundationdb: ${{ needs.detect-changes.outputs.doris-storage-compute-decoupled-foundationdb == 'true' }}
       doris-storage-compute-decoupled-ranger: ${{ needs.detect-changes.outputs.doris-storage-compute-decoupled-ranger == 'true' }}
       hm-duckdb-query-duckdb: ${{ needs.detect-changes.outputs.hm-duckdb-query-duckdb == 'true' }}
       hm-duckdb-query-lance: ${{ needs.detect-changes.outputs.hm-duckdb-query-lance == 'true' }}
@@ -1529,6 +1546,7 @@ jobs:
       hm-zipnn: ${{ needs.detect-changes.outputs.hm-zipnn == 'true' }}
       lance: ${{ needs.detect-changes.outputs.lance == 'true' }}
       multi-cloud-data-pipeline-flink: ${{ needs.detect-changes.outputs.multi-cloud-data-pipeline-flink == 'true' }}
+      multi-cloud-data-pipeline-foundationdb: ${{ needs.detect-changes.outputs.multi-cloud-data-pipeline-foundationdb == 'true' }}
       paimon-postgres-to-paimon-flink: ${{ needs.detect-changes.outputs.paimon-postgres-to-paimon-flink == 'true' }}
       prometheus: ${{ needs.detect-changes.outputs.prometheus == 'true' }}
       relate: ${{ needs.detect-changes.outputs.relate == 'true' }}
