@@ -10,7 +10,7 @@
 
 ## Run
 
-On your Mac, create an RTX PRO 6000 VM with the [Nebius CLI](https://docs.nebius.com/cli). It bills until you delete it.
+On your Mac, create an RTX PRO 6000 VM with the [Nebius CLI](https://docs.nebius.com/cli).
 
 ```shell
 just create-vm
