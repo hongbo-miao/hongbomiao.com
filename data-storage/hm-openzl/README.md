@@ -13,7 +13,7 @@ Compresses numeric telemetry with [OpenZL](https://github.com/meta/openzl), rest
 Without compression, the data is **21.00 MB (1.00x)**. Sizes are in MB with the compression ratio in parentheses. Speed is compress / decompress in MB/s.
 
 | Level | zstd, records: MB | Speed | zstd, columns: MB | Speed | OpenZL: MB | Speed |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | 1 | 11.38 (1.84x) | 361 / 852 | 9.95 (2.11x) | 390 / 806 | 5.09 (4.12x) | 172 / 596 |
 | 2 | 10.81 (1.94x) | 357 / 937 | 8.95 (2.35x) | 363 / 715 | 5.10 (4.12x) | 150 / 625 |
 | 3 (zstd default) | 10.91 (1.92x) | 219 / 956 | 8.48 (2.48x) | 228 / 727 | 5.17 (4.06x) | 145 / 648 |
