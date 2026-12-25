@@ -56,6 +56,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: network/udp/udp-receiver
       - name: Install dependencies
         working-directory: network/udp/udp-receiver
@@ -84,6 +85,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: network/udp/udp-sender
       - name: Install dependencies
         working-directory: network/udp/udp-sender
@@ -108,6 +110,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-transport/arrow-flight/arrow-flight-client/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -141,6 +144,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-transport/arrow-flight/arrow-flight-server
       - name: Install dependencies
         working-directory: data-transport/arrow-flight/arrow-flight-server
@@ -163,6 +167,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-transport/dust-dds/dust-dds-publisher
       - name: Install dependencies
         working-directory: data-transport/dust-dds/dust-dds-publisher
@@ -185,6 +190,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-transport/dust-dds/dust-dds-subscriber
       - name: Install dependencies
         working-directory: data-transport/dust-dds/dust-dds-subscriber
@@ -213,6 +219,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: wireless/software-defined-radio/radio-streamer
       - name: Install dependencies
         working-directory: wireless/software-defined-radio/radio-streamer
@@ -237,6 +244,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: wireless/software-defined-radio/gnu-radio-receiver/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -272,6 +280,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: wireless/software-defined-radio/limesdr-transceiver/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0

@@ -235,6 +235,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: api/api-python/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -268,6 +269,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: api/api-rust
       - name: Install system dependencies
         run: |
@@ -294,6 +296,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: api/foreign-function-interface/ffi-rust-calculator
       - name: Install dependencies
         working-directory: api/foreign-function-interface/ffi-rust-calculator
@@ -318,6 +321,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: api/api-rust/scripts/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -371,6 +375,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: load-testing/hm-locust/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -410,6 +415,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: agent/real-time-ai-agent/agent
       - name: Install dependencies
         working-directory: agent/real-time-ai-agent/agent
@@ -444,6 +450,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: video/media-streaming-server/livekit/multimedia-publisher
       - name: Install dependencies
         working-directory: video/media-streaming-server/livekit/multimedia-publisher
