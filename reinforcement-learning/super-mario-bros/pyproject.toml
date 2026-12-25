@@ -1,0 +1,31 @@
+[project]
+name = "super-mario-bros"
+version = "1.0.0"
+requires-python = "==3.14.11"
+dependencies = [
+  "gym-super-mario-bros==9.1.0",
+  "gymnasium==1.4.0",
+  "matplotlib==3.11.2",
+  "nes-py==9.0.1",
+  "numpy==2.5.5",
+  "opencv-python-headless==5.1.0.95",
+  "pillow==13.0.0",
+  "torch==2.16.0",
+]
+
+[dependency-groups]
+dev = [
+  "poethepoet==0.49.0",
+  "pytest-cov==7.1.0",
+  "pytest==9.2.0",
+]
+
+[tool.uv]
+package = false
+required-version = ">=0.11.0"
+
+[tool.poe.tasks]
+dev = "python src/main.py"
+play = "python src/play.py"
+test = "pytest --verbose --verbose"
+test-coverage = "pytest --cov=. --cov-report=xml"
