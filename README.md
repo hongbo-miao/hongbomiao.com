@@ -649,6 +649,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **HDF5** - Hierarchical data format
 - **MF4** - Measurement data format (MDF)
 - **OpenZL** - Format-aware compression framework
+- **Zstandard (zstd)** - General-purpose lossless compression algorithm
 - **TRC** - PEAK-System trace capture
 - **MCAP** - Multimodal log file format
 - **RRD** - Rerun recording file format
