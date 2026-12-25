@@ -1,0 +1,60 @@
+model_repository := "mlx-community/Qwen3-VL-2B-Instruct-4bit"
+
+# These have to match the MLX that the PMetal version in Cargo.toml is made for
+
+mlx_version := "0.32.5"
+mlx_commit := "cfc675e9e59cb6ee29a647cf8fe87ef844eff879"
+
+# PMetal looks for a folder named after the 64-bit FNV-1a hash of the build name
+
+mlx_build_name := mlx_commit + ";target=aarch64-apple-darwin;macos_deployment=14.0;metal=1;accelerate=1;static=0;os=macos"
+mlx_folder_name := "2805569e758ecbbb"
+
+# Watch it click in a window
+dev: (run "window")
+
+# Time everything together: video, network, mouse and model
+benchmark: (run "benchmark")
+
+# Time only the model
+benchmark-model: (run "benchmark-model")
+
+[private]
+run mode: prepare-mlx
+    #!/usr/bin/env bash
+    set -euo pipefail
+    # The first run downloads the model
+    directory="$(uvx --from=huggingface-hub hf download "{{ model_repository }}" --quiet)"
+    # The video encoder warns about settings it changes by itself
+    cargo run --release -- "{{ mode }}" "${directory#path=}" 2> >(grep --invert-match '^\[OpenH264\]' >&2)
+
+# Put the official ready-built MLX where PMetal's build looks for it, so that Xcode is not needed
+prepare-mlx:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    directory="{{ justfile_directory() }}/target/mlx/{{ mlx_folder_name }}"
+    if [[ -f "${directory}/.mlx-version" ]]; then
+        exit
+    fi
+    package_directory="$(mktemp -d)"
+    trap 'rm -rf "${package_directory}"' EXIT
+    uv pip install --quiet --no-deps --target="${package_directory}" "mlx-metal=={{ mlx_version }}"
+    mkdir -p "${directory}"
+    cp -R "${package_directory}/mlx/" "${directory}"
+    # The libraries only know their place inside the Python package
+    library="${directory}/lib/libmlx.dylib"
+    helper_library="${directory}/lib/libjaccl.dylib"
+    install_name_tool -id "${library}" -change @rpath/libjaccl.dylib "${helper_library}" "${library}" 2> /dev/null
+    codesign --force --sign=- "${library}" 2> /dev/null
+    touch "{{ justfile_directory() }}/target/mlx/empty.metallib"
+    # PMetal only uses a folder with this file, so it comes last
+    printf '%s' "{{ mlx_build_name }}" > "${directory}/.mlx-version"
+
+lint-rust-clippy: prepare-mlx
+    cargo clippy
+
+lint-rust-rustfmt:
+    cargo fmt --all -- --check
+
+lint-rust-rustfmt-fix:
+    cargo fmt --all

@@ -1,0 +1,6 @@
+[env]
+# Use the ready-built MLX from `just prepare-mlx`, because building it needs Xcode
+PMETAL_MLX_PREFIX = { value = "target/mlx", relative = true }
+PMETAL_MLX_STATIC = "0"
+# PMetal's own GPU code is only for training, so an empty file is enough
+PMETAL_PREBUILT_METALLIB = { value = "target/mlx/empty.metallib", relative = true }
