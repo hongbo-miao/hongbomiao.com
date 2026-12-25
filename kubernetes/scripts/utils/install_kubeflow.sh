@@ -15,11 +15,16 @@ echo "=================================================="
 
 echo "# Install Kubeflow Trainer"
 # https://trainer.kubeflow.org/en/latest/operator-guides/installation.html
-kubectl apply --server-side --kustomize=kubernetes/manifests/kubeflow/kubeflow-trainer/manager
-kubectl wait deployment --all --for=condition=available --namespace=kubeflow-system --timeout=300s
-kubectl apply --server-side --kustomize=kubernetes/manifests/kubeflow/kubeflow-trainer/runtimes
-# kubectl delete --kustomize=kubernetes/manifests/kubeflow/kubeflow-trainer/runtimes
-# kubectl delete --kustomize=kubernetes/manifests/kubeflow/kubeflow-trainer/manager
+helm upgrade \
+  kubeflow-trainer \
+  oci://ghcr.io/kubeflow/charts/kubeflow-trainer \
+  --install \
+  --namespace=kubeflow-system \
+  --create-namespace \
+  --values=kubernetes/manifests/kubeflow/kubeflow-trainer/helm/my-values.yaml \
+  --wait
+# helm uninstall kubeflow-trainer --namespace=kubeflow-system
+# kubectl delete namespace kubeflow-system
 echo "=================================================="
 
 echo "# Create a PyTorch training job"
