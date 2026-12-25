@@ -5,7 +5,7 @@
 ZipNN made the weights of [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M) 33.3% smaller. The best zstd level tested, 19, saved 24.3% and took about 55 times as long to compress. Every restored file had byte-identical weights.
 
 | | Size | Saved | Compress | Restore |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | No compression | 269.1 MB | | | |
 | zstd, level 1 | 210.5 MB | 21.8% | 0.39 s | 0.57 s |
 | zstd, level 3 (default) | 210.5 MB | 21.8% | 0.43 s | 0.56 s |
