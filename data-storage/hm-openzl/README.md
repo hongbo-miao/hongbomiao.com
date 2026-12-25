@@ -91,7 +91,7 @@ OpenZL accepts higher numbers, but its own levels stop at 7.
 ## Setup
 
 - **Data:** the [SAO star catalog](https://sun.aei.polsl.pl/~sdeor/index.php?page=silesia) from the Silesia corpus, which OpenZL's authors also use. It has 258,997 stars of 28 bytes, with position, spectral type, brightness and motion.
-- **Hardware:** cloud virtual machine with 4 Intel Xeon vCPUs (the exact model is hidden), 8 MB L2 cache, 16 GB RAM, Ubuntu 24.04. Compression uses one thread.
+- **Hardware:** 4 Intel Xeon vCPUs, 8 MB L2 cache, 16 GB RAM, Ubuntu 24.04. Compression uses one thread.
 - **Measurement:** best of 3 runs with Python 3.15.3, OpenZL 0.3.0 and zstd 1.6.0. Speeds include splitting and rebuilding the records, and every run checks that the restored bytes match.
 - **Limits:** other data will give different ratios. Small speed differences are noise.
 
