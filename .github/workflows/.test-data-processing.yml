@@ -18,6 +18,12 @@ name: . Test Data Processing
       convert-rrd-to-lance:
         required: true
         type: boolean
+      flink-postgres-to-paimon:
+        required: true
+        type: boolean
+      flink-stream-ai-inference:
+        required: true
+        type: boolean
       hm-cocoindex-embed-markdown-to-postgres:
         required: true
         type: boolean
@@ -1139,6 +1145,32 @@ jobs:
           slug: hongbo-miao/lab
           directory: data-processing/nats/telemetry-stream/telemetry-stream-subscriber
           flags: ${{ github.job }}
+
+  flink-postgres-to-paimon-integration-test:
+    name: Flink Postgres to Paimon | Integration Test
+    if: ${{ inputs.workflow || inputs.flink-postgres-to-paimon }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test
+        working-directory: data-processing/flink/applications/postgres-to-paimon/flink
+        run: |
+          docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
+
+  flink-stream-ai-inference-integration-test:
+    name: Flink Stream AI Inference | Integration Test
+    if: ${{ inputs.workflow || inputs.flink-stream-ai-inference }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test
+        working-directory: data-processing/flink/applications/stream-ai-inference/triage-and-answer-support-ticket
+        run: |
+          docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
 
   pulsar-sticky-stream-flink-compute-test:
     name: Pulsar (sticky-telemetry-stream-flink-compute) | Test

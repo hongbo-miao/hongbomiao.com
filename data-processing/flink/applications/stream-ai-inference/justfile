@@ -46,3 +46,6 @@ union-read-report:
         | sort --unique \
         | sed 's/^/  /'
     echo "================================================================"
+
+integration-test:
+    docker compose --file=triage-and-answer-support-ticket/docker-compose.integration-test.yaml up --build --exit-code-from=integration-test

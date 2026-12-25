@@ -1,6 +1,6 @@
-FROM docker.io/flink:2.2.2-java17
+FROM docker.io/flink:2.3.1-java17
 
-# Must match the base image. Flink CDC publishes a separate build for each Flink minor version it supports.
+# The Flink minor version of the Flink CDC build. It can be older than the base image.
 ARG FLINK_MINOR_VERSION=2.2
 ARG FLINK_CDC_VERSION=3.6.0
 # Pinned to the Paimon the pipeline connector already bundles (see its paimon-bundle

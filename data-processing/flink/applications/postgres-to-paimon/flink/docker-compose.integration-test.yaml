@@ -1,0 +1,83 @@
+# https://docs.docker.com/reference/compose-file/
+---
+name: flink-postgres-to-paimon-integration-test
+services:
+  integration-test:
+    build: .
+    hostname: flink-jobmanager
+    environment:
+      FLINK_HOME: /opt/flink
+    configs:
+      - source: pipeline
+        target: /pipeline.yaml
+      - source: test-sql
+        target: /test.sql
+    command:
+      - bash
+      - -c
+      - |
+        set -eu
+        bin/config-parser-utils.sh conf bin lib -Dexecution.checkpointing.interval=5s -Dexecution.checkpointing.dir=file:///tmp/checkpoints
+        bin/start-cluster.sh
+        curl --silent --fail --retry 30 --retry-delay 1 --retry-connrefused --output /dev/null http://flink-jobmanager:8081/overview
+        flink-cdc/bin/flink-cdc.sh /pipeline.yaml
+        # The SQL client exits with 0 even when a statement fails
+        for attempt in $$(seq 12); do
+          sleep 5
+          bin/sql-client.sh --jar flink-cdc/lib/flink-cdc-pipeline-connector-paimon-*.jar --file /test.sql | tee /tmp/output.txt
+          grep --quiet '2 rows in set' /tmp/output.txt && exit 0
+        done
+        cat log/*.log
+        exit 1
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: docker.io/postgres:18.4
+    command: postgres -c wal_level=logical
+    environment:
+      POSTGRES_DB: customer_db
+      POSTGRES_PASSWORD: passw0rd
+      POSTGRES_USER: postgres_admin
+    configs:
+      - source: init-sql
+        target: /docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready --host=127.0.0.1 --username=postgres_admin --dbname=customer_db"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+configs:
+  init-sql:
+    content: |
+      CREATE TABLE public.customers (id BIGINT PRIMARY KEY, name TEXT NOT NULL);
+      ALTER TABLE public.customers REPLICA IDENTITY FULL;
+      INSERT INTO public.customers VALUES (1, 'Ada'), (2, 'Grace');
+  pipeline:
+    content: |
+      source:
+        type: postgres
+        hostname: postgres
+        port: 5432
+        username: postgres_admin
+        password: passw0rd
+        tables: customer_db.public.customers
+        slot.name: flink_cdc_pipeline
+        decoding.plugin.name: pgoutput
+        schema-change.enabled: true
+      sink:
+        type: paimon
+        catalog.properties.metastore: filesystem
+        catalog.properties.warehouse: file:///tmp/paimon
+        table.properties.bucket: 1
+      pipeline:
+        name: sync-postgres-to-paimon
+        parallelism: 1
+  test-sql:
+    content: |
+      SET 'execution.runtime-mode' = 'batch';
+      SET 'sql-client.execution.result-mode' = 'tableau';
+      CREATE CATALOG paimon WITH ('type' = 'paimon', 'warehouse' = 'file:/tmp/paimon');
+      SELECT * FROM paimon.`public`.customers;
