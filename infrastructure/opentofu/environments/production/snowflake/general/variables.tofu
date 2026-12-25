@@ -1,6 +1,9 @@
 variable "environment" {
   type = string
 }
+variable "public_schema_name" {
+  type = string
+}
 variable "department_warehouse_auto_suspend_min" {
   type = number
 }
