@@ -12,7 +12,7 @@ def main() -> None:
     rng = np.random.default_rng()
 
     # Create sample vectors (minimum 5000 recommended for meaningful indexing)
-    num_vectors = 5000  # Increased from 1000 to meet minimum recommendation
+    num_vectors = 5000
     vector_dim = 128  # Dimension of each vector (common for embeddings)
     vectors = rng.standard_normal((num_vectors, vector_dim))
 

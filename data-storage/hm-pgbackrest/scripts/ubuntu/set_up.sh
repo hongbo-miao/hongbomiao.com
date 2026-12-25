@@ -26,7 +26,7 @@ sudo chown parallels:parallels /tmp/pgbackrest.conf
 echo "=================================================="
 
 echo "# Install TimescaleDB"
-# Follow "Install TimescaleDB" in timescaledb/bin/ubuntu/install_timescaledb.sh
+# Follow "Install TimescaleDB" in data-storage/timescaledb/dummy_iot/scripts/ubuntu/install_timescaledb.sh
 echo "=================================================="
 
 echo "# Setup demo cluster"

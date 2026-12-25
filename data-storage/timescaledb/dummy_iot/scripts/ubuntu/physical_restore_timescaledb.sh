@@ -24,7 +24,7 @@ cp --recursive /var/lib/postgresql/backups/main/pg_wal/ /var/lib/postgresql/14/m
 # Check: nano /etc/postgresql/14/main/postgresql.conf
 # restore_command = 'cp /var/lib/postgresql/pg_wal_archive/%f %p'
 perl -pi -e "s/#restore_command = ''/restore_command = 'cp \/var\/lib\/postgresql\/pg_wal_archive\/%f %p'/" /etc/postgresql/14/main/postgresql.conf
-# recovery_target_time = '2023-01-14 16:35:00'
+# recovery_target_time = '2023-01-14 20:23:00'
 perl -pi -e "s/#recovery_target_time = ''/recovery_target_time = '2023-01-14 20:23:00'/" /etc/postgresql/14/main/postgresql.conf
 
 touch /var/lib/postgresql/14/main/recovery.signal
