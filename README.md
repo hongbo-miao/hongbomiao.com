@@ -133,6 +133,7 @@ Some experiments go beyond what's practical in production. Take what works for y
     - **Optimum** - Hardware-acceleration toolkit for optimizing model training and inference across specific backends (e.g., ONNX Runtime, Intel, AMD, AWS Trainium)
   - **llama.cpp** - High-performance large language model (LLM) inference in C/C++
   - **MLX LM** - Large language model (LLM) inference for Apple silicon
+  - **PMetal** - Large language model (LLM) and vision language model (VLM) inference and fine-tuning in Rust for Apple silicon
   - **vLLM** - High-throughput large language model (LLM) inference
     - **vLLM Production Stack** - Kubernetes-native reference system for cluster-wide vLLM deployment, request routing, and observability
     - **LMCache** - Distributed key-value (KV) cache layer that enables cache sharing and offloading across instances to reduce Time to First Token (TTFT)
