@@ -590,7 +590,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Test
+      - name: Integration Test
         working-directory: data-storage/doris/storage-compute-decoupled/flink
         run: |
           docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
@@ -603,7 +603,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Test
+      - name: Integration Test
         working-directory: data-storage/doris/storage-compute-decoupled/kubernetes/foundationdb
         run: |
           export DORIS_META_SERVICE_IMAGE="$(yq -r '.spec.metaService.image' ../doris/disaggregated-cluster.yaml)"
@@ -618,7 +618,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Test
+      - name: Integration Test
         working-directory: data-storage/doris/storage-compute-decoupled/ranger
         run: |
           docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
@@ -631,7 +631,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Test
+      - name: Integration Test
         working-directory: kubernetes/cilium/multi-cloud-data-pipeline/flink
         run: |
           docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
@@ -644,7 +644,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Test
+      - name: Integration Test
         working-directory: kubernetes/cilium/multi-cloud-data-pipeline/kubernetes/foundationdb
         run: |
           export DORIS_META_SERVICE_IMAGE="$(yq -r '.spec.metaService.image' ../doris/disaggregated-cluster.yaml)"
@@ -659,7 +659,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Test
+      - name: Integration Test
         working-directory: data-storage/paimon/postgres-to-paimon/flink
         run: |
           docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
