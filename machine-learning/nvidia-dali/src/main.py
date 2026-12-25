@@ -37,6 +37,7 @@ def download_sample_images(data_path: Path) -> None:
 def image_pipeline(data_path: Path) -> Pipeline:
     jpegs, labels = fn.readers.file(
         file_root=data_path,
+        name="Reader",
         random_shuffle=True,
         initial_fill=2,
     )
@@ -49,7 +50,6 @@ def image_pipeline(data_path: Path) -> Pipeline:
         std=[0.229 * 255, 0.224 * 255, 0.225 * 255],
         dtype=types.FLOAT,
     )
-    images = fn.transpose(images, perm=[2, 0, 1])
 
     return images, labels
 
