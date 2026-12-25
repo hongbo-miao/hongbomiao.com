@@ -42,3 +42,4 @@ profile-systems: build
 profile-compute: build
     sudo "$(command -v ncu)" --set=full --force-overwrite --export=reports/kernels build/transpose
     ncu --import=reports/kernels.ncu-rep --page=details --section=SpeedOfLight --section=MemoryWorkloadAnalysis
+    ncu --import=reports/kernels.ncu-rep --page=details > reports/compute-details.txt

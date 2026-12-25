@@ -36,24 +36,73 @@ just delete-vm
 
 Open `reports/timeline.nsys-rep` in [Nsight Systems](https://developer.nvidia.com/nsight-systems) and `reports/kernels.ncu-rep` in [Nsight Compute](https://developer.nvidia.com/nsight-compute).
 
-## Results
+## Read the Nsight Systems report
 
-Nsight Systems, from `just profile-systems`:
+Start here. The named ranges, in order, with one `#` for about 1 ms:
 
-| Step | Slow | Fast |
-| --- | --- | --- |
-| Copy (pageable, pinned) | 28.1 ms | 4.9 ms |
-| Transpose kernel (naive, tiled) | 0.79 ms | 0.45 ms |
+```text
+copy pageable    28.1 ms  ############################
+copy pinned       4.9 ms  #####
+transpose naive   1.0 ms  #
+transpose tiled   0.5 ms  #
+```
 
-- The copies cost far more than the kernels, so they are the first thing to fix.
-- Allocating the pinned memory (`cudaHostAlloc`) took 209 ms, so it pays off only when the buffer is reused.
+**The copies are the problem, not the kernels.** Even an instant kernel would save only about 1 ms.
 
-Nsight Compute, from `just profile-compute`:
+`just profile-systems` also prints how long each kernel ran on the GPU, and how long the CPU spent in each CUDA call:
 
-| Share of peak | Naive | Tiled |
-| --- | --- | --- |
-| L2 Cache Throughput | 72% | 22% |
-| DRAM Throughput | 34% | 69% |
+```text
+transposeNaive      789057 ns
+transposeTiled      449185 ns
 
-- The highest share is the bottleneck: L2 for the naive kernel, DRAM for the tiled one.
-- Memory moves in 32-byte sectors. Each naive write uses only 4 bytes of a sector, which overloads L2.
+cudaHostAlloc    208711307 ns   <- allocates the pinned memory
+cudaMemcpy        32950060 ns   <- both copies
+```
+
+**Pinned memory copies about 6 times faster, but costs 209 ms to allocate.** Allocate it once and reuse it.
+
+## Read the Nsight Compute report
+
+Use this once you know which kernel is slow. Compare the shares of peak:
+
+```text
+                          Naive    Tiled
+L2 Cache Throughput %     71.81    22.25
+DRAM Throughput %         33.80    69.06
+Compute Throughput %       6.65    19.05
+Duration us              905.44   442.91
+```
+
+**The highest share is the bottleneck.** The naive kernel is limited by the L2 cache, so the GPU memory (DRAM) sits half idle. The tiled kernel is limited by DRAM, which is expected for code that only moves data.
+
+Next, search `reports/compute-details.txt` for `OPT`. That is advice from `ncu`, and for the naive kernel it names the cause:
+
+```text
+OPT   Est. Speedup: 77.56%
+      This kernel has uncoalesced global accesses resulting in a total of
+      58720256 excessive sectors (78% of the total 75497472 sectors).
+```
+
+**78% of the memory traffic is waste.** Memory moves in 32-byte sectors, and each naive write uses only 4 bytes of one. This is the line to fix:
+
+```cpp
+output[x * kSize + y] = input[y * kSize + x];  // neighboring x are kSize floats apart
+```
+
+Take timings from `nsys`. `ncu` runs are slower (905 us instead of 789 us) because measuring changes how the kernel runs.
+
+## Use it on your own code
+
+Wrap each step in `nvtxRangePushA("name")` and `nvtxRangePop()` so you can find it in the report, then look for:
+
+| Tool | You see | It means | Try |
+| --- | --- | --- | --- |
+| `nsys` | Long copies | Data transfer dominates | Reuse pinned memory, copy less, keep data on the GPU |
+| `nsys` | Gaps between kernels | The GPU waits for the CPU | Prepare data earlier, remove extra synchronization |
+| `nsys` | Many tiny kernels | Launch overhead adds up | Merge kernels or process bigger batches |
+| `ncu` | High L2, low DRAM | Scattered memory access | Access neighboring addresses together |
+| `ncu` | High DRAM | Memory bandwidth is the limit | Read and write less data |
+| `ncu` | High Compute | Arithmetic is the limit | Do less math or use lower precision |
+| `ncu` | Everything low | Too little parallel work, or threads are waiting | Check Occupancy and Warp State Statistics |
+
+Both tools explain slow code. For crashes or wrong results, use `compute-sanitizer` or `cuda-gdb`.
