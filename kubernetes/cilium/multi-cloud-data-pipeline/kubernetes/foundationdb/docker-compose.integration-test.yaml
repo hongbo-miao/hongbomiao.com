@@ -1,0 +1,38 @@
+# https://docs.docker.com/reference/compose-file/
+---
+name: multi-cloud-data-pipeline-foundationdb-integration-test
+services:
+  foundationdb:
+    image: docker.io/foundationdb/foundationdb:${FOUNDATIONDB_TAG:?}
+    volumes:
+      - foundationdb-data:/var/fdb
+    healthcheck:
+      test: ["CMD-SHELL", "fdbcli --exec 'configure new single memory' --timeout 5; fdbcli --exec 'status minimal' --timeout 5 | grep --quiet 'The database is available'"]
+      interval: 5s
+      timeout: 15s
+      retries: 12
+
+  integration-test:
+    image: docker.io/${DORIS_META_SERVICE_IMAGE:?}
+    depends_on:
+      foundationdb:
+        condition: service_healthy
+    volumes:
+      - foundationdb-data:/var/fdb:ro
+    entrypoint:
+      - bash
+      - -c
+      - |
+        sed --in-place "s|^fdb_cluster = .*|fdb_cluster = $$(cat /var/fdb/fdb.cluster)|" ms/conf/doris_cloud.conf
+        instance_id="test-$$(date +%s)"
+        ms/bin/start.sh --meta-service --console &
+        # The meta service exits when it cannot read from FoundationDB
+        for attempt in $$(seq 12); do
+          sleep 5
+          curl --silent --data '{"instance_id":"'"$$instance_id"'","name":"test","user_id":"test"}' 'http://127.0.0.1:5000/MetaService/http/create_instance?token=greedisgood9999'
+          curl --silent "http://127.0.0.1:5000/MetaService/http/get_instance?token=greedisgood9999&instance_id=$$instance_id" | grep '"status": "NORMAL"' && exit 0
+        done
+        exit 1
+
+volumes:
+  foundationdb-data:

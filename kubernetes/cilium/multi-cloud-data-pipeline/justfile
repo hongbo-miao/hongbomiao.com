@@ -283,3 +283,6 @@ doris-count:
 
 paimon-flink-integration-test:
     docker compose --file=flink/docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
+
+foundationdb-integration-test:
+    DORIS_META_SERVICE_IMAGE="$(yq -r '.spec.metaService.image' kubernetes/doris/disaggregated-cluster.yaml)" FOUNDATIONDB_TAG="$(yq -r '.foundatinondbImage.tag' kubernetes/foundationdb/helm-chart/values.yaml)" docker compose --file=kubernetes/foundationdb/docker-compose.integration-test.yaml up --exit-code-from=integration-test
