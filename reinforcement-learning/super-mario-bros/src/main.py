@@ -22,7 +22,10 @@ def main() -> None:
     logger.info(f"Training on level {config.level} with device {device}")
 
     def save_checkpoint(network: ActorCriticNetwork) -> None:
-        torch.save(network.state_dict(), OUTPUT_DIRECTORY / "agent.pt")
+        # Replace the file in one step, so playing never loads a half-written agent
+        temporary_path = OUTPUT_DIRECTORY / "agent.pt.tmp"
+        torch.save(network.state_dict(), temporary_path)
+        temporary_path.replace(OUTPUT_DIRECTORY / "agent.pt")
 
     network, episode_results = train_agent(config, device, save_checkpoint)
     save_learning_curve(episode_results, OUTPUT_DIRECTORY / "learning-curve.png")
