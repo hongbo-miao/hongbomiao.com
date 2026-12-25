@@ -2,7 +2,7 @@
 set -e
 
 echo "# Install TimescaleDB"
-# Follow "Install TimescaleDB" in timescaledb/bin/ubuntu/install_timescaledb.sh
+# Follow "Install TimescaleDB" in data-storage/timescaledb/dummy_iot/scripts/ubuntu/install_timescaledb.sh
 echo "=================================================="
 
 echo "# Create database production_hm_iot_db"

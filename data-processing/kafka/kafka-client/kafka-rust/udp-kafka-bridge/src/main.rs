@@ -41,7 +41,7 @@ fn create_producer(bootstrap_server: &str) -> FutureProducer {
         .set("bootstrap.servers", bootstrap_server)
         .set("batch.size", "1048576") // 1 MiB
         .set("queue.buffering.max.messages", "100000") // Limit in-flight messages
-        .set("queue.buffering.max.kbytes", "1048576") // 1GB max memory usage
+        .set("queue.buffering.max.kbytes", "1048576") // 1 GiB max memory usage
         .set("linger.ms", "2")
         .set("compression.type", "zstd")
         .create()

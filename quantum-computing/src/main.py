@@ -37,8 +37,8 @@ def main() -> None:
     result = job.result()
     logger.info(f"{result = }")
 
-    # Submitted one Pub, so this contains one inner result (and some metadata of its own),
-    # which had five observables, so contains information on all five.
+    # Submitted one Pub, so this contains one inner result (and some metadata of its own)
+    # that covers every observable.
     pub_result = job.result()[0]
     logger.info(f"{pub_result = }")
 

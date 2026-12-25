@@ -8,7 +8,7 @@ const BURST_DURATION_RATE = 10;
 
 const POINTS = 300; // Number of points
 const DURATION = 60; // Per 60 seconds
-const IN_MEMORY_BLOCK_DURATION = 60; // If IP consume >= inmemoryBlockOnConsumed points, block it for 60 seconds in memory, so no requests go to Redis
+const IN_MEMORY_BLOCK_DURATION = 60; // If IP consume >= inMemoryBlockOnConsumed points, block it for 60 seconds in memory, so no requests go to Redis
 const PROCESS_NUM = 1;
 
 const rateLimitMiddleware = (

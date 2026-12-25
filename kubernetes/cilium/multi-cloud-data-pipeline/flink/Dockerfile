@@ -1,7 +1,6 @@
 FROM docker.io/flink:1.20.6-java11
 
-# Paimon's Flink connector bundle only exists for the paimon-flink-1.x line, so this stays on
-# Flink 1.20. flink-sql-connector-pulsar's newest build (4.2.0-1.20) happens to match exactly.
+# Flink must stay on a version that flink-sql-connector-pulsar has a build for
 ARG FLINK_MINOR_VERSION=1.20
 ARG PAIMON_VERSION=1.4.1
 ARG FLINK_SHADED_HADOOP_VERSION=2.8.3-10.0

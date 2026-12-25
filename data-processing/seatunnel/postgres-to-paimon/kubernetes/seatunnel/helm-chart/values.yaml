@@ -3,7 +3,7 @@ namespace: postgres-to-paimon
 image:
   registry: docker.io/apache/seatunnel
   tag: "2.3.13"
-# opengauss-jdbc-5.1.0.jar and postgresql-42.4.3.jar both register the class
+# The opengauss-jdbc and postgresql jars both register the class
 # org.postgresql.Driver via META-INF/services/java.sql.Driver. Whichever jar the
 # classloader resolves first shadows the other for every job on the cluster, and
 # the openGauss driver wins here — its wire protocol isn't Postgres-compatible,

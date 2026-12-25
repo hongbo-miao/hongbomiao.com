@@ -49,7 +49,6 @@ class LRUCache(OrderedDict):
             logger.info(f"Cache full: Removed oldest item {oldest}")
 
 
-# Replace cache dictionaries with LRU caches
 cached_data: LRUCache = LRUCache(maxsize=MAX_CACHE_SIZE)
 cached_signal_lists: LRUCache = LRUCache(maxsize=MAX_CACHE_SIZE // 2)
 cached_filtered_signals: LRUCache = LRUCache(maxsize=100)
@@ -65,7 +64,6 @@ def get_event_ids(data_source: str) -> list[str]:
     return event_df.to_arrow()["name"].to_pylist()
 
 
-# Modified function to load multiple signals
 def load_data(  # noqa: C901, PLR0912
     data_source: str,
     event_id: str,
@@ -210,7 +208,6 @@ def build_signal_index(signals: list[str]) -> dict[str, list[str]]:
     return index
 
 
-# Improved search function with advanced techniques
 def advanced_search(  # noqa: C901, PLR0912
     signal_list: list[str],
     search_term: str,
@@ -390,14 +387,11 @@ app.layout = html.Div(
                 html.Div(
                     [
                         html.Label("Search and select signals:"),
-                        # Input with debounce (only fires callback after user stops typing)
                         dcc.Input(
                             id="signal-search",
                             type="text",
                             placeholder="Type to search signals...",
                             style={"width": "100%", "margin": "10px 0"},
-                            # Add debounce to only fire callback after user stops typing
-                            # Don't use debounce directly on Input as we want immediate UI feedback
                         ),
                         # Add loading status indicator for search results
                         html.Div(
