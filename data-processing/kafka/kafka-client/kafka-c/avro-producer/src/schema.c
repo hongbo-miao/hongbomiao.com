@@ -23,10 +23,3 @@ void print_serdes_schema(serdes_schema_t *serdes_schema) {
     g_print("Failed to retrieve serdes_schema.\n");
   }
 }
-
-void print_avro_schema(avro_schema_t schema) {
-  char schema_str[8192];
-  avro_writer_t writer = avro_writer_memory(schema_str, sizeof(schema_str));
-  avro_schema_to_json(schema, writer);
-  g_print("schema: %s\n", schema_str);
-}

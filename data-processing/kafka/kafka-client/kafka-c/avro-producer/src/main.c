@@ -67,7 +67,6 @@ int main(int argc, char **argv) {
 
   print_serdes_schema(serdes_schema);
   avro_schema_t avro_schema = serdes_schema_avro(serdes_schema);
-  // print_avro_schema(avro_schema);
 
   const char *device_ids[5] = {"device1", "device2", "device3", "device4", "device5"};
   const char *status_list[3] = {"online", "offline", "maintenance"};
@@ -121,7 +120,6 @@ int main(int argc, char **argv) {
     if (set_boolean_field(&record, "active", active) != 0) {
       g_error("Failed to set active\n");
     }
-    // print_record(&record);
 
     void *avro_payload = NULL;
     size_t avro_size;

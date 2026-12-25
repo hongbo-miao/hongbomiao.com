@@ -55,13 +55,3 @@ int set_string_field(avro_value_t *record, const char *field_name, const char *v
   }
   return EXIT_SUCCESS;
 }
-
-void print_record(avro_value_t *record) {
-  char *record_str;
-  if (avro_value_to_json(record, 1, &record_str) != 0) {
-    g_printerr("Failed to convert Avro value to JSON\n");
-    return;
-  }
-  g_print("record: %s\n", record_str);
-  free(record_str);
-}
