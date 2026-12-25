@@ -901,7 +901,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Kubecost** - Kubernetes cost monitoring
 - **Diun** - Container image update notifier
 - **Discord** - ChatOps
-- **Opsgenie** - Incident management platform
+- **Grafana Cloud IRM** - On-call and incident management platform
 - **Actions Runner Controller (ARC)** - Kubernetes operator for self-hosted GitHub Actions runners
 - **[GitHub Actions](https://github.com/hongbo-miao/lab/actions)** - Continuous integration
 
