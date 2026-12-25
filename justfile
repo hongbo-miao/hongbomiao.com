@@ -668,7 +668,8 @@ static-type-check-python:
     uv run poe static-type-check-python --project=large-language-model-inference/hm-sglang/hm-sglang
     uv run poe static-type-check-python --project=large-language-model-inference/hm-transformers
     uv run poe static-type-check-python --project=large-language-model-inference/kv-caching
-    uv run poe static-type-check-python --project=large-language-model-inference/speculative-decoding
+    uv run poe static-type-check-python --project=large-language-model-inference/speculative-decoding/specforge
+    uv run poe static-type-check-python --project=large-language-model-inference/speculative-decoding/transformers
     uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation
     uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation
     uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/hm-axolotl

@@ -137,6 +137,7 @@ Some experiments go beyond what's practical in production. Take what works for y
     - **vLLM Production Stack** - Kubernetes-native reference system for cluster-wide vLLM deployment, request routing, and observability
     - **LMCache** - Distributed key-value (KV) cache layer that enables cache sharing and offloading across instances to reduce Time to First Token (TTFT)
   - **SGLang** - High-throughput large language model (LLM) and vision language model (VLM) inference
+    - **SpecForge** - Training framework for speculative decoding draft models served by SGLang (e.g., DFlash2)
   - **KV Caching** - Memory optimization technique caching key/value pairs from self-attention to accelerate auto-regressive decoding
   - **Speculative Decoding** - Acceleration technique using draft models
 - Large Language Model (LLM) Evaluation

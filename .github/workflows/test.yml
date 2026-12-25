@@ -629,6 +629,8 @@ jobs:
               - 'embedded-system/hm-serial/**'
             hm-sglang:
               - 'large-language-model-inference/hm-sglang/hm-sglang/**'
+            specforge:
+              - 'large-language-model-inference/speculative-decoding/specforge/**'
             hm-silero-vad:
               - 'audio/voice-activity-detection/hm-silero-vad/**'
             hm-skypilot:
@@ -846,7 +848,7 @@ jobs:
             robot-use-agent-uni-robot-agent:
               - 'agent/robot-use-agent/hm-uni-robot-agent/**'
             speculative-decoding:
-              - 'large-language-model-inference/speculative-decoding/**'
+              - 'large-language-model-inference/speculative-decoding/transformers/**'
             stable-diffusion:
               - 'generative-model/stable-diffusion/**'
             streaming-sortformer-diarizer:
@@ -1117,6 +1119,7 @@ jobs:
       hm-scikit-learn: ${{ steps.filter.outputs.hm-scikit-learn }}
       hm-serial: ${{ steps.filter.outputs.hm-serial }}
       hm-sglang: ${{ steps.filter.outputs.hm-sglang }}
+      specforge: ${{ steps.filter.outputs.specforge }}
       hm-silero-vad: ${{ steps.filter.outputs.hm-silero-vad }}
       hm-skypilot: ${{ steps.filter.outputs.hm-skypilot }}
       hm-spark-analyze-coffee-customers: ${{ steps.filter.outputs.hm-spark-analyze-coffee-customers }}
@@ -1680,6 +1683,7 @@ jobs:
       hm-pydantic-ai-chat-pdf: ${{ needs.detect-changes.outputs.hm-pydantic-ai-chat-pdf == 'true' }}
       hm-scikit-learn: ${{ needs.detect-changes.outputs.hm-scikit-learn == 'true' }}
       hm-sglang: ${{ needs.detect-changes.outputs.hm-sglang == 'true' }}
+      specforge: ${{ needs.detect-changes.outputs.specforge == 'true' }}
       hm-silero-vad: ${{ needs.detect-changes.outputs.hm-silero-vad == 'true' }}
       hm-swift: ${{ needs.detect-changes.outputs.hm-swift == 'true' }}
       hm-text-processing-rs: ${{ needs.detect-changes.outputs.hm-text-processing-rs == 'true' }}
