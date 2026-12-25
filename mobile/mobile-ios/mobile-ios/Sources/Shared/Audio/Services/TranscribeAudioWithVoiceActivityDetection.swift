@@ -74,7 +74,7 @@ func transcribeAudioWithVoiceActivityDetection(
     )
   }
 
-  // Step 3: Load WhisperKit pipeline
+  // Step 4: Load WhisperKit pipeline
   let pipeline: WhisperKit
   do {
     pipeline = try await WhisperKitPipelineProvider.loadWhisperKitPipeline()
@@ -82,7 +82,7 @@ func transcribeAudioWithVoiceActivityDetection(
     throw AudioTranscriptionError.pipelineLoadFailed(error)
   }
 
-  // Step 4: Transcribe each speech segment separately
+  // Step 5: Transcribe each speech segment separately
   var transcribedLines: [String] = []
 
   for segment in speechSegments {
