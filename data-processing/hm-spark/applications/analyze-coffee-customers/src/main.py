@@ -11,7 +11,7 @@ def main() -> None:
             # https://mvnrepository.com/artifact/org.apache.sedona
             "org.apache.sedona:sedona-spark-shaded-4.1_2.13:1.9.1",
         )
-        # The Sedona index cannot use the JTS version bundled with Spark 4.1
+        # As of Spark 4.1, the Sedona index cannot use the bundled JTS version
         .config("spark.sedona.global.index", "false")
         .getOrCreate()
     )

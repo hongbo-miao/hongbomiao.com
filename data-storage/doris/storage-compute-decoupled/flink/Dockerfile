@@ -1,8 +1,6 @@
 FROM docker.io/flink:1.20.6-java11
 
-# Paimon's Flink connector bundle only exists for the paimon-flink-1.x line (see the sibling
-# postgres-to-paimon demo's Dockerfile for the full explanation), so this stays on Flink 1.20
-# even though this job needs no CDC action, just a plain table sink.
+# Kept on the same Flink and Paimon versions as data-storage/paimon/postgres-to-paimon
 ARG FLINK_MINOR_VERSION=1.20
 ARG PAIMON_VERSION=1.4.1
 ARG FLINK_SHADED_HADOOP_VERSION=2.8.3-10.0

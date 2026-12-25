@@ -1,10 +1,6 @@
 FROM docker.io/flink:1.20.6-java11
 
-# Flink 1.20 is not incidental. Paimon's CDC actions, postgres_sync_table among them, only
-# exist in the paimon-flink-1.x bundles: paimon-flink-1.20 carries 183 action/cdc classes
-# while paimon-flink-2.0, 2.1 and 2.2 carry none, and the paimon-flink-cdc module itself is
-# compiled against flink 1.20.1. Moving to Flink 2 means giving up this action entirely and
-# switching to a Flink CDC YAML pipeline, which does publish a 2.2 build.
+# Stays on Flink 1: as of Paimon 2.1.1, CDC actions such as postgres_sync_table are missing from its Flink 2 bundles
 ARG FLINK_MINOR_VERSION=1.20
 ARG PAIMON_VERSION=1.4.1
 ARG FLINK_CDC_VERSION=3.6.0
