@@ -4,17 +4,17 @@ Compresses numeric telemetry with [OpenZL](https://github.com/meta/openzl), rest
 
 ## Results
 
-| 21.00 MB of telemetry | zstd -3 | zstd -22 | OpenZL -1 | OpenZL -7 |
-| --- | --- | --- | --- | --- |
-| Size | 10.91 MB | 9.85 MB | 5.09 MB | **3.54 MB** |
-| Ratio | x1.92 | x2.13 | x4.12 | **x5.92** |
-| Compression speed | **219 MB/s** | 3 MB/s | 172 MB/s | 66 MB/s |
-| Decompression speed | **956 MB/s** | 665 MB/s | 596 MB/s | 934 MB/s |
+| Telemetry | No compression | zstd -3 (default) | zstd -22 | OpenZL -1 | OpenZL -6 (default) | OpenZL -7 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Size | 21.00 MB | 10.91 MB | 9.85 MB | 5.09 MB | 5.22 MB | **3.54 MB** |
+| Ratio | x1.00 | x1.92 | x2.13 | x4.12 | x4.03 | **x5.92** |
+| Compression speed | - | **219 MB/s** | 3 MB/s | 172 MB/s | 59 MB/s | 66 MB/s |
+| Decompression speed | - | **956 MB/s** | 665 MB/s | 596 MB/s | 595 MB/s | 934 MB/s |
 
-The number after each name is the compression level: zstd's default (3) and highest (22), and OpenZL's lowest (1) and highest (7). Bold marks the best value in each row.
+The number after each name is the compression level: zstd's default (3) and highest (22), and OpenZL's lowest (1), default (6) and highest (7). Bold marks the best value in each row.
 
 - **OpenZL -7 makes the smallest output**, about a third of the size of zstd's.
-- **OpenZL -1 is the fast option.** It compresses nearly as fast as zstd -3, with less than half the size.
+- **OpenZL -1 is the fast option.** It compresses nearly as fast as zstd -3, with less than half the size. It also beats OpenZL's default, -6, on both size and compression speed.
 - **Layout explains part of the gap.** OpenZL gets each field separately, while zstd here gets the original records. With separate fields, zstd reaches up to x2.99, still half of OpenZL -7's ratio.
 
 ## All Levels
