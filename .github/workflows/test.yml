@@ -1914,12 +1914,8 @@ jobs:
       actions: read
       statuses: read
     steps:
+      # needs.*.result can be success when a job in a called workflow never got a runner
       - name: Check job results
-        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
-        run: |
-          exit 1
-      # needs.*.result can be success when a job inside a called workflow never got a runner
-      - name: Check jobs inside called workflows
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
