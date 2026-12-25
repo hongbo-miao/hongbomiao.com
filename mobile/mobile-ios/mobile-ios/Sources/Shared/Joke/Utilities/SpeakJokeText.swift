@@ -1,6 +1,6 @@
 import Foundation
-import KokoroSwift
 import MLX
+import MLXAudioTTS
 import os
 
 private let logger = Logger(subsystem: "com.hongbomiao.mobile-ios", category: "SpeakJokeText")
@@ -17,31 +17,26 @@ func speakJokeText(jokeText: String, voiceStyleName: String) async throws {
   logger.info("Set GPU memory limit")
   MLX.GPU.set(memoryLimit: AppConfig.mlxGpuMemoryLimitByteCount)
 
-  // Initialize Kokoro TTS
-  let modelPath = try KokoroVoiceLoader.getModelPath()
-  logger.info("Initializing KokoroTTS with model path: \(modelPath.path)")
-  let tts = KokoroTTS(modelPath: modelPath, g2p: .misaki)
+  logger.info("Loading Kokoro model: \(AppConfig.kokoroModelRepository)")
+  let model = try await TTS.loadModel(modelRepo: AppConfig.kokoroModelRepository)
 
-  // Load voice style
-  logger.info("Loading voice style")
-  let voiceEmbedding = try KokoroVoiceLoader.loadVoiceStyle(voiceStyleName: voiceStyleName)
-
-  // Generate audio
   logger.info("Generating audio...")
-  let (audioSamples, _) = try tts.generateAudio(
-    voice: voiceEmbedding,
-    language: .enUS,
+  let audio = try await model.generate(
     text: trimmedJokeText,
-    speed: 1.0
+    voice: voiceStyleName,
+    refAudio: nil,
+    refText: nil,
+    language: nil
   )
+  let audioSamples = audio.asArray(Float.self)
   logger.info("Generated \(audioSamples.count) audio samples")
 
   // Play the generated audio
   let audioPlayer = AudioPlayer()
-  logger.info("Starting audio playback with sample rate: \(KokoroTTS.Constants.samplingRate)")
+  logger.info("Starting audio playback with sample rate: \(model.sampleRate)")
   await audioPlayer.playAudio(
     samples: audioSamples,
-    sampleRate: Double(KokoroTTS.Constants.samplingRate)
+    sampleRate: Double(model.sampleRate)
   )
   logger.info("Audio playback completed")
 }

@@ -39,7 +39,7 @@ struct ContentView: View {
           .fixedSize(horizontal: false, vertical: true)
 
           Text(
-            "• kokoro-ios (text-to-speech (TTS): Kokoro TTS) uses MLX optimized for GPU (Metal)."
+            "• MLX Audio (text-to-speech (TTS): Kokoro TTS) uses MLX optimized for GPU (Metal)."
           )
           .multilineTextAlignment(.leading)
           .fixedSize(horizontal: false, vertical: true)
@@ -224,7 +224,7 @@ struct ContentView: View {
             Text("1. MLX Swift LM (large language model (LLM): Qwen3-1.7B-4bit)")
               .multilineTextAlignment(.leading)
               .fixedSize(horizontal: false, vertical: true)
-            Text("2. kokoro-ios (text-to-speech (TTS): Kokoro TTS)")
+            Text("2. MLX Audio (text-to-speech (TTS): Kokoro TTS)")
               .multilineTextAlignment(.leading)
               .fixedSize(horizontal: false, vertical: true)
           }
