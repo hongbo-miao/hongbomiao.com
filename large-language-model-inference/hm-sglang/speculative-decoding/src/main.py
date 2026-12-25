@@ -1,6 +1,7 @@
 import asyncio
 import logging
 from collections.abc import Iterable, Mapping, Sequence
+from typing import Any
 
 import httpx
 from benchmark.types.benchmark_result import BenchmarkResult
@@ -39,7 +40,10 @@ SPECULATIVE_ARGUMENTS: Mapping[str, Sequence[str]] = {
 
 
 def load_tokenized_prompts() -> dict[str, list[list[int]]]:
-    tokenizer = AutoTokenizer.from_pretrained(TARGET_MODEL, trust_remote_code=True)
+    tokenizer: Any = AutoTokenizer.from_pretrained(
+        TARGET_MODEL,
+        trust_remote_code=True,
+    )
     return {
         workload: [
             tokenizer.apply_chat_template(
