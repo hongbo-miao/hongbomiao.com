@@ -1,5 +1,4 @@
 environment                           = "PRODUCTION"
-public_schema_name                    = "PUBLIC"
 department_warehouse_auto_suspend_min = 5
 airbyte_warehouse_auto_suspend_min    = 60
 kafka_warehouse_auto_suspend_min      = 60

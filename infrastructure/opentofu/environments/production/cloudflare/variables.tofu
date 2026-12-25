@@ -1,6 +1,3 @@
-variable "environment" {
-  type = string
-}
 variable "cloudflare_domain" {
   type = string
 }
