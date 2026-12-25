@@ -1,0 +1,81 @@
+# https://docs.docker.com/reference/compose-file/
+---
+name: flink-stream-ai-inference-integration-test
+services:
+  fluss-coordinator:
+    image: docker.io/apache/fluss:1.0.0
+    depends_on:
+      - zookeeper
+    environment:
+      FLUSS_PROPERTIES: |
+        zookeeper.address: zookeeper:2181
+        bind.listeners: FLUSS://fluss-coordinator:9123
+        remote.data.dir: /tmp/fluss/remote-data
+    command: coordinatorServer
+
+  fluss-tablet:
+    image: docker.io/apache/fluss:1.0.0
+    depends_on:
+      - fluss-coordinator
+    environment:
+      FLUSS_PROPERTIES: |
+        zookeeper.address: zookeeper:2181
+        bind.listeners: FLUSS://fluss-tablet:9123
+        tablet-server.id: 0
+        data.dir: /tmp/fluss/data
+        server.data-disk.write-limit-ratio: 0.99
+        remote.data.dir: /tmp/fluss/remote-data
+    command: tabletServer
+
+  integration-test:
+    build: .
+    depends_on:
+      - fluss-tablet
+      - model
+    configs:
+      - source: test-sql
+        target: /test.sql
+    command:
+      - bash
+      - -c
+      - |
+        bin/start-cluster.sh
+        # The SQL client exits with 0 even when a statement fails
+        for attempt in $$(seq 12); do
+          sleep 5
+          bin/sql-client.sh --jar usrlib/flink-stream-ai-inference-0.1.jar --file /test.sql | tee /tmp/output.txt
+          grep --quiet 'urgent' /tmp/output.txt && exit 0
+        done
+        cat log/*.log
+        exit 1
+
+  model:
+    image: docker.io/nginx:1.29-alpine
+    configs:
+      - source: model-response
+        target: /etc/nginx/conf.d/default.conf
+
+  zookeeper:
+    image: docker.io/zookeeper:3.9.2
+
+configs:
+  model-response:
+    content: |
+      server {
+        listen 80;
+        location / {
+          default_type application/json;
+          return 200 '{"id":"1","object":"chat.completion","created":1,"model":"test","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","content":"urgent"}}]}';
+        }
+      }
+  test-sql:
+    content: |
+      SET 'table.dml-sync' = 'true';
+      SET 'sql-client.execution.result-mode' = 'tableau';
+      CREATE CATALOG fluss WITH ('type' = 'fluss', 'bootstrap.servers' = 'fluss-coordinator:9123');
+      CREATE MODEL triage_model INPUT (`input` STRING) OUTPUT (`content` STRING) WITH ('provider' = 'openai', 'endpoint' = 'http://model/v1/chat/completions', 'api-key' = 'test', 'model' = 'test');
+      CREATE TABLE IF NOT EXISTS fluss.fluss.ticket (ticket_id BIGINT, urgency STRING, PRIMARY KEY (ticket_id) NOT ENFORCED) WITH ('bucket.num' = '1');
+      CREATE TEMPORARY VIEW ticket_text AS SELECT * FROM (VALUES (1, 'The site is down')) AS t (ticket_id, ticket_text);
+      INSERT INTO fluss.fluss.ticket SELECT CAST(ticket_id AS BIGINT), content FROM ML_PREDICT(TABLE ticket_text, MODEL triage_model, DESCRIPTOR(ticket_text));
+      SET 'execution.runtime-mode' = 'batch';
+      SELECT * FROM fluss.fluss.ticket WHERE ticket_id = 1;

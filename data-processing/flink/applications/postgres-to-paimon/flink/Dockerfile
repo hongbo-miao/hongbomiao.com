@@ -1,8 +1,6 @@
 FROM docker.io/flink:2.3.1-java17
 
-# Flink CDC publishes each release twice, once per supported Flink minor, so the distribution
-# and both pipeline connectors all carry the 3.6.0-2.2 suffix. 2.2 is the newest Flink the
-# 3.6.0 line builds against, and there is no 2.3 build of anything here yet.
+# The Flink minor version of the Flink CDC build. It can be older than the base image.
 ARG FLINK_MINOR_VERSION=2.2
 ARG FLINK_CDC_VERSION=3.6.0
 # Pinned to the Paimon the pipeline connector already bundles (see its paimon-bundle
