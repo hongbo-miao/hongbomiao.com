@@ -226,7 +226,6 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Gymnasium** - Reinforcement learning environment toolkit
 - **Q-Learning** - Model-free reinforcement learning algorithm for learning optimal actions
 - **Actor-Critic Algorithm** - Policy gradient method combining actor (policy) and critic (value) networks
-- **Proximal Policy Optimization (PPO)** - Policy gradient method with clipped updates, used to train an agent to play Super Mario Bros.
 
 ### convolutional neural networks (CNNs)
 
