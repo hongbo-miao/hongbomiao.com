@@ -163,6 +163,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/ingest-flac-to-parquet/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -196,6 +197,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/convert-robot-data-to-lance/recording-lance
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -203,6 +205,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -236,6 +239,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/convert-robot-data-to-lance/recording-lance
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -243,6 +247,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/convert-robot-data-to-lance/convert-mcap-to-lance/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -276,6 +281,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/convert-robot-data-to-lance/recording-lance
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -283,6 +289,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/convert-robot-data-to-lance/convert-rrd-to-lance/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -318,6 +325,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/hm-cocoindex/flows/embed-markdown-to-postgres/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -353,6 +361,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/hm-pathway/pipelines/aggregate-hourly-events/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -386,6 +395,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/convert-robot-data-to-lance/recording-lance
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -393,6 +403,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/convert-robot-data-to-lance/recording-lance/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -437,6 +448,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/hm-spark/applications/analyze-coffee-customers/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -472,6 +484,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/hm-spark/applications/find-retired-people-python/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -528,6 +541,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/hm-spark/applications/find-taxi-top-routes/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -563,6 +577,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/hm-spark/applications/find-taxi-top-routes-sql/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -619,6 +634,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/hm-spark/applications/recommend-movies/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -654,6 +670,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/hm-spark/applications/spark-connect/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -689,6 +706,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-publisher/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -724,6 +742,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-subscriber/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -763,6 +782,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/kafka/kafka-client/kafka-rust/proto-consumer
       - name: Install dependencies
         working-directory: data-processing/kafka/kafka-client/kafka-rust/proto-consumer
@@ -791,6 +811,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/kafka/kafka-client/kafka-rust/proto-producer
       - name: Install dependencies
         working-directory: data-processing/kafka/kafka-client/kafka-rust/proto-producer
@@ -819,6 +840,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge
       - name: Install dependencies
         working-directory: data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge
@@ -847,6 +869,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge
       - name: Install dependencies
         working-directory: data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge
@@ -869,6 +892,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/nats/audio-stream/audio-stream-publisher
       - name: Install system dependencies
         uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
@@ -897,6 +921,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/nats/audio-stream/audio-stream-sinker
       - name: Install system dependencies
         uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
@@ -925,6 +950,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/nats/audio-stream/audio-stream-transcriber
       - name: Install system dependencies
         uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
@@ -953,6 +979,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/nats/audio-stream/nats-postgres-bridge
       - name: Install system dependencies
         uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
@@ -983,6 +1010,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-publisher/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -1018,6 +1046,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/nats/sticky-telemetry-stream/sticky-telemetry-stream-subscriber/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -1053,6 +1082,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/nats/telemetry-stream/telemetry-stream-publisher/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -1088,6 +1118,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/nats/telemetry-stream/telemetry-stream-subscriber/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -1123,6 +1154,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-flink-compute/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -1181,6 +1213,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher
       - name: Install dependencies
         working-directory: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-mqtt-publisher
@@ -1205,6 +1238,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-pulsar-publisher/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -1240,6 +1274,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-subscriber/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -1275,6 +1310,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-validate-function/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -1310,6 +1346,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-processing/pulsar/audio-stream/audio-stream-flink-compute/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -1352,6 +1389,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/pulsar/audio-stream/grpc-server
       - name: Install dependencies
         working-directory: data-processing/pulsar/audio-stream/grpc-server
@@ -1380,6 +1418,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/pulsar/audio-stream/audio-stream-publisher
       - name: Install dependencies
         working-directory: data-processing/pulsar/audio-stream/audio-stream-publisher
@@ -1417,6 +1456,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/pulsar/audio-stream/pulsar-livekit-bridge
       - name: Install dependencies
         working-directory: data-processing/pulsar/audio-stream/pulsar-livekit-bridge
@@ -1454,6 +1494,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/pulsar/audio-stream/audio-stream-transcriber
       - name: Install dependencies
         working-directory: data-processing/pulsar/audio-stream/audio-stream-transcriber
@@ -1497,6 +1538,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-crawling/hm-crawl4ai/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -1532,6 +1574,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-crawling/hm-firecrawl/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -1567,6 +1610,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-extraction/hm-mineru/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -1602,6 +1646,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-extraction/hm-olmocr/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -1637,6 +1682,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: data-extraction/hm-docling/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0

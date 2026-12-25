@@ -34,6 +34,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: hardware-in-the-loop/national-instruments/hm-pyvisa/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -69,6 +70,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: hardware-in-the-loop/national-instruments/hm-tdms/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -104,6 +106,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: hardware-in-the-loop/national-instruments/veristand/hm-veristand/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0

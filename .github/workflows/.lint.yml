@@ -230,6 +230,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: infrastructure/ansible/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -293,6 +294,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -329,6 +331,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -437,6 +440,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -724,6 +728,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -814,6 +819,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -926,6 +932,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -983,6 +990,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: api/api-rust
       - name: Install system dependencies
         run: |
@@ -1036,6 +1044,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: api/foreign-function-interface/ffi-rust-calculator
       - name: Install dependencies
         working-directory: api/foreign-function-interface/ffi-rust-calculator
@@ -1062,6 +1071,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: audio/inverse-text-normalization/hm-text-processing-rs
       - name: Install dependencies
         working-directory: audio/inverse-text-normalization/hm-text-processing-rs
@@ -1088,6 +1098,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: autonomy/camera-radar-lidar-fusion
       - name: Install system dependencies
         uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
@@ -1134,6 +1145,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: embedded-system/embassy-stm32
       - name: Install dependencies
         working-directory: embedded-system/embassy-stm32
@@ -1160,6 +1172,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-visualization/iads/iads-rtstation/iads-data-producer
       - name: Install dependencies
         working-directory: data-visualization/iads/iads-rtstation/iads-data-producer
@@ -1186,6 +1199,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/convert-robot-data-to-lance/recording-lance
       - name: Lint Rust (rustfmt)
         working-directory: data-processing/convert-robot-data-to-lance/recording-lance
@@ -1214,6 +1228,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-visualization/iads/iads-rtstation/zeromq-iads-bridge
       - name: Install dependencies
         working-directory: data-visualization/iads/iads-rtstation/zeromq-iads-bridge
@@ -1246,6 +1261,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/kafka/kafka-client/kafka-rust/proto-consumer
       - name: Install dependencies
         working-directory: data-processing/kafka/kafka-client/kafka-rust/proto-consumer
@@ -1278,6 +1294,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/kafka/kafka-client/kafka-rust/proto-producer
       - name: Install dependencies
         working-directory: data-processing/kafka/kafka-client/kafka-rust/proto-producer
@@ -1310,6 +1327,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge
       - name: Install dependencies
         working-directory: data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge
@@ -1342,6 +1360,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge
       - name: Install dependencies
         working-directory: data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge
@@ -1380,6 +1399,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: video/media-streaming-server/livekit/multimedia-publisher
       - name: Install dependencies
         working-directory: video/media-streaming-server/livekit/multimedia-publisher
@@ -1415,6 +1435,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/pulsar/audio-stream/grpc-server
       - name: Install dependencies
         working-directory: data-processing/pulsar/audio-stream/grpc-server
@@ -1447,6 +1468,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/pulsar/audio-stream/audio-stream-publisher
       - name: Install dependencies
         working-directory: data-processing/pulsar/audio-stream/audio-stream-publisher
@@ -1488,6 +1510,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/pulsar/audio-stream/audio-stream-transcriber
       - name: Install dependencies
         working-directory: data-processing/pulsar/audio-stream/audio-stream-transcriber
@@ -1529,6 +1552,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-processing/pulsar/audio-stream/pulsar-livekit-bridge
       - name: Install dependencies
         working-directory: data-processing/pulsar/audio-stream/pulsar-livekit-bridge
@@ -1559,6 +1583,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: wireless/software-defined-radio/radio-streamer
       - name: Install dependencies
         working-directory: wireless/software-defined-radio/radio-streamer
@@ -1591,6 +1616,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: agent/real-time-ai-agent/agent
       - name: Install dependencies
         working-directory: agent/real-time-ai-agent/agent
@@ -1617,6 +1643,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-storage/relate
       - name: Install dependencies
         working-directory: data-storage/relate
@@ -1649,6 +1676,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: data-orchestration/temporal/api-server
       - name: Install dependencies
         working-directory: data-orchestration/temporal/api-server
@@ -1681,6 +1709,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: network/udp/udp-receiver
       - name: Install dependencies
         working-directory: network/udp/udp-receiver
@@ -1713,6 +1742,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: network/udp/udp-sender
       - name: Install dependencies
         working-directory: network/udp/udp-sender
@@ -1739,6 +1769,7 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: operating-system/windows/calculator
       - name: Install dependencies
         working-directory: operating-system/windows/calculator
@@ -1850,6 +1881,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -1959,6 +1991,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -2006,6 +2039,7 @@ jobs:
           version: 0.14.0
           enable-cache: true
           prune-cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
           cache-dependency-glob: uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
