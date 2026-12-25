@@ -11,6 +11,7 @@ enum AppConfig {
     8.589, 153.4, 0.006399, 0.04904, 0.05373, 0.01587, 0.03003, 0.006193, 25.38, 17.33, 184.6,
     2019.0, 0.1622, 0.6656, 0.7119, 0.2654, 0.4601, 0.1189,
   ]
+  static let kokoroModelRepository: String = "mlx-community/Kokoro-82M-bf16"
   static let kokoroVoiceStyleName: String = "af_bella"
   // https://github.com/ml-explore/mlx-swift-examples/blob/main/Applications/MLXChatExample/Services/MLXService.swift
   static let largeLanguageModelRegistryConfiguration = LLMRegistry.qwen3_1_7b_4bit
