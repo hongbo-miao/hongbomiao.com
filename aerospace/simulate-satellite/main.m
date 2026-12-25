@@ -25,5 +25,5 @@ time = datetime(2020, 1, 1, 6, 0, 0);
 orbitalElement1 = orbitalElements(satellites(1));
 pos1 = states(satellites(1), time, "CoordinateFrame", "geographic");
 
-% Get ground stations' azimuth angle, elevation angle, and eange
+% Get ground stations' azimuth angle, elevation angle, and range
 [azimuthAngle, elevationAngle, range] = aer(groundStations(1), satellites(1), time);

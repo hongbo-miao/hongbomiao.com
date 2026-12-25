@@ -7,13 +7,13 @@ function sdot = calculateQuadEOM(t, s, F, M, params)
     % s      - 13 x 1, state vector = [x, y, z, xd, yd, zd, qw, qx, qy, qz, p, q, r]
     % F      - 1 x 1, thrust output from controller (only used in simulation)
     % M      - 3 x 1, moments output from controller (only used in simulation)
-    % params - struct, output from nanoplus() and whatever parameters you want to pass in
+    % params - struct, output from getSysParams() and whatever parameters you want to pass in
     %
     % OUTPUTS:
     % sdot   - 13 x 1, derivative of state vector s
     %
     % NOTE: You should not modify this function
-    % See Also: calculateQuadEOM, nanoplus
+    % See Also: calculateQuadEOM, getSysParams
 
     % ************ EQUATIONS OF MOTION ************************
     % Limit the force and moments due to actuator limits
