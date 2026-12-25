@@ -24,12 +24,13 @@ services:
       - -c
       - |
         sed --in-place "s|^fdb_cluster = .*|fdb_cluster = $$(cat /var/fdb/fdb.cluster)|" ms/conf/doris_cloud.conf
+        instance_id="test-$$(date +%s)"
         ms/bin/start.sh --meta-service --console &
         # The meta service exits when it cannot read from FoundationDB
         for attempt in $$(seq 12); do
           sleep 5
-          curl --silent --data '{"instance_id":"test","name":"test","user_id":"test"}' 'http://127.0.0.1:5000/MetaService/http/create_instance?token=greedisgood9999'
-          curl --silent 'http://127.0.0.1:5000/MetaService/http/get_instance?token=greedisgood9999&instance_id=test' | grep '"status": "NORMAL"' && exit 0
+          curl --silent --data '{"instance_id":"'"$$instance_id"'","name":"test","user_id":"test"}' 'http://127.0.0.1:5000/MetaService/http/create_instance?token=greedisgood9999'
+          curl --silent "http://127.0.0.1:5000/MetaService/http/get_instance?token=greedisgood9999&instance_id=$$instance_id" | grep '"status": "NORMAL"' && exit 0
         done
         exit 1
 
