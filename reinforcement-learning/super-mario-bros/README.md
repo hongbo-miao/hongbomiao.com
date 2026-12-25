@@ -23,21 +23,21 @@ just dev
 
 The trained agent clears the level in 94 of 100 attempts.
 
-|                  | Untrained  | Trained      |
-| ---------------- | ---------- | ------------ |
-| Level cleared    | 0 of 100   | 94 of 100    |
+| | Untrained | Trained |
+| --- | --- | --- |
+| Level cleared | 0 of 100 | 94 of 100 |
 | Average distance | 767 pixels | 3,080 pixels |
 
 The flag is at about 3,160 pixels. During training:
 
-| Step    | Average distance | Level cleared |
-| ------- | ---------------- | ------------- |
-| 20,480  | 839 pixels       | 0%            |
-| 204,800 | 1,347 pixels     | 2%            |
-| 409,600 | 1,897 pixels     | 12%           |
-| 614,400 | 2,699 pixels     | 54%           |
-| 819,200 | 2,998 pixels     | 86%           |
-| 983,040 | 3,068 pixels     | 92%           |
+| Step | Average distance | Level cleared |
+| --- | --- | --- |
+| 20,480 | 839 pixels | 0% |
+| 204,800 | 1,347 pixels | 2% |
+| 409,600 | 1,897 pixels | 12% |
+| 614,400 | 2,699 pixels | 54% |
+| 819,200 | 2,998 pixels | 86% |
+| 983,040 | 3,068 pixels | 92% |
 
 Each row is the average of the last 50 attempts. The run took 2 hours on a 4-core Intel Xeon CPU at 2.10 GHz with 16 GB of memory and Ubuntu 24.04, and was stopped at 983,040 of 1,000,000 steps. The emulator always runs on the CPU, so more CPU cores help as well as a GPU.
 
@@ -45,12 +45,12 @@ Each row is the average of the last 50 attempts. The run took 2 hours on a 4-cor
 
 ### What the Agent Sees and Does
 
-| Part       | Value                                                                                                                                                                                                       |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Input      | The last 4 screens, in gray, resized to $84 \times 84$. One screen can't show which way things move                                                                                                         |
-| Actions    | 7 button combinations, such as right, or right + A (jump)                                                                                                                                                   |
-| Frame skip | Each action is held for 4 frames, so the agent decides 15 times per second                                                                                                                                  |
-| Reward     | New distance to the right, coins, points and the flag, minus time and dying. It is divided by 100, because with large rewards the critic's gradient drowned out the actor's and the agent stopped improving |
+| Part | Value |
+| --- | --- |
+| Input | The last 4 screens, in gray, resized to $84 \times 84$. One screen can't show which way things move |
+| Actions | 7 button combinations, such as right, or right + A (jump) |
+| Frame skip | Each action is held for 4 frames, so the agent decides 15 times per second |
+| Reward | New distance to the right, coins, points and the flag, minus time and dying. It is divided by 100, because with large rewards the critic's gradient drowned out the actor's and the agent stopped improving |
 
 ### The Network
 
