@@ -18,6 +18,12 @@ name: . Test Data Storage
       delta-lake-write-to-delta-lake:
         required: true
         type: boolean
+      doris-storage-compute-decoupled-flink:
+        required: true
+        type: boolean
+      doris-storage-compute-decoupled-ranger:
+        required: true
+        type: boolean
       hm-duckdb-query-duckdb:
         required: true
         type: boolean
@@ -43,6 +49,12 @@ name: . Test Data Storage
         required: true
         type: boolean
       lance:
+        required: true
+        type: boolean
+      multi-cloud-data-pipeline-flink:
+        required: true
+        type: boolean
+      paimon-postgres-to-paimon-flink:
         required: true
         type: boolean
       prometheus:
@@ -510,6 +522,58 @@ jobs:
           slug: hongbo-miao/lab
           directory: data-storage/hm-hdf5
           flags: ${{ github.job }}
+
+  doris-storage-compute-decoupled-flink-integration-test:
+    name: Doris Storage Compute Decoupled Flink | Integration Test
+    if: ${{ inputs.workflow || inputs.doris-storage-compute-decoupled-flink }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test
+        working-directory: data-storage/doris/storage-compute-decoupled/flink
+        run: |
+          docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
+
+  doris-storage-compute-decoupled-ranger-integration-test:
+    name: Doris Storage Compute Decoupled Ranger | Integration Test
+    if: ${{ inputs.workflow || inputs.doris-storage-compute-decoupled-ranger }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test
+        working-directory: data-storage/doris/storage-compute-decoupled/ranger
+        run: |
+          docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
+
+  multi-cloud-data-pipeline-flink-integration-test:
+    name: Multi-Cloud Data Pipeline Flink | Integration Test
+    if: ${{ inputs.workflow || inputs.multi-cloud-data-pipeline-flink }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test
+        working-directory: kubernetes/cilium/multi-cloud-data-pipeline/flink
+        run: |
+          docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
+
+  paimon-postgres-to-paimon-flink-integration-test:
+    name: Paimon Postgres to Paimon Flink | Integration Test
+    if: ${{ inputs.workflow || inputs.paimon-postgres-to-paimon-flink }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test
+        working-directory: data-storage/paimon/postgres-to-paimon/flink
+        run: |
+          docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
 
   prometheus-test:
     name: Prometheus | Test

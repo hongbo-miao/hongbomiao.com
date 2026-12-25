@@ -1,0 +1,26 @@
+# https://docs.docker.com/reference/compose-file/
+---
+name: multi-cloud-data-pipeline-flink-integration-test
+services:
+  integration-test:
+    build: .
+    configs:
+      - source: test-sql
+        target: /test.sql
+    command:
+      - bash
+      - -c
+      # The SQL client exits with 0 even when a statement fails
+      - bin/sql-client.sh -f /test.sql | tee /tmp/output.txt && grep --quiet '2 rows in set' /tmp/output.txt
+
+configs:
+  test-sql:
+    content: |
+      SET 'execution.target' = 'local';
+      SET 'execution.runtime-mode' = 'batch';
+      SET 'table.dml-sync' = 'true';
+      SET 'sql-client.execution.result-mode' = 'tableau';
+      CREATE CATALOG paimon WITH ('type' = 'paimon', 'warehouse' = 'file:/tmp/paimon');
+      CREATE TABLE IF NOT EXISTS paimon.`default`.readings (id INT PRIMARY KEY NOT ENFORCED, reading DOUBLE);
+      INSERT INTO paimon.`default`.readings VALUES (1, 20.5), (2, 21.5);
+      SELECT * FROM paimon.`default`.readings;
