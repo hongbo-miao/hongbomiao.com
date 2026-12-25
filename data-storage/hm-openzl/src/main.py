@@ -1,5 +1,5 @@
 import logging
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Sequence
 from functools import partial
 from pathlib import Path
 
@@ -24,8 +24,8 @@ type Codec = tuple[Callable[[np.ndarray], bytes], Callable[[bytes], np.ndarray]]
 
 def main(
     records: np.ndarray,
-    openzl_levels: Iterable[int] = OPENZL_LEVELS,
-    zstd_levels: Iterable[int] = ZSTD_LEVELS,
+    openzl_levels: Sequence[int] = OPENZL_LEVELS,
+    zstd_levels: Sequence[int] = ZSTD_LEVELS,
 ) -> dict[str, CompressionResult]:
     dtype = records.dtype
     logger.info(f"{len(records)} records, {records.nbytes / 1_000_000:.2f} MB")
