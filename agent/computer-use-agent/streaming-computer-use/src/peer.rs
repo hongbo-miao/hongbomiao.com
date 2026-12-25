@@ -11,7 +11,7 @@ use str0m::media::{Direction, MediaKind, MediaTime, Mid};
 use str0m::net::{Protocol, Receive};
 use str0m::{Candidate, Event, Input, Output, Rtc};
 
-// Chosen for the demo: a 40 ms round trip and 20 Mbit/s
+// Chosen, not measured: a 40 ms round trip and 20 Mbit/s
 const ONE_WAY_DELAY: Duration = Duration::from_millis(20);
 const BYTES_PER_SECOND: f64 = 20_000_000.0 / 8.0;
 /// How often to look for something new to send

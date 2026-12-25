@@ -17,7 +17,7 @@ const WHITE: Rgb<u8> = Rgb([255, 255, 255]);
 const LIGHT_GRAY: Rgb<u8> = Rgb([211, 211, 211]);
 const BLUE: Rgb<u8> = Rgb([0, 0, 255]);
 
-// Chosen for the demo
+// Chosen, not measured
 pub const MOUSE_TRAVEL: Duration = Duration::from_millis(400);
 
 pub type Cell = (u32, u32);

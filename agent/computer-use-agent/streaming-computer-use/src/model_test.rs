@@ -9,7 +9,7 @@ pub fn run(vision_model: &mut VisionModel) -> Result<()> {
     // The first answer warms up the model and is not counted
     let warm_up = vision_model.answer(&to_half_size(&draw((0, 0))))?;
     println!(
-        "Example answer: {ANSWER_PREFIX}{}, {} tokens written",
+        "First answer: {ANSWER_PREFIX}{}, {} tokens written",
         warm_up.text, warm_up.token_count
     );
 

@@ -1,6 +1,6 @@
 # Streaming Computer Use
 
-A small vision language model watches live video of a pretend screen, finds a blue square and clicks it. The demo is written in Rust and shows what makes a computer use agent fast. It never touches the real screen or mouse.
+A small vision language model watches live video of a pretend screen, finds a blue square and clicks it. It is written in Rust and shows what makes a computer use agent fast. It never touches the real screen or mouse.
 
 The two sides run in one program and only talk over WebRTC, through a simulated network with a 40 ms round trip and a 20 Mbit/s upload:
 
@@ -62,14 +62,14 @@ Median of all 144 square positions. The picture is about half the size of the sc
 
 | Version | Model writes | Look at picture | Read prompt | Write answer | Total | Hits |
 | --- | --- | --- | --- | --- | --- | --- |
-| Rust and MLX, this demo | Box | 32 ms | 38 ms | 97 ms | 167 ms | 143/144 |
+| Rust and MLX, used now | Box | 32 ms | 38 ms | 97 ms | 167 ms | 143/144 |
 | Rust and MLX, used before | Point | 32 ms | 37 ms | 44 ms | 113 ms | 137/144 |
 | Python and MLX, used before | Point | 42 ms | 36 ms | 48 ms | 127 ms | 140/144 |
 | Rust and llama.cpp, used before | Point | 60 ms | 64 ms | 53 ms | 176 ms | 141/144 |
 
-- When the model writes a point, it aims about 14 pixels too far left, so some clicks land just outside the square. Now it writes the box around the square, and the demo clicks the middle. This takes about 20 tokens instead of 10.
+- When the model writes a point, it aims about 14 pixels too far left, so some clicks land just outside the square. Now it writes the box around the square, and the click goes to the middle. This takes about 20 tokens instead of 10.
 - The engine matters more than the language. On MLX, Rust reads and writes about as fast as Python.
-- The [PMetal](https://github.com/Epistates/pmetal) library runs the many small GPU steps for the picture one by one, which takes 61 ms. The demo merges them with PMetal's `CompiledFn`, which takes 32 ms.
+- The [PMetal](https://github.com/Epistates/pmetal) library runs the many small GPU steps for the picture one by one, which takes 61 ms. This project merges them with PMetal's `CompiledFn`, which takes 32 ms.
 - PMetal builds MLX with Xcode. The `justfile` avoids that by using the official ready-built `mlx-metal` package.
 
 ### The tricks inside
@@ -97,11 +97,11 @@ Inside the model, each version adds one trick to the version above it. Median of
 - **Short answer:** start the answer for the model, so that it only adds four numbers. It writes 19 tokens instead of 29 tokens of JSON.
 - **Half-size picture:** 640 x 352 instead of 1280 x 704 gives 220 picture tokens instead of 880.
 
-All versions hit 21/21. The switches for this test are not part of the demo.
+All versions hit 21/21. The switches for this test are not part of this project.
 
 ## Earlier experiment: send the screen over a network
 
-This was measured with a Python version of the demo, which has been removed. The PNG version asks for each screenshot. The WebRTC version sends H.264 video all the time. Both go through a simulated network with a 40 ms round trip and a 20 Mbit/s upload. Median of 40 changes:
+This was measured with an earlier Python version, which has been removed. The PNG version asks for each screenshot. The WebRTC version sends H.264 video all the time. Both go through a simulated network with a 40 ms round trip and a 20 Mbit/s upload. Median of 40 changes:
 
 | Screen | Sent as | Change to picture | Sent per change | Hits |
 | --- | --- | --- | --- | --- |

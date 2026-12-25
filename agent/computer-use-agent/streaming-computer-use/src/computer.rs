@@ -7,7 +7,7 @@ use crate::board::{Board, MOUSE_TRAVEL, Position};
 use crate::peer::Outgoing;
 use crate::video::FRAME_INTERVAL;
 
-// Chosen for the demo
+// Chosen, not measured
 const TARGET_MOVES_AFTER: Duration = Duration::from_millis(100);
 const COMMAND_TIMEOUT: Duration = Duration::from_secs(10);
 
