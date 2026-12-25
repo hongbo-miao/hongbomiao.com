@@ -150,16 +150,50 @@ loadData();
 nvtxRangePop();
 ```
 
-Then find what you see:
+Then match what the report shows to the code that causes it.
 
-| Tool | You see | It means | Try |
-| --- | --- | --- | --- |
-| `nsys` | A long copy | The truck is slow | Use pinned memory, or copy less |
-| `nsys` | Empty gaps on the GPU | The factory is waiting for work | Get the data ready earlier |
-| `nsys` | Lots of tiny kernels | Too many small orders | Join them into bigger ones |
-| `ncu` | L2 is the biggest number | Too many boxes, often half empty | Use numbers that sit next to each other |
-| `ncu` | DRAM is the biggest number | Too much data to move | Read and write less |
-| `ncu` | Compute is the biggest number | Too much math | Do less math |
+### In the `nsys` timeline
+
+Look at the row for the GPU. Each block is a copy or a kernel, and a wider block took longer.
+
+**A wide copy block.** `copy pageable` in this project looks like this.
+
+```cpp
+cudaMemcpy(input, pageable.data(), bytes, cudaMemcpyHostToDevice);  // slow
+cudaMemcpy(input, pinned, bytes, cudaMemcpyHostToDevice);           // fast
+```
+
+**Empty space between kernels.** The GPU has nothing to do while the CPU is busy. Get the next data ready while the GPU is still working.
+
+```cpp
+kernelA<<<grid, block>>>(data);
+cudaDeviceSynchronize();
+loadData();                      // the GPU waits here
+kernelB<<<grid, block>>>(data);
+```
+
+**Lots of very thin kernel blocks.** Starting a kernel takes time too. Start one kernel for all the items instead.
+
+```cpp
+for (int i = 0; i < 10000; ++i) {
+  kernel<<<1, 32>>>(&items[i]);  // 10000 tiny jobs
+}
+```
+
+### In the `ncu` report
+
+Find **GPU Speed Of Light Throughput** at the top of each kernel, and look for the biggest percentage.
+
+**L2 Cache Throughput is the biggest.** Often the kernel jumps around in memory. `transposeNaive` looks like this.
+
+```cpp
+output[x * kSize + y] = ...;  // slow: neighboring threads write far apart
+output[y * kSize + x] = ...;  // fast: neighboring threads write side by side
+```
+
+**DRAM Throughput is the biggest.** The kernel moves a lot of data, like `transposeTiled`. Read and write less, or use smaller number types.
+
+**Compute (SM) Throughput is the biggest.** The kernel does a lot of math. Do less of it, or use `float` instead of `double`.
 
 Change one thing, then measure again. That is how you know it worked.
 
