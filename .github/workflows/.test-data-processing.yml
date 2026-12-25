@@ -1154,7 +1154,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Test
+      - name: Integration Test
         working-directory: data-processing/flink/applications/postgres-to-paimon/flink
         run: |
           docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
@@ -1167,7 +1167,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Test
+      - name: Integration Test
         working-directory: data-processing/flink/applications/stream-ai-inference/triage-and-answer-support-ticket
         run: |
           docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
@@ -1216,7 +1216,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Run integration test
+      - name: Integration Test
         working-directory: data-processing/pulsar/sticky-telemetry-stream/docker-compose
         run: |
           docker compose --file=docker-compose.development.yaml --file=docker-compose.development.overrides.integration-test.yaml --profile=integration-test up --detach --build
