@@ -55,7 +55,7 @@ class GCNConv(MessagePassing):
         deg_inv_sqrt = deg.pow(-0.5)  # [N]
         deg_inv_sqrt[deg_inv_sqrt == float("inf")] = 0
 
-        norm = deg_inv_sqrt[n1] * deg_inv_sqrt[n2]  # [N]
+        norm = deg_inv_sqrt[n1] * deg_inv_sqrt[n2]  # [E]
 
         return self.propagate(
             edge_index,
