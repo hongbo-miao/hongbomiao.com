@@ -4,14 +4,16 @@ name: flink-postgres-to-paimon-integration-test
 services:
   integration-test:
     build: .
-    hostname: flink-jobmanager
-    environment:
-      FLINK_HOME: /opt/flink
+    depends_on:
+      postgres:
+        condition: service_healthy
     configs:
       - source: pipeline
         target: /pipeline.yaml
       - source: test-sql
         target: /test.sql
+    environment:
+      FLINK_HOME: /opt/flink
     command:
       - bash
       - -c
@@ -29,22 +31,20 @@ services:
         done
         cat log/*.log
         exit 1
-    depends_on:
-      postgres:
-        condition: service_healthy
+    hostname: flink-jobmanager
 
   postgres:
     image: docker.io/postgres:18.4
-    command: postgres -c wal_level=logical
+    configs:
+      - source: init-sql
+        target: /docker-entrypoint-initdb.d/init.sql
     environment:
       POSTGRES_DB: customer_db
       POSTGRES_PASSWORD: passw0rd
       POSTGRES_USER: postgres_admin
-    configs:
-      - source: init-sql
-        target: /docker-entrypoint-initdb.d/init.sql
+    command: postgres -c wal_level=logical
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready --host=127.0.0.1 --username=postgres_admin --dbname=customer_db"]
+      test: [ "CMD-SHELL", "pg_isready --host=127.0.0.1 --username=postgres_admin --dbname=customer_db" ]
       interval: 2s
       timeout: 5s
       retries: 30

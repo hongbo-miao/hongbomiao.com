@@ -4,18 +4,19 @@ name: flink-stream-ai-inference-integration-test
 services:
   fluss-coordinator:
     image: docker.io/apache/fluss:1.0.0
-    command: coordinatorServer
+    depends_on:
+      - zookeeper
     environment:
       FLUSS_PROPERTIES: |
         zookeeper.address: zookeeper:2181
         bind.listeners: FLUSS://fluss-coordinator:9123
         remote.data.dir: /tmp/fluss/remote-data
-    depends_on:
-      - zookeeper
+    command: coordinatorServer
 
   fluss-tablet:
     image: docker.io/apache/fluss:1.0.0
-    command: tabletServer
+    depends_on:
+      - fluss-coordinator
     environment:
       FLUSS_PROPERTIES: |
         zookeeper.address: zookeeper:2181
@@ -24,11 +25,13 @@ services:
         data.dir: /tmp/fluss/data
         server.data-disk.write-limit-ratio: 0.99
         remote.data.dir: /tmp/fluss/remote-data
-    depends_on:
-      - fluss-coordinator
+    command: tabletServer
 
   integration-test:
     build: .
+    depends_on:
+      - fluss-tablet
+      - model
     configs:
       - source: test-sql
         target: /test.sql
@@ -45,9 +48,6 @@ services:
         done
         cat log/*.log
         exit 1
-    depends_on:
-      - fluss-tablet
-      - model
 
   model:
     image: docker.io/nginx:1.29-alpine
