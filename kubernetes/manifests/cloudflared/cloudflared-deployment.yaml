@@ -33,8 +33,8 @@ spec:
           args:
             - tunnel
             # Points cloudflared to the config file, which configures what
-            # cloudflared will actually do. This file is created by a ConfigMap
-            # below.
+            # cloudflared will actually do. This file is created by the ConfigMap
+            # in cloudflared-configmap.yaml.
             - --config
             - /etc/cloudflared/config/config.yaml
             - run
@@ -67,7 +67,7 @@ spec:
             # --from-file=credentials.json=/Users/yourusername/.cloudflared/<tunnel ID>.json
             # ```
             secretName: tunnel-credentials
-        # Create a config.yaml file from the ConfigMap below.
+        # Create a config.yaml file from the ConfigMap in cloudflared-configmap.yaml.
         - name: config
           configMap:
             name: cloudflared
