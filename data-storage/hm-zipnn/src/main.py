@@ -2,6 +2,7 @@ import logging
 import os
 import time
 from collections.abc import Callable
+from functools import partial
 from pathlib import Path
 
 import torch
@@ -20,6 +21,7 @@ logger = logging.getLogger(__name__)
 
 # The weights are BF16, 269 MB
 MODEL_ID = "HuggingFaceTB/SmolLM2-135M"
+ZSTD_LEVELS = range(1, 23)
 SUPPORTED_DTYPES = (torch.bfloat16, torch.float16, torch.float32)
 
 
@@ -50,8 +52,11 @@ def restore_with_zipnn(compressed_path: Path, restored_path: Path) -> None:
     save_file(tensors, restored_path, {"format": "pt"})
 
 
-def compress_with_zstd(weights_path: Path, compressed_path: Path) -> None:
-    options = {int(zstd.CompressionParameter.nb_workers): os.cpu_count() or 1}
+def compress_with_zstd(weights_path: Path, compressed_path: Path, level: int) -> None:
+    options = {
+        int(zstd.CompressionParameter.compression_level): level,
+        int(zstd.CompressionParameter.nb_workers): os.cpu_count() or 1,
+    }
     compressed_path.write_bytes(
         zstd.compress(weights_path.read_bytes(), options=options),
     )
@@ -89,12 +94,20 @@ def main() -> None:
     original_size = weights_path.stat().st_size
     logger.info(f"{MODEL_ID}: {original_size / 1e6:.1f} MB")
 
-    for name, compressed_name, compress, restore in (
-        ("zstd", "model.safetensors.zst", compress_with_zstd, restore_with_zstd),
-        ("ZipNN", "model.znn.safetensors", compress_with_zipnn, restore_with_zipnn),
-    ):
-        compressed_path = output_path / compressed_name
-        restored_path = output_path / f"restored-{name.lower()}.safetensors"
+    compressed_path = output_path / "compressed"
+    restored_path = output_path / "restored.safetensors"
+    zstd_methods = [
+        (
+            f"zstd level {level}",
+            partial(compress_with_zstd, level=level),
+            restore_with_zstd,
+        )
+        for level in ZSTD_LEVELS
+    ]
+    for name, compress, restore in [
+        ("ZipNN", compress_with_zipnn, restore_with_zipnn),
+        *zstd_methods,
+    ]:
         compress_seconds = measure_seconds(compress, weights_path, compressed_path)
         restore_seconds = measure_seconds(restore, compressed_path, restored_path)
         compressed_size = compressed_path.stat().st_size
