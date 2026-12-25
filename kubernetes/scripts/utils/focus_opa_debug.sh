@@ -2,7 +2,7 @@
 set -e
 
 echo "# Turn on debug mode"
-perl -p0i -e 's/is_debug=false/is_debug=true/s' kubernetes/bin/setup.sh
+perl -p0i -e 's/is_debug=false/is_debug=true/s' kubernetes/scripts/set_up.sh
 echo "=================================================="
 
 echo "# Update opal-server replicas from 3 to 1"

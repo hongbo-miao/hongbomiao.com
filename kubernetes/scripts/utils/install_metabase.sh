@@ -2,7 +2,7 @@
 set -e
 
 echo "# Install Postgres"
-source kubernetes/bin/utils/install_postgres.sh
+source kubernetes/scripts/utils/install_postgres.sh
 psql postgresql://admin@localhost:5432/postgres --command="create database hm_metabase_db;"
 psql postgresql://admin@localhost:5432/postgres --command="grant all privileges on database hm_metabase_db to admin;"
 echo "=================================================="
