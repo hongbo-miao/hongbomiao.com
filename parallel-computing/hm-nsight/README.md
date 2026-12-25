@@ -48,29 +48,16 @@ __global__ void transposeNaive(float* output, const float* input) {
 
 ## Run it
 
-On your Mac, create a VM with a GPU using the [Nebius CLI](https://docs.nebius.com/cli):
+You need a Linux computer with an NVIDIA GPU, your own or in the cloud. Install the [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads), which includes both tools, and [just](https://just.systems).
+
+In this folder, run:
 
 ```shell
-just create-vm
-just upload
-just ssh
-```
-
-On the VM:
-
-```shell
-sudo snap install just --classic
-cd ~/hm-nsight
 just profile-systems
 just profile-compute
 ```
 
-Back on your Mac:
-
-```shell
-just download-reports
-just delete-vm
-```
+The reports are saved in `reports/`. Your numbers will differ from the ones below, because every GPU is different.
 
 ## Report 1: which step is slow?
 
