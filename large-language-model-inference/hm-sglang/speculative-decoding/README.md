@@ -21,6 +21,39 @@ Measures how much faster [Qwen4-35B-A3B](https://huggingface.co/RadixArk/Qwen4-3
 | Math | 16 | 1,025 tokens/s | 1,410 tokens/s (x1.38) | **1,824 tokens/s (x1.78)** |
 | Code | 16 | 1,206 tokens/s | 1,730 tokens/s (x1.43) | **2,083 tokens/s (x1.73)** |
 
+## How it speeds up
+
+**Without a draft**, Qwen4 writes one token per pass. Each pass has to read its large weights from GPU memory, and that reading, not the math, is usually what takes the time. Checking several tokens in one pass reads the weights once for all of them, so it costs far less than several passes.
+
+**With a draft**, each round has three steps:
+
+1. **Guess:** a small, fast draft proposes the next few tokens.
+2. **Check:** Qwen4 runs once over all of them, and works out which token it would have picked at each position.
+3. **Keep:** the guesses are kept up to the first wrong one, which is replaced by Qwen4's own token.
+
+For example, after "The capital of France":
+
+| | Token 1 | Token 2 | Token 3 | Token 4 |
+| --- | --- | --- | --- | --- |
+| Draft guesses | is | Paris | , | which |
+| Qwen4 would pick | is | Paris | . | |
+| Kept | is | Paris | . | |
+
+One pass gives three tokens instead of one. Qwen4 has the final say on every token, so the draft changes the speed and, apart from small rounding differences on the GPU, not the answer.
+
+**The speedup is the tokens per round divided by the cost of a round.** For math, one request at a time:
+
+| | No draft | Built-in MTP | DFlash2 draft |
+| --- | --- | --- | --- |
+| Tokens per round | 1.0 | 3.4 | 5.7 |
+| Time per round | 6.9 ms | 12.3 ms | 13.8 ms |
+| Cost of a round | x1.0 | x1.8 | x2.0 |
+| **Speedup** | **x1.0** | **3.4 / 1.8 = x1.9** | **5.7 / 2.0 = x2.8** |
+
+- **Why DFlash2 beats MTP here:** MTP guesses 3 tokens one after another, so a round gives at most 4. DFlash2 guesses 7 in parallel, so a round gives up to 8 and costs only a little more.
+- **Why chat gains less:** the next words of a chat answer are harder to guess than the next step of a calculation or a line of code, so more guesses are thrown away.
+- **Why a busy server gains less:** 16 requests already share each read of the weights, so there is less waste to save. DFlash2 still gives 5.7 tokens per round on math, but a round now costs about 3.2 times a normal pass instead of 2.0.
+
 ## Setup
 
 - **Prompts:** 80 each from MT-Bench (chat), GSM8K (math) and HumanEval (code), with thinking on, temperature 0 and up to 512 new tokens.
