@@ -102,16 +102,21 @@ So why not pin everything? Locking memory is slow. It took 209 ms here. Do it on
 
 ## Report 2: why is a kernel slow?
 
-`just profile-compute` looks inside each kernel. 100% means that part of the GPU can go no faster:
+`just profile-compute` looks inside each kernel. Each number shows how busy one part of the GPU is. 0% is doing nothing, and 100% is as fast as it can go:
 
 ```text
-                            Naive   Tiled
-L2 cache (small, fast)        72%     22%
-DRAM (big, slower)            34%     69%
-Compute (the math)             7%     19%
+                            Naive     Tiled
+L2 cache (small, fast)        72%       22%
+DRAM (big, slower)            34%       69%
+Compute (the math)             7%       19%
+
+Time (smaller is better)  0.79 ms   0.45 ms
 ```
 
-**Look for the biggest number.** That part is holding the kernel back. For the naive kernel, it is the L2 cache.
+**A big percentage is not good or bad.** Only the time tells you which kernel is better. The percentages tell you why:
+
+- **The biggest number is the busiest part.** The rest of the GPU has to wait for it.
+- **Then ask: is it busy with useful work?** In the naive kernel, L2 is busy moving mostly empty boxes, which is waste. In the tiled kernel, DRAM is busy moving full boxes, which is the real job.
 
 But why is L2 so busy? Search `reports/compute-details.txt` for `OPT`, which marks tips from `ncu`:
 
