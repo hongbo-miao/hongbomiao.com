@@ -1,6 +1,7 @@
 #include <cuda_runtime.h>
 #include <nvtx3/nvToolsExt.h>
 
+#include <algorithm>
 #include <vector>
 
 constexpr int kSize = 8192;
@@ -34,6 +35,7 @@ int main() {
   cudaMallocHost(&pinned, bytes);
   cudaMalloc(&input, bytes);
   cudaMalloc(&output, bytes);
+  std::copy(pageable.begin(), pageable.end(), pinned);
 
   nvtxRangePushA("copy pageable");
   cudaMemcpy(input, pageable.data(), bytes, cudaMemcpyHostToDevice);
