@@ -46,17 +46,17 @@ jobs:
           version: 0.13.17
           enable-cache: true
           prune-cache: true
-          cache-dependency-glob: robotics/hm-genesis/uv.lock
+          cache-dependency-glob: robotics/simulation/hm-genesis/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: robotics/hm-genesis/.python-version
+          python-version-file: robotics/simulation/hm-genesis/.python-version
       - name: Install dependencies
-        working-directory: robotics/hm-genesis
+        working-directory: robotics/simulation/hm-genesis
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: robotics/hm-genesis
+        working-directory: robotics/simulation/hm-genesis
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -64,7 +64,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: robotics/hm-genesis
+          directory: robotics/simulation/hm-genesis
           flags: ${{ github.job }}
 
   ros-test:
@@ -101,17 +101,17 @@ jobs:
           version: 0.13.17
           enable-cache: true
           prune-cache: true
-          cache-dependency-glob: robotics/robot-simulators/genesis-world/uv.lock
+          cache-dependency-glob: robotics/simulation/robot-simulators/genesis-world/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: robotics/robot-simulators/genesis-world/.python-version
+          python-version-file: robotics/simulation/robot-simulators/genesis-world/.python-version
       - name: Install dependencies
-        working-directory: robotics/robot-simulators/genesis-world
+        working-directory: robotics/simulation/robot-simulators/genesis-world
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: robotics/robot-simulators/genesis-world
+        working-directory: robotics/simulation/robot-simulators/genesis-world
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -119,7 +119,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: robotics/robot-simulators/genesis-world
+          directory: robotics/simulation/robot-simulators/genesis-world
           flags: ${{ github.job }}
 
   robot-simulators-mujoco-test:
@@ -136,17 +136,17 @@ jobs:
           version: 0.13.17
           enable-cache: true
           prune-cache: true
-          cache-dependency-glob: robotics/robot-simulators/mujoco/uv.lock
+          cache-dependency-glob: robotics/simulation/robot-simulators/mujoco/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: robotics/robot-simulators/mujoco/.python-version
+          python-version-file: robotics/simulation/robot-simulators/mujoco/.python-version
       - name: Install dependencies
-        working-directory: robotics/robot-simulators/mujoco
+        working-directory: robotics/simulation/robot-simulators/mujoco
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: robotics/robot-simulators/mujoco
+        working-directory: robotics/simulation/robot-simulators/mujoco
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -154,7 +154,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: robotics/robot-simulators/mujoco
+          directory: robotics/simulation/robot-simulators/mujoco
           flags: ${{ github.job }}
 
   robot-simulators-newton-test:
@@ -171,17 +171,17 @@ jobs:
           version: 0.13.17
           enable-cache: true
           prune-cache: true
-          cache-dependency-glob: robotics/robot-simulators/newton/uv.lock
+          cache-dependency-glob: robotics/simulation/robot-simulators/newton/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: robotics/robot-simulators/newton/.python-version
+          python-version-file: robotics/simulation/robot-simulators/newton/.python-version
       - name: Install dependencies
-        working-directory: robotics/robot-simulators/newton
+        working-directory: robotics/simulation/robot-simulators/newton
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: robotics/robot-simulators/newton
+        working-directory: robotics/simulation/robot-simulators/newton
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -189,7 +189,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: robotics/robot-simulators/newton
+          directory: robotics/simulation/robot-simulators/newton
           flags: ${{ github.job }}
 
   robot-simulators-report-test:
@@ -206,17 +206,17 @@ jobs:
           version: 0.13.17
           enable-cache: true
           prune-cache: true
-          cache-dependency-glob: robotics/robot-simulators/report/uv.lock
+          cache-dependency-glob: robotics/simulation/robot-simulators/report/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: robotics/robot-simulators/report/.python-version
+          python-version-file: robotics/simulation/robot-simulators/report/.python-version
       - name: Install dependencies
-        working-directory: robotics/robot-simulators/report
+        working-directory: robotics/simulation/robot-simulators/report
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: robotics/robot-simulators/report
+        working-directory: robotics/simulation/robot-simulators/report
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -224,7 +224,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: robotics/robot-simulators/report
+          directory: robotics/simulation/robot-simulators/report
           flags: ${{ github.job }}
 
   robot-simulators-rerun-server-test:
@@ -241,17 +241,17 @@ jobs:
           version: 0.13.17
           enable-cache: true
           prune-cache: true
-          cache-dependency-glob: robotics/robot-simulators/rerun-server/uv.lock
+          cache-dependency-glob: robotics/simulation/robot-simulators/rerun-server/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: robotics/robot-simulators/rerun-server/.python-version
+          python-version-file: robotics/simulation/robot-simulators/rerun-server/.python-version
       - name: Install dependencies
-        working-directory: robotics/robot-simulators/rerun-server
+        working-directory: robotics/simulation/robot-simulators/rerun-server
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: robotics/robot-simulators/rerun-server
+        working-directory: robotics/simulation/robot-simulators/rerun-server
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -259,5 +259,5 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: robotics/robot-simulators/rerun-server
+          directory: robotics/simulation/robot-simulators/rerun-server
           flags: ${{ github.job }}
