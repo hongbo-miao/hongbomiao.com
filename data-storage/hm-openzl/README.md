@@ -33,6 +33,8 @@ The number after each name is the compression level: zstd's default (3) and high
 
 OpenZL accepts higher numbers, but its own levels stop at 7. Trying 8 to 22 saved at most another 0.02 MB.
 
+Level 7's faster decompression is not noise: 40 repeated runs gave 940 MB/s, against 590 to 656 MB/s for levels 1 to 6. Its output is smaller, and every field decodes faster. Speeds include rebuilding the original records.
+
 ### zstd, Original Records
 
 | Level | Size | Ratio | Compression speed | Decompression speed |
