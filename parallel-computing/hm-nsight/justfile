@@ -1,0 +1,45 @@
+export PATH := "/usr/local/cuda/bin:" + env("PATH")
+
+vm_name := "nsight-vm"
+vm_ip := "nebius compute instance get-by-name --name=" + vm_name + " --format=json | jq --raw-output '.status.network_interfaces[0].public_ip_address.address | split(\"/\")[0]'"
+
+# On your Mac
+create-vm:
+    nebius compute instance create \
+        --name={{ vm_name }} \
+        --resources-platform=gpu-rtx6000 \
+        --resources-preset=1gpu-24vcpu-218gb \
+        --boot-disk-attach-mode=READ_WRITE \
+        --boot-disk-managed-disk-name={{ vm_name }}-boot-disk \
+        --boot-disk-managed-disk-type=network_ssd \
+        --boot-disk-managed-disk-size-gibibytes=100 \
+        --boot-disk-managed-disk-source-image-family-image-family=ubuntu24.04-cuda13.0 \
+        --network-interfaces="[{\"name\": \"eth0\", \"ip_address\": {}, \"public_ip_address\": {}, \"subnet_id\": \"$(nebius vpc subnet list --format=json | jq --raw-output '.items[0].metadata.id')\"}]" \
+        --cloud-init-user-data="$(printf '#cloud-config\nusers:\n  - name: ubuntu\n    sudo: ALL=(ALL) NOPASSWD:ALL\n    shell: /bin/bash\n    ssh_authorized_keys:\n      - %s\n' "$(cat ~/.ssh/id_ecdsa.pub)")"
+
+delete-vm:
+    nebius compute instance delete --id="$(nebius compute instance get-by-name --name={{ vm_name }} --format=json | jq --raw-output .metadata.id)"
+
+ssh:
+    ssh ubuntu@"$({{ vm_ip }})"
+
+upload:
+    rsync --archive --verbose src justfile ubuntu@"$({{ vm_ip }})":hm-nsight/
+
+download-reports:
+    rsync --archive --verbose ubuntu@"$({{ vm_ip }})":hm-nsight/reports/ reports/
+
+# On the GPU VM in ~/hm-nsight
+build:
+    mkdir -p build reports
+    nvcc -lineinfo -arch=native src/main.cu --output-file=build/transpose
+
+profile-systems: build
+    nsys profile --trace=cuda,nvtx --force-overwrite=true --output=reports/timeline build/transpose
+    nsys stats --report=nvtx_sum,cuda_gpu_kern_sum,cuda_api_sum reports/timeline.nsys-rep
+
+# GPU performance counters need root by default
+profile-compute: build
+    sudo "$(command -v ncu)" --set=full --force-overwrite --export=reports/kernels build/transpose
+    ncu --import=reports/kernels.ncu-rep --page=details --section=SpeedOfLight --section=MemoryWorkloadAnalysis
+    ncu --import=reports/kernels.ncu-rep --page=details > reports/compute-details.txt
