@@ -5,6 +5,7 @@ from functools import partial
 
 import torch
 from environment.utils.create_environment import create_environment
+from gym_super_mario_bros.actions import SIMPLE_MOVEMENT
 from gymnasium.vector import AsyncVectorEnv, AutoresetMode
 from network.actor_critic_network import ActorCriticNetwork
 from training.types.episode_result import EpisodeResult
@@ -31,9 +32,7 @@ def train_agent(
         autoreset_mode=AutoresetMode.SAME_STEP,
     )
     try:
-        network = ActorCriticNetwork(
-            int(environments.single_action_space.n),
-        ).to(device)
+        network = ActorCriticNetwork(len(SIMPLE_MOVEMENT)).to(device)
         optimizer = torch.optim.Adam(
             network.parameters(),
             lr=config.learning_rate,
