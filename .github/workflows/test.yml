@@ -1911,12 +1911,21 @@ jobs:
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     permissions:
+      actions: read
       statuses: read
     steps:
       - name: Check job results
         if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
         run: |
           exit 1
+      # needs.*.result can be success when a job inside a called workflow never got a runner
+      - name: Check jobs inside called workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          failed_jobs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" --jq '.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled" or .conclusion == "timed_out") | "\(.name): \(.conclusion)"')
+          echo "${failed_jobs:-All jobs passed or were skipped}"
+          [[ -z "$failed_jobs" ]]
       - name: Check Renovate lock file updates
         if: ${{ github.event_name == 'pull_request' }}
         env:
