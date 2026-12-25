@@ -22,7 +22,7 @@ pub fn log_occupancy_grid_to_rerun(
             VoxelState::Occupied => {
                 occupied_centers.push(center);
 
-                // Color by occupancy probability: darker = more certain
+                // Color by occupancy probability: brighter = more certain
                 let intensity = (voxel.occupancy_probability * 255.0) as u8;
                 occupied_colors.push([intensity, 0, 0, 200]); // Red for occupied
             }

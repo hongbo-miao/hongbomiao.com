@@ -268,13 +268,10 @@ pub fn detect_objects_in_camera(
         }
 
         // Find max class probability
-        // YOLOv8/v12 outputs logits, need to apply sigmoid
         let mut max_class_score = 0.0f32;
         let mut class_id = 0;
         for class_idx in 0..num_classes.min(model.class_names.len()) {
-            let logit = box_data[4 + class_idx];
-            // Apply sigmoid: 1 / (1 + e^(-x))
-            let score = 1.0 / (1.0 + (-logit).exp());
+            let score = box_data[4 + class_idx];
             if score > max_class_score {
                 max_class_score = score;
                 class_id = class_idx;
