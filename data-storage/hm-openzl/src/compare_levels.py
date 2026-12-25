@@ -2,6 +2,7 @@ import logging
 from collections.abc import Iterable
 from functools import partial
 
+import numpy as np
 from codec.types.compression_result import CompressionResult
 from codec.utils.compress_records import compress_records
 from codec.utils.compress_records_with_zstd import compress_records_with_zstd
@@ -14,51 +15,67 @@ from telemetry.utils.generate_telemetry_records import generate_telemetry_record
 logger = logging.getLogger(__name__)
 
 RECORD_COUNT = 1_000_000
-LEVELS = range(1, 23)
+OPENZL_LEVELS = range(1, 8)
+ZSTD_LEVELS = range(1, 23)
 
 
 def format_result(result: CompressionResult) -> str:
     return (
-        f"{result.size_mb:.2f} | {result.ratio:.2f}x | "
+        f"{result.size_mb:.2f} ({result.ratio:.2f}x) | "
         f"{result.compress_mb_per_s:.0f} / {result.decompress_mb_per_s:.0f}"
     )
 
 
-def compare_levels(
-    record_count: int = RECORD_COUNT,
-    levels: Iterable[int] = LEVELS,
-) -> dict[int, list[CompressionResult]]:
-    records = generate_telemetry_records(record_count)
-    dtype = records.dtype
-    results: dict[int, list[CompressionResult]] = {}
+def compare_openzl_levels(
+    records: np.ndarray,
+    levels: Iterable[int] = OPENZL_LEVELS,
+) -> dict[int, CompressionResult]:
+    results: dict[int, CompressionResult] = {}
     for level in levels:
-        zstd_results = [
-            measure_compression(
-                records,
-                partial(
-                    compress_records_with_zstd,
-                    compression_level=level,
-                    is_columnar=is_columnar,
-                ),
-                partial(
-                    decompress_records_with_zstd,
-                    dtype=dtype,
-                    is_columnar=is_columnar,
-                ),
-            )
-            for is_columnar in (False, True)
-        ]
-        openzl_result = measure_compression(
+        results[level] = measure_compression(
             records,
             partial(compress_records, compressor=create_compressor(level)),
-            partial(decompress_records, dtype=dtype),
+            partial(decompress_records, dtype=records.dtype),
         )
-        results[level] = [*zstd_results, openzl_result]
-        row = " | ".join(format_result(result) for result in results[level])
-        logger.info(f"| {level} | {row} |")
+        logger.info(f"| {level} | {format_result(results[level])} |")
     return results
+
+
+def compare_zstd_levels(
+    records: np.ndarray,
+    levels: Iterable[int] = ZSTD_LEVELS,
+    *,
+    is_columnar: bool,
+) -> dict[int, CompressionResult]:
+    results: dict[int, CompressionResult] = {}
+    for level in levels:
+        results[level] = measure_compression(
+            records,
+            partial(
+                compress_records_with_zstd,
+                compression_level=level,
+                is_columnar=is_columnar,
+            ),
+            partial(
+                decompress_records_with_zstd,
+                dtype=records.dtype,
+                is_columnar=is_columnar,
+            ),
+        )
+        logger.info(f"| {level} | {format_result(results[level])} |")
+    return results
+
+
+def main() -> None:
+    records = generate_telemetry_records(RECORD_COUNT)
+    logger.info("OpenZL")
+    compare_openzl_levels(records)
+    logger.info("zstd, records")
+    compare_zstd_levels(records, is_columnar=False)
+    logger.info("zstd, columns")
+    compare_zstd_levels(records, is_columnar=True)
 
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    compare_levels()
+    main()
