@@ -1,4 +1,4 @@
-FROM docker.io/golang:1.27.4-alpine AS builder
+FROM docker.io/golang:1.27.5-alpine AS builder
 WORKDIR /usr/src/app
 
 COPY ["api/api-go/decision-logger/go.mod", "api/api-go/decision-logger/go.sum", "./"]
