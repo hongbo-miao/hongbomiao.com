@@ -21,6 +21,31 @@ Think of the GPU as a very fast factory:
 | Copy 256 MiB to the GPU | Pageable memory | Pinned memory |
 | Transpose a matrix (swap its rows and columns) | `transposeNaive` | `transposeTiled` |
 
+## The code
+
+CUDA is C++ with a few extra words for the GPU. A normal program has one worker doing one thing at a time. A GPU has a huge team of workers, called **threads**, all running the same function at once.
+
+Here each thread moves one number:
+
+```cpp
+__global__ void transposeNaive(float* output, const float* input) {
+  int x = blockIdx.x * kTile + threadIdx.x;     // which column is mine?
+  int y = blockIdx.y * kTile + threadIdx.y;     // which row is mine?
+  output[x * kSize + y] = input[y * kSize + x];  // move my number
+}
+```
+
+| Code | Meaning |
+| --- | --- |
+| `__global__` | This function is a kernel, so it runs on the GPU |
+| `threadIdx`, `blockIdx` | The thread's own number, and the number of its team |
+| `cudaMalloc` | Get memory on the GPU |
+| `cudaMemcpy` | Copy data to the GPU (the truck) |
+| `transposeNaive<<<grid, block>>>(...)` | Start the kernel with this many teams, and this many threads in each |
+| `cudaDeviceSynchronize` | Wait until the GPU is done |
+
+`transposeTiled` does the same job, but each team first puts its numbers in order on a small shared table (`__shared__`), then writes them out.
+
 ## Run it
 
 On your Mac, create a VM with a GPU using the [Nebius CLI](https://docs.nebius.com/cli):
