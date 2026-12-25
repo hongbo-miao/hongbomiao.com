@@ -61,6 +61,22 @@ cudaMemcpy        32950060 ns   <- both copies
 
 **Pinned memory copies about 6 times faster, but costs 209 ms to allocate.** Allocate it once and reuse it.
 
+### Pageable and pinned memory
+
+The difference is whether the operating system may move the memory:
+
+- **Pageable** memory is normal memory, from `malloc`, `new` or `std::vector`. The operating system can move it within RAM or out to disk.
+- **Pinned** memory, from `cudaMallocHost`, stays at the same place in RAM until it is freed.
+
+The GPU reads RAM by physical address, so it can copy directly only from memory that stays put. Pageable data needs an extra step:
+
+```text
+pageable:  your data -> driver's pinned buffer -> GPU
+pinned:    your data -> GPU
+```
+
+Use pinned memory for buffers you copy again and again, such as training batches or video frames. Do not pin everything: it is slow to allocate, and the operating system cannot reclaim that RAM for other programs.
+
 ## Read the Nsight Compute report
 
 Use this once you know which kernel is slow. Compare the shares of peak:
