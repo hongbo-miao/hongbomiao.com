@@ -25,7 +25,7 @@ flowchart LR
 
 ## Run
 
-The model runs on the GPU of an Apple silicon Mac. It needs Rust, [uv](https://docs.astral.sh/uv/) and [just](https://just.systems). The first run downloads the model and MLX, and takes a few minutes.
+The model runs on the GPU of an Apple silicon Mac. The first run downloads the model and MLX, and takes a few minutes.
 
 ```bash
 just dev
