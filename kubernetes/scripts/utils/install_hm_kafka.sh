@@ -51,7 +51,7 @@ keytool \
 echo "=================================================="
 
 echo "# Produce messages to Kafka"
-kafka-console-producer \
+echo "hello" | kafka-console-producer \
   --broker-list=kafka-bootstrap.10.10.8.135.nip.io:32094 \
   --producer-property=security.protocol=SSL \
   --producer-property=ssl.truststore.location="${KAFKA_DATA_PATH}/kafka-truststore.jks" \
@@ -60,10 +60,12 @@ kafka-console-producer \
 echo "=================================================="
 
 echo "# Consume messages from Kafka"
-kubectl exec hm-kafka-kafka-0 --namespace=hm-kafka --container=kafka --stdin --tty -- \
+kubectl exec hm-kafka-kafka-0 --namespace=hm-kafka --container=kafka -- \
   bin/kafka-console-consumer.sh \
     --bootstrap-server=localhost:9092 \
     --topic=my-topic \
     --property=print.key=true \
-    --from-beginning
+    --from-beginning \
+    --max-messages=1 \
+    --timeout-ms=30000
 echo "=================================================="

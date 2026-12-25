@@ -41,13 +41,15 @@ if [ $is_debug = false ]; then
   source kubernetes/scripts/utils/install_linkerd_viz.sh
   source kubernetes/scripts/utils/install_linkerd_jaeger.sh
   source kubernetes/scripts/utils/install_fluent_bit.sh
-  source kubernetes/scripts/utils/install_hm_kafka.sh
-  source kubernetes/scripts/utils/install_hm_kafka_opa_kafka_connect.sh
 fi
 
 source kubernetes/scripts/utils/install_elastic.sh
 source kubernetes/scripts/utils/install_dgraph.sh
 source kubernetes/scripts/utils/install_postgres.sh
+if [ $is_debug = false ]; then
+  source kubernetes/scripts/utils/install_hm_kafka.sh
+  source kubernetes/scripts/utils/install_hm_kafka_opa_kafka_connect.sh
+fi
 source kubernetes/scripts/utils/install_west_cluster_apps.sh
 source kubernetes/scripts/utils/secure_opal_server.sh
 source kubernetes/scripts/utils/secure_config_loader.sh
