@@ -48,7 +48,7 @@ class SimpleSelfAttention(nn.Module):
         # This line performs a linear transformation on the last dimension (C).
         # The shape doesn't change, but the values inside the tensor are now the Query representations, not the original embeddings.
         q = self.q_proj(x)  # (B, T_q=1, C)
-        k = self.k_proj(x)  # (B, T_k=T+1, C)
+        k = self.k_proj(x)  # (B, T_k=1, C)
         v = self.v_proj(x)  # (B, T_v=1, C)
 
         # `.view(B, T, self.num_heads, self.head_dim)`

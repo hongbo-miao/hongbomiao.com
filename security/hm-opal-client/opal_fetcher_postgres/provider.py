@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 from tenacity import retry_unless_exception_type, stop, wait
 
 if TYPE_CHECKING:
-    # typing.Self requires Python 3.11, but opal-client runs on Python 3.10
+    # typing.Self is missing from the Python version in the opal-client image
     from typing_extensions import Self  # noqa: UP035
 
 

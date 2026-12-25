@@ -92,7 +92,7 @@ def main() -> None:
         # Which layers to apply LoRA to. These names are specific to Qwen3 architecture.
         # Attention: $Q = W_q x$, $K = W_k x$, $V = W_v x$, $O = W_o \cdot \text{Attention}(Q,K,V)$
         # MLP (SwiGLU, used by Qwen3/Llama/Mistral): $\text{MLP}(x) = W_{down} \cdot (\text{SiLU}(W_{gate} x) \odot W_{up} x)$
-        # Other architectures may use diffeerent names (e.g., "fc1", "fc2" for standard MLP).
+        # Other architectures may use different names (e.g., "fc1", "fc2" for standard MLP).
         # More modules = more trainable params but better adaptation capability.
         target_modules=[
             "q_proj",
