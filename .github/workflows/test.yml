@@ -629,6 +629,8 @@ jobs:
               - 'embedded-system/hm-serial/**'
             hm-sglang:
               - 'large-language-model-inference/hm-sglang/hm-sglang/**'
+            sglang-speculative-decoding:
+              - 'large-language-model-inference/hm-sglang/speculative-decoding/**'
             hm-silero-vad:
               - 'audio/voice-activity-detection/hm-silero-vad/**'
             hm-skypilot:
@@ -1118,6 +1120,7 @@ jobs:
       hm-scikit-learn: ${{ steps.filter.outputs.hm-scikit-learn }}
       hm-serial: ${{ steps.filter.outputs.hm-serial }}
       hm-sglang: ${{ steps.filter.outputs.hm-sglang }}
+      sglang-speculative-decoding: ${{ steps.filter.outputs.sglang-speculative-decoding }}
       hm-silero-vad: ${{ steps.filter.outputs.hm-silero-vad }}
       hm-skypilot: ${{ steps.filter.outputs.hm-skypilot }}
       hm-spark-analyze-coffee-customers: ${{ steps.filter.outputs.hm-spark-analyze-coffee-customers }}
@@ -1679,6 +1682,7 @@ jobs:
       hm-pydantic-ai-chat-pdf: ${{ needs.detect-changes.outputs.hm-pydantic-ai-chat-pdf == 'true' }}
       hm-scikit-learn: ${{ needs.detect-changes.outputs.hm-scikit-learn == 'true' }}
       hm-sglang: ${{ needs.detect-changes.outputs.hm-sglang == 'true' }}
+      sglang-speculative-decoding: ${{ needs.detect-changes.outputs.sglang-speculative-decoding == 'true' }}
       hm-silero-vad: ${{ needs.detect-changes.outputs.hm-silero-vad == 'true' }}
       hm-swift: ${{ needs.detect-changes.outputs.hm-swift == 'true' }}
       hm-text-processing-rs: ${{ needs.detect-changes.outputs.hm-text-processing-rs == 'true' }}
