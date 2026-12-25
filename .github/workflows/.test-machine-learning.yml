@@ -159,7 +159,7 @@ name: . Test Machine Learning
       hm-sglang:
         required: true
         type: boolean
-      sglang-speculative-decoding:
+      specforge:
         required: true
         type: boolean
       hm-silero-vad:
@@ -1192,9 +1192,9 @@ jobs:
           directory: large-language-model-inference/hm-sglang/hm-sglang
           flags: ${{ github.job }}
 
-  sglang-speculative-decoding-test:
-    name: SGLang Speculative Decoding | Test
-    if: ${{ inputs.workflow || inputs.sglang-speculative-decoding }}
+  specforge-test:
+    name: SpecForge | Test
+    if: ${{ inputs.workflow || inputs.specforge }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -1206,17 +1206,17 @@ jobs:
           version: 0.13.17
           enable-cache: true
           prune-cache: true
-          cache-dependency-glob: large-language-model-inference/hm-sglang/speculative-decoding/uv.lock
+          cache-dependency-glob: large-language-model-inference/speculative-decoding/specforge/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-inference/hm-sglang/speculative-decoding/.python-version
+          python-version-file: large-language-model-inference/speculative-decoding/specforge/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-inference/hm-sglang/speculative-decoding
+        working-directory: large-language-model-inference/speculative-decoding/specforge
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-inference/hm-sglang/speculative-decoding
+        working-directory: large-language-model-inference/speculative-decoding/specforge
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1224,7 +1224,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-inference/hm-sglang/speculative-decoding
+          directory: large-language-model-inference/speculative-decoding/specforge
           flags: ${{ github.job }}
 
   mlx-lm-test:
@@ -1311,17 +1311,17 @@ jobs:
           version: 0.13.17
           enable-cache: true
           prune-cache: true
-          cache-dependency-glob: large-language-model-inference/speculative-decoding/uv.lock
+          cache-dependency-glob: large-language-model-inference/speculative-decoding/transformers/uv.lock
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-inference/speculative-decoding/.python-version
+          python-version-file: large-language-model-inference/speculative-decoding/transformers/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-inference/speculative-decoding
+        working-directory: large-language-model-inference/speculative-decoding/transformers
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-inference/speculative-decoding
+        working-directory: large-language-model-inference/speculative-decoding/transformers
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1329,7 +1329,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-inference/speculative-decoding
+          directory: large-language-model-inference/speculative-decoding/transformers
           flags: ${{ github.job }}
 
   gemma-test:

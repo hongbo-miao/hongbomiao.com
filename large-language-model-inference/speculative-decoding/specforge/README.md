@@ -1,4 +1,4 @@
-# Speculative Decoding with SGLang
+# SpecForge
 
 Measures how much faster [Qwen4-35B-A3B](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4) answers with [speculative decoding](https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B): a small draft proposes several tokens, and the large model checks them all in one pass. It compares no draft, the draft head built into Qwen4 (MTP), and a separate [DFlash2 draft model](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) in SpecForge's SpecBundle format.
 
