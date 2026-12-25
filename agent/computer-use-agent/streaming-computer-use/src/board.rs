@@ -5,6 +5,8 @@ use image::{Rgb, RgbImage, imageops};
 use rand::rngs::StdRng;
 use rand::{RngExt, SeedableRng};
 
+use crate::video::Screen;
+
 pub const SCREEN_WIDTH: u32 = 1280;
 pub const SCREEN_HEIGHT: u32 = 720;
 // About half the size of the screen. The model needs multiples of 32, and would shrink others again.
@@ -69,6 +71,12 @@ pub fn is_target_visible(target: Cell, screen: &RgbImage) -> bool {
         target.1 * CELL_SIZE + CELL_SIZE / 2,
     );
     blue > 180 && red.max(green) < 80
+}
+
+impl Screen for Board {
+    fn draw(&self) -> RgbImage {
+        draw(self.target())
+    }
 }
 
 /// A mouse move that takes the same time for every distance.

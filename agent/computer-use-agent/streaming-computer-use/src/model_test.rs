@@ -2,8 +2,8 @@ use std::time::Duration;
 
 use anyhow::Result;
 
-use crate::board::{all_cells, draw, is_hit, middle, to_half_size};
-use crate::click::parse_click;
+use crate::board::{all_cells, draw, is_hit, middle};
+use crate::click::{find_square, parse_click};
 use crate::evaluation::Options;
 use crate::vision_model::VisionModel;
 
@@ -21,11 +21,11 @@ pub struct ModelResult {
 /// Time the model alone, on every position of the square.
 pub fn run(model: &mut VisionModel, options: Options) -> Result<ModelResult> {
     // The first answer warms up the model and is not counted
-    model.answer(&to_half_size(&draw((0, 0))), options, |_| Ok(()))?;
+    find_square(model, &draw((0, 0)), options, |_| Ok(()))?;
 
     let mut result = ModelResult::default();
     for cell in all_cells() {
-        let answer = model.answer(&to_half_size(&draw(cell)), options, |_| Ok(()))?;
+        let answer = find_square(model, &draw(cell), options, |_| Ok(()))?;
         result.looks.push(answer.look);
         result.reads.push(answer.read);
         result.writes.push(answer.write);

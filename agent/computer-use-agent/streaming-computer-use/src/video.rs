@@ -1,8 +1,8 @@
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::Sender;
 use std::sync::{Arc, Condvar, Mutex};
-use std::thread;
 use std::time::{Duration, Instant};
+use std::{ptr, thread};
 
 use anyhow::Result;
 use image::RgbImage;
@@ -11,15 +11,20 @@ use openh264::decoder::Decoder;
 use openh264::encoder::{BitRate, Encoder, EncoderConfig, FrameRate, UsageType};
 use openh264::formats::{RgbSliceU8, YUVBuffer, YUVSource};
 
-use crate::board::{Board, SCREEN_HEIGHT, SCREEN_WIDTH, draw};
+use crate::board::{SCREEN_HEIGHT, SCREEN_WIDTH};
 use crate::peer::Outgoing;
 
 pub const FRAME_INTERVAL: Duration = Duration::from_nanos(1_000_000_000 / 30);
 const BITS_PER_SECOND: u32 = 3_000_000;
 
+/// A pretend screen that can be filmed
+pub trait Screen: Sync {
+    fn draw(&self) -> RgbImage;
+}
+
 /// Film the pretend screen at 30 frames per second, until told to stop.
 pub fn film(
-    board: &Board,
+    screen: &impl Screen,
     needs_keyframe: &AtomicBool,
     is_stopped: &AtomicBool,
     outgoing: &Sender<Outgoing>,
@@ -34,7 +39,7 @@ pub fn film(
     let mut yuv = YUVBuffer::new(size.0, size.1);
     let mut next_frame_at = Instant::now();
     while !is_stopped.load(Ordering::Relaxed) {
-        yuv.read_rgb8(RgbSliceU8::new(draw(board.target()).as_raw(), size));
+        yuv.read_rgb8(RgbSliceU8::new(screen.draw().as_raw(), size));
         if needs_keyframe.swap(false, Ordering::Relaxed) {
             encoder.force_intra_frame();
         }
@@ -81,6 +86,17 @@ impl NewestFrame {
     pub fn set(&self, frame: RgbImage) {
         *self.frame.lock().unwrap() = Some(Arc::new(frame));
         self.has_changed.notify_all();
+    }
+
+    /// Wait until the given number of newer frames has arrived.
+    pub fn wait_for_newer(&self, count: usize, timeout: Duration) -> Option<Arc<RgbImage>> {
+        let mut newest = self.frame.lock().unwrap().clone();
+        for _ in 0..count {
+            newest = Some(self.wait_for(timeout, |frame| {
+                newest.as_deref().is_none_or(|old| !ptr::eq(old, frame))
+            })?);
+        }
+        newest
     }
 
     pub fn wait_for(

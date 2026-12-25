@@ -1,8 +1,40 @@
 use std::time::Duration;
 
-use crate::board::{SCREEN_HEIGHT, SCREEN_WIDTH};
+use anyhow::Result;
+use image::RgbImage;
 
-const COORDINATE_RANGE: f64 = 1000.0;
+use crate::board::{Position, SCREEN_HEIGHT, SCREEN_WIDTH, to_half_size};
+use crate::evaluation::Options;
+use crate::vision_model::{Answer, Question, VisionModel};
+
+const SYSTEM_PROMPT: &str = include_str!("computer_use_system.md");
+pub const COORDINATE_RANGE: f64 = 1000.0;
+
+pub fn square_instructions() -> String {
+    format!(
+        "<|im_start|>system\n{SYSTEM_PROMPT}<|im_end|>\n<|im_start|>user\nReply with only one line: the box around the target, [x1, y1, x2, y2]"
+    )
+}
+
+/// Find the box around the square. `on_text` gets the unfinished answer after every step.
+pub fn find_square(
+    model: &mut VisionModel,
+    screen: &RgbImage,
+    options: Options,
+    mut on_text: impl FnMut(&str) -> Result<()>,
+) -> Result<Answer> {
+    let question = Question {
+        after_picture: "",
+        // Qwen's own way to write a box
+        answer_start: "{\"bbox_2d\": [",
+        max_answer_tokens: 30,
+        certain_text: options.skip_certain_text.then_some(certain_text),
+    };
+    model.answer(&to_half_size(screen), &question, |text| {
+        on_text(text)?;
+        Ok(text.contains(']') || (options.skip_certain_text && is_box_complete(text)))
+    })
+}
 
 /// Turn the "left, top, right, bottom]" that the model wrote, on its 0 to 1000 scale, into the middle
 /// of that box in screen pixels.
@@ -10,12 +42,20 @@ pub fn parse_click(text: &str) -> Option<(f64, f64)> {
     let mut numbers = text
         .split(|character: char| !character.is_ascii_digit())
         .filter_map(|part| part.parse::<f64>().ok());
-    let (left, top) = (numbers.next()?, numbers.next()?);
-    let (right, bottom) = (numbers.next()?, numbers.next()?);
-    Some((
+    Some(box_middle([
+        numbers.next()?,
+        numbers.next()?,
+        numbers.next()?,
+        numbers.next()?,
+    ]))
+}
+
+/// The middle of a box on the model's 0 to 1000 scale, in screen pixels.
+pub fn box_middle([left, top, right, bottom]: [f64; 4]) -> Position {
+    (
         f64::midpoint(left, right) / COORDINATE_RANGE * f64::from(SCREEN_WIDTH),
         f64::midpoint(top, bottom) / COORDINATE_RANGE * f64::from(SCREEN_HEIGHT),
-    ))
+    )
 }
 
 /// Nothing is larger than 1000, so a number above 100 cannot get another digit.

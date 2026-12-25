@@ -18,18 +18,23 @@ use pmetal_runtime::CompiledFn;
 use pmetal_runtime::compat::{Array, ops};
 
 use crate::board::{PICTURE_HEIGHT, PICTURE_WIDTH};
-use crate::click::{certain_text, is_box_complete};
-use crate::evaluation::Options;
 
 const CONTEXT_SIZE: usize = 4096;
-const MAX_ANSWER_TOKENS: usize = 30;
 /// A position has a time, a row and a column
 const POSITION_AXES: usize = 3;
-// Qwen's own way to write a box
-const ANSWER_PREFIX: &str = "{\"bbox_2d\": [";
+
+/// What to ask about a picture. The picture comes right after the instructions.
+pub struct Question<'a> {
+    pub after_picture: &'a str,
+    /// The model continues from here
+    pub answer_start: &'a str,
+    pub max_answer_tokens: usize,
+    /// Returns what has to follow the unfinished answer, so that the model does not have to write it
+    pub certain_text: Option<fn(&str) -> &'static str>,
+}
 
 pub struct Answer {
-    /// What follows the prefix
+    /// What follows the start of the answer
     pub text: String,
     pub look: Duration,
     pub read: Duration,
@@ -46,9 +51,8 @@ pub struct VisionModel {
 }
 
 impl VisionModel {
-    /// Load the model and read the instructions once, so that every answer can reuse them.
-    pub fn new(directory: &Path, instructions: &str) -> Result<Self> {
-        let mut model = DynamicModel::load_with_options(
+    pub fn new(directory: &Path) -> Result<Self> {
+        let model = DynamicModel::load_with_options(
             directory,
             DynamicModelLoadOptions {
                 // Without this, the 4-bit model is unpacked and writes almost three times slower
@@ -57,38 +61,43 @@ impl VisionModel {
             },
         )?;
         let tokenizer = Tokenizer::from_model_dir(directory)?;
-        let instruction_tokens = tokenizer.encode(instructions)?;
-        let mut cache = model.create_cache(CONTEXT_SIZE);
-
-        let language_model = to_qwen3(&mut model)?;
-        let embeddings = language_model.embed_tokens(&to_token_array(&instruction_tokens)?)?;
-        language_model
-            .forward_embeddings_last(&embeddings, None, Some(&mut cache), None)?
-            .try_eval()?;
-
+        let cache = model.create_cache(CONTEXT_SIZE);
         Ok(Self {
             model,
             vision: Vision::load(directory)?,
             tokenizer,
             cache,
-            instructions: instructions.to_owned(),
-            instruction_tokens,
+            instructions: String::new(),
+            instruction_tokens: vec![],
         })
     }
 
-    /// Find the box in the picture. `on_text` gets the unfinished answer after every step.
+    /// Read the instructions once, so that every answer can reuse them.
+    pub fn read_instructions(&mut self, instructions: &str) -> Result<()> {
+        instructions.clone_into(&mut self.instructions);
+        self.instruction_tokens = self.tokenizer.encode(instructions)?;
+        self.cache.reset();
+        let model = to_qwen3(&mut self.model)?;
+        let embeddings = model.embed_tokens(&to_token_array(&self.instruction_tokens)?)?;
+        model
+            .forward_embeddings_last(&embeddings, None, Some(&mut self.cache), None)?
+            .try_eval()?;
+        Ok(())
+    }
+
+    /// `is_finished` gets the unfinished answer after every step, and can end it.
     pub fn answer(
         &mut self,
         image: &RgbImage,
-        options: Options,
-        mut on_text: impl FnMut(&str) -> Result<()>,
+        question: &Question,
+        mut is_finished: impl FnMut(&str) -> Result<bool>,
     ) -> Result<Answer> {
         let look_started_at = Instant::now();
         let picture = self.vision.processor.preprocess_image(image)?;
         let picture_token_count = picture.num_tokens(self.vision.config.vision.spatial_merge_size);
         let prompt = format!(
-            "{}<|vision_start|><|image_pad|><|vision_end|><|im_end|>\n<|im_start|>assistant\n{ANSWER_PREFIX}",
-            self.instructions
+            "{}<|vision_start|><|image_pad|><|vision_end|>{}<|im_end|>\n<|im_start|>assistant\n{}",
+            self.instructions, question.after_picture, question.answer_start
         );
         let tokens = self
             .tokenizer
@@ -149,9 +158,9 @@ impl VisionModel {
             ops::async_eval([&next_token]);
             Ok(next_token)
         };
-        while token_count < MAX_ANSWER_TOKENS {
+        while token_count < question.max_answer_tokens {
             // Without skipping, the GPU can start on the next token before this one is known
-            let early_token = if options.skip_certain_text {
+            let early_token = if question.certain_text.is_some() {
                 None
             } else {
                 Some(read_next(&token)?)
@@ -159,7 +168,7 @@ impl VisionModel {
             let mut new_tokens = vec![token.item_u32()];
             token_count += 1;
             text += &self.tokenizer.decode(&new_tokens)?;
-            if options.skip_certain_text {
+            if let Some(certain_text) = question.certain_text {
                 // The model reads this together with its last token, instead of writing it step by step
                 let certain = certain_text(&text);
                 if !certain.is_empty() {
@@ -167,8 +176,7 @@ impl VisionModel {
                     text += certain;
                 }
             }
-            on_text(&text)?;
-            if text.contains(']') || (options.skip_certain_text && is_box_complete(&text)) {
+            if is_finished(&text)? {
                 break;
             }
             token = match early_token {

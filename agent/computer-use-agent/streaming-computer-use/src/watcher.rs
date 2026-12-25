@@ -5,8 +5,7 @@ use std::time::Duration;
 use anyhow::Result;
 use image::RgbImage;
 
-use crate::board::to_half_size;
-use crate::click::{parse_click, parse_corner};
+use crate::click::{find_square, parse_click, parse_corner};
 use crate::evaluation::Options;
 use crate::peer::Outgoing;
 use crate::video::NewestFrame;
@@ -66,7 +65,7 @@ pub fn watch(
             outgoing.send(Outgoing::Text("stop".to_owned()))?;
         }
         let mut is_moving = false;
-        let answer = model.answer(&to_half_size(&frame), options, |text| {
+        let answer = find_square(model, &frame, options, |text| {
             if options.move_early
                 && !is_moving
                 && let Some((x, y)) = parse_corner(text)
