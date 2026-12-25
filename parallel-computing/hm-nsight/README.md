@@ -14,12 +14,26 @@ Think of the GPU as a very fast factory:
 - **Copy**: a truck brings data from the computer to the factory.
 - **Kernel**: the factory does the work. A kernel is a function that runs on the GPU.
 
-[main.cu](src/main.cu) does each job twice, a slow way and a fast way, so you can see the difference:
+## The experiment
 
-| Job | Slow way | Fast way |
-| --- | --- | --- |
-| Copy 256 MiB to the GPU | Pageable memory | Pinned memory |
-| Transpose a matrix (swap its rows and columns) | `transposeNaive` | `transposeTiled` |
+[main.cu](src/main.cu) asks two separate questions:
+
+1. **Copy**: is it faster to send 256 MiB to the GPU from pageable memory or from pinned memory?
+2. **Kernel**: is it faster to transpose a matrix (turn its rows into columns) the naive way or the tiled way?
+
+It runs these four steps, one after another:
+
+```text
+1. pageable copy ─┐
+                  ├─> input (on the GPU) ─┬─> 3. naive transpose ─┐
+2. pinned copy  ──┘                       └─> 4. tiled transpose ─┴─> output
+```
+
+- Both copies send the same numbers to the same place, so the second one replaces the first.
+- Both transposes read the same input and should give the same output.
+- The copy you choose does not change how fast the transpose runs. You can mix them any way you like.
+
+The program has no timer of its own. The profilers measure each step, and you compare the results. A real program would keep only the fast way of each.
 
 ## The code
 
@@ -44,7 +58,7 @@ __global__ void transposeNaive(float* output, const float* input) {
 | `transposeNaive<<<grid, block>>>(...)` | Start the kernel with this many teams, and this many threads in each |
 | `cudaDeviceSynchronize` | Wait until the GPU is done |
 
-`transposeTiled` does the same job, but each team first puts its numbers in order on a small shared table (`__shared__`), then writes them out.
+This is the **naive** way: the simple, obvious one. `transposeTiled` is the **tiled** way: it cuts the matrix into small squares, like tiles on a floor. Each team takes one square, sorts its numbers in a small, fast memory that the team shares (`__shared__`), then writes them out.
 
 ## Run it
 
@@ -112,7 +126,7 @@ naive:  [1 . . . . . . .]  one number in each box it writes
 tiled:  [1 2 3 4 5 6 7 8]  full boxes
 ```
 
-The naive kernel sends mostly empty boxes, so 78% of its boxes are not needed. The tiled kernel first sorts the numbers in a small, fast memory, then sends full boxes. It finishes in about half the time.
+The naive kernel sends mostly empty boxes, so 78% of its boxes are not needed. The tiled kernel sorts first, then sends full boxes. It finishes in about half the time.
 
 ### Which line of code is it?
 
