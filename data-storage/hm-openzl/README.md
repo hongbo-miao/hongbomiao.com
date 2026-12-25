@@ -4,56 +4,88 @@ Compresses numeric telemetry with [OpenZL](https://github.com/meta/openzl), rest
 
 ## Results
 
-- **OpenZL level 7 is the best balance.** It shrinks 21.00 MB to 3.54 MB, half the size of zstd's best result (7.03 MB, columns, level 18), and compresses about 20 times faster than that zstd level.
-- **OpenZL's big jump is at level 7**, its top level, where it starts finding the best steps for numeric data by itself.
-- **OpenZL level 1 suits speed.** It is about 3 times as fast as the default, level 6, and its output is slightly smaller.
-- **Layout matters for zstd too.** Storing each field separately cuts zstd's output by 13% to 31%, with no OpenZL involved.
-- **zstd is still faster at low levels.** Level 1 compresses about twice as fast as OpenZL level 1, but its output is about twice as large.
+| 21.00 MB of telemetry | zstd -3 | zstd -22 | OpenZL -1 | OpenZL -7 |
+| --- | --- | --- | --- | --- |
+| Size | 10.91 MB | 9.85 MB | 5.09 MB | **3.54 MB** |
+| Ratio | x1.92 | x2.13 | x4.12 | **x5.92** |
+| Compression speed | **219 MB/s** | 3 MB/s | 172 MB/s | 66 MB/s |
+| Decompression speed | **956 MB/s** | 665 MB/s | 596 MB/s | 934 MB/s |
 
-Without compression, the data is **21.00 MB (1.00x)**. Sizes are in MB with the compression ratio in parentheses. Speed is compress / decompress in MB/s.
+The number after each name is the compression level: zstd's default (3) and highest (22), and OpenZL's lowest (1) and highest (7). Bold marks the best value in each row.
 
-### OpenZL, levels 1 to 7
+- **OpenZL -7 makes the smallest output**, about a third of the size of zstd's.
+- **OpenZL -1 is the fast option.** It compresses nearly as fast as zstd -3, with less than half the size.
+- **Layout explains part of the gap.** OpenZL gets each field separately, while zstd here gets the original records. With separate fields, zstd reaches up to x2.99, still half of OpenZL -7's ratio.
 
-| Level | Size in MB (ratio) | Speed |
-| --- | --- | --- |
-| 1 | 5.09 (4.12x) | 172 / 596 |
-| 2 | 5.10 (4.12x) | 150 / 625 |
-| 3 | 5.17 (4.06x) | 145 / 648 |
-| 4 | 5.23 (4.01x) | 63 / 580 |
-| 5 | 5.22 (4.02x) | 59 / 581 |
-| 6 (default) | 5.22 (4.03x) | 59 / 595 |
-| **7** | **3.54 (5.92x)** | 66 / 934 |
+## All Levels
+
+### OpenZL
+
+| Level | Size | Ratio | Compression speed | Decompression speed |
+| --- | --- | --- | --- | --- |
+| 1 | 5.09 MB | x4.12 | 172 MB/s | 596 MB/s |
+| 2 | 5.10 MB | x4.12 | 150 MB/s | 625 MB/s |
+| 3 | 5.17 MB | x4.06 | 145 MB/s | 648 MB/s |
+| 4 | 5.23 MB | x4.01 | 63 MB/s | 580 MB/s |
+| 5 | 5.22 MB | x4.02 | 59 MB/s | 581 MB/s |
+| 6 (default) | 5.22 MB | x4.03 | 59 MB/s | 595 MB/s |
+| 7 | 3.54 MB | x5.92 | 66 MB/s | 934 MB/s |
 
 OpenZL accepts higher numbers, but its own levels stop at 7. Trying 8 to 22 saved at most another 0.02 MB.
 
-### zstd, levels 1 to 22
+### zstd, Original Records
 
-"Records" keeps the original layout. "Columns" stores all values of one field, then the next field, which is closer to what OpenZL gets.
-
-| Level | Records: size in MB (ratio) | Speed | Columns: size in MB (ratio) | Speed |
+| Level | Size | Ratio | Compression speed | Decompression speed |
 | --- | --- | --- | --- | --- |
-| 1 | 11.38 (1.84x) | 361 / 852 | 9.95 (2.11x) | 390 / 806 |
-| 2 | 10.81 (1.94x) | 357 / 937 | 8.95 (2.35x) | 363 / 715 |
-| 3 (default) | 10.91 (1.92x) | 219 / 956 | 8.48 (2.48x) | 228 / 727 |
-| 4 | 10.93 (1.92x) | 150 / 929 | 8.04 (2.61x) | 159 / 666 |
-| 5 | 10.89 (1.93x) | 121 / 925 | 7.74 (2.71x) | 133 / 690 |
-| 6 | 10.41 (2.02x) | 92 / 827 | 7.69 (2.73x) | 100 / 692 |
-| 7 | 10.42 (2.02x) | 78 / 841 | 7.50 (2.80x) | 90 / 704 |
-| 8 | 10.35 (2.03x) | 62 / 845 | 7.50 (2.80x) | 69 / 703 |
-| 9 | 10.37 (2.02x) | 57 / 807 | 7.42 (2.83x) | 60 / 685 |
-| 10 | 10.39 (2.02x) | 41 / 773 | 7.37 (2.85x) | 44 / 664 |
-| 11 | 10.40 (2.02x) | 29 / 767 | 7.38 (2.85x) | 32 / 676 |
-| 12 | 10.40 (2.02x) | 29 / 770 | 7.37 (2.85x) | 28 / 663 |
-| 13 | 10.38 (2.02x) | 8 / 772 | 7.37 (2.85x) | 9 / 655 |
-| 14 | 10.39 (2.02x) | 8 / 768 | 7.37 (2.85x) | 9 / 628 |
-| 15 | 10.39 (2.02x) | 7 / 739 | 7.36 (2.85x) | 7 / 666 |
-| 16 | 10.25 (2.05x) | 4 / 671 | 7.16 (2.93x) | 4 / 619 |
-| 17 | 10.25 (2.05x) | 4 / 667 | 7.11 (2.95x) | 4 / 619 |
-| 18 | 9.85 (2.13x) | 3 / 683 | 7.03 (2.99x) | 3 / 595 |
-| 19 | 9.85 (2.13x) | 3 / 669 | 7.09 (2.96x) | 3 / 553 |
-| 20 | 9.85 (2.13x) | 3 / 678 | 7.09 (2.96x) | 3 / 593 |
-| 21 | 9.85 (2.13x) | 3 / 671 | 7.09 (2.96x) | 3 / 560 |
-| 22 | 9.85 (2.13x) | 3 / 665 | 7.09 (2.96x) | 3 / 583 |
+| 1 | 11.38 MB | x1.84 | 361 MB/s | 852 MB/s |
+| 2 | 10.81 MB | x1.94 | 357 MB/s | 937 MB/s |
+| 3 (default) | 10.91 MB | x1.92 | 219 MB/s | 956 MB/s |
+| 4 | 10.93 MB | x1.92 | 150 MB/s | 929 MB/s |
+| 5 | 10.89 MB | x1.93 | 121 MB/s | 925 MB/s |
+| 6 | 10.41 MB | x2.02 | 92 MB/s | 827 MB/s |
+| 7 | 10.42 MB | x2.02 | 78 MB/s | 841 MB/s |
+| 8 | 10.35 MB | x2.03 | 62 MB/s | 845 MB/s |
+| 9 | 10.37 MB | x2.02 | 57 MB/s | 807 MB/s |
+| 10 | 10.39 MB | x2.02 | 41 MB/s | 773 MB/s |
+| 11 | 10.40 MB | x2.02 | 29 MB/s | 767 MB/s |
+| 12 | 10.40 MB | x2.02 | 29 MB/s | 770 MB/s |
+| 13 | 10.38 MB | x2.02 | 8 MB/s | 772 MB/s |
+| 14 | 10.39 MB | x2.02 | 8 MB/s | 768 MB/s |
+| 15 | 10.39 MB | x2.02 | 7 MB/s | 739 MB/s |
+| 16 | 10.25 MB | x2.05 | 4 MB/s | 671 MB/s |
+| 17 | 10.25 MB | x2.05 | 4 MB/s | 667 MB/s |
+| 18 | 9.85 MB | x2.13 | 3 MB/s | 683 MB/s |
+| 19 | 9.85 MB | x2.13 | 3 MB/s | 669 MB/s |
+| 20 | 9.85 MB | x2.13 | 3 MB/s | 678 MB/s |
+| 21 | 9.85 MB | x2.13 | 3 MB/s | 671 MB/s |
+| 22 | 9.85 MB | x2.13 | 3 MB/s | 665 MB/s |
+
+### zstd, Separate Fields
+
+| Level | Size | Ratio | Compression speed | Decompression speed |
+| --- | --- | --- | --- | --- |
+| 1 | 9.95 MB | x2.11 | 390 MB/s | 806 MB/s |
+| 2 | 8.95 MB | x2.35 | 363 MB/s | 715 MB/s |
+| 3 (default) | 8.48 MB | x2.48 | 228 MB/s | 727 MB/s |
+| 4 | 8.04 MB | x2.61 | 159 MB/s | 666 MB/s |
+| 5 | 7.74 MB | x2.71 | 133 MB/s | 690 MB/s |
+| 6 | 7.69 MB | x2.73 | 100 MB/s | 692 MB/s |
+| 7 | 7.50 MB | x2.80 | 90 MB/s | 704 MB/s |
+| 8 | 7.50 MB | x2.80 | 69 MB/s | 703 MB/s |
+| 9 | 7.42 MB | x2.83 | 60 MB/s | 685 MB/s |
+| 10 | 7.37 MB | x2.85 | 44 MB/s | 664 MB/s |
+| 11 | 7.38 MB | x2.85 | 32 MB/s | 676 MB/s |
+| 12 | 7.37 MB | x2.85 | 28 MB/s | 663 MB/s |
+| 13 | 7.37 MB | x2.85 | 9 MB/s | 655 MB/s |
+| 14 | 7.37 MB | x2.85 | 9 MB/s | 628 MB/s |
+| 15 | 7.36 MB | x2.85 | 7 MB/s | 666 MB/s |
+| 16 | 7.16 MB | x2.93 | 4 MB/s | 619 MB/s |
+| 17 | 7.11 MB | x2.95 | 4 MB/s | 619 MB/s |
+| 18 | 7.03 MB | x2.99 | 3 MB/s | 595 MB/s |
+| 19 | 7.09 MB | x2.96 | 3 MB/s | 553 MB/s |
+| 20 | 7.09 MB | x2.96 | 3 MB/s | 593 MB/s |
+| 21 | 7.09 MB | x2.96 | 3 MB/s | 560 MB/s |
+| 22 | 7.09 MB | x2.96 | 3 MB/s | 583 MB/s |
 
 ## Setup
 
