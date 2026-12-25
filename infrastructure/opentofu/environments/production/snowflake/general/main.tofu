@@ -311,13 +311,24 @@ module "hm_airbyte_db_owner_role" {
   source              = "../../../../modules/snowflake/snowflake_account_role"
   snowflake_role_name = "${var.environment}_HM_AIRBYTE_DB_OWNER_ROLE"
 }
+module "snowflake_transfer_hm_airbyte_db_public_schema_ownership_to_hm_airbyte_db_owner_role" {
+  providers               = { snowflake = snowflake.opentofu_role }
+  source                  = "../../../../modules/snowflake/snowflake_transfer_schema_ownership_to_role"
+  snowflake_database_name = "${var.environment}_HM_AIRBYTE_DB"
+  snowflake_schema_name   = var.public_schema_name
+  snowflake_role_name     = module.hm_airbyte_db_owner_role.name
+  depends_on = [
+    module.hm_airbyte_db_owner_role
+  ]
+}
 module "snowflake_transfer_hm_airbyte_db_ownership_to_hm_airbyte_db_owner_role" {
   providers               = { snowflake = snowflake.opentofu_role }
   source                  = "../../../../modules/snowflake/snowflake_transfer_database_ownership_to_role"
   snowflake_database_name = "${var.environment}_HM_AIRBYTE_DB"
   snowflake_role_name     = module.hm_airbyte_db_owner_role.name
   depends_on = [
-    module.hm_airbyte_db_owner_role
+    module.hm_airbyte_db_owner_role,
+    module.snowflake_transfer_hm_airbyte_db_public_schema_ownership_to_hm_airbyte_db_owner_role
   ]
 }
 # HM Airbyte role - owner service account

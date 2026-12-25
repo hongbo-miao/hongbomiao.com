@@ -861,6 +861,23 @@ module "harbor_postgres_instance" {
   common_tags               = var.common_tags
 }
 
+# Airbyte
+# Airbyte - S3 bucket
+module "s3_bucket_hm_airbyte" {
+  providers      = { aws = aws.production }
+  source         = "../../../../modules/aws/amazon_s3_bucket"
+  s3_bucket_name = "${var.environment}-hm-airbyte-bucket"
+  common_tags    = var.common_tags
+}
+# Airbyte - IAM user
+module "airbyte_iam_user" {
+  providers         = { aws = aws.production }
+  source            = "../../../../modules/amazon-eks/airbyte_iam_user"
+  aws_iam_user_name = "${var.environment}-hm-airbyte-user"
+  s3_bucket_name    = module.s3_bucket_hm_airbyte.name
+  common_tags       = var.common_tags
+}
+
 # Odoo
 # Odoo - Postgres
 locals {
