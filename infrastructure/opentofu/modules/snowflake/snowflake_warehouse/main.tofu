@@ -17,6 +17,6 @@ resource "snowflake_warehouse" "main" {
   max_concurrency_level               = 8
   min_cluster_count                   = 1
   max_cluster_count                   = 1
-  statement_timeout_in_seconds        = 108000 # 30 min
-  statement_queued_timeout_in_seconds = 60     # 1 min
+  statement_timeout_in_seconds        = 1800 # 30 min
+  statement_queued_timeout_in_seconds = 60   # 1 min
 }
