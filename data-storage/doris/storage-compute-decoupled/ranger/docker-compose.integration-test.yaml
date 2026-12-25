@@ -1,0 +1,32 @@
+# https://docs.docker.com/reference/compose-file/
+---
+name: doris-storage-compute-decoupled-ranger-integration-test
+services:
+  integration-test:
+    image: docker.io/curlimages/curl:8.21.0
+    depends_on:
+      - ranger-admin
+    command:
+      - sh
+      - -c
+      # Ranger can lock the admin account about a minute after it starts, so log in after that
+      - |
+        until curl --silent --fail --location --output /dev/null http://ranger-admin:6080/; do sleep 5; done
+        sleep 90
+        curl --silent --show-error --fail --output /dev/null --user admin:Passw0rd1 http://ranger-admin:6080/service/plugins/definitions
+  ranger-admin:
+    build: .
+    depends_on:
+      - ranger-db
+    environment:
+      KERBEROS_ENABLED: 'false'
+      RANGER_DB_TYPE: postgres
+      POSTGRES_PASSWORD: Passw0rd1
+      RANGER_DB_USER: rangeradmin
+      RANGER_DB_PASSWORD: Passw0rd1
+  ranger-db:
+    image: docker.io/apache/ranger-db:2.8.0
+    environment:
+      POSTGRES_PASSWORD: Passw0rd1
+      RANGER_DB_USER: rangeradmin
+      RANGER_DB_PASSWORD: Passw0rd1

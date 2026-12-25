@@ -421,6 +421,8 @@ jobs:
               - 'large-language-model-post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation/**'
             doris-storage-compute-decoupled-flink:
               - 'data-storage/doris/storage-compute-decoupled/flink/**'
+            doris-storage-compute-decoupled-ranger:
+              - 'data-storage/doris/storage-compute-decoupled/ranger/**'
             export-yolo-to-onnx:
               - 'computer-vision/export-yolo-to-onnx/**'
             feature-store:
@@ -1008,6 +1010,7 @@ jobs:
       dinov3: ${{ steps.filter.outputs.dinov3 }}
       direct-preference-optimization-low-rank-adaptation: ${{ steps.filter.outputs.direct-preference-optimization-low-rank-adaptation }}
       doris-storage-compute-decoupled-flink: ${{ steps.filter.outputs.doris-storage-compute-decoupled-flink }}
+      doris-storage-compute-decoupled-ranger: ${{ steps.filter.outputs.doris-storage-compute-decoupled-ranger }}
       dust-dds-publisher: ${{ steps.filter.outputs.dust-dds-publisher }}
       dust-dds-subscriber: ${{ steps.filter.outputs.dust-dds-subscriber }}
       embassy-stm32: ${{ steps.filter.outputs.embassy-stm32 }}
@@ -1511,6 +1514,7 @@ jobs:
       delta-lake-read-delta-lake-by-trino: ${{ needs.detect-changes.outputs.delta-lake-read-delta-lake-by-trino == 'true' }}
       delta-lake-write-to-delta-lake: ${{ needs.detect-changes.outputs.delta-lake-write-to-delta-lake == 'true' }}
       doris-storage-compute-decoupled-flink: ${{ needs.detect-changes.outputs.doris-storage-compute-decoupled-flink == 'true' }}
+      doris-storage-compute-decoupled-ranger: ${{ needs.detect-changes.outputs.doris-storage-compute-decoupled-ranger == 'true' }}
       hm-duckdb-query-duckdb: ${{ needs.detect-changes.outputs.hm-duckdb-query-duckdb == 'true' }}
       hm-duckdb-query-lance: ${{ needs.detect-changes.outputs.hm-duckdb-query-lance == 'true' }}
       hm-duckdb-query-parquet: ${{ needs.detect-changes.outputs.hm-duckdb-query-parquet == 'true' }}

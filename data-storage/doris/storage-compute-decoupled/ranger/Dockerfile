@@ -1,4 +1,3 @@
-# Pinned to 2.8.0 to match the ranger-plugins-common the Doris FE compiles against.
 FROM docker.io/apache/ranger:2.9.0
 
 # Never merged into Apache Ranger, so neither jar ships with the image or exists on Maven Central;
@@ -16,3 +15,7 @@ RUN set -eu \
     && curl --silent --show-error --fail --location \
       --output "${RANGER_DORIS_PLUGIN_DIRECTORY}/mysql-connector-java.jar" \
       "${MYSQL_CONNECTOR_JAR_URL}"
+
+# The sample services script logs in with the image's default admin password, and after a few
+# failed logins Ranger locks the admin account.
+RUN sed --in-place '/create-ranger-services.py/d' "${RANGER_SCRIPTS}/ranger.sh"
