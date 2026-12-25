@@ -1,5 +1,6 @@
 import os
 import signal
+import socket
 import subprocess
 import time
 from collections.abc import Generator
@@ -13,12 +14,21 @@ SHUTDOWN_TIMEOUT_S = 60
 
 @contextmanager
 def run_server(command: list[str], server_url: str) -> Generator[None]:
+    check_port_is_free(server_url)
     process = subprocess.Popen(command, start_new_session=True)  # noqa: S603
     try:
         wait_until_healthy(process, server_url)
         yield
     finally:
         stop_process_group(process)
+
+
+def check_port_is_free(server_url: str) -> None:
+    url = httpx.URL(server_url)
+    with socket.socket() as connection:
+        if connection.connect_ex((url.host, url.port)) == 0:
+            msg = f"{server_url} is already in use"
+            raise RuntimeError(msg)
 
 
 def wait_until_healthy(process: subprocess.Popen[bytes], server_url: str) -> None:
