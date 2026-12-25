@@ -13,20 +13,21 @@ mlx_folder_name := "2805569e758ecbbb"
 # Watch it click in a window
 dev: (run "window")
 
-# Time everything together: video, network, mouse and model
-benchmark: (run "benchmark")
+# Compare all experiments, or only the given ones
+evaluate *experiments: (run "evaluate" experiments)
 
-# Time only the model
-benchmark-model: (run "benchmark-model")
+# Check the rules around the model, without the model
+test: prepare-mlx
+    cargo test
 
 [private]
-run mode: prepare-mlx
+run mode *arguments: prepare-mlx
     #!/usr/bin/env bash
     set -euo pipefail
     # The first run downloads the model
     directory="$(uvx --from=huggingface-hub hf download "{{ model_repository }}" --quiet)"
     # The video encoder warns about settings it changes by itself
-    cargo run --release -- "{{ mode }}" "${directory#path=}" 2> >(grep --invert-match '^\[OpenH264\]' >&2)
+    cargo run --release -- "{{ mode }}" "${directory#path=}" {{ arguments }} 2> >(grep --invert-match '^\[OpenH264\]' >&2)
 
 # Put the official ready-built MLX where PMetal's build looks for it, so that Xcode is not needed
 prepare-mlx:

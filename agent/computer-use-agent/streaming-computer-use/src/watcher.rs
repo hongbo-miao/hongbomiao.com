@@ -6,7 +6,8 @@ use anyhow::Result;
 use image::RgbImage;
 
 use crate::board::to_half_size;
-use crate::click::parse_click;
+use crate::click::{parse_click, parse_corner};
+use crate::evaluation::Options;
 use crate::peer::Outgoing;
 use crate::video::NewestFrame;
 use crate::vision_model::VisionModel;
@@ -15,14 +16,6 @@ const STOP_CHECK_INTERVAL: Duration = Duration::from_millis(100);
 const SAMPLE_STEP: usize = 4;
 const MIN_COLOR_CHANGE: u8 = 100;
 const MIN_CHANGED_SAMPLES: usize = 50;
-
-#[derive(Clone, Copy, PartialEq)]
-pub enum Mode {
-    /// Look at the screen again only after the click is done
-    Wait,
-    /// Look at the screen all the time, also while the mouse moves
-    Watch,
-}
 
 /// Compare a few pixels, and ignore the small differences that video compression makes.
 fn is_changed(before: &RgbImage, after: &RgbImage) -> bool {
@@ -44,7 +37,7 @@ fn is_changed(before: &RgbImage, after: &RgbImage) -> bool {
 /// The model side: stop the mouse and ask the model whenever the screen has changed.
 pub fn watch(
     model: &mut VisionModel,
-    mode: Mode,
+    options: Options,
     newest_frame: &NewestFrame,
     done_messages: &Receiver<()>,
     outgoing: &Sender<Outgoing>,
@@ -53,7 +46,7 @@ pub fn watch(
     let mut last_frame = None;
     let mut may_look = true;
     while !is_stopped.load(Ordering::Relaxed) {
-        if mode == Mode::Wait && !may_look {
+        if !options.watch_while_moving && !may_look {
             match done_messages.recv_timeout(STOP_CHECK_INTERVAL) {
                 Ok(()) => may_look = true,
                 Err(RecvTimeoutError::Timeout) => {}
@@ -68,11 +61,21 @@ pub fn watch(
         }) else {
             continue;
         };
-        if mode == Mode::Watch && last_frame.is_some() {
+        if options.watch_while_moving && last_frame.is_some() {
             // Thinking takes time, and the mouse may still be on its way to the old place
             outgoing.send(Outgoing::Text("stop".to_owned()))?;
         }
-        let answer = model.answer(&to_half_size(&frame))?;
+        let mut is_moving = false;
+        let answer = model.answer(&to_half_size(&frame), options, |text| {
+            if options.move_early
+                && !is_moving
+                && let Some((x, y)) = parse_corner(text)
+            {
+                outgoing.send(Outgoing::Text(format!("move {x:.0} {y:.0}")))?;
+                is_moving = true;
+            }
+            Ok(())
+        })?;
         // A click outside the screen counts as a miss
         let (x, y) = parse_click(&answer.text).unwrap_or((-1.0, -1.0));
         outgoing.send(Outgoing::Text(format!("click {x:.0} {y:.0}")))?;

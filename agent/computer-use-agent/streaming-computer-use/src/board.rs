@@ -57,6 +57,11 @@ pub fn is_hit(cell: Cell, (x, y): Position) -> bool {
     is_inside(x, cell.0) && is_inside(y, cell.1)
 }
 
+pub fn middle(cell: Cell) -> Position {
+    let middle_of = |index: u32| f64::from(index * CELL_SIZE + CELL_SIZE / 2);
+    (middle_of(cell.0), middle_of(cell.1))
+}
+
 /// Check a picture that video compression may have changed slightly.
 pub fn is_target_visible(target: Cell, screen: &RgbImage) -> bool {
     let Rgb([red, green, blue]) = *screen.get_pixel(
@@ -71,12 +76,18 @@ struct MouseMove {
     from: Position,
     to: Position,
     started_at: Instant,
+    arrives_at: Instant,
 }
 
 impl MouseMove {
     fn position(&self) -> Position {
-        let progress =
-            (self.started_at.elapsed().as_secs_f64() / MOUSE_TRAVEL.as_secs_f64()).min(1.0);
+        let travel = self.arrives_at - self.started_at;
+        // Without a travel time, the mouse is already there
+        let progress = if travel.is_zero() {
+            1.0
+        } else {
+            (self.started_at.elapsed().as_secs_f64() / travel.as_secs_f64()).min(1.0)
+        };
         (
             self.from.0 + (self.to.0 - self.from.0) * progress,
             self.from.1 + (self.to.1 - self.from.1) * progress,
@@ -109,6 +120,7 @@ impl Board {
                     from: center,
                     to: center,
                     started_at: Instant::now(),
+                    arrives_at: Instant::now(),
                 },
                 clicked_position: None,
                 random: StdRng::seed_from_u64(seed),
@@ -140,18 +152,21 @@ impl Board {
         state.clicked_position = None;
     }
 
-    pub fn move_mouse(&self, to: Position) {
+    /// Move the mouse from where it is now, so that it arrives at the given time.
+    pub fn move_mouse(&self, to: Position, arrives_at: Instant) {
+        let now = Instant::now();
         let mut state = self.state.lock().unwrap();
         state.mouse_move = MouseMove {
             from: state.mouse_move.position(),
             to,
-            started_at: Instant::now(),
+            started_at: now,
+            arrives_at: arrives_at.max(now),
         };
     }
 
     pub fn stop_mouse(&self) {
         let position = self.mouse_position();
-        self.move_mouse(position);
+        self.move_mouse(position, Instant::now());
     }
 
     /// Click and return whether the square was hit.
