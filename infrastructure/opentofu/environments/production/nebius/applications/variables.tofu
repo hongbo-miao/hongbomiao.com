@@ -10,9 +10,6 @@ variable "project_id" {
 variable "vpc_network_id" {
   type = string
 }
-variable "vpc_subnet_id" {
-  type = string
-}
 variable "common_labels" {
   type = map(string)
 }

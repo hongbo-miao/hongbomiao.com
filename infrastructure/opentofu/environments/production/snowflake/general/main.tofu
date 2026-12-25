@@ -1,12 +1,3 @@
-data "terraform_remote_state" "hm_terraform_remote_state_snowflake_data" {
-  backend = "s3"
-  config = {
-    region = "us-west-2"
-    bucket = "hm-terraform-hongbomiao"
-    key    = "production/snowflake/storage/terraform.tfstate"
-  }
-}
-
 # Department warehouse
 module "department_wh_warehouse" {
   providers                = { snowflake = snowflake.opentofu_role }

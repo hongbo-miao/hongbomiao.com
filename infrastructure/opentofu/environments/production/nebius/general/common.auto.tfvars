@@ -3,6 +3,5 @@ common_labels = {
   "hm_team"        = "hongbomiao"
   "hm_managed_by"  = "opentofu"
 }
-environment = "production"
-tenant_id   = "tenant-xxxxxxxxxxxxxxxxxx"
-project_id  = "project-xxxxxxxxxxxxxxxxxxxxxx"
+tenant_id  = "tenant-xxxxxxxxxxxxxxxxxx"
+project_id = "project-xxxxxxxxxxxxxxxxxxxxxx"
