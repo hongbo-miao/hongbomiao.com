@@ -17,14 +17,15 @@ def evaluate_agent(
 ) -> None:
     """Play several episodes and save the one that got farthest."""
     environment = create_environment(level)
-    recordings = [play_episode(network, environment) for _ in range(episode_count)]
+    best_recording = play_episode(network, environment)
+    cleared_count = int(best_recording.is_cleared)
+    for _ in range(episode_count - 1):
+        recording = play_episode(network, environment)
+        cleared_count += recording.is_cleared
+        if recording.distance > best_recording.distance:
+            best_recording = recording
     environment.close()
 
-    cleared_count = sum(recording.is_cleared for recording in recordings)
     logger.info(f"Cleared level {level} in {cleared_count} of {episode_count} episodes")
-    best_recording = max(
-        recordings,
-        key=lambda recording: (recording.is_cleared, recording.distance),
-    )
     save_animation(best_recording.frames, animation_path)
     logger.info(f"Saved the best episode to {animation_path}")

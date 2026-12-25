@@ -5,9 +5,10 @@ import numpy as np
 
 
 class MarioProgressWrapper(gym.Wrapper[np.ndarray, int, np.ndarray, int]):
-    """Scale the reward to [-1, 1] and keep only the info that training needs."""
+    """Shrink the reward and keep only the info that training needs."""
 
-    REWARD_SCALE = 15.0
+    # Large rewards make the critic's gradient drown out the actor's in the shared network
+    REWARD_SCALE = 100.0
 
     def reset(
         self,
