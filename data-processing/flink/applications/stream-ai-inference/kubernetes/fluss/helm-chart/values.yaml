@@ -88,8 +88,8 @@ configurationOverrides:
   # stock 'snapshot.num-retained.min' = 10 the 30s 'table.datalake.freshness' in Main.java would
   # leave a retained window of only ~5 minutes for the reader to work inside.
   # 'table-default.' is Paimon's own catalog-level prefix and applies when this catalog CREATES a
-  # table, so it has to be set before the tiered tables first appear; Fluss has no per-table
-  # equivalent (it rejects 'table.datalake.paimon.*'). Also set on the tiering job, which is the
+  # table, so it has to be set before the tiered tables first appear. As of Fluss 1.0.0 there is
+  # no per-table equivalent (it rejects 'table.datalake.paimon.*'). Also set on the tiering job, which is the
   # writer and therefore the process that runs expiration. See README.md's Streamhouse section.
   datalake.paimon.table-default.snapshot.num-retained.min: 200
   datalake.paimon.table-default.snapshot.time-retained: 24h
