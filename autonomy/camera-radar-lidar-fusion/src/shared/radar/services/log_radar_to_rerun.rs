@@ -26,18 +26,9 @@ pub fn log_radar_to_rerun(
 
         positions.push([x, y, z]);
 
-        // Color based on velocity (red for approaching, blue for receding)
-        let normalized_velocity = (velocity / 20.0).clamp(-1.0, 1.0);
-
-        if normalized_velocity > 0.0 {
-            // Approaching (positive velocity) - red gradient
-            let intensity = (normalized_velocity * 255.0) as u8;
-            colors.push([255, 255 - intensity, 255 - intensity, 255]);
-        } else {
-            // Receding (negative velocity) - blue gradient
-            let intensity = (normalized_velocity.abs() * 255.0) as u8;
-            colors.push([255 - intensity, 255 - intensity, 255, 255]);
-        }
+        // Color by speed: white is still, red is 20 m/s or faster
+        let intensity = ((velocity / 20.0).clamp(0.0, 1.0) * 255.0) as u8;
+        colors.push([255, 255 - intensity, 255 - intensity, 255]);
     }
 
     recording.log(
