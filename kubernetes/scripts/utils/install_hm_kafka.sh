@@ -7,7 +7,7 @@ echo "# Get IP address by EXTERNAL-IP"
 echo "=================================================="
 
 echo "# Update IP address in the Kafka bootstrap and brokers"
-# Update IP address in kubernetes/manifests/hm-kafka/kafka-persistent.yaml
+# Update IP address in kubernetes/manifests/hm-kafka/hm-kafka/kafka-persistent.yaml
 # Update IP address in below "Produce messages to Kafka" section
 echo "=================================================="
 
