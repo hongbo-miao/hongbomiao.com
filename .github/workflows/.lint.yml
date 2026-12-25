@@ -988,10 +988,6 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes clang libclang-dev libopencv-dev
-      - name: Install dependencies
-        working-directory: api/api-rust
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: api/api-rust
         run: |
@@ -999,7 +995,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: api/api-rust
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-bazel:
     name: Rust (bazel)
@@ -1037,10 +1033,6 @@ jobs:
         with:
           cache: true
           rust-src-dir: api/foreign-function-interface/ffi-rust-calculator
-      - name: Install dependencies
-        working-directory: api/foreign-function-interface/ffi-rust-calculator
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: api/foreign-function-interface/ffi-rust-calculator
         run: |
@@ -1048,7 +1040,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: api/foreign-function-interface/ffi-rust-calculator
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-hm-text-processing-rs:
     name: Rust (hm-text-processing-rs)
@@ -1063,10 +1055,6 @@ jobs:
         with:
           cache: true
           rust-src-dir: audio/inverse-text-normalization/hm-text-processing-rs
-      - name: Install dependencies
-        working-directory: audio/inverse-text-normalization/hm-text-processing-rs
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: audio/inverse-text-normalization/hm-text-processing-rs
         run: |
@@ -1074,7 +1062,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: audio/inverse-text-normalization/hm-text-processing-rs
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-camera-radar-lidar-fusion:
     name: Rust (camera-radar-lidar-fusion)
@@ -1109,10 +1097,6 @@ jobs:
           cmake --build /tmp/opencv/build --parallel $(nproc)
           sudo cmake --install /tmp/opencv/build
           sudo ldconfig
-      - name: Install dependencies
-        working-directory: autonomy/camera-radar-lidar-fusion
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: autonomy/camera-radar-lidar-fusion
         run: |
@@ -1120,7 +1104,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: autonomy/camera-radar-lidar-fusion
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-embassy-stm32:
     name: Rust (embassy-stm32)
@@ -1135,10 +1119,6 @@ jobs:
         with:
           cache: true
           rust-src-dir: embedded-system/embassy-stm32
-      - name: Install dependencies
-        working-directory: embedded-system/embassy-stm32
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: embedded-system/embassy-stm32
         run: |
@@ -1146,7 +1126,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: embedded-system/embassy-stm32
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-iads-data-producer:
     name: Rust (iads-data-producer)
@@ -1161,10 +1141,6 @@ jobs:
         with:
           cache: true
           rust-src-dir: data-visualization/iads/iads-rtstation/iads-data-producer
-      - name: Install dependencies
-        working-directory: data-visualization/iads/iads-rtstation/iads-data-producer
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: data-visualization/iads/iads-rtstation/iads-data-producer
         run: |
@@ -1172,7 +1148,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: data-visualization/iads/iads-rtstation/iads-data-producer
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-recording-lance:
     name: Rust (recording-lance)
@@ -1194,7 +1170,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: data-processing/convert-robot-data-to-lance/recording-lance
         run: |
-          cargo clippy --all-targets -- --deny warnings
+          cargo clippy --locked --all-targets -- --deny warnings
 
   lint-rust-zeromq-iads-bridge:
     name: Rust (zeromq-iads-bridge)
@@ -1215,10 +1191,6 @@ jobs:
         with:
           cache: true
           rust-src-dir: data-visualization/iads/iads-rtstation/zeromq-iads-bridge
-      - name: Install dependencies
-        working-directory: data-visualization/iads/iads-rtstation/zeromq-iads-bridge
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: data-visualization/iads/iads-rtstation/zeromq-iads-bridge
         run: |
@@ -1226,7 +1198,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: data-visualization/iads/iads-rtstation/zeromq-iads-bridge
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-kafka-rust-proto-consumer:
     name: Rust (kafka-rust-proto-consumer)
@@ -1247,10 +1219,6 @@ jobs:
         with:
           cache: true
           rust-src-dir: data-processing/kafka/kafka-client/kafka-rust/proto-consumer
-      - name: Install dependencies
-        working-directory: data-processing/kafka/kafka-client/kafka-rust/proto-consumer
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: data-processing/kafka/kafka-client/kafka-rust/proto-consumer
         run: |
@@ -1258,7 +1226,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: data-processing/kafka/kafka-client/kafka-rust/proto-consumer
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-kafka-rust-proto-producer:
     name: Rust (kafka-rust-proto-producer)
@@ -1279,10 +1247,6 @@ jobs:
         with:
           cache: true
           rust-src-dir: data-processing/kafka/kafka-client/kafka-rust/proto-producer
-      - name: Install dependencies
-        working-directory: data-processing/kafka/kafka-client/kafka-rust/proto-producer
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: data-processing/kafka/kafka-client/kafka-rust/proto-producer
         run: |
@@ -1290,7 +1254,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: data-processing/kafka/kafka-client/kafka-rust/proto-producer
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-kafka-rust-udp-kafka-bridge:
     name: Rust (kafka-rust-udp-kafka-bridge)
@@ -1311,10 +1275,6 @@ jobs:
         with:
           cache: true
           rust-src-dir: data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge
-      - name: Install dependencies
-        working-directory: data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge
         run: |
@@ -1322,7 +1282,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: data-processing/kafka/kafka-client/kafka-rust/udp-kafka-bridge
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-kafka-rust-zeromq-kafka-bridge:
     name: Rust (kafka-rust-zeromq-kafka-bridge)
@@ -1343,10 +1303,6 @@ jobs:
         with:
           cache: true
           rust-src-dir: data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge
-      - name: Install dependencies
-        working-directory: data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge
         run: |
@@ -1354,7 +1310,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: data-processing/kafka/kafka-client/kafka-rust/zeromq-kafka-bridge
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-multimedia-publisher:
     name: Rust (multimedia-publisher)
@@ -1381,10 +1337,6 @@ jobs:
         with:
           cache: true
           rust-src-dir: video/media-streaming-server/livekit/multimedia-publisher
-      - name: Install dependencies
-        working-directory: video/media-streaming-server/livekit/multimedia-publisher
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: video/media-streaming-server/livekit/multimedia-publisher
         run: |
@@ -1392,7 +1344,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: video/media-streaming-server/livekit/multimedia-publisher
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-pulsar-audio-stream-grpc-server:
     name: Rust (pulsar-audio-stream-grpc-server)
@@ -1416,10 +1368,6 @@ jobs:
         with:
           cache: true
           rust-src-dir: data-processing/pulsar/audio-stream/grpc-server
-      - name: Install dependencies
-        working-directory: data-processing/pulsar/audio-stream/grpc-server
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: data-processing/pulsar/audio-stream/grpc-server
         run: |
@@ -1427,7 +1375,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: data-processing/pulsar/audio-stream/grpc-server
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-pulsar-audio-stream-publisher:
     name: Rust (pulsar-audio-stream-publisher)
@@ -1448,10 +1396,6 @@ jobs:
         with:
           cache: true
           rust-src-dir: data-processing/pulsar/audio-stream/audio-stream-publisher
-      - name: Install dependencies
-        working-directory: data-processing/pulsar/audio-stream/audio-stream-publisher
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: data-processing/pulsar/audio-stream/audio-stream-publisher
         run: |
@@ -1459,7 +1403,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: data-processing/pulsar/audio-stream/audio-stream-publisher
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-pulsar-audio-stream-transcriber:
     name: Rust (pulsar-audio-stream-transcriber)
@@ -1489,10 +1433,6 @@ jobs:
         with:
           cache: true
           rust-src-dir: data-processing/pulsar/audio-stream/audio-stream-transcriber
-      - name: Install dependencies
-        working-directory: data-processing/pulsar/audio-stream/audio-stream-transcriber
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: data-processing/pulsar/audio-stream/audio-stream-transcriber
         run: |
@@ -1500,7 +1440,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: data-processing/pulsar/audio-stream/audio-stream-transcriber
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-pulsar-audio-stream-pulsar-livekit-bridge:
     name: Rust (pulsar-audio-stream-pulsar-livekit-bridge)
@@ -1530,10 +1470,6 @@ jobs:
         with:
           cache: true
           rust-src-dir: data-processing/pulsar/audio-stream/pulsar-livekit-bridge
-      - name: Install dependencies
-        working-directory: data-processing/pulsar/audio-stream/pulsar-livekit-bridge
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: data-processing/pulsar/audio-stream/pulsar-livekit-bridge
         run: |
@@ -1541,7 +1477,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: data-processing/pulsar/audio-stream/pulsar-livekit-bridge
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-radio-streamer:
     name: Rust (radio-streamer)
@@ -1560,10 +1496,6 @@ jobs:
         with:
           cache: true
           rust-src-dir: wireless/software-defined-radio/radio-streamer
-      - name: Install dependencies
-        working-directory: wireless/software-defined-radio/radio-streamer
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: wireless/software-defined-radio/radio-streamer
         run: |
@@ -1571,7 +1503,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: wireless/software-defined-radio/radio-streamer
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-real-time-ai-agent:
     name: Rust (real-time-ai-agent)
@@ -1592,10 +1524,6 @@ jobs:
         with:
           cache: true
           rust-src-dir: agent/real-time-ai-agent/agent
-      - name: Install dependencies
-        working-directory: agent/real-time-ai-agent/agent
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: agent/real-time-ai-agent/agent
         run: |
@@ -1603,7 +1531,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: agent/real-time-ai-agent/agent
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-relate:
     name: Rust (relate)
@@ -1618,10 +1546,6 @@ jobs:
         with:
           cache: true
           rust-src-dir: data-storage/relate
-      - name: Install dependencies
-        working-directory: data-storage/relate
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: data-storage/relate
         run: |
@@ -1629,7 +1553,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: data-storage/relate
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-temporal-api-server:
     name: Rust (temporal-api-server)
@@ -1650,10 +1574,6 @@ jobs:
         with:
           cache: true
           rust-src-dir: data-orchestration/temporal/api-server
-      - name: Install dependencies
-        working-directory: data-orchestration/temporal/api-server
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: data-orchestration/temporal/api-server
         run: |
@@ -1661,7 +1581,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: data-orchestration/temporal/api-server
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-udp-receiver:
     name: Rust (udp-receiver)
@@ -1682,10 +1602,6 @@ jobs:
         with:
           cache: true
           rust-src-dir: network/udp/udp-receiver
-      - name: Install dependencies
-        working-directory: network/udp/udp-receiver
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: network/udp/udp-receiver
         run: |
@@ -1693,7 +1609,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: network/udp/udp-receiver
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-udp-sender:
     name: Rust (udp-sender)
@@ -1714,10 +1630,6 @@ jobs:
         with:
           cache: true
           rust-src-dir: network/udp/udp-sender
-      - name: Install dependencies
-        working-directory: network/udp/udp-sender
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: network/udp/udp-sender
         run: |
@@ -1725,7 +1637,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: network/udp/udp-sender
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-rust-windows-calculator:
     name: Rust (windows-calculator)
@@ -1740,10 +1652,6 @@ jobs:
         with:
           cache: true
           rust-src-dir: operating-system/windows/calculator
-      - name: Install dependencies
-        working-directory: operating-system/windows/calculator
-        run: |
-          cargo build --locked
       - name: Lint Rust (rustfmt)
         working-directory: operating-system/windows/calculator
         run: |
@@ -1751,7 +1659,7 @@ jobs:
       - name: Lint Rust (Clippy)
         working-directory: operating-system/windows/calculator
         run: |
-          cargo clippy
+          cargo clippy --locked
 
   lint-scala-hm-spark-find-retired-people-scala:
     name: Scala (hm-spark-find-retired-people-scala)
