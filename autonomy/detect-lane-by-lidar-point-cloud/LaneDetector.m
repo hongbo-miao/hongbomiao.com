@@ -25,7 +25,7 @@
 %                               the size of bins in world units along
 %                               ego vehicle direction for updating the
 %                               next window in sliding window algorithm.
-%                               If the distance between discontinous lane
+%                               If the distance between discontinuous lane
 %                               markings is more, this parameter can be
 %                               increased to improve the detection.
 %

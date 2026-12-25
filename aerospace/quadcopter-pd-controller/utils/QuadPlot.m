@@ -6,7 +6,7 @@ classdef QuadPlot < handle
         qn              % quad number
         time = 0        % time
         state           % state
-        des_state       % desried state [x; y; z; xdot; ydot; zdot];
+        des_state       % desired state [x; y; z; xdot; ydot; zdot];
         rot             % rotation matrix body to world
 
         color           % color of quad

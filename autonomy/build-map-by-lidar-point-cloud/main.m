@@ -67,7 +67,7 @@ zlabel(lidarPlayer.Axes, 'Z (m)');
 
 title(lidarPlayer.Axes, 'Lidar Sensor Data');
 
-% Skip evey other frame since this is a long sequence
+% Skip every other frame since this is a long sequence
 skipFrames = 2;
 numFrames = height(pointCloudTable);
 for n = 1:skipFrames:numFrames
