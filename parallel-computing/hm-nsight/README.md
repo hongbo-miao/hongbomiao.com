@@ -176,7 +176,9 @@ You can also open `reports/timeline.nsys-rep` in the [Nsight Systems](https://de
 
 ## Use it on your own code
 
-Give each step a name, so you can find it in the report:
+Say your program is slow, and you don't know why. Do what we did above, one step at a time.
+
+**1. Name the big steps in your code.** These names show up in the report.
 
 ```cpp
 #include <nvtx3/nvToolsExt.h>
@@ -186,62 +188,35 @@ loadData();
 nvtxRangePop();
 ```
 
-Build it with `-lineinfo`, then start your program through each profiler:
+**2. Find the slowest step.** Run your program with `nsys`, then open `timeline.nsys-rep` and look at the **Duration** table, like in the first picture.
 
 ```shell
 nsys profile --trace=cuda,nvtx --output=timeline ./my-program
+```
+
+**3. See what the GPU did during that step.** Look at the **CUDA HW** row at the same moment:
+
+| What you see | What it means | What to try |
+| --- | --- | --- |
+| A wide copy block | The truck is slow | Use pinned memory, or copy less |
+| Empty space | The GPU is waiting for the CPU | Get the next data ready while the GPU works |
+| Lots of tiny kernels | Starting each one takes time | Start one big kernel instead |
+| A wide kernel block | The kernel itself is slow | Go to step 4 |
+
+**4. Only if a kernel is slow, find out why.** Build with `-lineinfo`, run your program with `ncu`, then open `kernels.ncu-rep` and read the tips, like in the second picture. If `ncu` has no permission, use `sudo`.
+
+```shell
 ncu --set=full --export=kernels ./my-program
 ```
 
-Use `nsys` first to find the slow step. Use `ncu` only if that step is a kernel. If `ncu` says it has no permission, run it with `sudo`.
+The busiest part tells you what to try:
 
-Then match what the report shows to the code that causes it.
+| Busiest part | What to try |
+| --- | --- |
+| L2 cache | Read and write numbers that sit side by side, like `transposeTiled` |
+| DRAM | Move less data, or use smaller number types |
+| Compute (SM) | Do less math, or use `float` instead of `double` |
 
-### In the `nsys` timeline
-
-Right-click the **NVTX** row and choose **Show in Events View** to see how long each named step took. Start with the longest one.
-
-Then look at the **CUDA HW** row, which is the GPU. Each block is a copy or a kernel, and a wider block took longer.
-
-**A wide copy block.** `copy pageable` in this project looks like this.
-
-```cpp
-cudaMemcpy(input, pageable.data(), bytes, cudaMemcpyHostToDevice);  // slow
-cudaMemcpy(input, pinned, bytes, cudaMemcpyHostToDevice);           // fast
-```
-
-**Empty space between kernels.** The GPU has nothing to do while the CPU is busy. Get the next data ready while the GPU is still working.
-
-```cpp
-kernelA<<<grid, block>>>(data);
-cudaDeviceSynchronize();
-loadData();                      // the GPU waits here
-kernelB<<<grid, block>>>(data);
-```
-
-**Lots of very thin kernel blocks.** Starting a kernel takes time too. Start one kernel for all the items instead.
-
-```cpp
-for (int i = 0; i < 10000; ++i) {
-  kernel<<<1, 32>>>(&items[i]);  // 10000 tiny jobs
-}
-```
-
-### In the `ncu` report
-
-Open the **Details** page, find **GPU Speed Of Light Throughput** at the top, and look for the biggest percentage.
-
-**L2 Cache Throughput is the biggest.** Often the kernel jumps around in memory. `transposeNaive` looks like this.
-
-```cpp
-output[x * kSize + y] = ...;  // slow: neighboring threads write far apart
-output[y * kSize + x] = ...;  // fast: neighboring threads write side by side
-```
-
-**DRAM Throughput is the biggest.** The kernel moves a lot of data, like `transposeTiled`. Read and write less, or use smaller number types.
-
-**Compute (SM) Throughput is the biggest.** The kernel does a lot of math. Do less of it, or use `float` instead of `double`.
-
-Change one thing, then measure again. That is how you know it worked.
+**5. Change one thing, then measure again.** That is how you know it worked.
 
 These tools find slow code. If your program crashes or gives wrong answers, use `compute-sanitizer` or `cuda-gdb`.
