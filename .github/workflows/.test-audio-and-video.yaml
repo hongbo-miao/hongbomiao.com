@@ -1,0 +1,550 @@
+---
+name: . Test Audio and Video
+
+'on':
+  workflow_call:
+    inputs:
+      # Workflows
+      workflow:
+        required: true
+        type: boolean
+      # Applications
+      fine-tune-whisper:
+        required: true
+        type: boolean
+      hm-diart:
+        required: true
+        type: boolean
+      hm-faster-whisper:
+        required: true
+        type: boolean
+      hm-jiwer:
+        required: true
+        type: boolean
+      hm-librosa:
+        required: true
+        type: boolean
+      hm-silero-vad:
+        required: true
+        type: boolean
+      hm-text-processing-rs:
+        required: true
+        type: boolean
+      hm-whisperx:
+        required: true
+        type: boolean
+      multimedia-publisher:
+        required: true
+        type: boolean
+      nvidia-nemo:
+        required: true
+        type: boolean
+      qwen3-asr:
+        required: true
+        type: boolean
+      rnnoise-vad:
+        required: true
+        type: boolean
+      streaming-sortformer-diarizer:
+        required: true
+        type: boolean
+      torchaudio-squim:
+        required: true
+        type: boolean
+      webrtc-vad:
+        required: true
+        type: boolean
+
+jobs:
+  webrtc-vad-test:
+    name: WebRTC VAD | Test
+    if: ${{ inputs.workflow || inputs.webrtc-vad }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: audio/voice-activity-detection/webrtc-vad/.python-version
+      - name: Install dependencies
+        working-directory: audio/voice-activity-detection/webrtc-vad
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: audio/voice-activity-detection/webrtc-vad
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: audio/voice-activity-detection/webrtc-vad
+          flags: ${{ github.job }}
+
+  rnnoise-vad-test:
+    name: RNNoise VAD | Test
+    if: ${{ inputs.workflow || inputs.rnnoise-vad }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: audio/voice-activity-detection/rnnoise-vad/.python-version
+      - name: Install dependencies
+        working-directory: audio/voice-activity-detection/rnnoise-vad
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: audio/voice-activity-detection/rnnoise-vad
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: audio/voice-activity-detection/rnnoise-vad
+          flags: ${{ github.job }}
+
+  silero-vad-test:
+    name: Silero VAD | Test
+    if: ${{ inputs.workflow || inputs.hm-silero-vad }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: audio/voice-activity-detection/hm-silero-vad/.python-version
+      - name: Install dependencies
+        working-directory: audio/voice-activity-detection/hm-silero-vad
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: audio/voice-activity-detection/hm-silero-vad
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: audio/voice-activity-detection/hm-silero-vad
+          flags: ${{ github.job }}
+
+  diart-test:
+    name: Diart | Test
+    if: ${{ inputs.workflow || inputs.hm-diart }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: audio/speaker-diarization/hm-diart/.python-version
+      - name: Install dependencies
+        working-directory: audio/speaker-diarization/hm-diart
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: audio/speaker-diarization/hm-diart
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: audio/speaker-diarization/hm-diart
+          flags: ${{ github.job }}
+
+  streaming-sortformer-diarizer-test:
+    name: Streaming Sortformer Diarizer | Test
+    if: ${{ inputs.workflow || inputs.streaming-sortformer-diarizer }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    env:
+      # CMake 4 removed compatibility with cmake_minimum_required < 3.5
+      CMAKE_POLICY_VERSION_MINIMUM: 3.5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: audio/speaker-diarization/streaming-sortformer-diarizer/.python-version
+      - name: Install dependencies
+        working-directory: audio/speaker-diarization/streaming-sortformer-diarizer
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: audio/speaker-diarization/streaming-sortformer-diarizer
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: audio/speaker-diarization/streaming-sortformer-diarizer
+          flags: ${{ github.job }}
+
+  librosa-test:
+    name: Librosa | Test
+    if: ${{ inputs.workflow || inputs.hm-librosa }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: audio/audio-signal-analysis/hm-librosa/.python-version
+      - name: Install dependencies
+        working-directory: audio/audio-signal-analysis/hm-librosa
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: audio/audio-signal-analysis/hm-librosa
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: audio/audio-signal-analysis/hm-librosa
+          flags: ${{ github.job }}
+
+  torchaudio-squim-test:
+    name: TorchAudio SQUIM | Test
+    if: ${{ inputs.workflow || inputs.torchaudio-squim }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: audio/speech-quality-assessment/torchaudio-squim/.python-version
+      - name: Install dependencies
+        working-directory: audio/speech-quality-assessment/torchaudio-squim
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: audio/speech-quality-assessment/torchaudio-squim
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: audio/speech-quality-assessment/torchaudio-squim
+          flags: ${{ github.job }}
+
+  faster-whisper-test:
+    name: Faster Whisper | Test
+    if: ${{ inputs.workflow || inputs.hm-faster-whisper }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: audio/automatic-speech-recognition-inference/hm-faster-whisper/.python-version
+      - name: Install dependencies
+        working-directory: audio/automatic-speech-recognition-inference/hm-faster-whisper
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: audio/automatic-speech-recognition-inference/hm-faster-whisper
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: audio/automatic-speech-recognition-inference/hm-faster-whisper
+          flags: ${{ github.job }}
+
+  whisperx-test:
+    name: WhisperX | Test
+    if: ${{ inputs.workflow || inputs.hm-whisperx }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: audio/automatic-speech-recognition-inference/hm-whisperx/.python-version
+      - name: Install dependencies
+        working-directory: audio/automatic-speech-recognition-inference/hm-whisperx
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: audio/automatic-speech-recognition-inference/hm-whisperx
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: audio/automatic-speech-recognition-inference/hm-whisperx
+          flags: ${{ github.job }}
+
+  nvidia-nemo-test:
+    name: NVIDIA NeMo | Test
+    if: ${{ inputs.workflow || inputs.nvidia-nemo }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    env:
+      # CMake 4 removed compatibility with cmake_minimum_required < 3.5
+      CMAKE_POLICY_VERSION_MINIMUM: 3.5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: audio/automatic-speech-recognition-inference/nvidia-nemo/.python-version
+      - name: Install dependencies
+        working-directory: audio/automatic-speech-recognition-inference/nvidia-nemo
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: audio/automatic-speech-recognition-inference/nvidia-nemo
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: audio/automatic-speech-recognition-inference/nvidia-nemo
+          flags: ${{ github.job }}
+
+  qwen3-asr-test:
+    name: Qwen3-ASR | Test
+    if: ${{ inputs.workflow || inputs.qwen3-asr }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: audio/automatic-speech-recognition-inference/qwen3-asr/.python-version
+      - name: Install dependencies
+        working-directory: audio/automatic-speech-recognition-inference/qwen3-asr
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: audio/automatic-speech-recognition-inference/qwen3-asr
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: audio/automatic-speech-recognition-inference/qwen3-asr
+          flags: ${{ github.job }}
+
+  jiwer-test:
+    name: JiWER | Test
+    if: ${{ inputs.workflow || inputs.hm-jiwer }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: audio/automatic-speech-recognition-evaluation/hm-jiwer/.python-version
+      - name: Install dependencies
+        working-directory: audio/automatic-speech-recognition-evaluation/hm-jiwer
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: audio/automatic-speech-recognition-evaluation/hm-jiwer
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: audio/automatic-speech-recognition-evaluation/hm-jiwer
+          flags: ${{ github.job }}
+
+  text-processing-rs-test:
+    name: text-processing-rs | Test
+    if: ${{ inputs.workflow || inputs.hm-text-processing-rs }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          rust-src-dir: audio/inverse-text-normalization/hm-text-processing-rs
+      - name: Install dependencies
+        working-directory: audio/inverse-text-normalization/hm-text-processing-rs
+        run: |
+          cargo build --locked
+      - name: Test
+        working-directory: audio/inverse-text-normalization/hm-text-processing-rs
+        run: |
+          cargo test --all-features
+
+  fine-tune-whisper-test:
+    name: Fine Tune Whisper | Test
+    if: ${{ inputs.workflow || inputs.fine-tune-whisper }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: audio/automatic-speech-recognition-fine-tuning/fine-tune-whisper/.python-version
+      - name: Install dependencies
+        working-directory: audio/automatic-speech-recognition-fine-tuning/fine-tune-whisper
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: audio/automatic-speech-recognition-fine-tuning/fine-tune-whisper
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: audio/automatic-speech-recognition-fine-tuning/fine-tune-whisper
+          flags: ${{ github.job }}
+
+  multimedia-publisher-test:
+    name: Multimedia Publisher | Test
+    if: ${{ inputs.workflow || inputs.multimedia-publisher }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install system dependencies
+        uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
+        with:
+          # libglib2.0-dev is for livekit
+          packages: libglib2.0-dev
+          version: 2.0
+      # protoc is for prost
+      - name: Install protoc
+        uses: arduino/setup-protoc@c65c819552d16ad3c9b72d9dfd5ba5237b9c906b # v3.0.0
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          version: 34.1
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          rust-src-dir: video/media-streaming-server/livekit/multimedia-publisher
+      - name: Install dependencies
+        working-directory: video/media-streaming-server/livekit/multimedia-publisher
+        run: |
+          cargo build --locked
+      - name: Test
+        working-directory: video/media-streaming-server/livekit/multimedia-publisher
+        run: |
+          cargo test --all-features

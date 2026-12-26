@@ -42,6 +42,8 @@ jobs:
               - '.github/workflows/.test-agent.yaml'
             workflow-test-api:
               - '.github/workflows/.test-api.yaml'
+            workflow-test-audio-and-video:
+              - '.github/workflows/.test-audio-and-video.yaml'
             workflow-test-cloud:
               - '.github/workflows/.test-cloud.yaml'
             workflow-test-computer-vision:
@@ -923,6 +925,7 @@ jobs:
       workflow-test-aerospace: ${{ steps.filter.outputs.workflow-test-aerospace }}
       workflow-test-agent: ${{ steps.filter.outputs.workflow-test-agent }}
       workflow-test-api: ${{ steps.filter.outputs.workflow-test-api }}
+      workflow-test-audio-and-video: ${{ steps.filter.outputs.workflow-test-audio-and-video }}
       workflow-test-cloud: ${{ steps.filter.outputs.workflow-test-cloud }}
       workflow-test-computer-vision: ${{ steps.filter.outputs.workflow-test-computer-vision }}
       workflow-test-computing: ${{ steps.filter.outputs.workflow-test-computing }}
@@ -1447,7 +1450,6 @@ jobs:
       ffi-rust-calculator: ${{ needs.detect-changes.outputs.ffi-rust-calculator == 'true' }}
       hm-locust: ${{ needs.detect-changes.outputs.hm-locust == 'true' }}
       k6: ${{ needs.detect-changes.outputs.k6 == 'true' }}
-      multimedia-publisher: ${{ needs.detect-changes.outputs.multimedia-publisher == 'true' }}
 
   test-data-orchestration:
     name: Test Data Orchestration
@@ -1695,7 +1697,6 @@ jobs:
       dense-transformer: ${{ needs.detect-changes.outputs.dense-transformer == 'true' }}
       direct-preference-optimization-low-rank-adaptation: ${{ needs.detect-changes.outputs.direct-preference-optimization-low-rank-adaptation == 'true' }}
       feature-store: ${{ needs.detect-changes.outputs.feature-store == 'true' }}
-      fine-tune-whisper: ${{ needs.detect-changes.outputs.fine-tune-whisper == 'true' }}
       flow-matching: ${{ needs.detect-changes.outputs.flow-matching == 'true' }}
       gemma: ${{ needs.detect-changes.outputs.gemma == 'true' }}
       graph-neural-network: ${{ needs.detect-changes.outputs.graph-neural-network == 'true' }}
@@ -1706,18 +1707,14 @@ jobs:
       hm-cuml: ${{ needs.detect-changes.outputs.hm-cuml == 'true' }}
       hm-deepeval: ${{ needs.detect-changes.outputs.hm-deepeval == 'true' }}
       hm-deepspeed: ${{ needs.detect-changes.outputs.hm-deepspeed == 'true' }}
-      hm-diart: ${{ needs.detect-changes.outputs.hm-diart == 'true' }}
-      hm-faster-whisper: ${{ needs.detect-changes.outputs.hm-faster-whisper == 'true' }}
       hm-flax: ${{ needs.detect-changes.outputs.hm-flax == 'true' }}
       hm-gliner: ${{ needs.detect-changes.outputs.hm-gliner == 'true' }}
       hm-gradio-classify-image: ${{ needs.detect-changes.outputs.hm-gradio-classify-image == 'true' }}
       hm-hydra-zen: ${{ needs.detect-changes.outputs.hm-hydra-zen == 'true' }}
       hm-imagebind: ${{ needs.detect-changes.outputs.hm-imagebind == 'true' }}
-      hm-jiwer: ${{ needs.detect-changes.outputs.hm-jiwer == 'true' }}
       hm-kubeflow-calculate: ${{ needs.detect-changes.outputs.hm-kubeflow-calculate == 'true' }}
       hm-kubeflow-classify-mnist: ${{ needs.detect-changes.outputs.hm-kubeflow-classify-mnist == 'true' }}
       hm-langgraph-chat-pdf: ${{ needs.detect-changes.outputs.hm-langgraph-chat-pdf == 'true' }}
-      hm-librosa: ${{ needs.detect-changes.outputs.hm-librosa == 'true' }}
       hm-lightgbm: ${{ needs.detect-changes.outputs.hm-lightgbm == 'true' }}
       hm-llama-factory: ${{ needs.detect-changes.outputs.hm-llama-factory == 'true' }}
       hm-llama-index-chat-pdf: ${{ needs.detect-changes.outputs.hm-llama-index-chat-pdf == 'true' }}
@@ -1733,13 +1730,10 @@ jobs:
       hm-scikit-learn: ${{ needs.detect-changes.outputs.hm-scikit-learn == 'true' }}
       hm-sglang: ${{ needs.detect-changes.outputs.hm-sglang == 'true' }}
       specforge: ${{ needs.detect-changes.outputs.specforge == 'true' }}
-      hm-silero-vad: ${{ needs.detect-changes.outputs.hm-silero-vad == 'true' }}
       hm-swift: ${{ needs.detect-changes.outputs.hm-swift == 'true' }}
-      hm-text-processing-rs: ${{ needs.detect-changes.outputs.hm-text-processing-rs == 'true' }}
       hm-tinker: ${{ needs.detect-changes.outputs.hm-tinker == 'true' }}
       hm-transformers: ${{ needs.detect-changes.outputs.hm-transformers == 'true' }}
       hm-unsloth: ${{ needs.detect-changes.outputs.hm-unsloth == 'true' }}
-      hm-whisperx: ${{ needs.detect-changes.outputs.hm-whisperx == 'true' }}
       hm-xgboost: ${{ needs.detect-changes.outputs.hm-xgboost == 'true' }}
       kv-caching: ${{ needs.detect-changes.outputs.kv-caching == 'true' }}
       liquid-neural-network: ${{ needs.detect-changes.outputs.liquid-neural-network == 'true' }}
@@ -1751,8 +1745,6 @@ jobs:
       neural-ordinary-differential-equation: ${{ needs.detect-changes.outputs.neural-ordinary-differential-equation == 'true' }}
       nvidia-cosmos: ${{ needs.detect-changes.outputs.nvidia-cosmos == 'true' }}
       nvidia-dali: ${{ needs.detect-changes.outputs.nvidia-dali == 'true' }}
-      nvidia-nemo: ${{ needs.detect-changes.outputs.nvidia-nemo == 'true' }}
-      qwen3-asr: ${{ needs.detect-changes.outputs.qwen3-asr == 'true' }}
       open-clip: ${{ needs.detect-changes.outputs.open-clip == 'true' }}
       openvla: ${{ needs.detect-changes.outputs.openvla == 'true' }}
       post-training-quantization: ${{ needs.detect-changes.outputs.post-training-quantization == 'true' }}
@@ -1760,17 +1752,38 @@ jobs:
       q-learning: ${{ needs.detect-changes.outputs.q-learning == 'true' }}
       qwen-vl: ${{ needs.detect-changes.outputs.qwen-vl == 'true' }}
       qwen3: ${{ needs.detect-changes.outputs.qwen3 == 'true' }}
-      rnnoise-vad: ${{ needs.detect-changes.outputs.rnnoise-vad == 'true' }}
       speculative-decoding: ${{ needs.detect-changes.outputs.speculative-decoding == 'true' }}
       stable-diffusion: ${{ needs.detect-changes.outputs.stable-diffusion == 'true' }}
-      streaming-sortformer-diarizer: ${{ needs.detect-changes.outputs.streaming-sortformer-diarizer == 'true' }}
       super-mario-bros: ${{ needs.detect-changes.outputs.super-mario-bros == 'true' }}
       supervised-fine-tuning-low-rank-adaptation: ${{ needs.detect-changes.outputs.supervised-fine-tuning-low-rank-adaptation == 'true' }}
       supervised-fine-tuning-quantized-low-rank-adaptation: ${{ needs.detect-changes.outputs.supervised-fine-tuning-quantized-low-rank-adaptation == 'true' }}
-      torchaudio-squim: ${{ needs.detect-changes.outputs.torchaudio-squim == 'true' }}
       variational-autoencoder: ${{ needs.detect-changes.outputs.variational-autoencoder == 'true' }}
       vision-language-action-infer: ${{ needs.detect-changes.outputs.vision-language-action-infer == 'true' }}
       vision-language-action-train: ${{ needs.detect-changes.outputs.vision-language-action-train == 'true' }}
+
+  test-audio-and-video:
+    name: Test Audio and Video
+    uses: ./.github/workflows/.test-audio-and-video.yaml
+    secrets: inherit
+    needs: detect-changes
+    with:
+      # Workflows
+      workflow: ${{ needs.detect-changes.outputs.workflow-test-audio-and-video == 'true' }}
+      # Applications
+      fine-tune-whisper: ${{ needs.detect-changes.outputs.fine-tune-whisper == 'true' }}
+      hm-diart: ${{ needs.detect-changes.outputs.hm-diart == 'true' }}
+      hm-faster-whisper: ${{ needs.detect-changes.outputs.hm-faster-whisper == 'true' }}
+      hm-jiwer: ${{ needs.detect-changes.outputs.hm-jiwer == 'true' }}
+      hm-librosa: ${{ needs.detect-changes.outputs.hm-librosa == 'true' }}
+      hm-silero-vad: ${{ needs.detect-changes.outputs.hm-silero-vad == 'true' }}
+      hm-text-processing-rs: ${{ needs.detect-changes.outputs.hm-text-processing-rs == 'true' }}
+      hm-whisperx: ${{ needs.detect-changes.outputs.hm-whisperx == 'true' }}
+      multimedia-publisher: ${{ needs.detect-changes.outputs.multimedia-publisher == 'true' }}
+      nvidia-nemo: ${{ needs.detect-changes.outputs.nvidia-nemo == 'true' }}
+      qwen3-asr: ${{ needs.detect-changes.outputs.qwen3-asr == 'true' }}
+      rnnoise-vad: ${{ needs.detect-changes.outputs.rnnoise-vad == 'true' }}
+      streaming-sortformer-diarizer: ${{ needs.detect-changes.outputs.streaming-sortformer-diarizer == 'true' }}
+      torchaudio-squim: ${{ needs.detect-changes.outputs.torchaudio-squim == 'true' }}
       webrtc-vad: ${{ needs.detect-changes.outputs.webrtc-vad == 'true' }}
 
   test-computer-vision:
@@ -1948,6 +1961,7 @@ jobs:
       - test-cloud
       - test-agent
       - test-machine-learning
+      - test-audio-and-video
       - test-computer-vision
       - test-network
       - test-other
