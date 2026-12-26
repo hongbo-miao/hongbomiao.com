@@ -4,7 +4,7 @@ import pytest
 import yaml
 from axolotl.utils.schemas.config import AxolotlInputConfig
 
-CONFIG_PATHS = sorted((Path(__file__).parents[1] / "config").rglob("*.yml"))
+CONFIG_PATHS = sorted((Path(__file__).parents[1] / "config").rglob("*.yaml"))
 
 
 class TestSmoke:
