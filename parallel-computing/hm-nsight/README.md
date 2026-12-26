@@ -92,13 +92,13 @@ transpose tiled   0.5 ms  #
 
 Here is the whole run in the Nsight Systems app. Time goes from left to right:
 
-![The whole Nsight Systems app with the CUDA HW, NVTX and CUDA API rows](https://github.com/user-attachments/assets/05310b8f-4690-47ca-89b3-25436e1845f1)
+![Nsight Systems with the timeline on top and the time of each named step in the Events View below](https://github.com/user-attachments/assets/ea9d7013-93a5-4c7a-80fb-512b3ed24c14)
 
 - **CUDA HW** is the GPU. The green block is the two copies. The thin blue marks after it are the two kernels.
 - **NVTX** shows the names we gave our four steps.
 - **CUDA API** shows what the program asked CUDA to do. The long green `cudaHostAlloc` is the program getting pinned memory.
 
-The four steps are tiny here, because most of the run is getting ready. In the app, drag across them and zoom in to see each one.
+The four steps are tiny here, because most of the run is getting ready. To see their times, right-click the **NVTX** row and choose **Show in Events View**. They appear in the table at the bottom.
 
 ### Why is pinned memory faster?
 
