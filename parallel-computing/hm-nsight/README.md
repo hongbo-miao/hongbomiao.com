@@ -1,44 +1,85 @@
 # Nsight Systems and Nsight Compute
 
-- **Nsight Systems** (`nsys`) shows where the time goes in the whole program.
-- **Nsight Compute** (`ncu`) shows why one kernel is slow.
+Is your GPU program slow? These two tools show you why.
 
-[main.cu](src/main.cu) does two jobs, each in a slow and a fast way:
+- **Nsight Systems** (`nsys`) is a stopwatch for the whole program. It shows which step is slow.
+- **Nsight Compute** (`ncu`) is a microscope for one step on the GPU. It shows why that step is slow.
 
-- Copy 256 MiB to the GPU from pageable memory, then from pinned memory.
-- Transpose a matrix with `transposeNaive`, which writes to scattered addresses, then with `transposeTiled`, which rearranges each tile in shared memory first.
+Use the stopwatch first, then the microscope.
 
-## Run
+## The big idea
 
-On your Mac, create an RTX PRO 6000 VM with the [Nebius CLI](https://docs.nebius.com/cli). It bills until you delete it.
+Think of the GPU as a very fast factory:
 
-```shell
-just create-vm
-just upload
-just ssh
+- **Copy**: a truck brings data from the computer to the factory.
+- **Kernel**: the factory does the work. A kernel is a function that runs on the GPU.
+
+## The experiment
+
+[main.cu](src/main.cu) asks two separate questions:
+
+1. **Copy**: is it faster to send 256 MiB to the GPU from pageable memory or from pinned memory?
+2. **Kernel**: is it faster to transpose a matrix (turn its rows into columns) the naive way or the tiled way?
+
+Each question has two options. The program tries all four, one after another, so you can compare them:
+
+```mermaid
+flowchart TD
+  pageable["Copy option A: pageable"] --> input["input (on the GPU)"]
+  pinned["Copy option B: pinned"] --> input
+  input --> naive["Kernel option A: naive"]
+  input --> tiled["Kernel option B: tiled"]
+  naive --> output["output (on the GPU)"]
+  tiled --> output
 ```
 
-On the VM:
+- Both copies send the same numbers to the same place, so the second one replaces the first.
+- Both transposes read the same input and should give the same output.
+- The copy you choose does not change how fast the transpose runs. You can mix them any way you like.
+
+The program has no timer of its own. The profilers measure each step, and you compare the results. A real program would keep only the fast way of each.
+
+## The code
+
+CUDA is C++ with a few extra words for the GPU. A normal program has one worker doing one thing at a time. A GPU has a huge team of workers, called **threads**, all running the same function at once.
+
+Here each thread moves one number:
+
+```cpp
+__global__ void transposeNaive(float* output, const float* input) {
+  int x = blockIdx.x * kTile + threadIdx.x;     // which column is mine?
+  int y = blockIdx.y * kTile + threadIdx.y;     // which row is mine?
+  output[x * kSize + y] = input[y * kSize + x];  // move my number
+}
+```
+
+| Code | Meaning |
+| --- | --- |
+| `__global__` | This function is a kernel, so it runs on the GPU |
+| `threadIdx`, `blockIdx` | The thread's own number, and the number of its team |
+| `cudaMalloc` | Get memory on the GPU |
+| `cudaMemcpy` | Copy data to the GPU (the truck) |
+| `transposeNaive<<<grid, block>>>(...)` | Start the kernel with this many teams, and this many threads in each |
+| `cudaDeviceSynchronize` | Wait until the GPU is done |
+
+This is the **naive** way: the simple, obvious one. `transposeTiled` is the **tiled** way: it cuts the matrix into small squares, like tiles on a floor. Each team takes one square, sorts its numbers in a small, fast memory that the team shares (`__shared__`), then writes them out.
+
+## Run it
+
+You need a Linux computer with an NVIDIA GPU, your own or in the cloud. Install the [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads), which includes both tools.
+
+In this folder, run:
 
 ```shell
-sudo snap install just --classic
-cd ~/hm-nsight
 just profile-systems
 just profile-compute
 ```
 
-Back on your Mac:
+The reports are saved in `reports/`. Your numbers will differ from the ones below, because every GPU is different.
 
-```shell
-just download-reports
-just delete-vm
-```
+## Report 1: which step is slow?
 
-Open `reports/timeline.nsys-rep` in [Nsight Systems](https://developer.nvidia.com/nsight-systems) and `reports/kernels.ncu-rep` in [Nsight Compute](https://developer.nvidia.com/nsight-compute).
-
-## Read the Nsight Systems report
-
-Start here. The named ranges, in order, with one `#` for about 1 ms:
+`just profile-systems` times each step. A longer bar means more time:
 
 ```text
 copy pageable    28.1 ms  ############################
@@ -47,62 +88,135 @@ transpose naive   1.0 ms  #
 transpose tiled   0.5 ms  #
 ```
 
-**The copies are the problem, not the kernels.** Even an instant kernel would save only about 1 ms.
+**Look for the longest bar.** Here it is a copy. The truck takes 28 ms, and the factory needs only 1 ms. A faster factory would not help much, so fix the truck first.
 
-`just profile-systems` also prints how long each kernel ran on the GPU, and how long the CPU spent in each CUDA call:
+Here is the whole run in the Nsight Systems app. Time goes from left to right:
 
-```text
-transposeNaive      789057 ns
-transposeTiled      449185 ns
+![Nsight Systems with the timeline on top and the time of each named step in the Events View below](https://github.com/user-attachments/assets/ea9d7013-93a5-4c7a-80fb-512b3ed24c14)
 
-cudaHostAlloc    208711307 ns   <- allocates the pinned memory
-cudaMemcpy        32950060 ns   <- both copies
-```
+Read it in this order:
 
-**Pinned memory copies about 6 times faster, but costs 209 ms to allocate.** Allocate it once and reuse it.
+1. **The table at the bottom** has the answer. Look at **Duration**: `copy pageable` takes 28 ms, far more than the others. To get this table, right-click the **NVTX** row and choose **Show in Events View**.
+2. **NVTX** shows when those four steps ran. They are squeezed together on the right, because most of the run is getting ready.
+3. **CUDA HW**, near the top, is what the GPU did at that moment. The wide green block is the pageable copy, and the thin one after it is the pinned copy. The tiny blue marks are the two kernels.
+4. **CUDA API** is what the program asked for. The long green `cudaHostAlloc` is the program getting pinned memory.
 
-## Read the Nsight Compute report
+You can skip the rest for now. **Profiler overhead** is the tool's own work, and the other **Threads** rows are the CPU.
 
-Use this once you know which kernel is slow. Compare the shares of peak:
+### Why is pinned memory faster?
 
-```text
-                          Naive    Tiled
-L2 Cache Throughput %     71.81    22.25
-DRAM Throughput %         33.80    69.06
-Compute Throughput %       6.65    19.05
-Duration us              905.44   442.91
-```
+- **Pageable memory** is normal memory. The computer may move it around at any time.
+- **Pinned memory** is locked in place. It never moves.
 
-**The highest share is the bottleneck.** The naive kernel is limited by the L2 cache, so the GPU memory (DRAM) sits half idle. The tiled kernel is limited by DRAM, which is expected for code that only moves data.
-
-Next, search `reports/compute-details.txt` for `OPT`. That is advice from `ncu`, and for the naive kernel it names the cause:
+The truck can only pick up data that stays in one place. Pageable data must first be carried to a safe pickup spot:
 
 ```text
-OPT   Est. Speedup: 77.56%
-      This kernel has uncoalesced global accesses resulting in a total of
-      58720256 excessive sectors (78% of the total 75497472 sectors).
+pageable:  your data -> pickup spot -> GPU
+pinned:    your data -> GPU
 ```
 
-**78% of the memory traffic is waste.** Memory moves in 32-byte sectors, and each naive write uses only 4 bytes of one. This is the line to fix:
+So why not pin everything? Locking memory is slow. It took 209 ms here. Do it once, then use the same memory many times.
+
+## Report 2: why is a kernel slow?
+
+`just profile-compute` looks inside each kernel. Each number shows how busy one part of the GPU is. 0% is doing nothing, and 100% is as fast as it can go:
+
+```text
+                            Naive     Tiled
+L2 cache (small, fast)        72%       22%
+DRAM (big, slower)            34%       69%
+Compute (the math)             7%       19%
+
+Time (smaller is better)  0.79 ms   0.45 ms
+```
+
+**A big percentage is not good or bad.** Only the time tells you which kernel is better. The percentages tell you why:
+
+- **The biggest number is the busiest part.** The rest of the GPU has to wait for it.
+- **Then ask: is it busy with useful work?** In the naive kernel, L2 is busy moving mostly empty boxes, which is waste. In the tiled kernel, DRAM is busy moving full boxes, which is the real job.
+
+Here is the same report in the Nsight Compute app:
+
+![Nsight Compute showing transposeNaive, transposeTiled and tips on how to make transposeNaive faster](https://github.com/user-attachments/assets/5f17bf30-b73f-407a-905b-f8d00402c843)
+
+Read it in this order:
+
+1. **Duration** is the time each kernel took. `transposeNaive` takes about twice as long.
+2. **Compute Throughput** and **Memory Throughput** show what kept the kernel busy. Memory is much higher for both, so moving data is the slow part, not the math.
+3. **The tips under the table** say what to fix, with the biggest win first. **Est. Speedup** is the most you could gain, not a promise.
+
+The times differ a little from the ones above, which come from `nsys`. Trust `nsys` for time.
+
+But why is L2 so busy? The first tip under the table says why. In the text report, `reports/compute-details.txt`, search for `OPT` to find it:
+
+```text
+58720256 excessive sectors (78% of the total 75497472 sectors)
+```
+
+A **sector** is a box that holds 8 numbers. The GPU always moves whole boxes:
+
+```text
+naive:  [1 . . . . . . .]  one number in each box it writes
+tiled:  [1 2 3 4 5 6 7 8]  full boxes
+```
+
+The naive kernel sends mostly empty boxes, so 78% of its boxes are not needed. The tiled kernel sorts first, then sends full boxes. It finishes in about half the time.
+
+### Which line of code is it?
+
+Open `reports/kernels.ncu-rep` in the [Nsight Compute](https://developer.nvidia.com/nsight-compute) app and go to the **Source** page. It shows the numbers next to each line of code. Here the slow line is:
 
 ```cpp
-output[x * kSize + y] = input[y * kSize + x];  // neighboring x are kSize floats apart
+output[x * kSize + y] = input[y * kSize + x];
 ```
 
-Take timings from `nsys`. `ncu` runs are slower (905 us instead of 789 us) because measuring changes how the kernel runs.
+This works because the program is built with `-lineinfo`, which tells `ncu` which line each GPU instruction came from.
+
+You can also open `reports/timeline.nsys-rep` in the [Nsight Systems](https://developer.nvidia.com/nsight-systems) app to see the steps on a timeline.
 
 ## Use it on your own code
 
-Wrap each step in `nvtxRangePushA("name")` and `nvtxRangePop()` so you can find it in the report, then look for:
+Say your program is slow, and you don't know why. Do what we did above, one step at a time.
 
-| Tool | You see | It means | Try |
-| --- | --- | --- | --- |
-| `nsys` | Long copies | Data transfer dominates | Reuse pinned memory, copy less, keep data on the GPU |
-| `nsys` | Gaps between kernels | The GPU waits for the CPU | Prepare data earlier, remove extra synchronization |
-| `nsys` | Many tiny kernels | Launch overhead adds up | Merge kernels or process bigger batches |
-| `ncu` | High L2, low DRAM | Scattered memory access | Access neighboring addresses together |
-| `ncu` | High DRAM | Memory bandwidth is the limit | Read and write less data |
-| `ncu` | High Compute | Arithmetic is the limit | Do less math or use lower precision |
-| `ncu` | Everything low | Too little parallel work, or threads are waiting | Check Occupancy and Warp State Statistics |
+**1. Name the big steps in your code.** These names show up in the report.
 
-Both tools explain slow code. For crashes or wrong results, use `compute-sanitizer` or `cuda-gdb`.
+```cpp
+#include <nvtx3/nvToolsExt.h>
+
+nvtxRangePushA("load data");
+loadData();
+nvtxRangePop();
+```
+
+**2. Find the slowest step.** Run your program with `nsys`, then open `timeline.nsys-rep` and look at the **Duration** table, like in the first picture.
+
+```shell
+nsys profile --trace=cuda,nvtx --output=timeline ./my-program
+```
+
+**3. See what the GPU did during that step.** Look at the **CUDA HW** row at the same moment:
+
+| What you see | What it means | What to try |
+| --- | --- | --- |
+| A wide copy block | The truck is slow | Use pinned memory, or copy less |
+| Empty space | The GPU is waiting for the CPU | Get the next data ready while the GPU works |
+| Lots of tiny kernels | Starting each one takes time | Start one big kernel instead |
+| A wide kernel block | The kernel itself is slow | Go to step 4 |
+
+**4. Only if a kernel is slow, find out why.** Build with `-lineinfo`, run your program with `ncu`, then open `kernels.ncu-rep` and read the tips, like in the second picture. If `ncu` has no permission, use `sudo`.
+
+```shell
+ncu --set=full --export=kernels ./my-program
+```
+
+The busiest part tells you what to try:
+
+| Busiest part | What to try |
+| --- | --- |
+| L2 cache | Read and write numbers that sit side by side, like `transposeTiled` |
+| DRAM | Move less data, or use smaller number types |
+| Compute (SM) | Do less math, or use `float` instead of `double` |
+
+**5. Change one thing, then measure again.** That is how you know it worked.
+
+These tools find slow code. If your program crashes or gives wrong answers, use `compute-sanitizer` or `cuda-gdb`.
