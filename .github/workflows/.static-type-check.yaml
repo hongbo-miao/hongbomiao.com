@@ -849,14 +849,14 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: web-playwright/.node-version
+          node-version-file: web/playwright/.node-version
           cache: npm
-          cache-dependency-path: web-playwright/package-lock.json
+          cache-dependency-path: web/playwright/package-lock.json
       - name: Install dependencies
-        working-directory: web-playwright
+        working-directory: web/playwright
         run: |
           npm ci
       - name: Static type check TypeScript
-        working-directory: web-playwright
+        working-directory: web/playwright
         run: |
           npm run static-type-check-typescript

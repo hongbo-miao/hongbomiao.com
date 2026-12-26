@@ -61,11 +61,11 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: web-playwright/.node-version
+          node-version-file: web/playwright/.node-version
           cache: npm
-          cache-dependency-path: web-playwright/package-lock.json
+          cache-dependency-path: web/playwright/package-lock.json
       - name: Install dependencies
-        working-directory: web-playwright
+        working-directory: web/playwright
         run: |
           npm ci
       - name: Pull Docker images
@@ -77,11 +77,11 @@ jobs:
         run: |
           docker compose --file=docker-compose.playwright.yaml up --detach
       - name: Install Playwright browser
-        working-directory: web-playwright
+        working-directory: web/playwright
         run: |
           npx playwright install chromium --with-deps
       - name: End-to-End Test
-        working-directory: web-playwright
+        working-directory: web/playwright
         run: |
           npm run end-to-end-test-58136
       - name: Upload end-to-end test report
@@ -89,7 +89,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: web-playwright-report
-          path: web-playwright/playwright-report/
+          path: web/playwright/playwright-report/
           retention-days: 1
       - name: Stop Docker Compose
         working-directory: api/api-node
