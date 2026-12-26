@@ -94,11 +94,14 @@ Here is the whole run in the Nsight Systems app. Time goes from left to right:
 
 ![Nsight Systems with the timeline on top and the time of each named step in the Events View below](https://github.com/user-attachments/assets/ea9d7013-93a5-4c7a-80fb-512b3ed24c14)
 
-- **CUDA HW** is the GPU. The green block is the two copies. The thin blue marks after it are the two kernels.
-- **NVTX** shows the names we gave our four steps.
-- **CUDA API** shows what the program asked CUDA to do. The long green `cudaHostAlloc` is the program getting pinned memory.
+Read it in this order:
 
-The four steps are tiny here, because most of the run is getting ready. To see their times, right-click the **NVTX** row and choose **Show in Events View**. They appear in the table at the bottom.
+1. **The table at the bottom** has the answer. Look at **Duration**: `copy pageable` takes 28 ms, far more than the others. To get this table, right-click the **NVTX** row and choose **Show in Events View**.
+2. **NVTX** shows when those four steps ran. They are squeezed together on the right, because most of the run is getting ready.
+3. **CUDA HW**, right above, is what the GPU did at that moment. The wide green block is the pageable copy, and the thin one after it is the pinned copy. The tiny blue marks are the two kernels.
+4. **CUDA API** is what the program asked for. The long green `cudaHostAlloc` is the program getting pinned memory.
+
+You can skip the rest for now. **Profiler overhead** is the tool's own work, and the other **Threads** rows are the CPU.
 
 ### Why is pinned memory faster?
 
@@ -135,6 +138,12 @@ Time (smaller is better)  0.79 ms   0.45 ms
 Here is the same report in the Nsight Compute app:
 
 ![Nsight Compute showing transposeNaive, transposeTiled and tips on how to make transposeNaive faster](https://github.com/user-attachments/assets/5f17bf30-b73f-407a-905b-f8d00402c843)
+
+Read it in this order:
+
+1. **Duration** is the time each kernel took. `transposeNaive` takes about twice as long.
+2. **Compute Throughput** and **Memory Throughput** show what kept the kernel busy. Memory is much higher for both, so moving data is the slow part, not the math.
+3. **The tips under the table** say what to fix, with the biggest win first. **Est. Speedup** is the most you could gain, not a promise.
 
 The times differ a little from the ones above, which come from `nsys`. Trust `nsys` for time.
 
