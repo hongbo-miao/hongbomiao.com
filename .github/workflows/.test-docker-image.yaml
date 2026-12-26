@@ -13,6 +13,9 @@ name: . Test Docker Image
         required: true
         type: boolean
       # Applications
+      alpine:
+        required: true
+        type: boolean
       api-go-config-loader:
         required: true
         type: boolean
@@ -37,9 +40,6 @@ name: . Test Docker Image
       dash-parquet-visualizer:
         required: true
         type: boolean
-      hm-alpine:
-        required: true
-        type: boolean
       hm-confluent-schema-registry:
         required: true
         type: boolean
@@ -55,9 +55,6 @@ name: . Test Docker Image
       hm-opal-client:
         required: true
         type: boolean
-      hm-pgbackrest:
-        required: true
-        type: boolean
       hm-prefect-calculate:
         required: true
         type: boolean
@@ -70,7 +67,7 @@ name: . Test Docker Image
       hm-prefect-ingest-parquet-to-iceberg:
         required: true
         type: boolean
-      hm-traefik:
+      pgbackrest:
         required: true
         type: boolean
       spark-find-retired-people-python:
@@ -82,6 +79,9 @@ name: . Test Docker Image
       spark-ingest-from-s3-to-kafka:
         required: true
         type: boolean
+      traefik:
+        required: true
+        type: boolean
       web:
         required: true
         type: boolean
@@ -90,14 +90,14 @@ jobs:
   hm-alpine-build:
     name: hm-alpine | Build
     # The only build that covers changes to this workflow, as it is a small image
-    if: ${{ inputs.workflow || inputs.hm-alpine }}
+    if: ${{ inputs.workflow || inputs.alpine }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-alpine
-      context: ./kubernetes/hm-alpine
-      file: ./kubernetes/hm-alpine/Dockerfile
+      context: ./kubernetes/alpine
+      file: ./kubernetes/alpine/Dockerfile
       push: false
 
   hm-api-node-build:
@@ -246,13 +246,13 @@ jobs:
 
   hm-pgbackrest-build:
     name: hm-pgbackrest | Build
-    if: ${{ inputs.dockerignore || inputs.hm-pgbackrest }}
+    if: ${{ inputs.dockerignore || inputs.pgbackrest }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-pgbackrest
-      file: ./data-storage/hm-pgbackrest/Dockerfile
+      file: ./data-storage/pgbackrest/Dockerfile
       push: false
 
   hm-spark-find-retired-people-python-build:
@@ -290,14 +290,14 @@ jobs:
 
   hm-traefik-build:
     name: hm-traefik | Build
-    if: ${{ inputs.hm-traefik }}
+    if: ${{ inputs.traefik }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-traefik
-      context: ./kubernetes/hm-traefik
-      file: ./kubernetes/hm-traefik/Dockerfile
+      context: ./kubernetes/traefik
+      file: ./kubernetes/traefik/Dockerfile
       push: false
 
   hm-web-build:

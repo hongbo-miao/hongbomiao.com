@@ -1,6 +1,6 @@
 # https://docs.docker.com/reference/compose-file/
 ---
-name: hm-panel-plugin
+name: panel-plugin
 services:
   grafana:
     build:
@@ -9,17 +9,17 @@ services:
         grafana_image: ${GRAFANA_IMAGE:-grafana-enterprise}
         grafana_version: ${GRAFANA_VERSION:-11.3.1}
         development: ${DEVELOPMENT:-false}
-    container_name: hm-panel-plugin
+    container_name: panel-plugin
     volumes:
-      - ./dist:/var/lib/grafana/plugins/hm-panel-plugin
+      - ./dist:/var/lib/grafana/plugins/panel-plugin
       - ./provisioning:/etc/grafana/provisioning
-      - .:/root/hm-panel-plugin
+      - .:/root/panel-plugin
     environment:
       NODE_ENV: development
-      GF_LOG_FILTERS: plugin.hm-panel-plugin:debug
+      GF_LOG_FILTERS: plugin.panel-plugin:debug
       GF_LOG_LEVEL: debug
       GF_DATAPROXY_LOGGING: 1
-      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: hm-panel-plugin
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: panel-plugin
     ports:
       - '127.0.0.1:3000:3000/tcp'
     user: root

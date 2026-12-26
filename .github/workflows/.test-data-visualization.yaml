@@ -18,7 +18,7 @@ name: . Test Data Visualization
       grafana-hm-dashboard:
         required: true
         type: boolean
-      grafana-hm-panel-plugin:
+      grafana-panel-plugin:
         required: true
         type: boolean
       hm-pygwalker:
@@ -81,8 +81,8 @@ jobs:
           flags: ${{ github.job }}
 
   grafana-hm-panel-plugin-test:
-    name: Grafana (hm-panel-plugin) | Test
-    if: ${{ inputs.workflow || inputs.grafana-hm-panel-plugin }}
+    name: Grafana (panel-plugin) | Test
+    if: ${{ inputs.workflow || inputs.grafana-panel-plugin }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -91,15 +91,15 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: data-visualization/grafana/hm-panel-plugin/.node-version
+          node-version-file: data-visualization/grafana/panel-plugin/.node-version
           cache: npm
-          cache-dependency-path: data-visualization/grafana/hm-panel-plugin/package-lock.json
+          cache-dependency-path: data-visualization/grafana/panel-plugin/package-lock.json
       - name: Install dependencies
-        working-directory: data-visualization/grafana/hm-panel-plugin
+        working-directory: data-visualization/grafana/panel-plugin
         run: |
           npm ci
       - name: Test
-        working-directory: data-visualization/grafana/hm-panel-plugin
+        working-directory: data-visualization/grafana/panel-plugin
         run: |
           npm run test-coverage
       - name: Upload coverage to Codecov
@@ -107,12 +107,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-visualization/grafana/hm-panel-plugin
+          directory: data-visualization/grafana/panel-plugin
           flags: ${{ github.job }}
 
   grafana-hm-panel-plugin-end-to-end-test:
-    name: Grafana (hm-panel-plugin) | End-to-End Test
-    if: ${{ inputs.workflow || inputs.grafana-hm-panel-plugin }}
+    name: Grafana (panel-plugin) | End-to-End Test
+    if: ${{ inputs.workflow || inputs.grafana-panel-plugin }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -121,38 +121,38 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: data-visualization/grafana/hm-panel-plugin/.node-version
+          node-version-file: data-visualization/grafana/panel-plugin/.node-version
           cache: npm
-          cache-dependency-path: data-visualization/grafana/hm-panel-plugin/package-lock.json
+          cache-dependency-path: data-visualization/grafana/panel-plugin/package-lock.json
       - name: Install dependencies
-        working-directory: data-visualization/grafana/hm-panel-plugin
+        working-directory: data-visualization/grafana/panel-plugin
         run: |
           npm ci
       - name: Install Playwright browser
-        working-directory: data-visualization/grafana/hm-panel-plugin
+        working-directory: data-visualization/grafana/panel-plugin
         run: |
           npx playwright install chromium --with-deps
       - name: Build plugin
-        working-directory: data-visualization/grafana/hm-panel-plugin
+        working-directory: data-visualization/grafana/panel-plugin
         run: |
           npm run build
       - name: Start Grafana
-        working-directory: data-visualization/grafana/hm-panel-plugin
+        working-directory: data-visualization/grafana/panel-plugin
         run: |
           docker compose up --detach
       - name: End-to-End Test
-        working-directory: data-visualization/grafana/hm-panel-plugin
+        working-directory: data-visualization/grafana/panel-plugin
         run: |
           npm run end-to-end-test
       - name: Upload end-to-end test report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: grafana-hm-panel-plugin-playwright-report
-          path: data-visualization/grafana/hm-panel-plugin/playwright-report/
+          name: grafana-panel-plugin-playwright-report
+          path: data-visualization/grafana/panel-plugin/playwright-report/
           retention-days: 1
       - name: Stop Grafana
-        working-directory: data-visualization/grafana/hm-panel-plugin
+        working-directory: data-visualization/grafana/panel-plugin
         run: |
           docker compose down
 
