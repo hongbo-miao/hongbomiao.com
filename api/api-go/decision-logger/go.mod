@@ -4,7 +4,7 @@ go 1.26.12
 
 require (
 	github.com/gin-contrib/gzip v1.2.11
-	github.com/gin-contrib/logger v1.2.12
+	github.com/gin-contrib/logger v1.2.13
 	github.com/gin-gonic/gin v1.12.0
 	github.com/joho/godotenv v1.5.1
 	github.com/prometheus/client_golang v1.25.0
