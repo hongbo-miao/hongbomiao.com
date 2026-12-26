@@ -18,7 +18,6 @@ flowchart LR
 The loop runs 10 times per second of driving. The roads, the traffic and the physics come from [MetaDrive](https://github.com/metadriverse/metadrive), an open-source driving simulator. It runs on macOS (Apple silicon) and Linux, and a GPU is optional.
 
 ```sh
-just install-dependencies
 just dev
 ```
 
