@@ -170,16 +170,29 @@ You can also open `reports/timeline.nsys-rep` in the [Nsight Systems](https://de
 Give each step a name, so you can find it in the report:
 
 ```cpp
+#include <nvtx3/nvToolsExt.h>
+
 nvtxRangePushA("load data");
 loadData();
 nvtxRangePop();
 ```
 
+Build it with `-lineinfo`, then start your program through each profiler:
+
+```shell
+nsys profile --trace=cuda,nvtx --output=timeline ./my-program
+ncu --set=full --export=kernels ./my-program
+```
+
+Use `nsys` first to find the slow step. Use `ncu` only if that step is a kernel. If `ncu` says it has no permission, run it with `sudo`.
+
 Then match what the report shows to the code that causes it.
 
 ### In the `nsys` timeline
 
-Look at the row for the GPU. Each block is a copy or a kernel, and a wider block took longer.
+Right-click the **NVTX** row and choose **Show in Events View** to see how long each named step took. Start with the longest one.
+
+Then look at the **CUDA HW** row, which is the GPU. Each block is a copy or a kernel, and a wider block took longer.
 
 **A wide copy block.** `copy pageable` in this project looks like this.
 
@@ -207,7 +220,7 @@ for (int i = 0; i < 10000; ++i) {
 
 ### In the `ncu` report
 
-Find **GPU Speed Of Light Throughput** at the top of each kernel, and look for the biggest percentage.
+Open the **Details** page, find **GPU Speed Of Light Throughput** at the top, and look for the biggest percentage.
 
 **L2 Cache Throughput is the biggest.** Often the kernel jumps around in memory. `transposeNaive` looks like this.
 
