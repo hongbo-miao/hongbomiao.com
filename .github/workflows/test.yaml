@@ -33,50 +33,50 @@ jobs:
           filters: |
             # Workflows
             workflow-lint:
-              - '.github/workflows/.lint.yml'
+              - '.github/workflows/.lint.yaml'
             workflow-static-type-check:
-              - '.github/workflows/.static-type-check.yml'
+              - '.github/workflows/.static-type-check.yaml'
             workflow-test-aerospace:
-              - '.github/workflows/.test-aerospace.yml'
+              - '.github/workflows/.test-aerospace.yaml'
             workflow-test-api:
-              - '.github/workflows/.test-api.yml'
+              - '.github/workflows/.test-api.yaml'
             workflow-test-cloud:
-              - '.github/workflows/.test-cloud.yml'
+              - '.github/workflows/.test-cloud.yaml'
             workflow-test-computer-vision:
-              - '.github/workflows/.test-computer-vision.yml'
+              - '.github/workflows/.test-computer-vision.yaml'
             workflow-test-computing:
-              - '.github/workflows/.test-computing.yml'
+              - '.github/workflows/.test-computing.yaml'
             workflow-test-data-analytics:
-              - '.github/workflows/.test-data-analytics.yml'
+              - '.github/workflows/.test-data-analytics.yaml'
             workflow-test-data-orchestration:
-              - '.github/workflows/.test-data-orchestration.yml'
+              - '.github/workflows/.test-data-orchestration.yaml'
             workflow-test-data-processing:
-              - '.github/workflows/.test-data-processing.yml'
+              - '.github/workflows/.test-data-processing.yaml'
             workflow-test-data-storage:
-              - '.github/workflows/.test-data-storage.yml'
+              - '.github/workflows/.test-data-storage.yaml'
             workflow-test-data-transformation:
-              - '.github/workflows/.test-data-transformation.yml'
+              - '.github/workflows/.test-data-transformation.yaml'
             workflow-test-data-visualization:
-              - '.github/workflows/.test-data-visualization.yml'
+              - '.github/workflows/.test-data-visualization.yaml'
             workflow-test-docker-image:
-              - '.github/workflows/.build-docker-image.yml'
-              - '.github/workflows/.test-docker-image.yml'
+              - '.github/workflows/.build-docker-image.yaml'
+              - '.github/workflows/.test-docker-image.yaml'
             workflow-test-embedded-system:
-              - '.github/workflows/.test-embedded-system.yml'
+              - '.github/workflows/.test-embedded-system.yaml'
             workflow-test-hardware-in-the-loop:
-              - '.github/workflows/.test-hardware-in-the-loop.yml'
+              - '.github/workflows/.test-hardware-in-the-loop.yaml'
             workflow-test-machine-learning:
-              - '.github/workflows/.test-machine-learning.yml'
+              - '.github/workflows/.test-machine-learning.yaml'
             workflow-test-mobile:
-              - '.github/workflows/.test-mobile.yml'
+              - '.github/workflows/.test-mobile.yaml'
             workflow-test-network:
-              - '.github/workflows/.test-network.yml'
+              - '.github/workflows/.test-network.yaml'
             workflow-test-other:
-              - '.github/workflows/.test-other.yml'
+              - '.github/workflows/.test-other.yaml'
             workflow-test-robotics:
-              - '.github/workflows/.test-robotics.yml'
+              - '.github/workflows/.test-robotics.yaml'
             workflow-test-web:
-              - '.github/workflows/.test-web.yml'
+              - '.github/workflows/.test-web.yaml'
             # Languages
             ansible:
               - 'infrastructure/ansible/**'
@@ -1274,7 +1274,7 @@ jobs:
 
   lint:
     name: Lint
-    uses: ./.github/workflows/.lint.yml
+    uses: ./.github/workflows/.lint.yaml
     secrets: inherit
     needs: detect-changes
     with:
@@ -1353,7 +1353,7 @@ jobs:
 
   static-type-check:
     name: Static Type Check
-    uses: ./.github/workflows/.static-type-check.yml
+    uses: ./.github/workflows/.static-type-check.yaml
     secrets: inherit
     needs: detect-changes
     with:
@@ -1393,7 +1393,7 @@ jobs:
 
   test-mobile:
     name: Test Mobile
-    uses: ./.github/workflows/.test-mobile.yml
+    uses: ./.github/workflows/.test-mobile.yaml
     secrets: inherit
     needs: detect-changes
     with:
@@ -1406,7 +1406,7 @@ jobs:
 
   test-web:
     name: Test Web
-    uses: ./.github/workflows/.test-web.yml
+    uses: ./.github/workflows/.test-web.yaml
     secrets: inherit
     needs: detect-changes
     with:
@@ -1419,7 +1419,7 @@ jobs:
 
   test-api:
     name: Test API
-    uses: ./.github/workflows/.test-api.yml
+    uses: ./.github/workflows/.test-api.yaml
     secrets: inherit
     needs: detect-changes
     with:
@@ -1442,7 +1442,7 @@ jobs:
 
   test-data-orchestration:
     name: Test Data Orchestration
-    uses: ./.github/workflows/.test-data-orchestration.yml
+    uses: ./.github/workflows/.test-data-orchestration.yaml
     secrets: inherit
     needs: detect-changes
     with:
@@ -1459,7 +1459,7 @@ jobs:
 
   test-data-processing:
     name: Test Data Processing
-    uses: ./.github/workflows/.test-data-processing.yml
+    uses: ./.github/workflows/.test-data-processing.yaml
     secrets: inherit
     needs: detect-changes
     with:
@@ -1517,7 +1517,7 @@ jobs:
 
   test-data-transformation:
     name: Test Data Transformation
-    uses: ./.github/workflows/.test-data-transformation.yml
+    uses: ./.github/workflows/.test-data-transformation.yaml
     secrets: inherit
     needs: detect-changes
     with:
@@ -1528,7 +1528,7 @@ jobs:
 
   test-data-storage:
     name: Test Data Storage
-    uses: ./.github/workflows/.test-data-storage.yml
+    uses: ./.github/workflows/.test-data-storage.yaml
     secrets: inherit
     needs: detect-changes
     with:
@@ -1560,7 +1560,7 @@ jobs:
 
   test-data-analytics:
     name: Test Data Analytics
-    uses: ./.github/workflows/.test-data-analytics.yml
+    uses: ./.github/workflows/.test-data-analytics.yaml
     secrets: inherit
     needs: detect-changes
     with:
@@ -1581,7 +1581,7 @@ jobs:
 
   test-data-visualization:
     name: Test Data Visualization
-    uses: ./.github/workflows/.test-data-visualization.yml
+    uses: ./.github/workflows/.test-data-visualization.yaml
     secrets: inherit
     needs: detect-changes
     with:
@@ -1603,7 +1603,7 @@ jobs:
 
   test-computing:
     name: Test Computing
-    uses: ./.github/workflows/.test-computing.yml
+    uses: ./.github/workflows/.test-computing.yaml
     secrets: inherit
     needs: detect-changes
     with:
@@ -1632,7 +1632,7 @@ jobs:
 
   test-cloud:
     name: Test Cloud
-    uses: ./.github/workflows/.test-cloud.yml
+    uses: ./.github/workflows/.test-cloud.yaml
     secrets: inherit
     needs: detect-changes
     with:
@@ -1650,7 +1650,7 @@ jobs:
 
   test-machine-learning:
     name: Test Machine Learning
-    uses: ./.github/workflows/.test-machine-learning.yml
+    uses: ./.github/workflows/.test-machine-learning.yaml
     secrets: inherit
     needs: detect-changes
     with:
@@ -1750,7 +1750,7 @@ jobs:
 
   test-computer-vision:
     name: Test Computer Vision
-    uses: ./.github/workflows/.test-computer-vision.yml
+    uses: ./.github/workflows/.test-computer-vision.yaml
     secrets: inherit
     needs: detect-changes
     with:
@@ -1767,7 +1767,7 @@ jobs:
 
   test-network:
     name: Test Network
-    uses: ./.github/workflows/.test-network.yml
+    uses: ./.github/workflows/.test-network.yaml
     secrets: inherit
     needs: detect-changes
     with:
@@ -1786,7 +1786,7 @@ jobs:
 
   test-other:
     name: Test Other
-    uses: ./.github/workflows/.test-other.yml
+    uses: ./.github/workflows/.test-other.yaml
     secrets: inherit
     needs: detect-changes
     with:
@@ -1805,7 +1805,7 @@ jobs:
 
   test-embedded-system:
     name: Test Embedded System
-    uses: ./.github/workflows/.test-embedded-system.yml
+    uses: ./.github/workflows/.test-embedded-system.yaml
     secrets: inherit
     needs: detect-changes
     with:
@@ -1822,7 +1822,7 @@ jobs:
 
   test-hardware-in-the-loop:
     name: Test Hardware-in-the-Loop
-    uses: ./.github/workflows/.test-hardware-in-the-loop.yml
+    uses: ./.github/workflows/.test-hardware-in-the-loop.yaml
     secrets: inherit
     needs: detect-changes
     with:
@@ -1835,7 +1835,7 @@ jobs:
 
   test-robotics:
     name: Test Robotics
-    uses: ./.github/workflows/.test-robotics.yml
+    uses: ./.github/workflows/.test-robotics.yaml
     secrets: inherit
     needs: detect-changes
     with:
@@ -1853,7 +1853,7 @@ jobs:
 
   test-aerospace:
     name: Test Aerospace
-    uses: ./.github/workflows/.test-aerospace.yml
+    uses: ./.github/workflows/.test-aerospace.yaml
     secrets: inherit
     needs: detect-changes
     with:
@@ -1875,7 +1875,7 @@ jobs:
     if: ${{ github.event_name == 'pull_request' }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.test-docker-image.yml
+    uses: ./.github/workflows/.test-docker-image.yaml
     with:
       # Workflows
       workflow: ${{ needs.detect-changes.outputs.workflow-test-docker-image == 'true' }}
