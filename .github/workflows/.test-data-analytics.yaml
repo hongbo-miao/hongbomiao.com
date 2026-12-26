@@ -9,10 +9,10 @@ name: . Test Data Analytics
         required: true
         type: boolean
       # Applications
-      hm-cudf-analyze-transactions:
+      cupy:
         required: true
         type: boolean
-      hm-cupy:
+      hm-cudf-analyze-transactions:
         required: true
         type: boolean
       hm-daft-analyze-transactions:
@@ -46,7 +46,7 @@ name: . Test Data Analytics
 jobs:
   cupy-test:
     name: CuPy | Test
-    if: ${{ inputs.workflow || inputs.hm-cupy }}
+    if: ${{ inputs.workflow || inputs.cupy }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -60,13 +60,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-analytics/hm-cupy/.python-version
+          python-version-file: data-analytics/cupy/.python-version
       - name: Install dependencies
-        working-directory: data-analytics/hm-cupy
+        working-directory: data-analytics/cupy
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-analytics/hm-cupy
+        working-directory: data-analytics/cupy
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -74,7 +74,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-analytics/hm-cupy
+          directory: data-analytics/cupy
           flags: ${{ github.job }}
 
   numba-test:

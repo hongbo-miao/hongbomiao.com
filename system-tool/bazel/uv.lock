@@ -4,10 +4,29 @@ requires-python = "==3.14.10"
 
 [manifest]
 members = [
+    "bazel",
     "guest-list",
     "guest-schema",
-    "hm-bazel",
 ]
+
+[[package]]
+name = "bazel"
+version = "1.0.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "guest-list" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "guest-list", editable = "apps/guest-list" }]
+
+[package.metadata.requires-dev]
+dev = [{ name = "pytest", specifier = "==9.2.0" }]
 
 [[package]]
 name = "colorama"
@@ -39,25 +58,6 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [{ name = "pycapnp", specifier = "==2.3.0" }]
-
-[[package]]
-name = "hm-bazel"
-version = "1.0.0"
-source = { virtual = "." }
-dependencies = [
-    { name = "guest-list" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "pytest" },
-]
-
-[package.metadata]
-requires-dist = [{ name = "guest-list", editable = "apps/guest-list" }]
-
-[package.metadata.requires-dev]
-dev = [{ name = "pytest", specifier = "==9.2.0" }]
 
 [[package]]
 name = "iniconfig"

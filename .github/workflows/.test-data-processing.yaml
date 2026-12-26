@@ -18,6 +18,9 @@ name: . Test Data Processing
       convert-rrd-to-lance:
         required: true
         type: boolean
+      firecrawl:
+        required: true
+        type: boolean
       flink-postgres-to-paimon:
         required: true
         type: boolean
@@ -31,9 +34,6 @@ name: . Test Data Processing
         required: true
         type: boolean
       hm-docling:
-        required: true
-        type: boolean
-      hm-firecrawl:
         required: true
         type: boolean
       hm-mineru:
@@ -1519,7 +1519,7 @@ jobs:
 
   firecrawl-test:
     name: Firecrawl | Test
-    if: ${{ inputs.workflow || inputs.hm-firecrawl }}
+    if: ${{ inputs.workflow || inputs.firecrawl }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1533,13 +1533,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-crawling/hm-firecrawl/.python-version
+          python-version-file: data-crawling/firecrawl/.python-version
       - name: Install dependencies
-        working-directory: data-crawling/hm-firecrawl
+        working-directory: data-crawling/firecrawl
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-crawling/hm-firecrawl
+        working-directory: data-crawling/firecrawl
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1547,7 +1547,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-crawling/hm-firecrawl
+          directory: data-crawling/firecrawl
           flags: ${{ github.job }}
 
   mineru-test:

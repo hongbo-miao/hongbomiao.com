@@ -1,0 +1,24 @@
+[project]
+name = "llama-factory"
+version = "1.0.0"
+requires-python = "==3.14.11"
+dependencies = [
+  "llamafactory[metrics,torch]==0.9.5",
+]
+
+[dependency-groups]
+dev = [
+  "poethepoet==0.49.0",
+  "pytest-cov==7.1.0",
+  "pytest==9.2.0",
+]
+
+[tool.uv]
+package = false
+required-version = ">=0.11.0"
+# Pillow 10 has no Python 3.14 wheels
+constraint-dependencies = ["pillow>=11.3.0"]
+
+[tool.poe.tasks]
+test = "pytest --verbose --verbose"
+test-coverage = "pytest --cov=. --cov-report=xml"

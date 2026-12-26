@@ -9,7 +9,7 @@ name: . Test Data Visualization
         required: true
         type: boolean
       # Applications
-      grafana-hm-dashboard:
+      grafana-dashboard:
         required: true
         type: boolean
       grafana-hm-panel-plugin:
@@ -47,9 +47,9 @@ name: . Test Data Visualization
         type: boolean
 
 jobs:
-  grafana-hm-dashboard-test:
-    name: Grafana (hm-dashboard) | Test
-    if: ${{ inputs.workflow || inputs.grafana-hm-dashboard }}
+  grafana-dashboard-test:
+    name: Grafana (dashboard) | Test
+    if: ${{ inputs.workflow || inputs.grafana-dashboard }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -63,13 +63,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-visualization/grafana/hm-dashboard/.python-version
+          python-version-file: data-visualization/grafana/dashboard/.python-version
       - name: Install dependencies
-        working-directory: data-visualization/grafana/hm-dashboard
+        working-directory: data-visualization/grafana/dashboard
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-visualization/grafana/hm-dashboard
+        working-directory: data-visualization/grafana/dashboard
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -77,7 +77,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-visualization/grafana/hm-dashboard
+          directory: data-visualization/grafana/dashboard
           flags: ${{ github.job }}
 
   grafana-hm-panel-plugin-test:
