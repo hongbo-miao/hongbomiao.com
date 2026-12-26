@@ -1,0 +1,32 @@
+<mujoco model="pick-task">
+  <compiler angle="radian" />
+  <!-- An elliptic friction cone with a high ratio keeps the cube from slipping out of the fingers. -->
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10" />
+  <asset>
+    <model name="panda" file="target/franka_emika_panda/panda.xml" />
+  </asset>
+  <worldbody>
+    <!-- First, so that the arm has the first joints and actuators. -->
+    <attach model="panda" body="link0" prefix="panda/" />
+    <light pos="0.5 0 2" />
+    <camera name="overview" pos="1.71 -1.17 1.11" xyaxes="0.66 0.75 0 -0.36 0.32 0.876" fovy="45" />
+    <geom name="floor" type="plane" size="0 0 1" pos="0 0 -0.75" rgba="0.55 0.55 0.53 1" />
+    <geom name="table" type="box" size="0.55 0.6 0.02" pos="0.35 0 -0.02" rgba="0.62 0.45 0.3 1" />
+    <geom name="table_leg" type="box" size="0.35 0.4 0.355" pos="0.35 0 -0.395" rgba="0.2 0.21 0.23 1" />
+    <body name="tray" pos="0.5 -0.25 0">
+      <geom type="box" size="0.09 0.09 0.004" pos="0 0 0.004" rgba="0.15 0.35 0.6 1" />
+      <geom type="box" size="0.09 0.004 0.012" pos="0 0.086 0.02" rgba="0.15 0.35 0.6 1" />
+      <geom type="box" size="0.09 0.004 0.012" pos="0 -0.086 0.02" rgba="0.15 0.35 0.6 1" />
+      <geom type="box" size="0.004 0.082 0.012" pos="0.086 0 0.02" rgba="0.15 0.35 0.6 1" />
+      <geom type="box" size="0.004 0.082 0.012" pos="-0.086 0 0.02" rgba="0.15 0.35 0.6 1" />
+    </body>
+    <body name="cube" pos="0.5 0.15 0.02">
+      <freejoint />
+      <geom type="box" size="0.02 0.02 0.02" mass="0.1" condim="4" rgba="0.8 0.1 0.08 1" />
+    </body>
+    <body name="can" pos="0.62 0.05 0.05">
+      <freejoint />
+      <geom type="cylinder" size="0.03 0.05" mass="0.2" rgba="0.1 0.5 0.25 1" />
+    </body>
+  </worldbody>
+</mujoco>

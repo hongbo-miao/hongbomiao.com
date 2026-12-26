@@ -1,0 +1,55 @@
+# This has to match the MuJoCo version of mujoco-rs in Cargo.toml
+
+mujoco_version := "3.17.0"
+menagerie_commit := "0b8773ab17a2472e819ac366cd9f73d4df352435"
+
+dev: prepare-mujoco prepare-robot
+    cargo run --release
+
+test: prepare-mujoco prepare-robot
+    cargo test
+
+# Take the official library out of the Python package, because macOS has no other plain download
+prepare-mujoco:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    directory="{{ justfile_directory() }}/target/mujoco"
+    library="${directory}/libmujoco.dylib"
+    if [[ -f "${directory}/{{ mujoco_version }}" ]]; then
+        exit
+    fi
+    package_directory="$(mktemp -d)"
+    trap 'rm -rf "${package_directory}"' EXIT
+    uv pip install --quiet --no-deps --python-version=3.14 --target="${package_directory}" "mujoco=={{ mujoco_version }}"
+    mkdir -p "${directory}"
+    cp "${package_directory}/mujoco/libmujoco.{{ mujoco_version }}.dylib" "${library}"
+    install_name_tool -id "${library}" "${library}" 2> /dev/null
+    codesign --force --sign=- "${library}" 2> /dev/null
+    touch "${directory}/{{ mujoco_version }}"
+
+# Download the Franka arm, about 37 MB
+prepare-robot:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    directory="{{ justfile_directory() }}/target/franka_emika_panda"
+    if [[ -f "${directory}/{{ menagerie_commit }}" ]]; then
+        exit
+    fi
+    download_directory="$(mktemp -d)"
+    trap 'rm -rf "${download_directory}"' EXIT
+    git clone --quiet --no-checkout --depth=1 --filter=blob:none --revision="{{ menagerie_commit }}" \
+        https://github.com/google-deepmind/mujoco_menagerie "${download_directory}"
+    git -C "${download_directory}" sparse-checkout set --no-cone /franka_emika_panda/
+    git -C "${download_directory}" checkout --quiet
+    mkdir -p "${directory}"
+    cp -R "${download_directory}/franka_emika_panda/" "${directory}"
+    touch "${directory}/{{ menagerie_commit }}"
+
+lint-rust-clippy: prepare-mujoco
+    cargo clippy --all-targets -- --deny=warnings
+
+lint-rust-rustfmt:
+    cargo fmt --all -- --check
+
+lint-rust-rustfmt-fix:
+    cargo fmt --all
