@@ -328,6 +328,8 @@ jobs:
             # Applications
             actor-critic-algorithm:
               - 'reinforcement-learning/actor-critic-algorithm/**'
+            agentic-reinforcement-learning:
+              - 'agent/agentic-reinforcement-learning/**'
             alpamayo-1:
               - 'multimodal-model/vision-language-action-model/alpamayo-1/**'
             amazon-sagemaker-pytorch-mnist:
@@ -1002,6 +1004,7 @@ jobs:
       yaml: ${{ steps.filter.outputs.yaml }}
       # Applications
       actor-critic-algorithm: ${{ steps.filter.outputs.actor-critic-algorithm }}
+      agentic-reinforcement-learning: ${{ steps.filter.outputs.agentic-reinforcement-learning }}
       alpamayo-1: ${{ steps.filter.outputs.alpamayo-1 }}
       amazon-sagemaker-pytorch-mnist: ${{ steps.filter.outputs.amazon-sagemaker-pytorch-mnist }}
       amazon-sagemaker-triton-resnet-50-deploy: ${{ steps.filter.outputs.amazon-sagemaker-triton-resnet-50-deploy }}
@@ -1680,6 +1683,7 @@ jobs:
       # Workflows
       workflow: ${{ needs.detect-changes.outputs.workflow-test-agent == 'true' }}
       # Applications
+      agentic-reinforcement-learning: ${{ needs.detect-changes.outputs.agentic-reinforcement-learning == 'true' }}
       hm-gepa: ${{ needs.detect-changes.outputs.hm-gepa == 'true' }}
       model-context-protocol: ${{ needs.detect-changes.outputs.model-context-protocol == 'true' }}
       real-time-ai-agent: ${{ needs.detect-changes.outputs.real-time-ai-agent == 'true' }}
