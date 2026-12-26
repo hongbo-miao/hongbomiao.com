@@ -7,7 +7,9 @@ mod form_test;
 mod live_test;
 mod model_test;
 mod peer;
+mod question;
 mod video;
+#[cfg_attr(not(target_os = "macos"), path = "vision_model_stub.rs")]
 mod vision_model;
 mod watcher;
 mod window;

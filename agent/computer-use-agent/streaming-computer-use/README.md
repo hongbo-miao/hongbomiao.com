@@ -51,7 +51,7 @@ Each task tests something else that a computer use agent has to be good at:
 | `square` | Reacting fast when the screen changes | The click is on the square |
 | `form` | Doing many steps in a row | Every field has the right text, and the form was sent once |
 
-`just evaluate` runs every experiment and compares it with the first one of its task, in about eight minutes. All experiments of a task get the same squares or forms, and take turns. With the name of a task or an experiment, it only runs that, and the first one to compare with. `just test` checks the rules around the model in a moment, without the model. It also checks the form checker: a perfect run has to pass, and wrong runs have to fail.
+`just evaluate` runs every experiment and compares it with the first one of its task, in about eight minutes. All experiments of a task get the same squares or forms, and take turns. With the name of a task or an experiment, it only runs that, and the first one to compare with. `just test` checks the rules around the model in a moment, without the model. These tests also run on Linux with `cargo test`, if the Liberation fonts are installed. It also checks the form checker: a perfect run has to pass, and wrong runs have to fail.
 
 To try a new idea, add an option to `Options` or `FormOptions` in `src/evaluation.rs`, use it where the idea belongs, and add a line to `SQUARE_EXPERIMENTS` or `FORM_EXPERIMENTS`.
 

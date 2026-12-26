@@ -5,7 +5,8 @@ use image::RgbImage;
 
 use crate::board::{Position, SCREEN_HEIGHT, SCREEN_WIDTH, to_half_size};
 use crate::evaluation::Options;
-use crate::vision_model::{Answer, Question, VisionModel};
+use crate::question::{Answer, Question};
+use crate::vision_model::VisionModel;
 
 const SYSTEM_PROMPT: &str = include_str!("computer_use_system.md");
 pub const COORDINATE_RANGE: f64 = 1000.0;

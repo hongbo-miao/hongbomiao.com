@@ -76,6 +76,8 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **Rig** - Large language model (LLM) application framework
   - **PydanticAI** - Large language model (LLM) agent framework
   - **LangGraph** - Large language model (LLM) workflow library
+- Prompt Optimization
+  - **GEPA** - Prompt optimizer that uses a large language model (LLM) to study an agent's failures and rewrite its prompt
 - Agent Communication Protocol
   - **Model Context Protocol (MCP)**
   - **Agent Communication Protocol (ACP)**

@@ -11,7 +11,10 @@ use rand::seq::{IndexedRandom, SliceRandom};
 use crate::board::{Position, SCREEN_HEIGHT, SCREEN_WIDTH};
 use crate::video::Screen;
 
+#[cfg(target_os = "macos")]
 const FONT_PATH: &str = "/System/Library/Fonts/Helvetica.ttc";
+#[cfg(not(target_os = "macos"))]
+const FONT_PATH: &str = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf";
 const FONT_SIZE: f32 = 32.0;
 const FIELD_COUNT: usize = 4;
 /// Controls are the fields from top to bottom, and then the button
