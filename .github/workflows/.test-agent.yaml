@@ -165,7 +165,7 @@ jobs:
   streaming-computer-use-test:
     name: Streaming Computer Use | Test
     if: ${{ inputs.workflow || inputs.streaming-computer-use }}
-    runs-on: macos-26
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -176,9 +176,11 @@ jobs:
           cache: true
           cache-save-if: ${{ github.ref == 'refs/heads/main' }}
           rust-src-dir: agent/computer-use-agent/streaming-computer-use
+      - name: Install fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes fonts-liberation
       - name: Test
         working-directory: agent/computer-use-agent/streaming-computer-use
         run: |
-          mkdir -p target/mlx
-          touch target/mlx/empty.metallib
           cargo test
