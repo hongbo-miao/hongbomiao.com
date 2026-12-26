@@ -9,6 +9,9 @@ name: . Test Data Processing
         required: true
         type: boolean
       # Applications
+      cocoindex-embed-markdown-to-postgres:
+        required: true
+        type: boolean
       convert-lerobot-to-lance:
         required: true
         type: boolean
@@ -22,9 +25,6 @@ name: . Test Data Processing
         required: true
         type: boolean
       flink-stream-ai-inference:
-        required: true
-        type: boolean
-      hm-cocoindex-embed-markdown-to-postgres:
         required: true
         type: boolean
       hm-crawl4ai:
@@ -42,31 +42,28 @@ name: . Test Data Processing
       hm-olmocr:
         required: true
         type: boolean
-      hm-pathway-aggregate-hourly-events:
+      pathway-aggregate-hourly-events:
         required: true
         type: boolean
-      hm-spark-analyze-coffee-customers:
+      spark-analyze-coffee-customers:
         required: true
         type: boolean
-      hm-spark-find-retired-people-python:
+      spark-find-retired-people-python:
         required: true
         type: boolean
-      hm-spark-find-retired-people-scala:
+      spark-find-retired-people-scala:
         required: true
         type: boolean
-      hm-spark-find-taxi-top-routes-sql:
+      spark-find-taxi-top-routes:
         required: true
         type: boolean
-      hm-spark-find-taxi-top-routes:
+      spark-find-taxi-top-routes-sql:
         required: true
         type: boolean
-      hm-spark-ingest-from-s3-to-kafka:
+      spark-ingest-from-s3-to-kafka:
         required: true
         type: boolean
-      hm-spark-recommend-movies:
-        required: true
-        type: boolean
-      hm-spark-spark-connect:
+      spark-recommend-movies:
         required: true
         type: boolean
       ingest-flac-to-parquet:
@@ -148,6 +145,9 @@ name: . Test Data Processing
         required: true
         type: boolean
       recording-lance:
+        required: true
+        type: boolean
+      spark-spark-connect:
         required: true
         type: boolean
       swim-consumer:
@@ -307,7 +307,7 @@ jobs:
 
   cocoindex-embed-markdown-to-postgres-test:
     name: CocoIndex (embed-markdown-to-postgres) | Test
-    if: ${{ inputs.workflow || inputs.hm-cocoindex-embed-markdown-to-postgres }}
+    if: ${{ inputs.workflow || inputs.cocoindex-embed-markdown-to-postgres }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -321,13 +321,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/hm-cocoindex/flows/embed-markdown-to-postgres/.python-version
+          python-version-file: data-processing/cocoindex/flows/embed-markdown-to-postgres/.python-version
       - name: Install dependencies
-        working-directory: data-processing/hm-cocoindex/flows/embed-markdown-to-postgres
+        working-directory: data-processing/cocoindex/flows/embed-markdown-to-postgres
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/hm-cocoindex/flows/embed-markdown-to-postgres
+        working-directory: data-processing/cocoindex/flows/embed-markdown-to-postgres
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -335,12 +335,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/hm-cocoindex/flows/embed-markdown-to-postgres
+          directory: data-processing/cocoindex/flows/embed-markdown-to-postgres
           flags: ${{ github.job }}
 
   pathway-aggregate-hourly-events-test:
     name: Pathway (aggregate-hourly-events) | Test
-    if: ${{ inputs.workflow || inputs.hm-pathway-aggregate-hourly-events }}
+    if: ${{ inputs.workflow || inputs.pathway-aggregate-hourly-events }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -354,13 +354,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/hm-pathway/pipelines/aggregate-hourly-events/.python-version
+          python-version-file: data-processing/pathway/pipelines/aggregate-hourly-events/.python-version
       - name: Install dependencies
-        working-directory: data-processing/hm-pathway/pipelines/aggregate-hourly-events
+        working-directory: data-processing/pathway/pipelines/aggregate-hourly-events
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/hm-pathway/pipelines/aggregate-hourly-events
+        working-directory: data-processing/pathway/pipelines/aggregate-hourly-events
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -368,7 +368,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/hm-pathway/pipelines/aggregate-hourly-events
+          directory: data-processing/pathway/pipelines/aggregate-hourly-events
           flags: ${{ github.job }}
 
   recording-lance-test:
@@ -416,7 +416,7 @@ jobs:
 
   spark-analyze-coffee-customers-test:
     name: Spark (analyze-coffee-customers) | Test
-    if: ${{ inputs.workflow || inputs.hm-spark-analyze-coffee-customers }}
+    if: ${{ inputs.workflow || inputs.spark-analyze-coffee-customers }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -435,13 +435,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/hm-spark/applications/analyze-coffee-customers/.python-version
+          python-version-file: data-processing/spark/applications/analyze-coffee-customers/.python-version
       - name: Install dependencies
-        working-directory: data-processing/hm-spark/applications/analyze-coffee-customers
+        working-directory: data-processing/spark/applications/analyze-coffee-customers
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/hm-spark/applications/analyze-coffee-customers
+        working-directory: data-processing/spark/applications/analyze-coffee-customers
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -449,12 +449,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/hm-spark/applications/analyze-coffee-customers
+          directory: data-processing/spark/applications/analyze-coffee-customers
           flags: ${{ github.job }}
 
   spark-find-retired-people-python-test:
     name: Spark (find-retired-people-python) | Test
-    if: ${{ inputs.workflow || inputs.hm-spark-find-retired-people-python }}
+    if: ${{ inputs.workflow || inputs.spark-find-retired-people-python }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -468,13 +468,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/hm-spark/applications/find-retired-people-python/.python-version
+          python-version-file: data-processing/spark/applications/find-retired-people-python/.python-version
       - name: Install dependencies
-        working-directory: data-processing/hm-spark/applications/find-retired-people-python
+        working-directory: data-processing/spark/applications/find-retired-people-python
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/hm-spark/applications/find-retired-people-python
+        working-directory: data-processing/spark/applications/find-retired-people-python
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -482,12 +482,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/hm-spark/applications/find-retired-people-python
+          directory: data-processing/spark/applications/find-retired-people-python
           flags: ${{ github.job }}
 
   spark-find-retired-people-scala-test:
     name: Spark (find-retired-people-scala) | Test
-    if: ${{ inputs.workflow || inputs.hm-spark-find-retired-people-scala }}
+    if: ${{ inputs.workflow || inputs.spark-find-retired-people-scala }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -498,17 +498,17 @@ jobs:
         with:
           distribution: corretto
           cache: sbt
-          java-version-file: data-processing/hm-spark/applications/find-retired-people-scala/.java-version
+          java-version-file: data-processing/spark/applications/find-retired-people-scala/.java-version
       - name: Set up sbt
         uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895 # v1.6.1
       - name: Test
-        working-directory: data-processing/hm-spark/applications/find-retired-people-scala
+        working-directory: data-processing/spark/applications/find-retired-people-scala
         run: |
           sbt test
 
   spark-find-taxi-top-routes-test:
     name: Spark (find-taxi-top-routes) | Test
-    if: ${{ inputs.workflow || inputs.hm-spark-find-taxi-top-routes }}
+    if: ${{ inputs.workflow || inputs.spark-find-taxi-top-routes }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -522,13 +522,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/hm-spark/applications/find-taxi-top-routes/.python-version
+          python-version-file: data-processing/spark/applications/find-taxi-top-routes/.python-version
       - name: Install dependencies
-        working-directory: data-processing/hm-spark/applications/find-taxi-top-routes
+        working-directory: data-processing/spark/applications/find-taxi-top-routes
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/hm-spark/applications/find-taxi-top-routes
+        working-directory: data-processing/spark/applications/find-taxi-top-routes
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -536,12 +536,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/hm-spark/applications/find-taxi-top-routes
+          directory: data-processing/spark/applications/find-taxi-top-routes
           flags: ${{ github.job }}
 
   spark-find-taxi-top-routes-sql-test:
     name: Spark (find-taxi-top-routes-sql) | Test
-    if: ${{ inputs.workflow || inputs.hm-spark-find-taxi-top-routes-sql }}
+    if: ${{ inputs.workflow || inputs.spark-find-taxi-top-routes-sql }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -555,13 +555,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/hm-spark/applications/find-taxi-top-routes-sql/.python-version
+          python-version-file: data-processing/spark/applications/find-taxi-top-routes-sql/.python-version
       - name: Install dependencies
-        working-directory: data-processing/hm-spark/applications/find-taxi-top-routes-sql
+        working-directory: data-processing/spark/applications/find-taxi-top-routes-sql
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/hm-spark/applications/find-taxi-top-routes-sql
+        working-directory: data-processing/spark/applications/find-taxi-top-routes-sql
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -569,12 +569,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/hm-spark/applications/find-taxi-top-routes-sql
+          directory: data-processing/spark/applications/find-taxi-top-routes-sql
           flags: ${{ github.job }}
 
   spark-ingest-from-s3-to-kafka-test:
     name: Spark (ingest-from-s3-to-kafka) | Test
-    if: ${{ inputs.workflow || inputs.hm-spark-ingest-from-s3-to-kafka }}
+    if: ${{ inputs.workflow || inputs.spark-ingest-from-s3-to-kafka }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -585,17 +585,17 @@ jobs:
         with:
           distribution: corretto
           cache: sbt
-          java-version-file: data-processing/hm-spark/applications/ingest-from-s3-to-kafka/.java-version
+          java-version-file: data-processing/spark/applications/ingest-from-s3-to-kafka/.java-version
       - name: Set up sbt
         uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895 # v1.6.1
       - name: Test
-        working-directory: data-processing/hm-spark/applications/ingest-from-s3-to-kafka
+        working-directory: data-processing/spark/applications/ingest-from-s3-to-kafka
         run: |
           sbt test
 
   spark-recommend-movies-test:
     name: Spark (recommend-movies) | Test
-    if: ${{ inputs.workflow || inputs.hm-spark-recommend-movies }}
+    if: ${{ inputs.workflow || inputs.spark-recommend-movies }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -609,13 +609,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/hm-spark/applications/recommend-movies/.python-version
+          python-version-file: data-processing/spark/applications/recommend-movies/.python-version
       - name: Install dependencies
-        working-directory: data-processing/hm-spark/applications/recommend-movies
+        working-directory: data-processing/spark/applications/recommend-movies
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/hm-spark/applications/recommend-movies
+        working-directory: data-processing/spark/applications/recommend-movies
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -623,12 +623,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/hm-spark/applications/recommend-movies
+          directory: data-processing/spark/applications/recommend-movies
           flags: ${{ github.job }}
 
   spark-spark-connect-test:
     name: Spark (spark-connect) | Test
-    if: ${{ inputs.workflow || inputs.hm-spark-spark-connect }}
+    if: ${{ inputs.workflow || inputs.spark-spark-connect }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -642,13 +642,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-processing/hm-spark/applications/spark-connect/.python-version
+          python-version-file: data-processing/spark/applications/spark-connect/.python-version
       - name: Install dependencies
-        working-directory: data-processing/hm-spark/applications/spark-connect
+        working-directory: data-processing/spark/applications/spark-connect
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-processing/hm-spark/applications/spark-connect
+        working-directory: data-processing/spark/applications/spark-connect
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -656,7 +656,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-processing/hm-spark/applications/spark-connect
+          directory: data-processing/spark/applications/spark-connect
           flags: ${{ github.job }}
 
   kafka-sticky-telemetry-stream-publisher-test:

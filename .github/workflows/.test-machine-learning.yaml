@@ -54,6 +54,9 @@ name: . Test Machine Learning
       gemma:
         required: true
         type: boolean
+      gradio-classify-image:
+        required: true
+        type: boolean
       graph-neural-network:
         required: true
         type: boolean
@@ -84,31 +87,25 @@ name: . Test Machine Learning
       hm-gliner:
         required: true
         type: boolean
-      hm-gradio-classify-image:
-        required: true
-        type: boolean
       hm-imagebind:
         required: true
         type: boolean
-      hm-kubeflow-calculate:
+      kubeflow-calculate:
         required: true
         type: boolean
-      hm-kubeflow-classify-mnist:
-        required: true
-        type: boolean
-      hm-langgraph-chat-pdf:
+      kubeflow-classify-mnist:
         required: true
         type: boolean
       hm-lightgbm:
         required: true
         type: boolean
-      hm-llama-index-chat-pdf:
+      langgraph-chat-pdf:
         required: true
         type: boolean
-      hm-metaflow-greet:
+      llama-index-chat-pdf:
         required: true
         type: boolean
-      hm-mlflow-classify-mnist:
+      metaflow-greet:
         required: true
         type: boolean
       hm-mlx-lm:
@@ -132,7 +129,7 @@ name: . Test Machine Learning
       hm-hydra-zen:
         required: true
         type: boolean
-      hm-pydantic-ai-chat-pdf:
+      mlflow-classify-mnist:
         required: true
         type: boolean
       hm-scikit-learn:
@@ -142,6 +139,9 @@ name: . Test Machine Learning
         required: true
         type: boolean
       llama-factory:
+        required: true
+        type: boolean
+      pydantic-ai-chat-pdf:
         required: true
         type: boolean
       specforge:
@@ -472,7 +472,7 @@ jobs:
 
   gradio-classify-image-test:
     name: Gradio (classify-image) | Test
-    if: ${{ inputs.workflow || inputs.hm-gradio-classify-image }}
+    if: ${{ inputs.workflow || inputs.gradio-classify-image }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -486,13 +486,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: machine-learning/hm-gradio/applications/classify-image/.python-version
+          python-version-file: machine-learning/gradio/applications/classify-image/.python-version
       - name: Install dependencies
-        working-directory: machine-learning/hm-gradio/applications/classify-image
+        working-directory: machine-learning/gradio/applications/classify-image
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: machine-learning/hm-gradio/applications/classify-image
+        working-directory: machine-learning/gradio/applications/classify-image
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -500,7 +500,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: machine-learning/hm-gradio/applications/classify-image
+          directory: machine-learning/gradio/applications/classify-image
           flags: ${{ github.job }}
 
   flax-test:
@@ -1083,13 +1083,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-inference/hm-sglang/hm-sglang/.python-version
+          python-version-file: large-language-model-inference/sglang/hm-sglang/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-inference/hm-sglang/hm-sglang
+        working-directory: large-language-model-inference/sglang/hm-sglang
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-inference/hm-sglang/hm-sglang
+        working-directory: large-language-model-inference/sglang/hm-sglang
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1097,7 +1097,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-inference/hm-sglang/hm-sglang
+          directory: large-language-model-inference/sglang/hm-sglang
           flags: ${{ github.job }}
 
   specforge-test:
@@ -1333,7 +1333,7 @@ jobs:
 
   metaflow-greet-test:
     name: Metaflow (greet) | Test
-    if: ${{ inputs.workflow || inputs.hm-metaflow-greet }}
+    if: ${{ inputs.workflow || inputs.metaflow-greet }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1347,13 +1347,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: machine-learning/hm-metaflow/flows/greet/.python-version
+          python-version-file: machine-learning/metaflow/flows/greet/.python-version
       - name: Install dependencies
-        working-directory: machine-learning/hm-metaflow/flows/greet
+        working-directory: machine-learning/metaflow/flows/greet
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: machine-learning/hm-metaflow/flows/greet
+        working-directory: machine-learning/metaflow/flows/greet
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1361,12 +1361,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: machine-learning/hm-metaflow/flows/greet
+          directory: machine-learning/metaflow/flows/greet
           flags: ${{ github.job }}
 
   kubeflow-calculate-test:
     name: Kubeflow (calculate) | Test
-    if: ${{ inputs.workflow || inputs.hm-kubeflow-calculate }}
+    if: ${{ inputs.workflow || inputs.kubeflow-calculate }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1380,13 +1380,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: machine-learning/hm-kubeflow/pipelines/calculate/.python-version
+          python-version-file: machine-learning/kubeflow/pipelines/calculate/.python-version
       - name: Install dependencies
-        working-directory: machine-learning/hm-kubeflow/pipelines/calculate
+        working-directory: machine-learning/kubeflow/pipelines/calculate
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: machine-learning/hm-kubeflow/pipelines/calculate
+        working-directory: machine-learning/kubeflow/pipelines/calculate
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1394,12 +1394,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: machine-learning/hm-kubeflow/pipelines/calculate
+          directory: machine-learning/kubeflow/pipelines/calculate
           flags: ${{ github.job }}
 
   kubeflow-classify-mnist-test:
     name: Kubeflow (classify-mnist) | Test
-    if: ${{ inputs.workflow || inputs.hm-kubeflow-classify-mnist }}
+    if: ${{ inputs.workflow || inputs.kubeflow-classify-mnist }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1413,13 +1413,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: machine-learning/hm-kubeflow/pipelines/classify-mnist/.python-version
+          python-version-file: machine-learning/kubeflow/pipelines/classify-mnist/.python-version
       - name: Install dependencies
-        working-directory: machine-learning/hm-kubeflow/pipelines/classify-mnist
+        working-directory: machine-learning/kubeflow/pipelines/classify-mnist
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: machine-learning/hm-kubeflow/pipelines/classify-mnist
+        working-directory: machine-learning/kubeflow/pipelines/classify-mnist
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1427,12 +1427,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: machine-learning/hm-kubeflow/pipelines/classify-mnist
+          directory: machine-learning/kubeflow/pipelines/classify-mnist
           flags: ${{ github.job }}
 
   pydantic-ai-chat-pdf-test:
     name: PydanticAI (chat-pdf) | Test
-    if: ${{ inputs.workflow || inputs.hm-pydantic-ai-chat-pdf }}
+    if: ${{ inputs.workflow || inputs.pydantic-ai-chat-pdf }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1446,13 +1446,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-application/hm-pydantic-ai/applications/chat-pdf/.python-version
+          python-version-file: large-language-model-application/pydantic-ai/applications/chat-pdf/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-application/hm-pydantic-ai/applications/chat-pdf
+        working-directory: large-language-model-application/pydantic-ai/applications/chat-pdf
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-application/hm-pydantic-ai/applications/chat-pdf
+        working-directory: large-language-model-application/pydantic-ai/applications/chat-pdf
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1460,12 +1460,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-application/hm-pydantic-ai/applications/chat-pdf
+          directory: large-language-model-application/pydantic-ai/applications/chat-pdf
           flags: ${{ github.job }}
 
   langgraph-chat-pdf-test:
     name: LangGraph (chat-pdf) | Test
-    if: ${{ inputs.workflow || inputs.hm-langgraph-chat-pdf }}
+    if: ${{ inputs.workflow || inputs.langgraph-chat-pdf }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1479,13 +1479,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-application/hm-langgraph/applications/chat-pdf/.python-version
+          python-version-file: large-language-model-application/langgraph/applications/chat-pdf/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-application/hm-langgraph/applications/chat-pdf
+        working-directory: large-language-model-application/langgraph/applications/chat-pdf
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-application/hm-langgraph/applications/chat-pdf
+        working-directory: large-language-model-application/langgraph/applications/chat-pdf
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1493,12 +1493,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-application/hm-langgraph/applications/chat-pdf
+          directory: large-language-model-application/langgraph/applications/chat-pdf
           flags: ${{ github.job }}
 
   llama-index-chat-pdf-test:
     name: LlamaIndex (chat-pdf) | Test
-    if: ${{ inputs.workflow || inputs.hm-llama-index-chat-pdf }}
+    if: ${{ inputs.workflow || inputs.llama-index-chat-pdf }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1512,13 +1512,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-application/hm-llama-index/applications/chat-pdf/.python-version
+          python-version-file: large-language-model-application/llama-index/applications/chat-pdf/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-application/hm-llama-index/applications/chat-pdf
+        working-directory: large-language-model-application/llama-index/applications/chat-pdf
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-application/hm-llama-index/applications/chat-pdf
+        working-directory: large-language-model-application/llama-index/applications/chat-pdf
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1526,12 +1526,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-application/hm-llama-index/applications/chat-pdf
+          directory: large-language-model-application/llama-index/applications/chat-pdf
           flags: ${{ github.job }}
 
   mlflow-classify-mnist-test:
     name: MLflow (classify-mnist) | Test
-    if: ${{ inputs.workflow || inputs.hm-mlflow-classify-mnist }}
+    if: ${{ inputs.workflow || inputs.mlflow-classify-mnist }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1545,13 +1545,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: machine-learning/hm-mlflow/experiments/classify-mnist/.python-version
+          python-version-file: machine-learning/mlflow/experiments/classify-mnist/.python-version
       - name: Install dependencies
-        working-directory: machine-learning/hm-mlflow/experiments/classify-mnist
+        working-directory: machine-learning/mlflow/experiments/classify-mnist
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: machine-learning/hm-mlflow/experiments/classify-mnist
+        working-directory: machine-learning/mlflow/experiments/classify-mnist
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1559,7 +1559,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: machine-learning/hm-mlflow/experiments/classify-mnist
+          directory: machine-learning/mlflow/experiments/classify-mnist
           flags: ${{ github.job }}
 
   forecast-air-passenger-number-test:

@@ -30,22 +30,22 @@ name: . Test Data Storage
       doris-storage-compute-decoupled-ranger:
         required: true
         type: boolean
+      duckdb-query-amazon-s3:
+        required: true
+        type: boolean
+      duckdb-query-duckdb:
+        required: true
+        type: boolean
+      duckdb-query-lance:
+        required: true
+        type: boolean
+      duckdb-query-parquet:
+        required: true
+        type: boolean
+      duckdb-query-protobuf:
+        required: true
+        type: boolean
       hdf5:
-        required: true
-        type: boolean
-      hm-duckdb-query-amazon-s3:
-        required: true
-        type: boolean
-      hm-duckdb-query-duckdb:
-        required: true
-        type: boolean
-      hm-duckdb-query-lance:
-        required: true
-        type: boolean
-      hm-duckdb-query-parquet:
-        required: true
-        type: boolean
-      hm-duckdb-query-protobuf:
         required: true
         type: boolean
       hm-lancedb:
@@ -118,7 +118,7 @@ jobs:
 
   duckdb-query-amazon-s3-test:
     name: DuckDB (query-amazon-s3) | Test
-    if: ${{ inputs.workflow || inputs.hm-duckdb-query-amazon-s3 }}
+    if: ${{ inputs.workflow || inputs.duckdb-query-amazon-s3 }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -132,13 +132,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-storage/hm-duckdb/query-amazon-s3/.python-version
+          python-version-file: data-storage/duckdb/query-amazon-s3/.python-version
       - name: Install dependencies
-        working-directory: data-storage/hm-duckdb/query-amazon-s3
+        working-directory: data-storage/duckdb/query-amazon-s3
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-storage/hm-duckdb/query-amazon-s3
+        working-directory: data-storage/duckdb/query-amazon-s3
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -146,12 +146,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-storage/hm-duckdb/query-amazon-s3
+          directory: data-storage/duckdb/query-amazon-s3
           flags: ${{ github.job }}
 
   duckdb-query-duckdb-test:
     name: DuckDB (query-duckdb) | Test
-    if: ${{ inputs.workflow || inputs.hm-duckdb-query-duckdb }}
+    if: ${{ inputs.workflow || inputs.duckdb-query-duckdb }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -165,13 +165,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-storage/hm-duckdb/query-duckdb/.python-version
+          python-version-file: data-storage/duckdb/query-duckdb/.python-version
       - name: Install dependencies
-        working-directory: data-storage/hm-duckdb/query-duckdb
+        working-directory: data-storage/duckdb/query-duckdb
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-storage/hm-duckdb/query-duckdb
+        working-directory: data-storage/duckdb/query-duckdb
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -179,12 +179,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-storage/hm-duckdb/query-duckdb
+          directory: data-storage/duckdb/query-duckdb
           flags: ${{ github.job }}
 
   duckdb-query-lance-test:
     name: DuckDB (query-lance) | Test
-    if: ${{ inputs.workflow || inputs.hm-duckdb-query-lance }}
+    if: ${{ inputs.workflow || inputs.duckdb-query-lance }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -198,13 +198,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-storage/hm-duckdb/query-lance/.python-version
+          python-version-file: data-storage/duckdb/query-lance/.python-version
       - name: Install dependencies
-        working-directory: data-storage/hm-duckdb/query-lance
+        working-directory: data-storage/duckdb/query-lance
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-storage/hm-duckdb/query-lance
+        working-directory: data-storage/duckdb/query-lance
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -212,12 +212,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-storage/hm-duckdb/query-lance
+          directory: data-storage/duckdb/query-lance
           flags: ${{ github.job }}
 
   duckdb-query-parquet-test:
     name: DuckDB (query-parquet) | Test
-    if: ${{ inputs.workflow || inputs.hm-duckdb-query-parquet }}
+    if: ${{ inputs.workflow || inputs.duckdb-query-parquet }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -231,13 +231,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-storage/hm-duckdb/query-parquet/.python-version
+          python-version-file: data-storage/duckdb/query-parquet/.python-version
       - name: Install dependencies
-        working-directory: data-storage/hm-duckdb/query-parquet
+        working-directory: data-storage/duckdb/query-parquet
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-storage/hm-duckdb/query-parquet
+        working-directory: data-storage/duckdb/query-parquet
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -245,12 +245,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-storage/hm-duckdb/query-parquet
+          directory: data-storage/duckdb/query-parquet
           flags: ${{ github.job }}
 
   duckdb-query-protobuf-test:
     name: DuckDB (query-protobuf) | Test
-    if: ${{ inputs.workflow || inputs.hm-duckdb-query-protobuf }}
+    if: ${{ inputs.workflow || inputs.duckdb-query-protobuf }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -264,13 +264,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-storage/hm-duckdb/query-protobuf/.python-version
+          python-version-file: data-storage/duckdb/query-protobuf/.python-version
       - name: Install dependencies
-        working-directory: data-storage/hm-duckdb/query-protobuf
+        working-directory: data-storage/duckdb/query-protobuf
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-storage/hm-duckdb/query-protobuf
+        working-directory: data-storage/duckdb/query-protobuf
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -278,7 +278,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-storage/hm-duckdb/query-protobuf
+          directory: data-storage/duckdb/query-protobuf
           flags: ${{ github.job }}
 
   delta-lake-read-by-amazon-athena-test:
