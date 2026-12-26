@@ -119,8 +119,8 @@ int main() {
     //   4. firdecim_rrrf  - audio low-pass + decimate x5 (240 kHz -> 48 kHz)
     //   5. iirfilt_rrrf   - audio low-pass at 15 kHz (drops the 19 kHz stereo pilot)
     //   6. iirfilt_rrrf   - DC blocker (high-pass) removing the discriminator's DC term
-    LiquidObject<firdecim_crcf, firdecim_crcf_destroy> channel_filter(
-      firdecim_crcf_create_kaiser(CHANNEL_DECIMATION, FILTER_SEMI_LENGTH, STOPBAND_ATTENUATION_DB));
+    LiquidObject<firdecim_crcf, firdecim_crcf_destroy> channel_filter(firdecim_crcf_create_kaiser(
+        CHANNEL_DECIMATION, FILTER_SEMI_LENGTH, STOPBAND_ATTENUATION_DB));
 
     // freqdem's modulation factor maps peak deviation to a full-scale (+/-1) output.
     float modulation_factor = static_cast<float>(FM_PEAK_DEVIATION_HZ / INTERMEDIATE_RATE_HZ);
@@ -128,18 +128,18 @@ int main() {
 
     // 75 us de-emphasis: y[n] = (1 - a) x[n] + a y[n-1], a = exp(-1 / (tau * Fs)).
     float deemphasis_pole =
-      std::exp(-1.0f / static_cast<float>(DEEMPHASIS_SECONDS * INTERMEDIATE_RATE_HZ));
+        std::exp(-1.0f / static_cast<float>(DEEMPHASIS_SECONDS * INTERMEDIATE_RATE_HZ));
     float deemphasis_feedforward[1] = {1.0f - deemphasis_pole};
     float deemphasis_feedback[2] = {1.0f, -deemphasis_pole};
     LiquidObject<iirfilt_rrrf, iirfilt_rrrf_destroy> de_emphasis(
-      iirfilt_rrrf_create(deemphasis_feedforward, 1, deemphasis_feedback, 2));
+        iirfilt_rrrf_create(deemphasis_feedforward, 1, deemphasis_feedback, 2));
 
     LiquidObject<firdecim_rrrf, firdecim_rrrf_destroy> audio_decimator(
-      firdecim_rrrf_create_kaiser(AUDIO_DECIMATION, FILTER_SEMI_LENGTH, STOPBAND_ATTENUATION_DB));
+        firdecim_rrrf_create_kaiser(AUDIO_DECIMATION, FILTER_SEMI_LENGTH, STOPBAND_ATTENUATION_DB));
 
     float audio_cutoff_normalized = static_cast<float>(AUDIO_CUTOFF_HZ / AUDIO_SAMPLE_RATE_HZ);
     LiquidObject<iirfilt_rrrf, iirfilt_rrrf_destroy> audio_lowpass(
-      iirfilt_rrrf_create_lowpass(5, audio_cutoff_normalized));
+        iirfilt_rrrf_create_lowpass(5, audio_cutoff_normalized));
 
     // DC blocker: a frequency offset between the SDR tuning and the carrier turns
     // into a constant (DC) term out of the FM discriminator. A speaker is AC
@@ -149,7 +149,7 @@ int main() {
     float dc_blocker_feedforward[2] = {1.0f, -1.0f};
     float dc_blocker_feedback[2] = {1.0f, -dc_blocker_pole};
     LiquidObject<iirfilt_rrrf, iirfilt_rrrf_destroy> dc_blocker(
-      iirfilt_rrrf_create(dc_blocker_feedforward, 2, dc_blocker_feedback, 2));
+        iirfilt_rrrf_create(dc_blocker_feedforward, 2, dc_blocker_feedback, 2));
 
     stream = sdr_source->setupStream(SOAPY_SDR_RX, SOAPY_SDR_CF32);
     sdr_source->activateStream(stream);
@@ -173,7 +173,7 @@ int main() {
       int flags = 0;
       long long time_ns = 0;
       int read_count =
-        sdr_source->readStream(stream, read_buffers, READ_CHUNK_SAMPLES, flags, time_ns, 1000000);
+          sdr_source->readStream(stream, read_buffers, READ_CHUNK_SAMPLES, flags, time_ns, 1000000);
       if (read_count < 0) {
         // Timeouts and overflows/underflows are transient; keep going. Anything
         // else (e.g. the dongle was unplugged) is fatal - break so the loop does
@@ -210,7 +210,7 @@ int main() {
           mpx_pcm[i] = static_cast<int16_t>(std::lrintf(scaled * 32767.0f));
         }
         size_t written =
-          std::fwrite(mpx_pcm.data(), sizeof(int16_t), channel_count, mpx_side_channel);
+            std::fwrite(mpx_pcm.data(), sizeof(int16_t), channel_count, mpx_side_channel);
         // The RDS decoder may have exited; stop writing to the broken pipe so the
         // loop does not waste effort on a sink that will never drain again.
         if (written < channel_count || std::fflush(mpx_side_channel) != 0) {

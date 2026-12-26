@@ -30,7 +30,7 @@ void display_status(unsigned int interval_length, t_ast_clock_tick date,
  * Simple logger function implemented using printf.
  * The call to fflush() forces the message to be printed right away.
  */
-void log_message(const char *format, ...) {
+void log_message(const char* format, ...) {
   va_list args;
   va_start(args, format);
   vprintf(format, args);
