@@ -27,6 +27,14 @@ Measures how much faster [Qwen4-35B-A3B](https://huggingface.co/RadixArk/Qwen4-3
 
 **With a draft**, each round has three steps:
 
+```mermaid
+flowchart LR
+    text["Text so far"] --> guess["1. Guess<br/>The draft proposes<br/>the next few tokens"]
+    guess --> check["2. Check<br/>Qwen4 reads them all<br/>in one pass"]
+    check --> keep["3. Keep<br/>Right guesses, plus<br/>one token from Qwen4"]
+    keep -->|Next round| text
+```
+
 1. **Guess:** a small, fast draft proposes the next few tokens.
 2. **Check:** Qwen4 runs once over all of them, and works out which token it would have picked at each position.
 3. **Keep:** the guesses are kept up to the first wrong one, which is replaced by Qwen4's own token.
@@ -49,6 +57,33 @@ One pass gives three tokens instead of one. Qwen4 has the final say on every tok
 | Time per round | 6.9 ms | 12.3 ms | 13.8 ms |
 | Cost of a round | x1.0 | x1.8 | x2.0 |
 | **Speedup** | **x1.0** | **3.4 / 1.8 = x1.9** | **5.7 / 2.0 = x2.8** |
+
+Here are the same rounds drawn to scale. In the time of 6 passes without a draft (6 tokens), three rounds give about 10 tokens with MTP and 17 with DFlash2:
+
+```mermaid
+---
+displayMode: compact
+---
+gantt
+    dateFormat x
+    axisFormat %-S ms
+    tickInterval 10second
+    section No draft
+    1 token :0, 6900
+    1 token :6900, 13800
+    1 token :13800, 20700
+    1 token :20700, 27600
+    1 token :27600, 34500
+    1 token :34500, 41400
+    section MTP
+    3.4 tokens :0, 12300
+    3.4 tokens :12300, 24600
+    3.4 tokens :24600, 36900
+    section DFlash2
+    5.7 tokens :0, 13800
+    5.7 tokens :13800, 27600
+    5.7 tokens :27600, 41400
+```
 
 - **Why DFlash2 beats MTP here:** MTP guesses 3 tokens one after another, so a round gives at most 4. DFlash2 guesses 7 in parallel, so a round gives up to 8 and costs only a little more.
 - **Why chat gains less:** the next words of a chat answer are harder to guess than the next step of a calculation or a line of code, so more guesses are thrown away.
