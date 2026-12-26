@@ -92,7 +92,7 @@ transpose tiled   0.5 ms  #
 
 Here is the whole run in the Nsight Systems app. Time goes from left to right:
 
-![Nsight Systems timeline with the CUDA HW, NVTX and CUDA API rows](images/nsight-systems.png)
+![Nsight Systems timeline with the CUDA HW, NVTX and CUDA API rows](https://github.com/user-attachments/assets/97f85497-aa13-45dc-8949-669fbcf0c15c)
 
 - **CUDA HW** is the GPU. The green block is the two copies. The thin blue marks after it are the two kernels.
 - **NVTX** shows the names we gave our four steps.
@@ -134,7 +134,7 @@ Time (smaller is better)  0.79 ms   0.45 ms
 
 Here is the same report in the Nsight Compute app:
 
-![Nsight Compute showing transposeNaive, transposeTiled and tips on how to make transposeNaive faster](images/nsight-compute.png)
+![Nsight Compute showing transposeNaive, transposeTiled and tips on how to make transposeNaive faster](https://github.com/user-attachments/assets/5f17bf30-b73f-407a-905b-f8d00402c843)
 
 The times differ a little from the ones above, which come from `nsys`. Trust `nsys` for time.
 
