@@ -98,7 +98,7 @@ Read it in this order:
 
 1. **The table at the bottom** has the answer. Look at **Duration**: `copy pageable` takes 28 ms, far more than the others. To get this table, right-click the **NVTX** row and choose **Show in Events View**.
 2. **NVTX** shows when those four steps ran. They are squeezed together on the right, because most of the run is getting ready.
-3. **CUDA HW**, right above, is what the GPU did at that moment. The wide green block is the pageable copy, and the thin one after it is the pinned copy. The tiny blue marks are the two kernels.
+3. **CUDA HW**, near the top, is what the GPU did at that moment. The wide green block is the pageable copy, and the thin one after it is the pinned copy. The tiny blue marks are the two kernels.
 4. **CUDA API** is what the program asked for. The long green `cudaHostAlloc` is the program getting pinned memory.
 
 You can skip the rest for now. **Profiler overhead** is the tool's own work, and the other **Threads** rows are the CPU.
