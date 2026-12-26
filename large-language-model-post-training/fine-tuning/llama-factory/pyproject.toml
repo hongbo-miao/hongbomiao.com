@@ -1,10 +1,9 @@
 [project]
-name = "hm-hdf5"
+name = "llama-factory"
 version = "1.0.0"
 requires-python = "==3.14.11"
 dependencies = [
-  "h5py==3.16.0",
-  "polars==2.2.0",
+  "llamafactory[metrics,torch]==0.9.5",
 ]
 
 [dependency-groups]
@@ -17,8 +16,9 @@ dev = [
 [tool.uv]
 package = false
 required-version = ">=0.11.0"
+# Pillow 10 has no Python 3.14 wheels
+constraint-dependencies = ["pillow>=11.3.0"]
 
 [tool.poe.tasks]
-dev = "python src/main.py"
 test = "pytest --verbose --verbose"
 test-coverage = "pytest --cov=. --cov-report=xml"

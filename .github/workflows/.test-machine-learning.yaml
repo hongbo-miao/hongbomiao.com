@@ -102,9 +102,6 @@ name: . Test Machine Learning
       hm-lightgbm:
         required: true
         type: boolean
-      hm-llama-factory:
-        required: true
-        type: boolean
       hm-llama-index-chat-pdf:
         required: true
         type: boolean
@@ -142,6 +139,9 @@ name: . Test Machine Learning
         required: true
         type: boolean
       hm-sglang:
+        required: true
+        type: boolean
+      llama-factory:
         required: true
         type: boolean
       specforge:
@@ -1894,7 +1894,7 @@ jobs:
 
   llama-factory-test:
     name: LLaMA-Factory | Test
-    if: ${{ inputs.workflow || inputs.hm-llama-factory }}
+    if: ${{ inputs.workflow || inputs.llama-factory }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1908,13 +1908,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-post-training/fine-tuning/hm-llama-factory/.python-version
+          python-version-file: large-language-model-post-training/fine-tuning/llama-factory/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-post-training/fine-tuning/hm-llama-factory
+        working-directory: large-language-model-post-training/fine-tuning/llama-factory
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-post-training/fine-tuning/hm-llama-factory
+        working-directory: large-language-model-post-training/fine-tuning/llama-factory
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1922,7 +1922,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-post-training/fine-tuning/hm-llama-factory
+          directory: large-language-model-post-training/fine-tuning/llama-factory
           flags: ${{ github.job }}
 
   swift-test:

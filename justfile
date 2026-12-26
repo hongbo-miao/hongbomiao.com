@@ -538,7 +538,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=aerospace/x-plane/rest-api
     uv run poe static-type-check-python --project=aerospace/x-plane/udp
     uv run poe static-type-check-python --project=agent/model-context-protocol
-    uv run poe static-type-check-python --project=agent/robot-use-agent/hm-fast-rua
+    uv run poe static-type-check-python --project=agent/robot-use-agent/fast-rua
     uv run poe static-type-check-python --project=agent/robot-use-agent/hm-uni-robot-agent
     uv run poe static-type-check-python --project=api/api-python
     uv run poe static-type-check-python --project=api/api-rust/scripts
@@ -618,11 +618,11 @@ static-type-check-python:
     uv run poe static-type-check-python --project=data-storage/delta-lake/read-delta-lake-by-amazon-athena
     uv run poe static-type-check-python --project=data-storage/delta-lake/read-delta-lake-by-trino
     uv run poe static-type-check-python --project=data-storage/delta-lake/write-to-delta-lake
+    uv run poe static-type-check-python --project=data-storage/hdf5
     uv run poe static-type-check-python --project=data-storage/hm-duckdb/query-duckdb
     uv run poe static-type-check-python --project=data-storage/hm-duckdb/query-lance
     uv run poe static-type-check-python --project=data-storage/hm-duckdb/query-parquet
     uv run poe static-type-check-python --project=data-storage/hm-duckdb/query-protobuf
-    uv run poe static-type-check-python --project=data-storage/hm-hdf5
     uv run poe static-type-check-python --project=data-storage/hm-lancedb
     uv run poe static-type-check-python --project=data-storage/hm-protobuf
     uv run poe static-type-check-python --project=data-storage/hm-vortex
@@ -658,7 +658,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=graph-neural-network
     uv run poe static-type-check-python --project=hardware-in-the-loop/national-instruments/hm-pyvisa
     uv run poe static-type-check-python --project=hardware-in-the-loop/national-instruments/hm-tdms
-    uv run poe static-type-check-python --project=hardware-in-the-loop/national-instruments/veristand/hm-veristand
+    uv run poe static-type-check-python --project=hardware-in-the-loop/national-instruments/veristand/veristand
     uv run poe static-type-check-python --project=large-language-model-application/hm-langgraph/applications/chat-pdf
     uv run poe static-type-check-python --project=large-language-model-application/hm-llama-index/applications/chat-pdf
     uv run poe static-type-check-python --project=large-language-model-application/hm-pydantic-ai/applications/chat-pdf
@@ -675,10 +675,10 @@ static-type-check-python:
     uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation
     uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation
     uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/hm-axolotl
-    uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/hm-llama-factory
     uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/hm-swift
     uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/hm-tinker
     uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/hm-unsloth
+    uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/llama-factory
     uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/proximal-policy-optimization/low-rank-adaptation
     uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation
     uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation
