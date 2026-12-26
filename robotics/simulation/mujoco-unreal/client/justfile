@@ -3,6 +3,10 @@
 mujoco_version := "3.17.0"
 menagerie_commit := "0b8773ab17a2472e819ac366cd9f73d4df352435"
 
+# Linux looks for the library here
+
+export LD_LIBRARY_PATH := justfile_directory() / "target/mujoco"
+
 dev: prepare-mujoco prepare-robot
     cargo run --release
 
@@ -14,7 +18,6 @@ prepare-mujoco:
     #!/usr/bin/env bash
     set -euo pipefail
     directory="{{ justfile_directory() }}/target/mujoco"
-    library="${directory}/libmujoco.dylib"
     if [[ -f "${directory}/{{ mujoco_version }}" ]]; then
         exit
     fi
@@ -22,9 +25,15 @@ prepare-mujoco:
     trap 'rm -rf "${package_directory}"' EXIT
     uv pip install --quiet --no-deps --python-version=3.14 --target="${package_directory}" "mujoco=={{ mujoco_version }}"
     mkdir -p "${directory}"
-    cp "${package_directory}/mujoco/libmujoco.{{ mujoco_version }}.dylib" "${library}"
-    install_name_tool -id "${library}" "${library}" 2> /dev/null
-    codesign --force --sign=- "${library}" 2> /dev/null
+    if [[ "{{ os() }}" == "macos" ]]; then
+        library="${directory}/libmujoco.dylib"
+        cp "${package_directory}/mujoco/libmujoco.{{ mujoco_version }}.dylib" "${library}"
+        install_name_tool -id "${library}" "${library}" 2> /dev/null
+        codesign --force --sign=- "${library}" 2> /dev/null
+    else
+        cp "${package_directory}/mujoco/libmujoco.so.{{ mujoco_version }}" "${directory}"
+        ln -sf "libmujoco.so.{{ mujoco_version }}" "${directory}/libmujoco.so"
+    fi
     touch "${directory}/{{ mujoco_version }}"
 
 # Download the Franka arm, about 37 MB
@@ -37,12 +46,12 @@ prepare-robot:
     fi
     download_directory="$(mktemp -d)"
     trap 'rm -rf "${download_directory}"' EXIT
-    git clone --quiet --no-checkout --depth=1 --filter=blob:none --revision="{{ menagerie_commit }}" \
-        https://github.com/google-deepmind/mujoco_menagerie "${download_directory}"
+    git clone --quiet --no-checkout --depth=1 --filter=blob:none https://github.com/google-deepmind/mujoco_menagerie "${download_directory}"
     git -C "${download_directory}" sparse-checkout set --no-cone /franka_emika_panda/
-    git -C "${download_directory}" checkout --quiet
+    git -C "${download_directory}" fetch --quiet --depth=1 --filter=blob:none origin "{{ menagerie_commit }}"
+    git -C "${download_directory}" checkout --quiet FETCH_HEAD
     mkdir -p "${directory}"
-    cp -R "${download_directory}/franka_emika_panda/" "${directory}"
+    cp -R "${download_directory}/franka_emika_panda/." "${directory}"
     touch "${directory}/{{ menagerie_commit }}"
 
 lint-rust-clippy: prepare-mujoco

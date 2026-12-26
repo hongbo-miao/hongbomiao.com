@@ -12,6 +12,9 @@ name: . Test Robotics
       hm-genesis:
         required: true
         type: boolean
+      mujoco-unreal:
+        required: true
+        type: boolean
       robot-operating-system:
         required: true
         type: boolean
@@ -84,6 +87,31 @@ jobs:
         with:
           package-name: turtle_robot
           target-ros2-distro: lyrical
+
+  mujoco-unreal-test:
+    name: MuJoCo and Unreal | Test
+    if: ${{ inputs.workflow || inputs.mujoco-unreal }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          rust-src-dir: robotics/simulation/mujoco-unreal/client
+      # Physics only, because the runners have no Unreal Engine
+      - name: Test
+        working-directory: robotics/simulation/mujoco-unreal/client
+        run: |
+          uvx --from=rust-just==1.59.0 just test
 
   robot-simulators-genesis-world-test:
     name: Robot Simulators (Genesis World) | Test
