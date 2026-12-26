@@ -1,4 +1,4 @@
-FROM docker.io/node:26.15.0-trixie-slim AS builder
+FROM docker.io/node:26.15.1-trixie-slim AS builder
 WORKDIR /app
 COPY package.json package-lock.json .npmrc ./
 RUN npm ci
