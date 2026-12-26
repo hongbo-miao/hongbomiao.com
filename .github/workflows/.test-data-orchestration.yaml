@@ -9,7 +9,7 @@ name: . Test Data Orchestration
         required: true
         type: boolean
       # Applications
-      airflow:
+      hm-airflow:
         required: true
         type: boolean
       hm-dbos:
@@ -34,7 +34,7 @@ name: . Test Data Orchestration
 jobs:
   airflow-test:
     name: Airflow | Test
-    if: ${{ inputs.workflow || inputs.airflow }}
+    if: ${{ inputs.workflow || inputs.hm-airflow }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -48,13 +48,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-orchestration/airflow/.python-version
+          python-version-file: data-orchestration/hm-airflow/.python-version
       - name: Install dependencies
-        working-directory: data-orchestration/airflow
+        working-directory: data-orchestration/hm-airflow
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-orchestration/airflow
+        working-directory: data-orchestration/hm-airflow
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -62,7 +62,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-orchestration/airflow
+          directory: data-orchestration/hm-airflow
           flags: ${{ github.job }}
 
   dbos-test:

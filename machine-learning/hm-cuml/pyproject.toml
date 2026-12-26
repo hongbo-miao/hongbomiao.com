@@ -1,0 +1,25 @@
+[project]
+name = "hm-cuml"
+version = "1.0.0"
+requires-python = "==3.14.11"
+dependencies = [
+  "cudf-cu12==26.12.0",
+  "cuml-cu12==26.12.0",
+  "scikit-learn==1.10.0",
+]
+
+[dependency-groups]
+dev = [
+  "poethepoet==0.49.0",
+  "pytest-cov==7.1.0",
+  "pytest==9.2.0",
+]
+
+[tool.uv]
+package = false
+required-version = ">=0.11.0"
+
+[tool.poe.tasks]
+dev = "python src/main.py"
+test = "pytest --verbose --verbose"
+test-coverage = "pytest --cov=. --cov-report=xml"

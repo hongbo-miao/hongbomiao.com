@@ -12,10 +12,10 @@ name: . Test Hardware-in-the-Loop
       national-instruments-hm-pyvisa:
         required: true
         type: boolean
-      national-instruments-tdms:
+      national-instruments-hm-tdms:
         required: true
         type: boolean
-      national-instruments-veristand:
+      national-instruments-hm-veristand:
         required: true
         type: boolean
 
@@ -53,9 +53,9 @@ jobs:
           directory: hardware-in-the-loop/national-instruments/hm-pyvisa
           flags: ${{ github.job }}
 
-  national-instruments-tdms-test:
+  national-instruments-hm-tdms-test:
     name: National Instruments (tdms) | Test
-    if: ${{ inputs.workflow || inputs.national-instruments-tdms }}
+    if: ${{ inputs.workflow || inputs.national-instruments-hm-tdms }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -69,13 +69,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: hardware-in-the-loop/national-instruments/tdms/.python-version
+          python-version-file: hardware-in-the-loop/national-instruments/hm-tdms/.python-version
       - name: Install dependencies
-        working-directory: hardware-in-the-loop/national-instruments/tdms
+        working-directory: hardware-in-the-loop/national-instruments/hm-tdms
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: hardware-in-the-loop/national-instruments/tdms
+        working-directory: hardware-in-the-loop/national-instruments/hm-tdms
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -83,12 +83,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: hardware-in-the-loop/national-instruments/tdms
+          directory: hardware-in-the-loop/national-instruments/hm-tdms
           flags: ${{ github.job }}
 
-  national-instruments-veristand-test:
+  national-instruments-hm-veristand-test:
     name: National Instruments (ni-veristand) | Test
-    if: ${{ inputs.workflow || inputs.national-instruments-veristand }}
+    if: ${{ inputs.workflow || inputs.national-instruments-hm-veristand }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -102,13 +102,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: hardware-in-the-loop/national-instruments/veristand/veristand/.python-version
+          python-version-file: hardware-in-the-loop/national-instruments/veristand/hm-veristand/.python-version
       - name: Install dependencies
-        working-directory: hardware-in-the-loop/national-instruments/veristand/veristand
+        working-directory: hardware-in-the-loop/national-instruments/veristand/hm-veristand
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: hardware-in-the-loop/national-instruments/veristand/veristand
+        working-directory: hardware-in-the-loop/national-instruments/veristand/hm-veristand
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -116,5 +116,5 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: hardware-in-the-loop/national-instruments/veristand/veristand
+          directory: hardware-in-the-loop/national-instruments/veristand/hm-veristand
           flags: ${{ github.job }}

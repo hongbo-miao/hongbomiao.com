@@ -15,7 +15,7 @@ name: . Test Robotics and Autonomy
       camera-radar-lidar-fusion:
         required: true
         type: boolean
-      genesis:
+      hm-genesis:
         required: true
         type: boolean
       mujoco-unreal:
@@ -46,7 +46,7 @@ name: . Test Robotics and Autonomy
 jobs:
   genesis-test:
     name: Genesis | Test
-    if: ${{ inputs.workflow || inputs.genesis }}
+    if: ${{ inputs.workflow || inputs.hm-genesis }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -60,13 +60,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: robotics/simulation/genesis/.python-version
+          python-version-file: robotics/simulation/hm-genesis/.python-version
       - name: Install dependencies
-        working-directory: robotics/simulation/genesis
+        working-directory: robotics/simulation/hm-genesis
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: robotics/simulation/genesis
+        working-directory: robotics/simulation/hm-genesis
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -74,7 +74,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: robotics/simulation/genesis
+          directory: robotics/simulation/hm-genesis
           flags: ${{ github.job }}
 
   ros-test:

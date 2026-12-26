@@ -24,10 +24,10 @@ name: . Test Embedded System
       format-can-data:
         required: true
         type: boolean
-      pack-unpack-data:
+      hm-serial:
         required: true
         type: boolean
-      serial:
+      pack-unpack-data:
         required: true
         type: boolean
 
@@ -194,7 +194,7 @@ jobs:
 
   serial-test:
     name: Serial | Test
-    if: ${{ inputs.workflow || inputs.serial }}
+    if: ${{ inputs.workflow || inputs.hm-serial }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -208,13 +208,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: embedded-system/serial/.python-version
+          python-version-file: embedded-system/hm-serial/.python-version
       - name: Install dependencies
-        working-directory: embedded-system/serial
+        working-directory: embedded-system/hm-serial
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: embedded-system/serial
+        working-directory: embedded-system/hm-serial
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -222,7 +222,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: embedded-system/serial
+          directory: embedded-system/hm-serial
           flags: ${{ github.job }}
 
   pack-unpack-data-test:

@@ -39,9 +39,6 @@ name: . Test Machine Learning
       core-ml-tools:
         required: true
         type: boolean
-      cuml:
-        required: true
-        type: boolean
       dense-transformer:
         required: true
         type: boolean
@@ -72,6 +69,9 @@ name: . Test Machine Learning
       hm-catboost:
         required: true
         type: boolean
+      hm-cuml:
+        required: true
+        type: boolean
       hm-deepeval:
         required: true
         type: boolean
@@ -100,6 +100,9 @@ name: . Test Machine Learning
         required: true
         type: boolean
       hm-lightgbm:
+        required: true
+        type: boolean
+      hm-llama-factory:
         required: true
         type: boolean
       hm-llama-index-chat-pdf:
@@ -141,10 +144,10 @@ name: . Test Machine Learning
       hm-sglang:
         required: true
         type: boolean
-      llama-factory:
+      specforge:
         required: true
         type: boolean
-      specforge:
+      hm-swift:
         required: true
         type: boolean
       hm-tinker:
@@ -223,9 +226,6 @@ name: . Test Machine Learning
         required: true
         type: boolean
       supervised-fine-tuning-quantized-low-rank-adaptation:
-        required: true
-        type: boolean
-      swift:
         required: true
         type: boolean
       variational-autoencoder:
@@ -439,7 +439,7 @@ jobs:
 
   cuml-test:
     name: cuML | Test
-    if: ${{ inputs.workflow || inputs.cuml }}
+    if: ${{ inputs.workflow || inputs.hm-cuml }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -453,13 +453,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: machine-learning/cuml/.python-version
+          python-version-file: machine-learning/hm-cuml/.python-version
       - name: Install dependencies
-        working-directory: machine-learning/cuml
+        working-directory: machine-learning/hm-cuml
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: machine-learning/cuml
+        working-directory: machine-learning/hm-cuml
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -467,7 +467,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: machine-learning/cuml
+          directory: machine-learning/hm-cuml
           flags: ${{ github.job }}
 
   gradio-classify-image-test:
@@ -1894,7 +1894,7 @@ jobs:
 
   llama-factory-test:
     name: LLaMA-Factory | Test
-    if: ${{ inputs.workflow || inputs.llama-factory }}
+    if: ${{ inputs.workflow || inputs.hm-llama-factory }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1908,13 +1908,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-post-training/fine-tuning/llama-factory/.python-version
+          python-version-file: large-language-model-post-training/fine-tuning/hm-llama-factory/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-post-training/fine-tuning/llama-factory
+        working-directory: large-language-model-post-training/fine-tuning/hm-llama-factory
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-post-training/fine-tuning/llama-factory
+        working-directory: large-language-model-post-training/fine-tuning/hm-llama-factory
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1922,12 +1922,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-post-training/fine-tuning/llama-factory
+          directory: large-language-model-post-training/fine-tuning/hm-llama-factory
           flags: ${{ github.job }}
 
   swift-test:
     name: SWIFT | Test
-    if: ${{ inputs.workflow || inputs.swift }}
+    if: ${{ inputs.workflow || inputs.hm-swift }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1941,13 +1941,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: large-language-model-post-training/fine-tuning/swift/.python-version
+          python-version-file: large-language-model-post-training/fine-tuning/hm-swift/.python-version
       - name: Install dependencies
-        working-directory: large-language-model-post-training/fine-tuning/swift
+        working-directory: large-language-model-post-training/fine-tuning/hm-swift
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: large-language-model-post-training/fine-tuning/swift
+        working-directory: large-language-model-post-training/fine-tuning/hm-swift
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -1955,7 +1955,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: large-language-model-post-training/fine-tuning/swift
+          directory: large-language-model-post-training/fine-tuning/hm-swift
           flags: ${{ github.job }}
 
   tinker-test:
