@@ -102,7 +102,6 @@ gantt
 Needs Rust to build one of SGLang's dependencies.
 
 ```sh
-just install-dependencies
 just dev
 ```
 

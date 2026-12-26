@@ -46,7 +46,6 @@ Compresses real model weights with [ZipNN](https://github.com/zipnn/zipnn), rest
 ## Run
 
 ```sh
-just install-dependencies
 just dev
 ```
 

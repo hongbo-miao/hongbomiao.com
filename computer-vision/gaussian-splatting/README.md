@@ -7,7 +7,6 @@
 This project implements the method from [the original paper](https://arxiv.org/abs/2308.04079) in plain PyTorch, so it runs on Apple silicon (MPS), CUDA and CPU. The "photos" are ray traced from a small built-in scene, so there is nothing to download.
 
 ```sh
-just install-dependencies
 just dev
 ```
 

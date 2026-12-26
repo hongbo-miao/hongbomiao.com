@@ -7,7 +7,6 @@ An agent learns to play level 1-1 of Super Mario Bros. from the screen alone. No
 It learns with Proximal Policy Optimization ([PPO](https://arxiv.org/abs/1707.06347)), written in plain PyTorch. It runs on macOS (Apple silicon) and Linux.
 
 ```sh
-just install-dependencies
 just dev
 ```
 
