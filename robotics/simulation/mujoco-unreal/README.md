@@ -6,25 +6,21 @@ A Franka arm picks up a cube and puts it in a tray. MuJoCo computes the physics,
 
 ```mermaid
 flowchart LR
-  subgraph client [Rust client]
-    controller[Arm controller] -- joint targets --> physics[MuJoCo, 500 Hz]
-    physics -- state --> controller
-    physics -- joints, cube pose --> recorder[Recorder]
-    stream[Live stream]
-  end
-  physics -- poses, time --> renderer[Unreal Engine, 30 Hz]
+  controller["Controller (Rust)"] <-- joints --> physics["MuJoCo (Rust)"]
+  physics -- poses --> renderer[Unreal Engine]
+  physics -- joints --> recorder["Recorder (Rust)"]
   renderer -- colour, depth --> recorder
-  renderer -. colour .-> stream
-  recorder -- AV1, PNG, joints --> file[(MCAP file)]
-  stream -. video .-> livekit[LiveKit]
+  renderer -. colour .-> streamer["Streamer (Rust)"]
+  recorder --> file[(MCAP file)]
+  streamer -. video .-> livekit[LiveKit]
   livekit -. video .-> browser[Remote browser]
 ```
 
-- **Rust client:** runs the controller and MuJoCo, and then records (solid lines) or streams (dotted lines).
+- **Rust client:** the parts marked Rust. One command records, and another streams (dotted lines).
 - **Unreal Engine:** only draws. It gets the shapes once, then the poses for each frame.
 - **In step:** physics waits for the images, so each image shows exactly the state it was requested for.
 
-The two programs talk over TCP on the same machine, with [Cap'n Proto](https://capnproto.org) messages defined in [renderer.capnp](schemas/renderer.capnp).
+The client and Unreal Engine talk over TCP on the same machine, with [Cap'n Proto](https://capnproto.org) messages defined in [renderer.capnp](schemas/renderer.capnp).
 
 ## Run
 
