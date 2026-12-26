@@ -38,6 +38,8 @@ jobs:
               - '.github/workflows/.static-type-check.yaml'
             workflow-test-aerospace:
               - '.github/workflows/.test-aerospace.yaml'
+            workflow-test-agent:
+              - '.github/workflows/.test-agent.yaml'
             workflow-test-api:
               - '.github/workflows/.test-api.yaml'
             workflow-test-cloud:
@@ -919,6 +921,7 @@ jobs:
       workflow-lint: ${{ steps.filter.outputs.workflow-lint }}
       workflow-static-type-check: ${{ steps.filter.outputs.workflow-static-type-check }}
       workflow-test-aerospace: ${{ steps.filter.outputs.workflow-test-aerospace }}
+      workflow-test-agent: ${{ steps.filter.outputs.workflow-test-agent }}
       workflow-test-api: ${{ steps.filter.outputs.workflow-test-api }}
       workflow-test-cloud: ${{ steps.filter.outputs.workflow-test-cloud }}
       workflow-test-computer-vision: ${{ steps.filter.outputs.workflow-test-computer-vision }}
@@ -1445,7 +1448,6 @@ jobs:
       hm-locust: ${{ needs.detect-changes.outputs.hm-locust == 'true' }}
       k6: ${{ needs.detect-changes.outputs.k6 == 'true' }}
       multimedia-publisher: ${{ needs.detect-changes.outputs.multimedia-publisher == 'true' }}
-      real-time-ai-agent: ${{ needs.detect-changes.outputs.real-time-ai-agent == 'true' }}
 
   test-data-orchestration:
     name: Test Data Orchestration
@@ -1657,6 +1659,20 @@ jobs:
       # Cloud Security
       hm-prowler: ${{ needs.detect-changes.outputs.hm-prowler == 'true' }}
 
+  test-agent:
+    name: Test Agent
+    uses: ./.github/workflows/.test-agent.yaml
+    secrets: inherit
+    needs: detect-changes
+    with:
+      # Workflows
+      workflow: ${{ needs.detect-changes.outputs.workflow-test-agent == 'true' }}
+      # Applications
+      model-context-protocol: ${{ needs.detect-changes.outputs.model-context-protocol == 'true' }}
+      real-time-ai-agent: ${{ needs.detect-changes.outputs.real-time-ai-agent == 'true' }}
+      robot-use-agent-fast-rua: ${{ needs.detect-changes.outputs.robot-use-agent-fast-rua == 'true' }}
+      robot-use-agent-uni-robot-agent: ${{ needs.detect-changes.outputs.robot-use-agent-uni-robot-agent == 'true' }}
+
   test-machine-learning:
     name: Test Machine Learning
     uses: ./.github/workflows/.test-machine-learning.yaml
@@ -1807,9 +1823,6 @@ jobs:
       hm-opal-client: ${{ needs.detect-changes.outputs.hm-opal-client == 'true' }}
       hm-xxhash: ${{ needs.detect-changes.outputs.hm-xxhash == 'true' }}
       lean: ${{ needs.detect-changes.outputs.lean == 'true' }}
-      model-context-protocol: ${{ needs.detect-changes.outputs.model-context-protocol == 'true' }}
-      robot-use-agent-fast-rua: ${{ needs.detect-changes.outputs.robot-use-agent-fast-rua == 'true' }}
-      robot-use-agent-uni-robot-agent: ${{ needs.detect-changes.outputs.robot-use-agent-uni-robot-agent == 'true' }}
       windows-calculator: ${{ needs.detect-changes.outputs.windows-calculator == 'true' }}
 
   test-embedded-system:
@@ -1933,6 +1946,7 @@ jobs:
       - test-data-visualization
       - test-computing
       - test-cloud
+      - test-agent
       - test-machine-learning
       - test-computer-vision
       - test-network
