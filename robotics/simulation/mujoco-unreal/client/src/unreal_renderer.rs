@@ -28,6 +28,13 @@ pub struct Camera {
     pub height: u32,
 }
 
+impl Camera {
+    /// Bytes per image, with 4 per pixel.
+    fn size(&self) -> usize {
+        self.width as usize * self.height as usize * 4
+    }
+}
+
 pub struct UnrealRenderer {
     stream: TcpStream,
     cameras: Vec<(usize, Camera)>,
@@ -122,7 +129,7 @@ impl UnrealRenderer {
                 .flat_map(|value| value.to_le_bytes()),
         );
         self.send(SCENE, &payload)?;
-        self.receive(SCENE_READY)?;
+        self.receive(SCENE_READY, 0)?;
         Ok(())
     }
 
@@ -143,10 +150,9 @@ impl UnrealRenderer {
         }
         self.send(RENDER, &payload)?;
 
-        let reply = self.receive(IMAGES)?;
-        let (stamp, mut pixels) = reply
-            .split_at_checked(STAMP_SIZE)
-            .context("The reply is too short")?;
+        let image_sizes = self.cameras.iter().map(|(_, camera)| camera.size());
+        let reply = self.receive(IMAGES, STAMP_SIZE + image_sizes.sum::<usize>())?;
+        let (stamp, mut pixels) = reply.split_at(STAMP_SIZE);
         ensure!(
             stamp == &payload[..STAMP_SIZE],
             "The images belong to a different frame"
@@ -154,10 +160,7 @@ impl UnrealRenderer {
         self.cameras
             .iter()
             .map(|(_, camera)| {
-                let size = (camera.width * camera.height * 4) as usize;
-                let (bgra, rest) = pixels
-                    .split_at_checked(size)
-                    .context("An image is incomplete")?;
+                let (bgra, rest) = pixels.split_at(camera.size());
                 pixels = rest;
                 let rgb = bgra
                     .as_chunks::<4>()
@@ -179,7 +182,7 @@ impl UnrealRenderer {
         Ok(())
     }
 
-    fn receive(&mut self, expected: u32) -> Result<Vec<u8>> {
+    fn receive(&mut self, expected_kind: u32, expected_size: usize) -> Result<Vec<u8>> {
         let mut read_u32 = || -> Result<u32> {
             let mut bytes = [0; 4];
             self.stream
@@ -188,8 +191,11 @@ impl UnrealRenderer {
             Ok(u32::from_le_bytes(bytes))
         };
         let (kind, size) = (read_u32()?, read_u32()?);
-        ensure!(kind == expected, "Expected message {expected}, got {kind}");
-        let mut payload = vec![0; size as usize];
+        ensure!(
+            kind == expected_kind && size as usize == expected_size,
+            "Expected message {expected_kind} with {expected_size} bytes, got {kind} with {size}"
+        );
+        let mut payload = vec![0; expected_size];
         self.stream.read_exact(&mut payload)?;
         Ok(payload)
     }
