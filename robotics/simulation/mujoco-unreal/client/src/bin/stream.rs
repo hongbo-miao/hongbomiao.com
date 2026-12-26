@@ -26,14 +26,20 @@ fn main() -> Result<()> {
     let start = Instant::now();
     let mut next = start;
     loop {
-        let mut render_times = run_pick(&model, &mut renderer, fps, |_, images| {
-            // The simulation runs faster than real time, so wait for the clock.
-            sleep(next.saturating_duration_since(Instant::now()));
-            // Catch up after a short delay, but not after a long one.
-            next = (next + frame_time).max(Instant::now() - frame_time);
-            stream.publish(images, start.elapsed());
-            Ok(())
-        })?;
+        let mut render_times = run_pick(
+            &model,
+            &mut renderer,
+            fps,
+            |_| {},
+            |_, images| {
+                // The simulation runs faster than real time, so wait for the clock.
+                sleep(next.saturating_duration_since(Instant::now()));
+                // Catch up after a short delay, but not after a long one.
+                next = (next + frame_time).max(Instant::now() - frame_time);
+                stream.publish(images, start.elapsed());
+                Ok(())
+            },
+        )?;
         render_times.sort();
         println!(
             "Pick done, median render time {:.1?}",

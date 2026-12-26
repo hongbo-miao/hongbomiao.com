@@ -33,7 +33,20 @@ cd client
 just dev
 ```
 
-The images go to `client/output`. `just test` checks the physics and the controller without Unreal Engine.
+The images and a recording go to `client/output`. `just test` checks the physics and the controller without Unreal Engine.
+
+## Replay a run
+
+Each run is recorded to `client/output/pick.mcap`, about 240 MB for 8 seconds. [MCAP](https://mcap.dev) is a common format for robot logs, and [Foxglove](https://foxglove.dev) and [Rerun](https://rerun.io) can open it. The times are simulation times, so a recording starts at zero.
+
+| Topic | Rate | Content |
+| --- | --- | --- |
+| `/camera/overview/image`, `/camera/wrist/image` | 30 Hz | Lossless PNG images |
+| `/joint_states` | 500 Hz | Position, velocity and effort of the arm joints and fingers |
+| `/joint_targets` | 500 Hz | Positions that the controller asks for |
+| `/cube/pose` | 30 Hz | True pose of the cube |
+
+A new run replaces the file. Streaming does not record.
 
 ## Watch live from another computer
 
