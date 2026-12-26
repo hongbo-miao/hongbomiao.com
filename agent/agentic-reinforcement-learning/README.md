@@ -14,7 +14,7 @@ This measures the untrained agent, trains it, and measures it again. The trained
 
 ## Results
 
-After 30 training steps, the agent answers all 40 questions that it never saw in training. Each question was played once, without random sampling.
+After 30 training steps, the agent answers all 40 questions that it never saw in training. Each question was played once, without random sampling. `just dev` prints a slightly different score, from 2 attempts per question with random sampling: 26% right before training and 99% after (measured at step 31).
 
 | | Untrained | Trained |
 | --- | --- | --- |
