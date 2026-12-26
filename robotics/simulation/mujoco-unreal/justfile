@@ -1,0 +1,19 @@
+capnproto_version := "1.6.1"
+capnproto_commit := "354f098fb7c927abedfcf5cc1b913bbe3abc28db"
+
+# Compile the static libraries for Unreal Engine and the schema compiler, which takes about 20 seconds
+prepare-capnproto:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    directory="{{ justfile_directory() }}/target/capnproto"
+    if [[ -f "${directory}/{{ capnproto_version }}" ]]; then
+        exit
+    fi
+    build_directory="$(mktemp -d)"
+    trap 'rm -rf "${build_directory}"' EXIT
+    git clone --quiet --depth=1 --revision="{{ capnproto_commit }}" https://github.com/capnproto/capnproto "${build_directory}/source"
+    cmake -S "${build_directory}/source" -B "${build_directory}/build" --log-level=ERROR \
+        -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="${directory}" -DCMAKE_OSX_DEPLOYMENT_TARGET=14.0 \
+        -DBUILD_SHARED_LIBS=OFF -DBUILD_TESTING=OFF -DWITH_OPENSSL=OFF -DWITH_ZLIB=OFF
+    cmake --build "${build_directory}/build" --parallel --target=install > /dev/null
+    touch "${directory}/{{ capnproto_version }}"

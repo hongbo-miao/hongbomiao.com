@@ -1,18 +1,15 @@
 #include "RenderServer.h"
 
+#include "CapnProto.h"
 #include "Common/TcpSocketBuilder.h"
 #include "SocketSubsystem.h"
 #include "Sockets.h"
 
 namespace {
-constexpr uint32 MaxPayloadSize = 1u << 30;
+// Cap'n Proto refuses to read more than this by default.
+constexpr uint32 MaxMessageSize = 64u << 20;
 // A client that stalls in the middle of a message would otherwise freeze the window.
 const FTimespan StallTimeout = FTimespan::FromSeconds(2);
-
-struct FHeader {
-  EMessage Type;
-  uint32 PayloadSize;
-};
 
 void CloseSocket(FSocket*& Socket) {
   if (Socket) {
@@ -36,7 +33,7 @@ bool FRenderServer::Listen(int32 Port) {
   return Listener != nullptr;
 }
 
-bool FRenderServer::Receive(EMessage& Type, TArray<uint8>& Payload) {
+bool FRenderServer::Receive(TArray<uint64>& Message) {
   if (!Client) {
     bool bPending = false;
     if (!Listener || !Listener->WaitForPendingConnection(bPending, FTimespan::Zero()) ||
@@ -54,25 +51,33 @@ bool FRenderServer::Receive(EMessage& Type, TArray<uint8>& Payload) {
   if (!Client->Wait(ESocketWaitConditions::WaitForRead, FTimespan::FromMilliseconds(5))) {
     return false;
   }
-  FHeader Header;
-  if (!ReadExactly(reinterpret_cast<uint8*>(&Header), sizeof(Header))) {
+  uint32 Size = 0;
+  if (!ReadExactly(reinterpret_cast<uint8*>(&Size), sizeof(Size))) {
     return false;
   }
-  if (Header.PayloadSize > MaxPayloadSize) {
-    UE_LOG(LogTemp, Error, TEXT("Payload of %u bytes is too large"), Header.PayloadSize);
+  if (Size > MaxMessageSize || Size % sizeof(uint64) != 0) {
+    UE_LOG(LogTemp, Error, TEXT("Invalid message size: %u bytes"), Size);
     Disconnect();
     return false;
   }
-  Type = Header.Type;
-  Payload.SetNumUninitialized(Header.PayloadSize);
-  return ReadExactly(Payload.GetData(), Payload.Num());
+  Message.SetNumUninitialized(Size / sizeof(uint64));
+  return ReadExactly(reinterpret_cast<uint8*>(Message.GetData()), Size);
 }
 
-void FRenderServer::Send(EMessage Type, const TArray<uint8>& Payload) {
-  const FHeader Header{Type, static_cast<uint32>(Payload.Num())};
-  if (SendExactly(reinterpret_cast<const uint8*>(&Header), sizeof(Header))) {
-    SendExactly(Payload.GetData(), Payload.Num());
-  }
+void FRenderServer::Send(capnp::MessageBuilder& Message) {
+  // Writes straight from the message, so the images are not copied first.
+  struct FStream : kj::OutputStream {
+    explicit FStream(FRenderServer& InServer) : Server(InServer) {}
+    void write(const void* Data, size_t Size) override {
+      bConnected = bConnected && Server.SendExactly(static_cast<const uint8*>(Data), Size);
+    }
+    FRenderServer& Server;
+    bool bConnected = true;
+  };
+  FStream Stream(*this);
+  const uint32 Size = capnp::computeSerializedSizeInWords(Message) * sizeof(capnp::word);
+  Stream.write(&Size, sizeof(Size));
+  capnp::writeMessage(Stream, Message);
 }
 
 void FRenderServer::Disconnect() {

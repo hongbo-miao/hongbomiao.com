@@ -7,6 +7,10 @@ mod pick_task_test;
 mod scene;
 mod unreal_renderer;
 
+mod renderer_capnp {
+    include!(concat!(env!("OUT_DIR"), "/renderer_capnp.rs"));
+}
+
 use std::fs::create_dir_all;
 use std::path::Path;
 use std::time::{Duration, Instant};

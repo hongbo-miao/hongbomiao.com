@@ -17,9 +17,9 @@ flowchart LR
 
 ## Run
 
-This needs an Apple silicon Mac with Unreal Engine 5.9, Xcode, Rust and uv.
+This needs an Apple silicon Mac with Unreal Engine 5.9, Xcode, CMake, Rust and uv.
 
-Start the renderer:
+Start the renderer. The first run compiles Cap'n Proto, which takes about 20 seconds.
 
 ```shell
 cd renderer
@@ -37,16 +37,16 @@ The images go to `client/output`. `just test` checks the physics and the control
 
 ## Protocol
 
-The client connects to TCP port 5555 on the same machine. Each message is a `uint32` type, a `uint32` payload size and the payload. Numbers are little-endian.
+The client connects to TCP port 5555 on the same machine. Messages are [Cap'n Proto](https://capnproto.org), defined in [renderer.capnp](schemas/renderer.capnp), and each one follows its size in bytes as a little-endian `uint32`.
 
-| Type | Message | Sender | Payload |
-| --- | --- | --- | --- |
-| 1 | Scene | Client | `uint32` JSON size, JSON with `meshes`, `geoms` and `cameras`, then 6 `float32` per vertex: position and normal |
-| 2 | Render | Client | `uint64` frame number, `float64` simulation time, then 7 `float32` per geom and per camera: position and quaternion (w, x, y, z) |
-| 3 | Scene ready | Renderer | Empty |
-| 4 | Images | Renderer | The frame number and time from the request, then BGRA pixels per camera |
+| Message | Sender | Content |
+| --- | --- | --- |
+| Scene | Client | Triangles, colours and camera sizes, sent once |
+| Scene ready | Renderer | Nothing |
+| Render | Client | Frame number, simulation time, and a pose per part and camera |
+| Images | Renderer | The frame number and time from the request, and the pixels per camera |
 
-Positions are in metres in MuJoCo's right-handed, Z-up world. The renderer converts them.
+Both sides read the messages in place, without a decoding step. TCP still copies the images between the two programs.
 
 ## Limits
 
