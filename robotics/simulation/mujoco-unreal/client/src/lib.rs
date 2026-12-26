@@ -6,6 +6,9 @@ pub mod live_stream;
 mod pick_task;
 #[cfg(test)]
 mod pick_task_test;
+pub mod recorder;
+#[cfg(test)]
+mod recorder_test;
 mod scene;
 mod unreal_renderer;
 
@@ -17,7 +20,7 @@ use std::time::{Duration, Instant};
 
 use anyhow::Result;
 use image::RgbImage;
-use mujoco_rs::prelude::MjModel;
+use mujoco_rs::prelude::{MjData, MjModel};
 
 use crate::pick_task::PickTask;
 use crate::scene::{OVERVIEW_CAMERA, WRIST_CAMERA, load_model};
@@ -45,12 +48,14 @@ pub fn connect() -> Result<(MjModel, UnrealRenderer)> {
     Ok((model, renderer))
 }
 
-/// Runs the pick task once and passes on the images of each frame. Returns the render times.
+/// Runs the pick task once. Calls `on_step` before every simulation step, and `on_images` with
+/// the images of each frame. Returns the render times.
 pub fn run_pick(
     model: &MjModel,
     renderer: &mut UnrealRenderer,
     fps: f64,
-    mut on_images: impl FnMut(usize, &[RgbImage]) -> Result<()>,
+    mut on_step: impl FnMut(&MjData<&MjModel>),
+    mut on_images: impl FnMut(&MjData<&MjModel>, &[RgbImage]) -> Result<()>,
 ) -> Result<Vec<Duration>> {
     let mut data = model.make_data();
     let mut task = PickTask::new(model, &mut data)?;
@@ -59,6 +64,7 @@ pub fn run_pick(
     for frame in 0..frames {
         while data.time() < frame as f64 / fps {
             task.control(&mut data)?;
+            on_step(&data);
             data.step();
         }
         // A step moves the joints last, so update the poses to match them.
@@ -67,7 +73,7 @@ pub fn run_pick(
         let images = renderer.render(&data)?;
         render_times.push(start.elapsed());
         // A perception model or policy would use the images here.
-        on_images(frame, &images)?;
+        on_images(&data, &images)?;
     }
     Ok(render_times)
 }
