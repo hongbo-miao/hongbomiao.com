@@ -522,6 +522,8 @@ jobs:
               - 'robotics/simulation/hm-genesis/**'
             hm-geopandas:
               - 'data-analytics/hm-geopandas/**'
+            hm-gepa:
+              - 'agent/prompt-optimization/hm-gepa/**'
             hm-gliner:
               - 'named-entity-recognition/hm-gliner/**'
             hm-gradio-classify-image:
@@ -1095,6 +1097,7 @@ jobs:
       hm-flax: ${{ steps.filter.outputs.hm-flax }}
       hm-genesis: ${{ steps.filter.outputs.hm-genesis }}
       hm-geopandas: ${{ steps.filter.outputs.hm-geopandas }}
+      hm-gepa: ${{ steps.filter.outputs.hm-gepa }}
       hm-gliner: ${{ steps.filter.outputs.hm-gliner }}
       hm-gradio-classify-image: ${{ steps.filter.outputs.hm-gradio-classify-image }}
       hm-hdf5: ${{ steps.filter.outputs.hm-hdf5 }}
@@ -1677,6 +1680,7 @@ jobs:
       # Workflows
       workflow: ${{ needs.detect-changes.outputs.workflow-test-agent == 'true' }}
       # Applications
+      hm-gepa: ${{ needs.detect-changes.outputs.hm-gepa == 'true' }}
       model-context-protocol: ${{ needs.detect-changes.outputs.model-context-protocol == 'true' }}
       real-time-ai-agent: ${{ needs.detect-changes.outputs.real-time-ai-agent == 'true' }}
       robot-use-agent-fast-rua: ${{ needs.detect-changes.outputs.robot-use-agent-fast-rua == 'true' }}
