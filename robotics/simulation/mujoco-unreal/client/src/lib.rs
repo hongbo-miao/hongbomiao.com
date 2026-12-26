@@ -11,6 +11,7 @@ pub mod recorder;
 mod recorder_test;
 mod scene;
 mod unreal_renderer;
+mod video_encoder;
 
 mod renderer_capnp {
     include!(concat!(env!("OUT_DIR"), "/renderer_capnp.rs"));

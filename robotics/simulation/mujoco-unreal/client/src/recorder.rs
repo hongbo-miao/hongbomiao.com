@@ -6,14 +6,16 @@ use std::path::Path;
 use std::sync::Arc;
 
 use anyhow::{Context as _, Result};
-use bytes::Bytes;
 use foxglove::messages::{
-    CompressedImage, JointState, JointStates, Pose, PoseInFrame, Quaternion, Timestamp, Vector3,
+    CompressedVideo, JointState, JointStates, Pose, PoseInFrame, Quaternion, Timestamp, Vector3,
 };
 use foxglove::{Channel, Context, McapWriter, McapWriterHandle};
+use image::RgbImage;
 use mujoco_rs::prelude::*;
+use rayon::prelude::*;
 
 use crate::unreal_renderer::Camera;
+use crate::video_encoder::{VideoEncoder, VideoFrame};
 
 /// The arm joints and both fingers. They come first in MuJoCo's state.
 const JOINTS: usize = 9;
@@ -25,7 +27,9 @@ pub struct Recorder {
     /// The channels only keep a weak reference, and record nothing once this is gone.
     _context: Arc<Context>,
     file: McapWriterHandle<BufWriter<File>>,
-    images: Vec<(&'static str, Channel<CompressedImage>)>,
+    videos: Vec<Video>,
+    /// When each image was taken.
+    frame_times: Vec<u64>,
     joint_states: Channel<JointStates>,
     joint_targets: Channel<JointStates>,
     cube_pose: Channel<PoseInFrame>,
@@ -33,9 +37,15 @@ pub struct Recorder {
     cube: usize,
 }
 
+struct Video {
+    camera: &'static str,
+    encoder: VideoEncoder,
+    channel: Channel<CompressedVideo>,
+}
+
 impl Recorder {
     /// Replaces the file if it exists.
-    pub fn create(path: &Path, model: &MjModel, cameras: &[Camera]) -> Result<Self> {
+    pub fn create(path: &Path, model: &MjModel, cameras: &[Camera], fps: u32) -> Result<Self> {
         let context = Context::new();
         let file = McapWriter::new()
             .context(&context)
@@ -48,13 +58,18 @@ impl Recorder {
             .collect::<Result<_>>()?;
         Ok(Self {
             file,
-            images: cameras
+            videos: cameras
                 .iter()
                 .map(|camera| {
-                    let topic = format!("/camera/{}/image", camera.name);
-                    (camera.name, context.channel_builder(topic).build())
+                    let topic = format!("/camera/{}/video", camera.name);
+                    Ok(Video {
+                        camera: camera.name,
+                        encoder: VideoEncoder::new(camera, fps)?,
+                        channel: context.channel_builder(topic).build(),
+                    })
                 })
-                .collect(),
+                .collect::<Result<_>>()?,
+            frame_times: Vec::new(),
             joint_states: context.channel_builder("/joint_states").build(),
             joint_targets: context.channel_builder("/joint_targets").build(),
             cube_pose: context.channel_builder("/cube/pose").build(),
@@ -97,18 +112,18 @@ impl Recorder {
         }
     }
 
-    /// Records a PNG per camera and the cube's pose. The images are in the order given to `create`.
-    pub fn record_frame(&self, data: &MjData<&MjModel>, images: &[Bytes]) {
+    /// Records an image per camera, in the order given to `create`, and the cube's pose.
+    pub fn record_frame(&mut self, data: &MjData<&MjModel>, images: &[RgbImage]) -> Result<()> {
         let (timestamp, nanoseconds) = timestamp(data);
-        for ((camera, channel), image) in self.images.iter().zip(images) {
-            let message = CompressedImage {
-                timestamp: Some(timestamp),
-                frame_id: (*camera).to_owned(),
-                data: image.clone(),
-                format: "png".to_owned(),
-            };
-            channel.log_with_time(&message, nanoseconds);
-        }
+        self.frame_times.push(nanoseconds);
+        self.videos
+            .par_iter_mut()
+            .zip(images)
+            .try_for_each(|(video, image)| -> Result<()> {
+                let frames = video.encoder.encode(image)?;
+                video.write(frames, &self.frame_times);
+                Ok(())
+            })?;
         let [x, y, z] = data.xpos()[self.cube];
         let position = Vector3 { x, y, z };
         let [w, x, y, z] = data.xquat()[self.cube];
@@ -122,19 +137,43 @@ impl Recorder {
             pose: Some(pose),
         };
         self.cube_pose.log_with_time(&message, nanoseconds);
+        Ok(())
     }
 
-    /// Completes the file. Without this, errors would go unnoticed.
-    pub fn close(self) -> Result<()> {
+    /// Completes the videos and the file.
+    pub fn close(mut self) -> Result<()> {
+        for video in &mut self.videos {
+            let frames = video.encoder.finish()?;
+            video.write(frames, &self.frame_times);
+        }
         self.file.close()?.into_inner()?.sync_all()?;
         Ok(())
+    }
+}
+
+impl Video {
+    fn write(&self, frames: Vec<VideoFrame>, times: &[u64]) {
+        for frame in frames {
+            let nanoseconds = times[frame.index as usize];
+            let message = CompressedVideo {
+                timestamp: Some(to_timestamp(nanoseconds)),
+                frame_id: self.camera.to_owned(),
+                data: frame.data.into(),
+                format: "av1".to_owned(),
+            };
+            self.channel.log_with_time(&message, nanoseconds);
+        }
     }
 }
 
 /// Simulation time, so the recording starts at zero.
 fn timestamp(data: &MjData<&MjModel>) -> (Timestamp, u64) {
     let nanoseconds = (data.time() * 1e9).round() as u64;
+    (to_timestamp(nanoseconds), nanoseconds)
+}
+
+fn to_timestamp(nanoseconds: u64) -> Timestamp {
     let seconds = (nanoseconds / 1_000_000_000) as u32;
     let rest = (nanoseconds % 1_000_000_000) as u32;
-    (Timestamp::new(seconds, rest), nanoseconds)
+    Timestamp::new(seconds, rest)
 }
