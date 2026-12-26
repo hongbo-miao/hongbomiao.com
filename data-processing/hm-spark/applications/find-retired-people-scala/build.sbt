@@ -1,6 +1,6 @@
 name := "FindRetiredPeople"
 version := "1.0"
-scalaVersion := "2.13.18"
+scalaVersion := "3.10.1"
 
 val sparkVersion = "4.3.0"
 
