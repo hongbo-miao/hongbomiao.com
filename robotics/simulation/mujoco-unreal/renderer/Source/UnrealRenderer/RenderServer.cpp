@@ -30,9 +30,9 @@ FRenderServer::~FRenderServer() {
 
 bool FRenderServer::Listen(int32 Port) {
   Listener = FTcpSocketBuilder(TEXT("RenderServer"))
-               .AsReusable()
-               .BoundToEndpoint(FIPv4Endpoint(FIPv4Address::InternalLoopback, Port))
-               .Listening(1);
+                 .AsReusable()
+                 .BoundToEndpoint(FIPv4Endpoint(FIPv4Address::InternalLoopback, Port))
+                 .Listening(1);
   return Listener != nullptr;
 }
 

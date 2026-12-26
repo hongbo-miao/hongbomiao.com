@@ -6,7 +6,7 @@
 #include <asterios.h>
 
 #ifdef KSIM__
-void log_message(const char *format, ...);
+void log_message(const char* format, ...);
 #else
 /* disable all calls to log_message() - inhibit side effects */
 #define log_message(...) \

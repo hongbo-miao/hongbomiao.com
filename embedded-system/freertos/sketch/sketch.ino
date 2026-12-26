@@ -12,7 +12,7 @@ void setup() {
   xTaskCreate(yellowLedControllerTask, "YELLOW LED Task", 128, NULL, 1, NULL);
 }
 
-void redLedControllerTask(void *pvParameters) {
+void redLedControllerTask(void* pvParameters) {
   pinMode(RED, OUTPUT);
 
   while (1) {
@@ -21,7 +21,7 @@ void redLedControllerTask(void *pvParameters) {
   }
 }
 
-void blueLedControllerTask(void *pvParameters) {
+void blueLedControllerTask(void* pvParameters) {
   pinMode(BLUE, OUTPUT);
 
   while (1) {
@@ -30,7 +30,7 @@ void blueLedControllerTask(void *pvParameters) {
   }
 }
 
-void yellowLedControllerTask(void *pvParameters) {
+void yellowLedControllerTask(void* pvParameters) {
   pinMode(YELLOW, OUTPUT);
 
   while (1) {

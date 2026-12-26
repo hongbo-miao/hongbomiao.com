@@ -71,7 +71,7 @@ bool ParseScene(const TArray<uint8>& Payload, TSharedPtr<FJsonObject>& Scene,
   const FUTF8ToTCHAR Json(reinterpret_cast<const ANSICHAR*>(Payload.GetData() + sizeof(JsonSize)),
                           JsonSize);
   if (!FJsonSerializer::Deserialize(
-        TJsonReaderFactory<>::Create(FString(Json.Length(), Json.Get())), Scene) ||
+          TJsonReaderFactory<>::Create(FString(Json.Length(), Json.Get())), Scene) ||
       !Scene) {
     return false;
   }
@@ -117,7 +117,7 @@ void ARendererGameMode::BeginPlay() {
 
 void ARendererGameMode::SpawnLights() {
   ADirectionalLight* Sun =
-    GetWorld()->SpawnActor<ADirectionalLight>(FVector::ZeroVector, FRotator(-50, 35, 0));
+      GetWorld()->SpawnActor<ADirectionalLight>(FVector::ZeroVector, FRotator(-50, 35, 0));
   Sun->SetMobility(EComponentMobility::Movable);
   UDirectionalLightComponent* SunLight = Cast<UDirectionalLightComponent>(Sun->GetLightComponent());
   SunLight->SetIntensity(6.0f);
@@ -197,7 +197,7 @@ bool ARendererGameMode::AddGeom(const FJsonObject& Geom, const TArray<FSceneMesh
   Component->RegisterComponent();
   Component->CreateMeshSection(0, Mesh.Positions, Mesh.Triangles, Mesh.Normals, {}, {}, {}, false);
   UMaterialInterface* Material =
-    LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial"));
+      LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial"));
   UMaterialInstanceDynamic* Instance = UMaterialInstanceDynamic::Create(Material, Component);
   // MuJoCo colours are sRGB and Unreal materials are linear.
   const FLinearColor Srgb(Color[0]->AsNumber(), Color[1]->AsNumber(), Color[2]->AsNumber());
@@ -224,7 +224,7 @@ bool ARendererGameMode::AddCamera(const FJsonObject& Camera) {
   Capture->bAlwaysPersistRenderingState = true;  // Lumen needs history
   Capture->CaptureSource = ESceneCaptureSource::SCS_FinalColorLDR;
   Capture->FOVAngle =
-    FMath::RadiansToDegrees(2 * FMath::Atan(FMath::Tan(HalfFovY) * Width / Height));
+      FMath::RadiansToDegrees(2 * FMath::Atan(FMath::Tan(HalfFovY) * Width / Height));
   // Fixed exposure and no blur, so the same state gives the same brightness.
   Capture->ShowFlags.SetMotionBlur(false);
   Capture->PostProcessSettings.bOverride_AutoExposureMethod = true;
