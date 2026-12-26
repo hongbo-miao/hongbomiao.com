@@ -5,7 +5,7 @@ go 1.26.12
 require (
 	github.com/Masterminds/squirrel v1.5.4
 	github.com/buger/jsonparser v1.7.0
-	github.com/gin-contrib/logger v1.2.12
+	github.com/gin-contrib/logger v1.2.13
 	github.com/gin-gonic/gin v1.12.0
 	github.com/go-resty/resty/v2 v2.17.2
 	github.com/golang-jwt/jwt/v5 v5.4.0
