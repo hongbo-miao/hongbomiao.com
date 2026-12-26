@@ -9,7 +9,7 @@ use std::time::{Duration, Instant};
 use anyhow::{Context, Result, bail, ensure};
 use capnp::message::{Builder, HeapAllocator, Reader, ReaderOptions};
 use capnp::serialize::{self, OwnedSegments};
-use image::RgbImage;
+use image::{ImageBuffer, Luma, RgbImage};
 use mujoco_rs::prelude::*;
 use nalgebra::{Matrix3, Rotation3, UnitQuaternion};
 
@@ -26,12 +26,26 @@ pub struct Camera {
     pub name: &'static str,
     pub width: u32,
     pub height: u32,
+    pub depth: bool,
+}
+
+/// Millimetres along the viewing direction, or 0 where nothing is in range.
+pub type DepthImage = ImageBuffer<Luma<u16>, Vec<u16>>;
+
+pub struct CameraImage {
+    pub color: RgbImage,
+    pub depth: Option<DepthImage>,
 }
 
 impl Camera {
     /// Bytes per image, with 4 per pixel.
-    fn size(&self) -> usize {
+    fn color_size(&self) -> usize {
         self.width as usize * self.height as usize * 4
+    }
+
+    /// Bytes per depth image, with 2 per pixel.
+    fn depth_size(&self) -> usize {
+        if self.depth { self.color_size() / 2 } else { 0 }
     }
 }
 
@@ -133,6 +147,7 @@ impl UnrealRenderer {
             entry.set_width(camera.width);
             entry.set_height(camera.height);
             entry.set_fov_y(model.cam_fovy()[*id]);
+            entry.set_depth(camera.depth);
         }
         self.send(&message)?;
 
@@ -144,7 +159,7 @@ impl UnrealRenderer {
     }
 
     /// Returns an image per camera, in the order given to `connect`.
-    pub fn render(&mut self, data: &MjData<&MjModel>) -> Result<Vec<RgbImage>> {
+    pub fn render(&mut self, data: &MjData<&MjModel>) -> Result<Vec<CameraImage>> {
         self.frame += 1;
         let mut message = Builder::new_default();
         let mut request = message.init_root::<message::Builder>().init_render();
@@ -168,7 +183,8 @@ impl UnrealRenderer {
         }
         self.send(&message)?;
 
-        let reply = self.receive(self.cameras.iter().map(|(_, camera)| camera.size()).sum())?;
+        let size = |(_, camera): &(usize, Camera)| camera.color_size() + camera.depth_size();
+        let reply = self.receive(self.cameras.iter().map(size).sum())?;
         let message::Images(images) = reply.get_root::<message::Reader>()?.which()? else {
             bail!("The renderer did not send images");
         };
@@ -177,25 +193,38 @@ impl UnrealRenderer {
             images.get_frame() == self.frame && images.get_time() == data.time(),
             "The images belong to a different frame"
         );
-        let pixels = images.get_pixels()?;
+        let (pixels, depths) = (images.get_pixels()?, images.get_depths()?);
         ensure!(
-            pixels.len() as usize == self.cameras.len(),
+            [pixels.len(), depths.len()] == [self.cameras.len() as u32; 2],
             "Expected an image per camera"
         );
         self.cameras
             .iter()
             .zip(pixels)
-            .map(|((_, camera), bgra)| {
-                let bgra = bgra?;
-                ensure!(bgra.len() == camera.size(), "An image has the wrong size");
+            .zip(depths)
+            .map(|(((_, camera), bgra), depth)| {
+                let (bgra, depth) = (bgra?, depth?);
+                ensure!(
+                    bgra.len() == camera.color_size() && depth.len() == camera.depth_size(),
+                    "An image has the wrong size"
+                );
                 let rgb = bgra
                     .as_chunks::<4>()
                     .0
                     .iter()
                     .flat_map(|p| [p[2], p[1], p[0]])
                     .collect();
-                RgbImage::from_raw(camera.width, camera.height, rgb)
-                    .context("An image has the wrong size")
+                let color = RgbImage::from_raw(camera.width, camera.height, rgb)
+                    .context("An image has the wrong size")?;
+                let depth = camera.depth.then(|| {
+                    let values = depth.as_chunks().0.iter();
+                    let values = values.map(|bytes| u16::from_le_bytes(*bytes)).collect();
+                    DepthImage::from_raw(camera.width, camera.height, values)
+                });
+                Ok(CameraImage {
+                    color,
+                    depth: depth.flatten(),
+                })
             })
             .collect()
     }
