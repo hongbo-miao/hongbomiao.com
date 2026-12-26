@@ -389,6 +389,8 @@ jobs:
               - 'embedded-system/decode-can-trc-data/**'
             dense-transformer:
               - 'large-language-model-architecture/dense-transformer/**'
+            doris-arrow-flight-sql-client:
+              - 'data-storage/doris/storage-compute-decoupled/arrow-flight-sql-client/**'
             dust-dds-publisher:
               - 'data-transport/dust-dds/dust-dds-publisher/**'
             dust-dds-subscriber:
@@ -1025,6 +1027,7 @@ jobs:
       dense-transformer: ${{ steps.filter.outputs.dense-transformer }}
       dinov3: ${{ steps.filter.outputs.dinov3 }}
       direct-preference-optimization-low-rank-adaptation: ${{ steps.filter.outputs.direct-preference-optimization-low-rank-adaptation }}
+      doris-arrow-flight-sql-client: ${{ steps.filter.outputs.doris-arrow-flight-sql-client }}
       doris-storage-compute-decoupled-flink: ${{ steps.filter.outputs.doris-storage-compute-decoupled-flink }}
       doris-storage-compute-decoupled-foundationdb: ${{ steps.filter.outputs.doris-storage-compute-decoupled-foundationdb }}
       doris-storage-compute-decoupled-ranger: ${{ steps.filter.outputs.doris-storage-compute-decoupled-ranger }}
@@ -1539,6 +1542,7 @@ jobs:
       delta-lake-read-delta-lake-by-amazon-athena: ${{ needs.detect-changes.outputs.delta-lake-read-delta-lake-by-amazon-athena == 'true' }}
       delta-lake-read-delta-lake-by-trino: ${{ needs.detect-changes.outputs.delta-lake-read-delta-lake-by-trino == 'true' }}
       delta-lake-write-to-delta-lake: ${{ needs.detect-changes.outputs.delta-lake-write-to-delta-lake == 'true' }}
+      doris-arrow-flight-sql-client: ${{ needs.detect-changes.outputs.doris-arrow-flight-sql-client == 'true' }}
       doris-storage-compute-decoupled-flink: ${{ needs.detect-changes.outputs.doris-storage-compute-decoupled-flink == 'true' }}
       doris-storage-compute-decoupled-foundationdb: ${{ needs.detect-changes.outputs.doris-storage-compute-decoupled-foundationdb == 'true' }}
       doris-storage-compute-decoupled-ranger: ${{ needs.detect-changes.outputs.doris-storage-compute-decoupled-ranger == 'true' }}
