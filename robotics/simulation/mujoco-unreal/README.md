@@ -57,7 +57,7 @@ just dev-viewer
 just client/dev-stream
 ```
 
-Then print a private link. It lets one person watch, but not publish, for 12 hours.
+Then print a private link. It lets one person watch, but not publish. It must be opened within 12 hours, but does not cut off someone who is already watching.
 
 ```shell
 just viewer-link alice

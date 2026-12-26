@@ -1,6 +1,7 @@
-//! Repeats the pick task and streams it live, or prints a viewer pass if given a name.
+//! Repeats the pick task and streams it live, or prints a viewer pass if `VIEWER_NAME` is set.
 
 use std::env;
+use std::num::NonZeroU32;
 use std::thread::sleep;
 use std::time::{Duration, Instant};
 
@@ -9,13 +10,15 @@ use mujoco_unreal_client::live_stream::{LiveStream, viewer_pass};
 use mujoco_unreal_client::{CAMERAS, connect, run_pick};
 
 fn main() -> Result<()> {
-    if let Some(name) = env::args().nth(1) {
+    if let Ok(name) = env::var("VIEWER_NAME") {
         println!("{}", viewer_pass(&name)?);
         return Ok(());
     }
-    let fps: f64 = env::var("CAMERA_FPS")
+    let fps: NonZeroU32 = env::var("CAMERA_FPS")
         .context("CAMERA_FPS is not set")?
-        .parse()?;
+        .parse()
+        .context("CAMERA_FPS must be a whole number above zero")?;
+    let fps = f64::from(fps.get());
     let (model, mut renderer) = connect()?;
     let stream = LiveStream::connect(&CAMERAS, fps)?;
     println!("Streaming, press Ctrl-C to stop");

@@ -24,7 +24,7 @@ viewer-pass name: prepare-capnproto prepare-mujoco
     set -euo pipefail
     set -a
     source ../target/livekit.env
-    cargo run --quiet --release --features=stream --bin=stream -- "{{ name }}"
+    VIEWER_NAME="{{ name }}" cargo run --quiet --release --features=stream --bin=stream
 
 test: prepare-capnproto prepare-mujoco prepare-robot
     cargo test
