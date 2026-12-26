@@ -870,6 +870,8 @@ jobs:
               - 'large-language-model-inference/speculative-decoding/transformers/**'
             stable-diffusion:
               - 'generative-model/stable-diffusion/**'
+            streaming-computer-use:
+              - 'agent/computer-use-agent/streaming-computer-use/**'
             streaming-sortformer-diarizer:
               - 'audio/speaker-diarization/streaming-sortformer-diarizer/**'
             super-mario-bros:
@@ -1258,6 +1260,7 @@ jobs:
       robot-use-agent-uni-robot-agent: ${{ steps.filter.outputs.robot-use-agent-uni-robot-agent }}
       speculative-decoding: ${{ steps.filter.outputs.speculative-decoding }}
       stable-diffusion: ${{ steps.filter.outputs.stable-diffusion }}
+      streaming-computer-use: ${{ steps.filter.outputs.streaming-computer-use }}
       streaming-sortformer-diarizer: ${{ steps.filter.outputs.streaming-sortformer-diarizer }}
       super-mario-bros: ${{ steps.filter.outputs.super-mario-bros }}
       supervised-fine-tuning-low-rank-adaptation: ${{ steps.filter.outputs.supervised-fine-tuning-low-rank-adaptation }}
@@ -1672,6 +1675,7 @@ jobs:
       real-time-ai-agent: ${{ needs.detect-changes.outputs.real-time-ai-agent == 'true' }}
       robot-use-agent-fast-rua: ${{ needs.detect-changes.outputs.robot-use-agent-fast-rua == 'true' }}
       robot-use-agent-uni-robot-agent: ${{ needs.detect-changes.outputs.robot-use-agent-uni-robot-agent == 'true' }}
+      streaming-computer-use: ${{ needs.detect-changes.outputs.streaming-computer-use == 'true' }}
 
   test-machine-learning:
     name: Test Machine Learning
