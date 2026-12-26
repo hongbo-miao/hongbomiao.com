@@ -21,6 +21,7 @@ const REPLY_OVERHEAD: usize = 1024;
 /// MuJoCo's own viewer shows geom groups 0 to 2 by default.
 const VISIBLE_GROUPS: i32 = 3;
 
+#[derive(Clone)]
 pub struct Camera {
     pub name: &'static str,
     pub width: u32,
