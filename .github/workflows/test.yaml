@@ -75,8 +75,8 @@ jobs:
               - '.github/workflows/.test-network.yaml'
             workflow-test-other:
               - '.github/workflows/.test-other.yaml'
-            workflow-test-robotics:
-              - '.github/workflows/.test-robotics.yaml'
+            workflow-test-robotics-and-autonomy:
+              - '.github/workflows/.test-robotics-and-autonomy.yaml'
             workflow-test-web:
               - '.github/workflows/.test-web.yaml'
             # Languages
@@ -939,7 +939,7 @@ jobs:
       workflow-test-mobile: ${{ steps.filter.outputs.workflow-test-mobile }}
       workflow-test-network: ${{ steps.filter.outputs.workflow-test-network }}
       workflow-test-other: ${{ steps.filter.outputs.workflow-test-other }}
-      workflow-test-robotics: ${{ steps.filter.outputs.workflow-test-robotics }}
+      workflow-test-robotics-and-autonomy: ${{ steps.filter.outputs.workflow-test-robotics-and-autonomy }}
       workflow-test-web: ${{ steps.filter.outputs.workflow-test-web }}
       # Languages
       ansible: ${{ steps.filter.outputs.ansible }}
@@ -1855,15 +1855,17 @@ jobs:
       national-instruments-hm-tdms: ${{ needs.detect-changes.outputs.national-instruments-hm-tdms == 'true' }}
       national-instruments-hm-veristand: ${{ needs.detect-changes.outputs.national-instruments-hm-veristand == 'true' }}
 
-  test-robotics:
-    name: Test Robotics
-    uses: ./.github/workflows/.test-robotics.yaml
+  test-robotics-and-autonomy:
+    name: Test Robotics and Autonomy
+    uses: ./.github/workflows/.test-robotics-and-autonomy.yaml
     secrets: inherit
     needs: detect-changes
     with:
       # Workflows
-      workflow: ${{ needs.detect-changes.outputs.workflow-test-robotics == 'true' }}
+      workflow: ${{ needs.detect-changes.outputs.workflow-test-robotics-and-autonomy == 'true' }}
       # Applications
+      camera-radar-fusion: ${{ needs.detect-changes.outputs.camera-radar-fusion == 'true' }}
+      camera-radar-lidar-fusion: ${{ needs.detect-changes.outputs.camera-radar-lidar-fusion == 'true' }}
       hm-genesis: ${{ needs.detect-changes.outputs.hm-genesis == 'true' }}
       mujoco-unreal: ${{ needs.detect-changes.outputs.mujoco-unreal == 'true' }}
       robot-operating-system: ${{ needs.detect-changes.outputs.robot-operating-system == 'true' }}
@@ -1883,8 +1885,6 @@ jobs:
       workflow: ${{ needs.detect-changes.outputs.workflow-test-aerospace == 'true' }}
       # Applications
       bluesky: ${{ needs.detect-changes.outputs.bluesky == 'true' }}
-      camera-radar-fusion: ${{ needs.detect-changes.outputs.camera-radar-fusion == 'true' }}
-      camera-radar-lidar-fusion: ${{ needs.detect-changes.outputs.camera-radar-lidar-fusion == 'true' }}
       flightradar24: ${{ needs.detect-changes.outputs.flightradar24 == 'true' }}
       hm-aerosandbox: ${{ needs.detect-changes.outputs.hm-aerosandbox == 'true' }}
       hm-openaerostruct: ${{ needs.detect-changes.outputs.hm-openaerostruct == 'true' }}
@@ -1953,7 +1953,7 @@ jobs:
       - test-other
       - test-embedded-system
       - test-hardware-in-the-loop
-      - test-robotics
+      - test-robotics-and-autonomy
       - test-aerospace
       - test-docker-image
     if: ${{ always() }}
