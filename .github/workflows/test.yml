@@ -730,6 +730,8 @@ jobs:
               - 'agent/model-context-protocol/**'
             modern-bert:
               - 'large-language-model-pre-training/training-paradigm/masked-language-model/modern-bert/**'
+            mujoco-unreal:
+              - 'robotics/simulation/mujoco-unreal/client/**'
             multimedia-publisher:
               - 'video/media-streaming-server/livekit/multimedia-publisher/**'
             national-instruments-hm-pyvisa:
@@ -1184,6 +1186,7 @@ jobs:
       mobile-react-native: ${{ steps.filter.outputs.mobile-react-native }}
       model-context-protocol: ${{ steps.filter.outputs.model-context-protocol }}
       modern-bert: ${{ steps.filter.outputs.modern-bert }}
+      mujoco-unreal: ${{ steps.filter.outputs.mujoco-unreal }}
       multimedia-publisher: ${{ steps.filter.outputs.multimedia-publisher }}
       national-instruments-hm-pyvisa: ${{ steps.filter.outputs.national-instruments-hm-pyvisa }}
       national-instruments-hm-tdms: ${{ steps.filter.outputs.national-instruments-hm-tdms }}
@@ -1840,6 +1843,7 @@ jobs:
       workflow: ${{ needs.detect-changes.outputs.workflow-test-robotics == 'true' }}
       # Applications
       hm-genesis: ${{ needs.detect-changes.outputs.hm-genesis == 'true' }}
+      mujoco-unreal: ${{ needs.detect-changes.outputs.mujoco-unreal == 'true' }}
       robot-operating-system: ${{ needs.detect-changes.outputs.robot-operating-system == 'true' }}
       robot-simulators-genesis-world: ${{ needs.detect-changes.outputs.robot-simulators-genesis-world == 'true' }}
       robot-simulators-mujoco: ${{ needs.detect-changes.outputs.robot-simulators-mujoco == 'true' }}

@@ -31,6 +31,8 @@ namespace {
 constexpr int32 PoseSize = 7;  // position xyz, quaternion wxyz
 constexpr int32 StampSize = sizeof(uint64) + sizeof(double);
 constexpr int32 WarmupTicks = 30;
+constexpr int32 MaxCameras = 8;
+constexpr int32 MaxImageSide = 4096;
 
 // MuJoCo is right-handed in metres and Unreal is left-handed in centimetres,
 // both Z-up, so mirror Y.
@@ -209,7 +211,8 @@ bool ARendererGameMode::AddGeom(const FJsonObject& Geom, const TArray<FSceneMesh
 bool ARendererGameMode::AddCamera(const FJsonObject& Camera) {
   const int32 Width = Camera.GetIntegerField(TEXT("width"));
   const int32 Height = Camera.GetIntegerField(TEXT("height"));
-  if (Width < 1 || Height < 1 || Width > 4096 || Height > 4096) {
+  if (Width < 1 || Height < 1 || Width > MaxImageSide || Height > MaxImageSide ||
+      Cameras.Num() == MaxCameras) {
     return false;
   }
   const double HalfFovY = FMath::DegreesToRadians(Camera.GetNumberField(TEXT("fovy"))) / 2;

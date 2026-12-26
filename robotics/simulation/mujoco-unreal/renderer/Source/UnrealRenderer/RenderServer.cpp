@@ -6,6 +6,8 @@
 
 namespace {
 constexpr uint32 MaxPayloadSize = 1u << 30;
+// A client that stalls in the middle of a message would otherwise freeze the window.
+const FTimespan StallTimeout = FTimespan::FromSeconds(2);
 
 struct FHeader {
   EMessage Type;
@@ -45,7 +47,7 @@ bool FRenderServer::Receive(EMessage& Type, TArray<uint8>& Payload) {
     if (!Client) {
       return false;
     }
-    Client->SetNonBlocking(false);
+    Client->SetNonBlocking(true);
     Client->SetNoDelay(true);
     UE_LOG(LogTemp, Display, TEXT("Client connected"));
   }
@@ -81,7 +83,8 @@ void FRenderServer::Disconnect() {
 bool FRenderServer::ReadExactly(uint8* Data, int32 Size) {
   while (Size > 0) {
     int32 Count = 0;
-    if (!Client->Recv(Data, Size, Count) || Count <= 0) {
+    if (!Client->Wait(ESocketWaitConditions::WaitForRead, StallTimeout) ||
+        !Client->Recv(Data, Size, Count) || Count <= 0) {
       Disconnect();
       return false;
     }
@@ -94,7 +97,8 @@ bool FRenderServer::ReadExactly(uint8* Data, int32 Size) {
 bool FRenderServer::SendExactly(const uint8* Data, int32 Size) {
   while (Size > 0) {
     int32 Count = 0;
-    if (!Client->Send(Data, Size, Count) || Count <= 0) {
+    if (!Client->Wait(ESocketWaitConditions::WaitForWrite, StallTimeout) ||
+        !Client->Send(Data, Size, Count) || Count <= 0) {
       Disconnect();
       return false;
     }

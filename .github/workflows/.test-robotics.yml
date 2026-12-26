@@ -12,6 +12,9 @@ name: . Test Robotics
       hm-genesis:
         required: true
         type: boolean
+      mujoco-unreal:
+        required: true
+        type: boolean
       robot-operating-system:
         required: true
         type: boolean
@@ -84,6 +87,45 @@ jobs:
         with:
           package-name: turtle_robot
           target-ros2-distro: lyrical
+
+  mujoco-unreal-test:
+    name: MuJoCo and Unreal | Test
+    if: ${{ inputs.workflow || inputs.mujoco-unreal }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Download robot model
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: google-deepmind/mujoco_menagerie
+          ref: 0b8773ab17a2472e819ac366cd9f73d4df352435
+          sparse-checkout: franka_emika_panda
+          path: robotics/simulation/mujoco-unreal/client/target
+      - name: Install MuJoCo
+        working-directory: robotics/simulation/mujoco-unreal/client
+        run: |
+          mkdir -p target/mujoco
+          curl --proto '=https' --fail --silent --show-error --location https://github.com/google-deepmind/mujoco/releases/download/3.17.0/mujoco-3.17.0-linux-aarch64.tar.gz \
+            | tar --extract --gzip --strip-components=2 --directory=target/mujoco mujoco-3.17.0/lib
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          rust-src-dir: robotics/simulation/mujoco-unreal/client
+      - name: Install dependencies
+        working-directory: robotics/simulation/mujoco-unreal/client
+        run: |
+          cargo build --locked
+      # Physics only, because the runners have no Unreal Engine
+      - name: Test
+        working-directory: robotics/simulation/mujoco-unreal/client
+        env:
+          LD_LIBRARY_PATH: ${{ github.workspace }}/robotics/simulation/mujoco-unreal/client/target/mujoco
+        run: |
+          cargo test --all-features
 
   robot-simulators-genesis-world-test:
     name: Robot Simulators (Genesis World) | Test
