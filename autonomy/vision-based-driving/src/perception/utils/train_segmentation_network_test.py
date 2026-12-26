@@ -33,7 +33,10 @@ class TestTrainSegmentationNetwork:
             device,
         )
         scores = evaluate_segmentation_network(
-            network, validation_dataset, config, device,
+            network,
+            validation_dataset,
+            config,
+            device,
         )
 
         assert scores[SemanticClass.LANE_LINE] > 0.9

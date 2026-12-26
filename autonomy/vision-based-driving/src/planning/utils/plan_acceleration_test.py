@@ -9,7 +9,9 @@ STRAIGHT_LANE = LaneState(0.0, 0.0, 0.0)
 class TestPlanAcceleration:
     def test_holds_the_cruise_speed_on_an_empty_road(self) -> None:
         assert plan_acceleration(
-            CRUISE_SPEED_MPS, STRAIGHT_LANE, None,
+            CRUISE_SPEED_MPS,
+            STRAIGHT_LANE,
+            None,
         ) == pytest.approx(0)
 
     def test_brakes_for_a_sharp_curve(self) -> None:

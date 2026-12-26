@@ -74,7 +74,8 @@ def drive_road(
                 scene.lead_vehicle,
             )
             steering_angle_rad = calculate_steering_angle(
-                scene.lane, odometry.speed_mps,
+                scene.lane,
+                odometry.speed_mps,
             )
 
             if on_frame is not None and network is not None:

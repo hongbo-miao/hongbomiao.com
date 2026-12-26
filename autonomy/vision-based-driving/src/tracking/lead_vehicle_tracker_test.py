@@ -20,7 +20,9 @@ class TestLeadVehicleTracker:
         # The gap shrinks by 0.4 m every 0.1 s, so the vehicle is 4 m/s slower
         for gap_m in np.arange(30.0, 14.0, -0.4):
             tracker.update(
-                create_obstacle_points(gap_m, left_m=0.0), STRAIGHT_LANE, 0.1,
+                create_obstacle_points(gap_m, left_m=0.0),
+                STRAIGHT_LANE,
+                0.1,
             )
         lead_vehicle = tracker.get_lead_vehicle(speed_mps=10.0)
 

@@ -12,7 +12,10 @@ def main() -> None:
     """Drive one road with the network that was saved by the last training."""
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--seed", type=int, default=3000, help="Each seed is a different road",
+        "--seed",
+        type=int,
+        default=3000,
+        help="Each seed is a different road",
     )
     arguments = parser.parse_args()
     record_drive(
@@ -27,5 +30,7 @@ if __name__ == "__main__":
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s - %(levelname)s - %(message)s",
+        # MetaDrive already sets up logging when it is imported
+        force=True,
     )
     main()

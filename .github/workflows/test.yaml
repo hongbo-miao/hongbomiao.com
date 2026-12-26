@@ -900,6 +900,8 @@ jobs:
               - 'network/udp/udp-sender/**'
             variational-autoencoder:
               - 'generative-model/variational-autoencoder/**'
+            vision-based-driving:
+              - 'autonomy/vision-based-driving/**'
             vision-language-action-infer:
               - 'multimodal-model/vision-language-action-model/vision-language-action/infer/**'
             vision-language-action-train:
@@ -1275,6 +1277,7 @@ jobs:
       udp-receiver: ${{ steps.filter.outputs.udp-receiver }}
       udp-sender: ${{ steps.filter.outputs.udp-sender }}
       variational-autoencoder: ${{ steps.filter.outputs.variational-autoencoder }}
+      vision-based-driving: ${{ steps.filter.outputs.vision-based-driving }}
       vision-language-action-infer: ${{ steps.filter.outputs.vision-language-action-infer }}
       vision-language-action-train: ${{ steps.filter.outputs.vision-language-action-train }}
       web-playwright: ${{ steps.filter.outputs.web-playwright }}
@@ -1887,6 +1890,7 @@ jobs:
       robot-simulators-newton: ${{ needs.detect-changes.outputs.robot-simulators-newton == 'true' }}
       robot-simulators-report: ${{ needs.detect-changes.outputs.robot-simulators-report == 'true' }}
       robot-simulators-rerun-server: ${{ needs.detect-changes.outputs.robot-simulators-rerun-server == 'true' }}
+      vision-based-driving: ${{ needs.detect-changes.outputs.vision-based-driving == 'true' }}
 
   test-aerospace:
     name: Test Aerospace

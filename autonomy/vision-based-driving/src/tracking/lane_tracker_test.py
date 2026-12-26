@@ -34,7 +34,8 @@ class TestLaneTracker:
         assert tracker.lane.offset_m == pytest.approx(lane.offset_m, abs=0.05)
         assert tracker.lane.heading_rad == pytest.approx(lane.heading_rad, abs=0.01)
         assert tracker.lane.curvature_per_m == pytest.approx(
-            lane.curvature_per_m, abs=0.002,
+            lane.curvature_per_m,
+            abs=0.002,
         )
 
     def test_uses_the_motion_of_the_car_when_no_line_is_visible(self) -> None:

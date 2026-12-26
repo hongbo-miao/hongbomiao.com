@@ -48,7 +48,10 @@ def main() -> None:
 
     evaluate_driving(TEST_SEEDS, camera_config, network_path)
     record_drive(
-        TEST_SEEDS[0], camera_config, network_path, OUTPUT_DIRECTORY / "drive.mp4",
+        TEST_SEEDS[0],
+        camera_config,
+        network_path,
+        OUTPUT_DIRECTORY / "drive.mp4",
     )
 
 
@@ -56,5 +59,7 @@ if __name__ == "__main__":
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s - %(levelname)s - %(message)s",
+        # MetaDrive already sets up logging when it is imported
+        force=True,
     )
     main()

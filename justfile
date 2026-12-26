@@ -556,6 +556,7 @@ static-type-check-python:
     uv run poe static-type-check-python --project=audio/voice-activity-detection/rnnoise-vad
     uv run poe static-type-check-python --project=audio/voice-activity-detection/webrtc-vad
     uv run poe static-type-check-python --project=autonomy/camera-radar-fusion
+    uv run poe static-type-check-python --project=autonomy/vision-based-driving
     uv run poe static-type-check-python --project=cloud-computing/hm-ray/applications/calculate
     uv run poe static-type-check-python --project=cloud-computing/hm-ray/applications/process-flight-data
     uv run poe static-type-check-python --project=cloud-computing/hm-ray/hm-ray

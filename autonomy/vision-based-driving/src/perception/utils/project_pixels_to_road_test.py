@@ -17,7 +17,9 @@ class TestProjectPixelsToRoad:
         )
 
         points = project_pixels_to_road(
-            np.array([row]), np.array([column]), camera_config,
+            np.array([row]),
+            np.array([column]),
+            camera_config,
         )
 
         assert points[0].tolist() == pytest.approx(

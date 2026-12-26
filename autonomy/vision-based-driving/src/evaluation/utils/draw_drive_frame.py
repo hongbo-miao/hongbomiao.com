@@ -10,6 +10,8 @@ CHASE_CAMERA_SIZE = (800, 400)
 CAMERA_VIEW_SIZE = (400, 200)
 BIRD_EYE_VIEW_SIZE = (400, 600)
 TEXT_COLOR = (240, 240, 240)
+TEXT_BACKGROUND_COLOR = (24, 27, 34)
+TEXT_SCALE = 0.6
 CLASS_OVERLAY_COLORS = {
     SemanticClass.ROAD: (60, 110, 200),
     SemanticClass.LANE_LINE: (255, 214, 0),
@@ -52,7 +54,9 @@ def draw_drive_frame(frame: DriveFrame) -> np.ndarray:
 
     camera_view = cv2.resize(frame.camera_image, CAMERA_VIEW_SIZE)
     overlay_view = cv2.resize(
-        overlay, CAMERA_VIEW_SIZE, interpolation=cv2.INTER_NEAREST,
+        overlay,
+        CAMERA_VIEW_SIZE,
+        interpolation=cv2.INTER_NEAREST,
     )
     chase_view = frame.chase_image.copy()
     write_text(chase_view, "From behind (only for you)", (12, 26))
@@ -64,14 +68,14 @@ def draw_drive_frame(frame: DriveFrame) -> np.ndarray:
 
 
 def write_text(image: np.ndarray, text: str, position: tuple[int, int]) -> None:
-    for color, thickness in (((0, 0, 0), 4), (TEXT_COLOR, 1)):
-        cv2.putText(
-            image,
-            text,
-            position,
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.6,
-            color,
-            thickness,
-            cv2.LINE_AA,
-        )
+    font = cv2.FONT_HERSHEY_SIMPLEX
+    (width_px, height_px), baseline_px = cv2.getTextSize(text, font, TEXT_SCALE, 1)
+    left, bottom = position
+    cv2.rectangle(
+        image,
+        (left - 4, bottom - height_px - 4),
+        (left + width_px + 4, bottom + baseline_px),
+        TEXT_BACKGROUND_COLOR,
+        cv2.FILLED,
+    )
+    cv2.putText(image, text, position, font, TEXT_SCALE, TEXT_COLOR, 1, cv2.LINE_AA)

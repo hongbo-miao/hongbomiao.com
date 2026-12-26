@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import cv2
 import numpy as np
 from tracking.types.scene_estimate import SceneEstimate
@@ -61,18 +63,29 @@ def draw_bird_eye_view(
             cv2.circle(image, point.tolist(), 2, color, cv2.FILLED, cv2.LINE_AA)
 
     if scene.lead_vehicle is not None:
-        # The gap is from bumper to bumper
+        # The gap is from bumper to bumper, along the lane
         lead_distance_m = scene.lead_vehicle.gap_m + CAR_LENGTH_M / 2
-        nearest_index = int(np.abs(distances_m - lead_distance_m).argmin())
-        lead_left_m = center_points[nearest_index, 1]
         corners = np.array(
             [
-                [lead_distance_m, lead_left_m + CAR_HALF_WIDTH_M],
-                [lead_distance_m + CAR_LENGTH_M, lead_left_m - CAR_HALF_WIDTH_M],
+                get_lane_point(
+                    replace(scene.lane, offset_m=scene.lane.offset_m + side_m),
+                    distance_m,
+                )
+                for side_m, distance_m in (
+                    (CAR_HALF_WIDTH_M, lead_distance_m),
+                    (CAR_HALF_WIDTH_M, lead_distance_m + CAR_LENGTH_M),
+                    (-CAR_HALF_WIDTH_M, lead_distance_m + CAR_LENGTH_M),
+                    (-CAR_HALF_WIDTH_M, lead_distance_m),
+                )
             ],
         )
-        cv2.rectangle(
-            image, *convert_to_pixels(corners).tolist(), OBSTACLE_POINT_COLOR, 2,
+        cv2.polylines(
+            image,
+            [convert_to_pixels(corners)],
+            isClosed=True,
+            color=OBSTACLE_POINT_COLOR,
+            thickness=2,
+            lineType=cv2.LINE_AA,
         )
 
     car_corners = np.array(
@@ -82,6 +95,9 @@ def draw_bird_eye_view(
         ],
     )
     cv2.rectangle(
-        image, *convert_to_pixels(car_corners).tolist(), CAR_COLOR, cv2.FILLED,
+        image,
+        *convert_to_pixels(car_corners).tolist(),
+        CAR_COLOR,
+        cv2.FILLED,
     )
     return image

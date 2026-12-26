@@ -96,10 +96,12 @@ class LaneTracker:
             change = np.zeros(3)
             change[index] = step
             distances_after = calculate_lane_distances(
-                points, LaneState(*(self.state + change)),
+                points,
+                LaneState(*(self.state + change)),
             )
             distances_before = calculate_lane_distances(
-                points, LaneState(*(self.state - change)),
+                points,
+                LaneState(*(self.state - change)),
             )
             columns.append((distances_after - distances_before) / (2 * step))
         return np.stack(columns, axis=-1)

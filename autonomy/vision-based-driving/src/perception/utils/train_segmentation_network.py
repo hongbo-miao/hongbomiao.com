@@ -55,7 +55,10 @@ def train_segmentation_network(
             scheduler.step()
             total_loss += loss.item()
         scores = evaluate_segmentation_network(
-            network, validation_dataset, config, device,
+            network,
+            validation_dataset,
+            config,
+            device,
         )
         score_text = ", ".join(
             f"{semantic_class.name.lower()} {score:.3f}"
@@ -77,7 +80,8 @@ def augment_batch(
         images = images.flip(-1)
         labels = labels.flip(-1)
     brightness = torch.empty(len(images), 1, 1, 1, device=images.device).uniform_(
-        0.7, 1.3,
+        0.7,
+        1.3,
     )
     return (images * brightness).clamp(0, 1), labels
 
