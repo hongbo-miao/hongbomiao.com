@@ -61,7 +61,7 @@ Colour is stored as AV1 video, and depth should be stored as 16-bit PNG. The ren
 
 ### Colour: which format is smallest without visible loss?
 
-Both cameras of one 8-second pick, 480 images. PSNR compares the result with the original, and higher is better.
+Both cameras of one 8-second pick, 480 images. The sizes of the still image formats are scaled up from every sixth image. PSNR compares the result with the original, and higher is better.
 
 | Format | One pick | One hour | PSNR, overview | PSNR, wrist |
 | --- | --- | --- | --- | --- |
