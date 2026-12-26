@@ -86,6 +86,16 @@ transpose tiled   0.5 ms  #
 
 **Look for the longest bar.** Here it is a copy. The truck takes 28 ms, and the factory needs only 1 ms. A faster factory would not help much, so fix the truck first.
 
+Here is the whole run in the Nsight Systems app. Time goes from left to right:
+
+![Nsight Systems timeline with the CUDA HW, NVTX and CUDA API rows](images/nsight-systems.png)
+
+- **CUDA HW** is the GPU. The green block is the two copies. The thin blue marks after it are the two kernels.
+- **NVTX** shows the names we gave our four steps.
+- **CUDA API** shows what the program asked CUDA to do. The long green `cudaHostAlloc` is the program getting pinned memory.
+
+The four steps are tiny here, because most of the run is getting ready. In the app, drag across them and zoom in to see each one.
+
 ### Why is pinned memory faster?
 
 - **Pageable memory** is normal memory. The computer may move it around at any time.
