@@ -56,3 +56,23 @@ jobs:
           # Without provenance, each architecture is a tagged image that docker-prune.yml keeps
           provenance: false
           tags: ghcr.io/hongbo-miao/${{ inputs.image }}:latest-${{ matrix.architecture }}
+
+  publish:
+    name: ${{ inputs.image }} | Publish
+    needs: build
+    if: ${{ inputs.push }}
+    runs-on: ubuntu-26.04-arm
+    environment: production
+    timeout-minutes: 30
+    steps:
+      - name: Log in GitHub Container Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish multi-platform image
+        env:
+          IMAGE: ghcr.io/hongbo-miao/${{ inputs.image }}
+        run: |
+          docker buildx imagetools create --tag "$IMAGE:latest" "$IMAGE:latest-amd64" "$IMAGE:latest-arm64"
