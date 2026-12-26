@@ -120,11 +120,11 @@ Time (smaller is better)  0.79 ms   0.45 ms
 
 Here is the same report in the Nsight Compute app:
 
-![Nsight Compute showing transposeNaive, transposeTiled and a tip about uncoalesced global accesses](images/nsight-compute.png)
+![Nsight Compute showing transposeNaive, transposeTiled and tips on how to make transposeNaive faster](images/nsight-compute.png)
 
 The times differ a little from the ones above, which come from `nsys`. Trust `nsys` for time.
 
-But why is L2 so busy? The tip at the bottom of the picture says why. In the text report, `reports/compute-details.txt`, search for `OPT` to find it:
+But why is L2 so busy? The first tip under the table says why. In the text report, `reports/compute-details.txt`, search for `OPT` to find it:
 
 ```text
 58720256 excessive sectors (78% of the total 75497472 sectors)
