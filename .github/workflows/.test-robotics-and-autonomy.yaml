@@ -1,5 +1,5 @@
 ---
-name: . Test Robotics
+name: . Test Robotics and Autonomy
 
 'on':
   workflow_call:
@@ -9,6 +9,12 @@ name: . Test Robotics
         required: true
         type: boolean
       # Applications
+      camera-radar-fusion:
+        required: true
+        type: boolean
+      camera-radar-lidar-fusion:
+        required: true
+        type: boolean
       hm-genesis:
         required: true
         type: boolean
@@ -297,3 +303,79 @@ jobs:
           slug: hongbo-miao/lab
           directory: robotics/simulation/robot-simulators/rerun-server
           flags: ${{ github.job }}
+
+  camera-radar-fusion-test:
+    name: Camera-Radar Fusion | Test
+    if: ${{ inputs.workflow || inputs.camera-radar-fusion }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+          enable-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: autonomy/camera-radar-fusion/.python-version
+      - name: Install dependencies
+        working-directory: autonomy/camera-radar-fusion
+        run: |
+          uv sync --locked --dev
+      - name: Test
+        working-directory: autonomy/camera-radar-fusion
+        run: |
+          uv run --locked poe test-coverage
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          slug: hongbo-miao/lab
+          directory: autonomy/camera-radar-fusion
+          flags: ${{ github.job }}
+
+  camera-radar-lidar-fusion-test:
+    name: Camera-Radar-Lidar Fusion | Test
+    if: ${{ inputs.workflow || inputs.camera-radar-lidar-fusion }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Rust
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
+        with:
+          cache: true
+          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          rust-src-dir: autonomy/camera-radar-lidar-fusion
+      - name: Install system dependencies
+        uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
+        with:
+          packages: build-essential clang cmake libavcodec-dev libavformat-dev libclang-dev libjpeg-dev libpng-dev libswscale-dev libtbb-dev libtiff-dev pkg-config
+          version: 2.0
+      - name: Install OpenCV
+        run: |
+          # https://docs.opencv.org/4.12.0/d2/de6/tutorial_py_setup_in_ubuntu.html
+          git clone --depth 1 --branch 4.12.0 https://github.com/opencv/opencv.git /tmp/opencv
+          mkdir /tmp/opencv/build
+          cmake -S /tmp/opencv -B /tmp/opencv/build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_LIST=core,imgproc,imgcodecs,dnn \
+            -DBUILD_TESTS=OFF \
+            -DBUILD_PERF_TESTS=OFF \
+            -DBUILD_EXAMPLES=OFF \
+            -DBUILD_opencv_apps=OFF
+          cmake --build /tmp/opencv/build --parallel $(nproc)
+          sudo cmake --install /tmp/opencv/build
+          sudo ldconfig
+      - name: Install dependencies
+        working-directory: autonomy/camera-radar-lidar-fusion
+        run: |
+          cargo build --locked
+      - name: Test
+        working-directory: autonomy/camera-radar-lidar-fusion
+        run: |
+          cargo test --all-features
