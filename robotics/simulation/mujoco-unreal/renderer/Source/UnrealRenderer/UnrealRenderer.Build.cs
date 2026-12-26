@@ -1,5 +1,7 @@
 using UnrealBuildTool;
 
+namespace UnrealBuildTool.Rules;
+
 public class UnrealRenderer : ModuleRules
 {
     public UnrealRenderer(ReadOnlyTargetRules Target) : base(Target)

@@ -7,6 +7,11 @@
 namespace {
 constexpr uint32 MaxPayloadSize = 1u << 30;
 
+struct FHeader {
+  EMessage Type;
+  uint32 PayloadSize;
+};
+
 void CloseSocket(FSocket*& Socket) {
   if (Socket) {
     Socket->Close();
@@ -47,23 +52,23 @@ bool FRenderServer::Receive(EMessage& Type, TArray<uint8>& Payload) {
   if (!Client->Wait(ESocketWaitConditions::WaitForRead, FTimespan::FromMilliseconds(5))) {
     return false;
   }
-  uint32 Header[2];
-  if (!ReadExactly(reinterpret_cast<uint8*>(Header), sizeof(Header))) {
+  FHeader Header;
+  if (!ReadExactly(reinterpret_cast<uint8*>(&Header), sizeof(Header))) {
     return false;
   }
-  if (Header[1] > MaxPayloadSize) {
-    UE_LOG(LogTemp, Error, TEXT("Payload of %u bytes is too large"), Header[1]);
+  if (Header.PayloadSize > MaxPayloadSize) {
+    UE_LOG(LogTemp, Error, TEXT("Payload of %u bytes is too large"), Header.PayloadSize);
     Disconnect();
     return false;
   }
-  Type = static_cast<EMessage>(Header[0]);
-  Payload.SetNumUninitialized(Header[1]);
+  Type = Header.Type;
+  Payload.SetNumUninitialized(Header.PayloadSize);
   return ReadExactly(Payload.GetData(), Payload.Num());
 }
 
 void FRenderServer::Send(EMessage Type, const TArray<uint8>& Payload) {
-  const uint32 Header[2] = {static_cast<uint32>(Type), static_cast<uint32>(Payload.Num())};
-  if (SendExactly(reinterpret_cast<const uint8*>(Header), sizeof(Header))) {
+  const FHeader Header{Type, static_cast<uint32>(Payload.Num())};
+  if (SendExactly(reinterpret_cast<const uint8*>(&Header), sizeof(Header))) {
     SendExactly(Payload.GetData(), Payload.Num());
   }
 }

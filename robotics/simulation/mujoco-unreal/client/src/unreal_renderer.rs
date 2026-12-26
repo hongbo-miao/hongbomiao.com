@@ -8,8 +8,8 @@ use std::time::{Duration, Instant};
 
 use anyhow::{Context, Result, ensure};
 use image::RgbImage;
-use mujoco_rs::mujoco_c::mju_mat2Quat;
 use mujoco_rs::prelude::*;
+use nalgebra::{Matrix3, Rotation3, UnitQuaternion};
 use serde_json::json;
 
 use crate::geometry::{Vertex, geom_triangles};
@@ -203,10 +203,9 @@ fn color(model: &MjModel, geom: usize) -> [f32; 4] {
 }
 
 fn append_pose(payload: &mut Vec<u8>, position: &[f64; 3], rotation: &[f64; 9]) {
-    let mut quaternion = [0.0; 4];
-    // SAFETY: the pointers are to arrays of the sizes that the function reads and writes.
-    unsafe { mju_mat2Quat(quaternion.as_mut_ptr().cast(), rotation.as_ptr().cast()) };
-    for &value in position.iter().chain(&quaternion) {
-        payload.extend((value as f32).to_le_bytes());
+    let rotation = Rotation3::from_matrix_unchecked(Matrix3::from_row_slice(rotation));
+    let q = UnitQuaternion::from_rotation_matrix(&rotation);
+    for value in position.iter().chain(&[q.w, q.i, q.j, q.k]) {
+        payload.extend((*value as f32).to_le_bytes());
     }
 }

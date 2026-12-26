@@ -1,6 +1,6 @@
 using UnrealBuildTool;
 
-public class UnrealRendererEditorTarget : TargetRules
+public class UnrealRendererEditorTarget : TargetRules // NOSONAR: Unreal only finds targets that have no namespace
 {
     public UnrealRendererEditorTarget(TargetInfo Target) : base(Target)
     {
