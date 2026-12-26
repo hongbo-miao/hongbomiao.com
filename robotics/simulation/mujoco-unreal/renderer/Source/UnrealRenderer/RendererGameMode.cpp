@@ -4,7 +4,6 @@
 #include "Components/SceneCaptureComponent2D.h"
 #include "Components/SkyAtmosphereComponent.h"
 #include "Components/SkyLightComponent.h"
-#include "Dom/JsonObject.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/SkyLight.h"
 #include "Engine/TextureRenderTarget2D.h"
@@ -15,8 +14,6 @@
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 #include "ProceduralMeshComponent.h"
-#include "Serialization/JsonReader.h"
-#include "Serialization/JsonSerializer.h"
 #if WITH_EDITOR
 #include "ShaderCompiler.h"
 #endif
@@ -28,70 +25,41 @@ struct FSceneMesh {
 };
 
 namespace {
-constexpr int32 PoseSize = 7;  // position xyz, quaternion wxyz
-constexpr int32 StampSize = sizeof(uint64) + sizeof(double);
 constexpr int32 WarmupTicks = 30;
 constexpr int32 MaxCameras = 8;
-constexpr int32 MaxImageSide = 4096;
+constexpr uint32 MaxImageSide = 4096;
 
 // MuJoCo is right-handed in metres and Unreal is left-handed in centimetres,
 // both Z-up, so mirror Y.
 FVector ToUnrealDirection(const FVector& V) { return FVector(V.X, -V.Y, V.Z); }
 
-FVector ToUnrealPosition(const float* P) {
-  return 100.0 * ToUnrealDirection(FVector(P[0], P[1], P[2]));
-}
+FVector ToUnrealPosition(const FVector& V) { return 100.0 * ToUnrealDirection(V); }
 
-FTransform GeomTransform(const float* Pose) {
-  return FTransform(FQuat(-Pose[4], Pose[5], -Pose[6], Pose[3]).GetNormalized(),
-                    ToUnrealPosition(Pose));
+FTransform GeomTransform(Pose::Reader Pose) {
+  return FTransform(FQuat(-Pose.getQx(), Pose.getQy(), -Pose.getQz(), Pose.getQw()).GetNormalized(),
+                    ToUnrealPosition(FVector(Pose.getX(), Pose.getY(), Pose.getZ())));
 }
 
 // A MuJoCo camera looks along -Z with +Y up; an Unreal camera looks along +X with +Z up.
-FTransform CameraTransform(const float* Pose) {
-  const FQuat Rotation(Pose[4], Pose[5], Pose[6], Pose[3]);
+FTransform CameraTransform(Pose::Reader Pose) {
+  const FQuat Rotation(Pose.getQx(), Pose.getQy(), Pose.getQz(), Pose.getQw());
   const FVector Forward = ToUnrealDirection(Rotation.RotateVector(FVector(0, 0, -1)));
   const FVector Up = ToUnrealDirection(Rotation.RotateVector(FVector(0, 1, 0)));
-  return FTransform(FRotationMatrix::MakeFromXZ(Forward, Up).ToQuat(), ToUnrealPosition(Pose));
+  return FTransform(FRotationMatrix::MakeFromXZ(Forward, Up).ToQuat(),
+                    ToUnrealPosition(FVector(Pose.getX(), Pose.getY(), Pose.getZ())));
 }
 
-// Payload: uint32 JSON size, JSON, then position and normal (6 floats) per vertex.
-// Every three vertices form a triangle.
-bool ParseScene(const TArray<uint8>& Payload, TSharedPtr<FJsonObject>& Scene,
-                TArray<FSceneMesh>& Meshes) {
-  uint32 JsonSize = 0;
-  if (Payload.Num() < static_cast<int32>(sizeof(JsonSize))) {
-    return false;
-  }
-  FMemory::Memcpy(&JsonSize, Payload.GetData(), sizeof(JsonSize));
-  const int64 VertexStart = sizeof(JsonSize) + static_cast<int64>(JsonSize);
-  if (VertexStart > Payload.Num()) {
-    return false;
-  }
-  const FUTF8ToTCHAR Json(reinterpret_cast<const ANSICHAR*>(Payload.GetData() + sizeof(JsonSize)),
-                          JsonSize);
-  if (!FJsonSerializer::Deserialize(
-          TJsonReaderFactory<>::Create(FString(Json.Length(), Json.Get())), Scene) ||
-      !Scene) {
-    return false;
-  }
-
-  TArray<float> Vertices;
-  Vertices.SetNumUninitialized((Payload.Num() - VertexStart) / sizeof(float));
-  FMemory::Memcpy(Vertices.GetData(), Payload.GetData() + VertexStart,
-                  Vertices.Num() * sizeof(float));
-  int64 Offset = 0;
-  for (const TSharedPtr<FJsonValue>& Value : Scene->GetArrayField(TEXT("meshes"))) {
-    const int32 Count = Value->AsObject()->GetIntegerField(TEXT("vertex_count"));
-    if (Count < 0 || Count % 3 != 0 || Offset + 6ll * Count > Vertices.Num()) {
+bool ParseMeshes(capnp::List<Mesh>::Reader Source, TArray<FSceneMesh>& Meshes) {
+  for (const Mesh::Reader SourceMesh : Source) {
+    const capnp::List<float>::Reader V = SourceMesh.getVertices();
+    if (V.size() % 18 != 0) {
       return false;
     }
     FSceneMesh& Mesh = Meshes.AddDefaulted_GetRef();
-    for (int32 I = 0; I < Count; ++I, Offset += 6) {
-      const float* V = &Vertices[Offset];
-      Mesh.Positions.Add(ToUnrealPosition(V));
-      Mesh.Normals.Add(ToUnrealDirection(FVector(V[3], V[4], V[5])));
-      Mesh.Triangles.Add(I);
+    for (uint32 I = 0; I < V.size(); I += 6) {
+      Mesh.Triangles.Add(Mesh.Positions.Num());
+      Mesh.Positions.Add(ToUnrealPosition(FVector(V[I], V[I + 1], V[I + 2])));
+      Mesh.Normals.Add(ToUnrealDirection(FVector(V[I + 3], V[I + 4], V[I + 5])));
     }
   }
   return true;
@@ -139,23 +107,37 @@ void ARendererGameMode::Tick(float DeltaSeconds) {
     WarmUp();
     return;
   }
-  EMessage Type;
-  TArray<uint8> Payload;
-  if (!Server.Receive(Type, Payload)) {
+  TArray<uint64> Words;
+  if (!Server.Receive(Words)) {
     return;
   }
-  const bool bHandled = (Type == EMessage::Scene && LoadScene(Payload)) ||
-                        (Type == EMessage::Render && Render(Payload));
-  if (!bHandled) {
-    UE_LOG(LogTemp, Error, TEXT("Invalid message of type %u"), static_cast<uint32>(Type));
+  bool bHandled = false;
+  // Cap'n Proto throws while reading a malformed message.
+  const auto Exception = kj::runCatchingExceptions([&]() {
+    capnp::FlatArrayMessageReader Reader(
+        kj::arrayPtr(reinterpret_cast<const capnp::word*>(Words.GetData()), Words.Num()));
+    bHandled = Handle(Reader.getRoot<Message>());
+  });
+  if (!bHandled || Exception != nullptr) {
+    UE_LOG(LogTemp, Error, TEXT("Invalid message"));
     Server.Disconnect();
   }
 }
 
-bool ARendererGameMode::LoadScene(const TArray<uint8>& Payload) {
-  TSharedPtr<FJsonObject> Scene;
+bool ARendererGameMode::Handle(Message::Reader Message) {
+  switch (Message.which()) {
+    case Message::SCENE:
+      return LoadScene(Message.getScene());
+    case Message::RENDER:
+      return Render(Message.getRender());
+    default:
+      return false;
+  }
+}
+
+bool ARendererGameMode::LoadScene(Scene::Reader Scene) {
   TArray<FSceneMesh> Meshes;
-  if (!ParseScene(Payload, Scene, Meshes)) {
+  if (!ParseMeshes(Scene.getMeshes(), Meshes)) {
     return false;
   }
 
@@ -169,25 +151,26 @@ bool ARendererGameMode::LoadScene(const TArray<uint8>& Payload) {
   SceneActor->SetRootComponent(NewObject<USceneComponent>(SceneActor));
   SceneActor->GetRootComponent()->RegisterComponent();
 
-  for (const TSharedPtr<FJsonValue>& Geom : Scene->GetArrayField(TEXT("geoms"))) {
-    if (!AddGeom(*Geom->AsObject(), Meshes)) {
+  for (const Geom::Reader Geom : Scene.getGeoms()) {
+    if (!AddGeom(Geom, Meshes)) {
       return false;
     }
   }
-  for (const TSharedPtr<FJsonValue>& Camera : Scene->GetArrayField(TEXT("cameras"))) {
-    if (!AddCamera(*Camera->AsObject())) {
+  for (const Camera::Reader Camera : Scene.getCameras()) {
+    if (!AddCamera(Camera)) {
       return false;
     }
   }
   UE_LOG(LogTemp, Display, TEXT("Loaded %d geoms and %d cameras"), Geoms.Num(), Cameras.Num());
-  Server.Send(EMessage::SceneReady, {});
+  capnp::MallocMessageBuilder Reply;
+  Reply.initRoot<Message>().setSceneReady();
+  Server.Send(Reply);
   return true;
 }
 
-bool ARendererGameMode::AddGeom(const FJsonObject& Geom, const TArray<FSceneMesh>& Meshes) {
-  const int32 MeshIndex = Geom.GetIntegerField(TEXT("mesh"));
-  const TArray<TSharedPtr<FJsonValue>>& Color = Geom.GetArrayField(TEXT("color"));
-  if (!Meshes.IsValidIndex(MeshIndex) || Color.Num() != 3) {
+bool ARendererGameMode::AddGeom(Geom::Reader Geom, const TArray<FSceneMesh>& Meshes) {
+  const uint32 MeshIndex = Geom.getMesh();
+  if (MeshIndex >= static_cast<uint32>(Meshes.Num())) {
     return false;
   }
   const FSceneMesh& Mesh = Meshes[MeshIndex];
@@ -200,7 +183,7 @@ bool ARendererGameMode::AddGeom(const FJsonObject& Geom, const TArray<FSceneMesh
       LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial"));
   UMaterialInstanceDynamic* Instance = UMaterialInstanceDynamic::Create(Material, Component);
   // MuJoCo colours are sRGB and Unreal materials are linear.
-  const FLinearColor Srgb(Color[0]->AsNumber(), Color[1]->AsNumber(), Color[2]->AsNumber());
+  const FLinearColor Srgb(Geom.getRed(), Geom.getGreen(), Geom.getBlue());
   Instance->SetVectorParameterValue(TEXT("Color"),
                                     FLinearColor::FromSRGBColor(Srgb.ToFColor(false)));
   Component->SetMaterial(0, Instance);
@@ -208,14 +191,14 @@ bool ARendererGameMode::AddGeom(const FJsonObject& Geom, const TArray<FSceneMesh
   return true;
 }
 
-bool ARendererGameMode::AddCamera(const FJsonObject& Camera) {
-  const int32 Width = Camera.GetIntegerField(TEXT("width"));
-  const int32 Height = Camera.GetIntegerField(TEXT("height"));
+bool ARendererGameMode::AddCamera(Camera::Reader Camera) {
+  const uint32 Width = Camera.getWidth();
+  const uint32 Height = Camera.getHeight();
   if (Width < 1 || Height < 1 || Width > MaxImageSide || Height > MaxImageSide ||
       Cameras.Num() == MaxCameras) {
     return false;
   }
-  const double HalfFovY = FMath::DegreesToRadians(Camera.GetNumberField(TEXT("fovy"))) / 2;
+  const double HalfFovY = FMath::DegreesToRadians(Camera.getFovY()) / 2;
 
   USceneCaptureComponent2D* Capture = NewObject<USceneCaptureComponent2D>(SceneActor);
   Capture->SetupAttachment(SceneActor->GetRootComponent());
@@ -240,28 +223,23 @@ bool ARendererGameMode::AddCamera(const FJsonObject& Camera) {
   return true;
 }
 
-// Payload: uint64 frame number, double simulation time, then a pose per geom and per camera.
-bool ARendererGameMode::Render(const TArray<uint8>& Payload) {
-  const int32 PoseCount = Geoms.Num() + Cameras.Num();
-  if (Payload.Num() != StampSize + PoseCount * PoseSize * static_cast<int32>(sizeof(float))) {
+bool ARendererGameMode::Render(Render::Reader Request) {
+  const capnp::List<Pose>::Reader GeomPoses = Request.getGeoms();
+  const capnp::List<Pose>::Reader CameraPoses = Request.getCameras();
+  if (GeomPoses.size() != static_cast<uint32>(Geoms.Num()) ||
+      CameraPoses.size() != static_cast<uint32>(Cameras.Num())) {
     return false;
   }
-  TArray<float> Poses;
-  Poses.SetNumUninitialized(PoseCount * PoseSize);
-  FMemory::Memcpy(Poses.GetData(), Payload.GetData() + StampSize, Poses.Num() * sizeof(float));
-
-  const float* Pose = Poses.GetData();
-  for (UProceduralMeshComponent* Geom : Geoms) {
-    Geom->SetWorldTransform(GeomTransform(Pose));
-    Pose += PoseSize;
+  for (int32 I = 0; I < Geoms.Num(); ++I) {
+    Geoms[I]->SetWorldTransform(GeomTransform(GeomPoses[I]));
   }
-  for (USceneCaptureComponent2D* Camera : Cameras) {
-    Camera->SetWorldTransform(CameraTransform(Pose));
-    Pose += PoseSize;
+  for (int32 I = 0; I < Cameras.Num(); ++I) {
+    Cameras[I]->SetWorldTransform(CameraTransform(CameraPoses[I]));
   }
   GetWorld()->SendAllEndOfFrameUpdates();
 
-  Stamp = TArray<uint8>(Payload.GetData(), StampSize);
+  Frame = Request.getFrame();
+  Time = Request.getTime();
   if (!bFirstFrame) {
     return SendImages();
   }
@@ -292,19 +270,24 @@ void ARendererGameMode::WarmUp() {
   }
 }
 
-// Payload: the frame number and time from the request, then BGRA pixels per camera.
 bool ARendererGameMode::SendImages() {
-  TArray<uint8> Reply = Stamp;
   for (USceneCaptureComponent2D* Camera : Cameras) {
     Camera->CaptureScene();
   }
-  for (USceneCaptureComponent2D* Camera : Cameras) {
-    TArray<FColor> Pixels;
-    if (!Camera->TextureTarget->GameThread_GetRenderTargetResource()->ReadPixels(Pixels)) {
+  capnp::MallocMessageBuilder Reply;
+  Images::Builder Images = Reply.initRoot<Message>().initImages();
+  Images.setFrame(Frame);
+  Images.setTime(Time);
+  capnp::List<capnp::Data>::Builder Pixels = Images.initPixels(Cameras.Num());
+  for (int32 I = 0; I < Cameras.Num(); ++I) {
+    const UTextureRenderTarget2D* Target = Cameras[I]->TextureTarget;
+    // Reads straight into the message.
+    capnp::Data::Builder Image = Pixels.init(I, Target->SizeX * Target->SizeY * sizeof(FColor));
+    if (!Cameras[I]->TextureTarget->GameThread_GetRenderTargetResource()->ReadPixelsPtr(
+            reinterpret_cast<FColor*>(Image.begin()))) {
       return false;
     }
-    Reply.Append(reinterpret_cast<const uint8*>(Pixels.GetData()), Pixels.Num() * sizeof(FColor));
   }
-  Server.Send(EMessage::Images, Reply);
+  Server.Send(Reply);
   return true;
 }

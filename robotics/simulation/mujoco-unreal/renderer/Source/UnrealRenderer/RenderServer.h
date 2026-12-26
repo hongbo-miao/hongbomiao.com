@@ -4,18 +4,21 @@
 
 class FSocket;
 
-enum class EMessage : uint32 { Scene = 1, Render = 2, SceneReady = 3, Images = 4 };
+namespace capnp {
+class MessageBuilder;
+}
 
-// Serves one local client at a time. Each message is a uint32 type, a uint32
-// payload size, then the payload. All numbers are little-endian.
+// Serves one local client at a time. Each message is a little-endian uint32 size
+// in bytes, then a Message from renderer.capnp.
 class FRenderServer {
  public:
   ~FRenderServer();
 
   bool Listen(int32 Port);
   // Returns true when a whole message was read; waits at most a few milliseconds for one to start.
-  bool Receive(EMessage& Type, TArray<uint8>& Payload);
-  void Send(EMessage Type, const TArray<uint8>& Payload);
+  // The message is in 8-byte words, because Cap'n Proto reads it in place.
+  bool Receive(TArray<uint64>& Message);
+  void Send(capnp::MessageBuilder& Message);
   void Disconnect();
 
  private:

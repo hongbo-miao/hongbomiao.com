@@ -3,11 +3,18 @@
 mujoco_version := "3.17.0"
 menagerie_commit := "0b8773ab17a2472e819ac366cd9f73d4df352435"
 
-dev: prepare-mujoco prepare-robot
+# build.rs needs the capnp program
+
+export PATH := justfile_directory() / "../target/capnproto/bin:" + env("PATH")
+
+dev: prepare-capnproto prepare-mujoco prepare-robot
     cargo run --release
 
-test: prepare-mujoco prepare-robot
+test: prepare-capnproto prepare-mujoco prepare-robot
     cargo test
+
+prepare-capnproto:
+    just ../prepare-capnproto
 
 # Take the official library out of the Python package, because macOS has no other plain download
 prepare-mujoco:
@@ -45,7 +52,7 @@ prepare-robot:
     cp -R "${download_directory}/franka_emika_panda/" "${directory}"
     touch "${directory}/{{ menagerie_commit }}"
 
-lint-rust-clippy: prepare-mujoco
+lint-rust-clippy: prepare-capnproto prepare-mujoco
     cargo clippy --all-targets -- --deny=warnings
 
 lint-rust-rustfmt:

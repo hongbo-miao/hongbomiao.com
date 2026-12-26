@@ -1,11 +1,11 @@
 #pragma once
 
+#include "CapnProto.h"
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
 #include "RenderServer.h"
 #include "RendererGameMode.generated.h"
 
-class FJsonObject;
 class UProceduralMeshComponent;
 class USceneCaptureComponent2D;
 struct FSceneMesh;
@@ -22,10 +22,11 @@ class ARendererGameMode : public AGameModeBase {
 
  private:
   void SpawnLights();
-  bool LoadScene(const TArray<uint8>& Payload);
-  bool AddGeom(const FJsonObject& Geom, const TArray<FSceneMesh>& Meshes);
-  bool AddCamera(const FJsonObject& Camera);
-  bool Render(const TArray<uint8>& Payload);
+  bool Handle(Message::Reader Message);
+  bool LoadScene(Scene::Reader Scene);
+  bool AddGeom(Geom::Reader Geom, const TArray<FSceneMesh>& Meshes);
+  bool AddCamera(Camera::Reader Camera);
+  bool Render(Render::Reader Request);
   void WarmUp();
   bool SendImages();
 
@@ -37,7 +38,8 @@ class ARendererGameMode : public AGameModeBase {
   TArray<TObjectPtr<USceneCaptureComponent2D>> Cameras;
 
   FRenderServer Server;
-  TArray<uint8> Stamp;  // frame number and time of the current state
+  uint64 Frame = 0;
+  double Time = 0;
   bool bFirstFrame = false;
   int32 RemainingWarmupTicks = 0;
 };

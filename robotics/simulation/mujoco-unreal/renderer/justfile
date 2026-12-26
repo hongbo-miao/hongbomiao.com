@@ -1,8 +1,18 @@
 engine := "/Users/Shared/Epic Games/UE_5.9/Engine"
 project := justfile_directory() / "UnrealRenderer.uproject"
+capnproto := justfile_directory() / "../target/capnproto"
+
+# Only when the schema is newer, because new files make Unreal compile again
+generate-schema:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    just ../prepare-capnproto
+    if [[ ../schemas/renderer.capnp -nt "{{ capnproto }}/include/schemas/renderer.capnp.h" ]]; then
+        "{{ capnproto }}/bin/capnp" compile --output="{{ capnproto }}/bin/capnpc-c++:{{ capnproto }}/include" --src-prefix=.. ../schemas/renderer.capnp
+    fi
 
 # Without -NoHotReload, an open Unreal Editor makes the build produce a library that is never loaded
-build:
+build: generate-schema
     "{{ engine }}/Build/BatchFiles/Mac/Build.sh" UnrealRendererEditor Mac Development -project="{{ project }}" -waitmutex -NoHotReload
 
 dev: build

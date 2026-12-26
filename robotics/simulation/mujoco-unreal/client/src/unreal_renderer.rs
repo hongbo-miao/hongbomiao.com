@@ -6,19 +6,18 @@ use std::net::{Ipv4Addr, TcpStream};
 use std::thread::sleep;
 use std::time::{Duration, Instant};
 
-use anyhow::{Context, Result, ensure};
+use anyhow::{Context, Result, bail, ensure};
+use capnp::message::{Builder, HeapAllocator, Reader, ReaderOptions};
+use capnp::serialize::{self, OwnedSegments};
 use image::RgbImage;
 use mujoco_rs::prelude::*;
 use nalgebra::{Matrix3, Rotation3, UnitQuaternion};
-use serde_json::json;
 
 use crate::geometry::{Vertex, geom_triangles};
+use crate::renderer_capnp::{message, pose};
 
-const SCENE: u32 = 1;
-const RENDER: u32 = 2;
-const SCENE_READY: u32 = 3;
-const IMAGES: u32 = 4;
-const STAMP_SIZE: usize = 16;
+/// More than a reply needs for anything but pixels.
+const REPLY_OVERHEAD: usize = 1024;
 /// MuJoCo's own viewer shows geom groups 0 to 2 by default.
 const VISIBLE_GROUPS: i32 = 3;
 
@@ -103,65 +102,91 @@ impl UnrealRenderer {
                     meshes.len() - 1
                 }
             };
-            geoms.push(json!({"mesh": index, "color": color(model, geom)[..3]}));
+            geoms.push((index, color(model, geom)));
         }
-        let cameras: Vec<_> = self
-            .cameras
-            .iter()
-            .map(|(id, camera)| {
-                json!({"width": camera.width, "height": camera.height, "fovy": model.cam_fovy()[*id]})
-            })
-            .collect();
-        let vertex_counts: Vec<_> = meshes
-            .iter()
-            .map(|mesh| json!({"vertex_count": mesh.len()}))
-            .collect();
-        let scene =
-            json!({"meshes": vertex_counts, "geoms": geoms, "cameras": cameras}).to_string();
 
-        let mut payload = (scene.len() as u32).to_le_bytes().to_vec();
-        payload.extend(scene.as_bytes());
-        payload.extend(
-            meshes
-                .iter()
-                .flatten()
-                .flatten()
-                .flat_map(|value| value.to_le_bytes()),
-        );
-        self.send(SCENE, &payload)?;
-        self.receive(SCENE_READY, 0)?;
-        Ok(())
+        let mut message = Builder::new_default();
+        let mut scene = message.init_root::<message::Builder>().init_scene();
+        let mut mesh_list = scene.reborrow().init_meshes(meshes.len() as u32);
+        for (index, mesh) in meshes.iter().enumerate() {
+            let values = mesh.as_flattened();
+            let mut vertices = mesh_list
+                .reborrow()
+                .get(index as u32)
+                .init_vertices(values.len() as u32);
+            for (index, value) in values.iter().enumerate() {
+                vertices.set(index as u32, *value);
+            }
+        }
+        let mut geom_list = scene.reborrow().init_geoms(geoms.len() as u32);
+        for (index, (mesh, [red, green, blue, _])) in geoms.into_iter().enumerate() {
+            let mut geom = geom_list.reborrow().get(index as u32);
+            geom.set_mesh(mesh as u32);
+            geom.set_red(red);
+            geom.set_green(green);
+            geom.set_blue(blue);
+        }
+        let mut camera_list = scene.init_cameras(self.cameras.len() as u32);
+        for (index, (id, camera)) in self.cameras.iter().enumerate() {
+            let mut entry = camera_list.reborrow().get(index as u32);
+            entry.set_width(camera.width);
+            entry.set_height(camera.height);
+            entry.set_fov_y(model.cam_fovy()[*id]);
+        }
+        self.send(&message)?;
+
+        let reply = self.receive(0)?;
+        match reply.get_root::<message::Reader>()?.which()? {
+            message::SceneReady(()) => Ok(()),
+            _ => bail!("The renderer did not load the scene"),
+        }
     }
 
     /// Returns an image per camera, in the order given to `connect`.
     pub fn render(&mut self, data: &MjData<&MjModel>) -> Result<Vec<RgbImage>> {
         self.frame += 1;
-        let mut payload = self.frame.to_le_bytes().to_vec();
-        payload.extend(data.time().to_le_bytes());
-        for &geom in &self.geoms {
-            append_pose(
-                &mut payload,
+        let mut message = Builder::new_default();
+        let mut request = message.init_root::<message::Builder>().init_render();
+        request.set_frame(self.frame);
+        request.set_time(data.time());
+        let mut poses = request.reborrow().init_geoms(self.geoms.len() as u32);
+        for (index, &geom) in self.geoms.iter().enumerate() {
+            set_pose(
+                poses.reborrow().get(index as u32),
                 &data.geom_xpos()[geom],
                 &data.geom_xmat()[geom],
             );
         }
-        for (id, _) in &self.cameras {
-            append_pose(&mut payload, &data.cam_xpos()[*id], &data.cam_xmat()[*id]);
+        let mut poses = request.init_cameras(self.cameras.len() as u32);
+        for (index, (id, _)) in self.cameras.iter().enumerate() {
+            set_pose(
+                poses.reborrow().get(index as u32),
+                &data.cam_xpos()[*id],
+                &data.cam_xmat()[*id],
+            );
         }
-        self.send(RENDER, &payload)?;
+        self.send(&message)?;
 
-        let image_sizes = self.cameras.iter().map(|(_, camera)| camera.size());
-        let reply = self.receive(IMAGES, STAMP_SIZE + image_sizes.sum::<usize>())?;
-        let (stamp, mut pixels) = reply.split_at(STAMP_SIZE);
+        let reply = self.receive(self.cameras.iter().map(|(_, camera)| camera.size()).sum())?;
+        let message::Images(images) = reply.get_root::<message::Reader>()?.which()? else {
+            bail!("The renderer did not send images");
+        };
+        let images = images?;
         ensure!(
-            stamp == &payload[..STAMP_SIZE],
+            images.get_frame() == self.frame && images.get_time() == data.time(),
             "The images belong to a different frame"
+        );
+        let pixels = images.get_pixels()?;
+        ensure!(
+            pixels.len() as usize == self.cameras.len(),
+            "Expected an image per camera"
         );
         self.cameras
             .iter()
-            .map(|(_, camera)| {
-                let (bgra, rest) = pixels.split_at(camera.size());
-                pixels = rest;
+            .zip(pixels)
+            .map(|((_, camera), bgra)| {
+                let bgra = bgra?;
+                ensure!(bgra.len() == camera.size(), "An image has the wrong size");
                 let rgb = bgra
                     .as_chunks::<4>()
                     .0
@@ -174,30 +199,29 @@ impl UnrealRenderer {
             .collect()
     }
 
-    fn send(&mut self, kind: u32, payload: &[u8]) -> Result<()> {
-        self.stream.write_all(&kind.to_le_bytes())?;
-        self.stream
-            .write_all(&(payload.len() as u32).to_le_bytes())?;
-        self.stream.write_all(payload)?;
+    fn send(&mut self, message: &Builder<HeapAllocator>) -> Result<()> {
+        let size = serialize::compute_serialized_size_in_words(message) * 8;
+        self.stream.write_all(&u32::try_from(size)?.to_le_bytes())?;
+        serialize::write_message(&mut self.stream, message)?;
         Ok(())
     }
 
-    fn receive(&mut self, expected_kind: u32, expected_size: usize) -> Result<Vec<u8>> {
-        let mut read_u32 = || -> Result<u32> {
-            let mut bytes = [0; 4];
-            self.stream
-                .read_exact(&mut bytes)
-                .context("The renderer closed the connection")?;
-            Ok(u32::from_le_bytes(bytes))
-        };
-        let (kind, size) = (read_u32()?, read_u32()?);
+    fn receive(&mut self, pixels_size: usize) -> Result<Reader<OwnedSegments>> {
+        let mut size = [0; 4];
+        self.stream
+            .read_exact(&mut size)
+            .context("The renderer closed the connection")?;
+        let size = u32::from_le_bytes(size) as usize;
         ensure!(
-            kind == expected_kind && size as usize == expected_size,
-            "Expected message {expected_kind} with {expected_size} bytes, got {kind} with {size}"
+            size <= pixels_size + REPLY_OVERHEAD,
+            "A reply of {size} bytes is too large"
         );
-        let mut payload = vec![0; expected_size];
-        self.stream.read_exact(&mut payload)?;
-        Ok(payload)
+        let mut options = ReaderOptions::new();
+        options.traversal_limit_in_words(Some(size));
+        Ok(serialize::read_message(
+            (&mut self.stream).take(size as u64),
+            options,
+        )?)
     }
 }
 
@@ -208,10 +232,14 @@ fn color(model: &MjModel, geom: usize) -> [f32; 4] {
     }
 }
 
-fn append_pose(payload: &mut Vec<u8>, position: &[f64; 3], rotation: &[f64; 9]) {
+fn set_pose(mut pose: pose::Builder, position: &[f64; 3], rotation: &[f64; 9]) {
     let rotation = Rotation3::from_matrix_unchecked(Matrix3::from_row_slice(rotation));
     let q = UnitQuaternion::from_rotation_matrix(&rotation);
-    for value in position.iter().chain(&[q.w, q.i, q.j, q.k]) {
-        payload.extend((*value as f32).to_le_bytes());
-    }
+    pose.set_x(position[0] as f32);
+    pose.set_y(position[1] as f32);
+    pose.set_z(position[2] as f32);
+    pose.set_qw(q.w as f32);
+    pose.set_qx(q.i as f32);
+    pose.set_qy(q.j as f32);
+    pose.set_qz(q.k as f32);
 }
