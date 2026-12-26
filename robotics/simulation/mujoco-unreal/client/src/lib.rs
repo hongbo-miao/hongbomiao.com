@@ -20,12 +20,11 @@ mod renderer_capnp {
 use std::time::{Duration, Instant};
 
 use anyhow::Result;
-use image::RgbImage;
 use mujoco_rs::prelude::{MjData, MjModel};
 
 use crate::pick_task::PickTask;
 use crate::scene::{OVERVIEW_CAMERA, WRIST_CAMERA, load_model};
-pub use crate::unreal_renderer::{Camera, UnrealRenderer};
+pub use crate::unreal_renderer::{Camera, CameraImage, DepthImage, UnrealRenderer};
 
 const PORT: u16 = 5555;
 pub const CAMERAS: [Camera; 2] = [
@@ -33,19 +32,21 @@ pub const CAMERAS: [Camera; 2] = [
         name: OVERVIEW_CAMERA,
         width: 1280,
         height: 720,
+        depth: false,
     },
     Camera {
         name: WRIST_CAMERA,
         width: 640,
         height: 480,
+        depth: true,
     },
 ];
 
 /// Loads the scene in both MuJoCo and Unreal.
-pub fn connect() -> Result<(MjModel, UnrealRenderer)> {
+pub fn connect(cameras: &[Camera]) -> Result<(MjModel, UnrealRenderer)> {
     let model = load_model()?;
     let renderer =
-        UnrealRenderer::connect(PORT, Duration::from_secs(300), &model, CAMERAS.to_vec())?;
+        UnrealRenderer::connect(PORT, Duration::from_secs(300), &model, cameras.to_vec())?;
     Ok((model, renderer))
 }
 
@@ -56,7 +57,7 @@ pub fn run_pick(
     renderer: &mut UnrealRenderer,
     fps: f64,
     mut on_step: impl FnMut(&MjData<&MjModel>),
-    mut on_images: impl FnMut(&MjData<&MjModel>, &[RgbImage]) -> Result<()>,
+    mut on_images: impl FnMut(&MjData<&MjModel>, &[CameraImage]) -> Result<()>,
 ) -> Result<Vec<Duration>> {
     let mut data = model.make_data();
     let mut task = PickTask::new(model, &mut data)?;

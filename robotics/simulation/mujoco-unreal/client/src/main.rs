@@ -11,7 +11,7 @@ const CAMERA_FPS: u32 = 30;
 fn main() -> Result<()> {
     let output = Path::new("output");
     create_dir_all(output)?;
-    let (model, mut renderer) = connect()?;
+    let (model, mut renderer) = connect(&CAMERAS)?;
     let recorder = Recorder::create(&output.join("pick.mcap"), &model, &CAMERAS, CAMERA_FPS)?;
     // Both callbacks use it.
     let recorder = RefCell::new(recorder);
