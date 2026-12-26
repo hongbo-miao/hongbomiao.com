@@ -93,7 +93,7 @@ jobs:
     if: ${{ inputs.workflow || inputs.hm-alpine }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-alpine
       context: ./kubernetes/hm-alpine
@@ -105,7 +105,7 @@ jobs:
     if: ${{ inputs.dockerignore || inputs.api-node || inputs.web }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-api-node
       file: ./api/api-node/Dockerfile
@@ -116,7 +116,7 @@ jobs:
     if: ${{ inputs.dockerignore || inputs.api-python }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-api-python
       file: ./api/api-python/Dockerfile
@@ -127,7 +127,7 @@ jobs:
     if: ${{ inputs.dockerignore || inputs.api-rust }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-api-rust
       file: ./api/api-rust/Dockerfile
@@ -138,7 +138,7 @@ jobs:
     if: ${{ inputs.dockerignore || inputs.api-go-config-loader }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-config-loader
       file: ./api/api-go/config-loader/Dockerfile
@@ -149,7 +149,7 @@ jobs:
     if: ${{ inputs.dockerignore || inputs.hm-confluent-schema-registry }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-confluent-schema-registry
       file: ./kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/Dockerfile
@@ -160,7 +160,7 @@ jobs:
     if: ${{ inputs.hm-dash-parquet-visualizer }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-dash-parquet-visualizer
       context: ./data-visualization/hm-dash/parquet-visualizer
@@ -172,7 +172,7 @@ jobs:
     if: ${{ inputs.dockerignore || inputs.api-go-decision-logger }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-decision-logger
       file: ./api/api-go/decision-logger/Dockerfile
@@ -183,7 +183,7 @@ jobs:
     if: ${{ inputs.dockerignore || inputs.api-go-graphql-server }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-graphql-server
       file: ./api/api-go/graphql-server/Dockerfile
@@ -194,7 +194,7 @@ jobs:
     if: ${{ inputs.dockerignore || inputs.api-go-grpc-server }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-grpc-server
       file: ./api/api-go/grpc-server/Dockerfile
@@ -205,7 +205,7 @@ jobs:
     if: ${{ inputs.dockerignore || inputs.hm-kafka-iot-kafka-connect }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-kafka-iot-kafka-connect
       file: ./data-processing/kafka/kafka-connect-cluster/iot-kafka-connect/Dockerfile
@@ -216,7 +216,7 @@ jobs:
     if: ${{ inputs.dockerignore || inputs.hm-kafka-logging-kafka-connect }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-kafka-logging-kafka-connect
       file: ./data-processing/kafka/kafka-connect-cluster/logging-kafka-connect/Dockerfile
@@ -227,7 +227,7 @@ jobs:
     if: ${{ inputs.dockerignore || inputs.hm-kafka-opa-kafka-connect }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-kafka-opa-kafka-connect
       file: ./data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/Dockerfile
@@ -238,7 +238,7 @@ jobs:
     if: ${{ inputs.dockerignore || inputs.hm-opal-client }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-opal-client
       file: ./security/hm-opal-client/Dockerfile
@@ -249,7 +249,7 @@ jobs:
     if: ${{ inputs.dockerignore || inputs.hm-pgbackrest }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-pgbackrest
       file: ./data-storage/hm-pgbackrest/Dockerfile
@@ -260,7 +260,7 @@ jobs:
     if: ${{ inputs.dockerignore || inputs.hm-spark-find-retired-people-python }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-spark-find-retired-people-python
       file: ./data-processing/hm-spark/applications/find-retired-people-python/Dockerfile
@@ -271,7 +271,7 @@ jobs:
     if: ${{ inputs.dockerignore || inputs.hm-spark-find-retired-people-scala }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-spark-find-retired-people-scala
       file: ./data-processing/hm-spark/applications/find-retired-people-scala/Dockerfile
@@ -282,7 +282,7 @@ jobs:
     if: ${{ inputs.dockerignore || inputs.hm-spark-ingest-from-s3-to-kafka }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-spark-ingest-from-s3-to-kafka
       file: ./data-processing/hm-spark/applications/ingest-from-s3-to-kafka/Dockerfile
@@ -293,7 +293,7 @@ jobs:
     if: ${{ inputs.hm-traefik }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-traefik
       context: ./kubernetes/hm-traefik
@@ -305,7 +305,7 @@ jobs:
     if: ${{ inputs.dockerignore || inputs.web }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-web
       file: ./web/Dockerfile
@@ -316,7 +316,7 @@ jobs:
     if: ${{ inputs.hm-prefect-calculate }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: prefect-calculate
       context: ./data-orchestration/hm-prefect/workflows/calculate
@@ -328,7 +328,7 @@ jobs:
     if: ${{ inputs.hm-prefect-daft-analysis }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: prefect-daft-analysis
       context: ./data-orchestration/hm-prefect/workflows/daft-analysis
@@ -340,7 +340,7 @@ jobs:
     if: ${{ inputs.hm-prefect-greet }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: prefect-greet
       context: ./data-orchestration/hm-prefect/workflows/greet
@@ -352,7 +352,7 @@ jobs:
     if: ${{ inputs.hm-prefect-ingest-parquet-to-iceberg }}
     permissions:
       contents: read
-    uses: ./.github/workflows/.build-docker-image.yml
+    uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: prefect-ingest-parquet-to-iceberg
       context: ./data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
