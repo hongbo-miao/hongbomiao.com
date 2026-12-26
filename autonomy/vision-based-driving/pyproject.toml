@@ -1,0 +1,28 @@
+[project]
+name = "vision-based-driving"
+version = "1.0.0"
+requires-python = "==3.13.18"
+dependencies = [
+  "imageio-ffmpeg==0.8.2",
+  "metadrive-simulator==0.5.0",
+  "numpy==2.5.5",
+  "opencv-python==5.1.0.95",
+  "torch==2.16.0",
+]
+
+[dependency-groups]
+dev = [
+  "poethepoet==0.49.0",
+  "pytest-cov==7.1.0",
+  "pytest==9.2.0",
+]
+
+[tool.uv]
+package = false
+required-version = ">=0.11.0"
+
+[tool.poe.tasks]
+dev = "python src/main.py"
+drive = "python src/drive.py"
+test = "pytest --verbose --verbose"
+test-coverage = "pytest --cov=. --cov-report=xml"

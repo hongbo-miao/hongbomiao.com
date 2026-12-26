@@ -1,0 +1,17 @@
+update-lock-file:
+    uv lock
+
+install-dependencies:
+    uv sync --dev
+
+dev:
+    uv run poe dev
+
+drive *arguments:
+    uv run poe drive {{ arguments }}
+
+test:
+    uv run poe test
+
+test-coverage:
+    uv run poe test-coverage

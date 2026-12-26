@@ -338,6 +338,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **ROS** - Robot operating system
 - **CoppeliaSim** - Multi-engine robotics simulator for prototyping
 - **Genesis World** - GPU multiphysics simulator for robotics and physical AI
+- **MetaDrive** - Driving simulator with procedurally generated roads and traffic
 - **MuJoCo** - Physics engine for robotics, biomechanics, and control
 - **Newton** - Warp-based GPU physics engine for robotics
 - **NVIDIA Omniverse** - OpenUSD platform for physical AI and digital twins
