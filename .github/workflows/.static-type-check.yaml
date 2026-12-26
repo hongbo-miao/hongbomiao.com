@@ -79,7 +79,7 @@ name: . Static Type Check
       ethereum:
         required: true
         type: boolean
-      grafana-hm-panel-plugin:
+      grafana-panel-plugin:
         required: true
         type: boolean
       mobile-android:
@@ -769,9 +769,9 @@ jobs:
         run: |
           npm run static-type-check-typescript
 
-  static-type-check-typescript-grafana-hm-panel-plugin:
-    name: TypeScript (grafana-hm-panel-plugin)
-    if: ${{ inputs.workflow || inputs.grafana-hm-panel-plugin }}
+  static-type-check-typescript-grafana-panel-plugin:
+    name: TypeScript (grafana-panel-plugin)
+    if: ${{ inputs.workflow || inputs.grafana-panel-plugin }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -780,15 +780,15 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: data-visualization/grafana/hm-panel-plugin/.node-version
+          node-version-file: data-visualization/grafana/panel-plugin/.node-version
           cache: npm
-          cache-dependency-path: data-visualization/grafana/hm-panel-plugin/package-lock.json
+          cache-dependency-path: data-visualization/grafana/panel-plugin/package-lock.json
       - name: Install dependencies
-        working-directory: data-visualization/grafana/hm-panel-plugin
+        working-directory: data-visualization/grafana/panel-plugin
         run: |
           npm ci
       - name: Static type check TypeScript
-        working-directory: data-visualization/grafana/hm-panel-plugin
+        working-directory: data-visualization/grafana/panel-plugin
         run: |
           npm run static-type-check-typescript
 

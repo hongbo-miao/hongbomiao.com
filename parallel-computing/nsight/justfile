@@ -24,12 +24,12 @@ ssh:
     ssh ubuntu@"$({{ vm_ip }})"
 
 upload:
-    rsync --archive --verbose src justfile ubuntu@"$({{ vm_ip }})":hm-nsight/
+    rsync --archive --verbose src justfile ubuntu@"$({{ vm_ip }})":nsight/
 
 download-reports:
-    rsync --archive --verbose ubuntu@"$({{ vm_ip }})":hm-nsight/reports/ reports/
+    rsync --archive --verbose ubuntu@"$({{ vm_ip }})":nsight/reports/ reports/
 
-# On the GPU VM in ~/hm-nsight
+# On the GPU VM in ~/nsight
 build:
     mkdir -p build reports
     nvcc -lineinfo -arch=native src/main.cu --output-file=build/transpose

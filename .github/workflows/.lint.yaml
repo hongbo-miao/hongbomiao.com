@@ -127,7 +127,7 @@ name: . Lint
       ffi-rust-calculator:
         required: true
         type: boolean
-      grafana-hm-panel-plugin:
+      grafana-panel-plugin:
         required: true
         type: boolean
       spark-find-retired-people-scala:
@@ -306,7 +306,7 @@ jobs:
           uv run --locked poe lint-c-cpp-cpplint --repository=matlab/call-c-function-in-matlab --extensions=c,h --recursive matlab/call-c-function-in-matlab
           uv run --locked poe lint-c-cpp-cpplint --repository=matlab/call-c-function-in-matlab --extensions=c,h --recursive matlab/call-c-function-in-matlab
           uv run --locked poe lint-c-cpp-cpplint --repository=parallel-computing/cuda --extensions=cu,cuh --recursive parallel-computing/cuda
-          uv run --locked poe lint-c-cpp-cpplint --repository=parallel-computing/hm-nsight --extensions=cu,cuh --recursive parallel-computing/hm-nsight
+          uv run --locked poe lint-c-cpp-cpplint --repository=parallel-computing/nsight --extensions=cu,cuh --recursive parallel-computing/nsight
           uv run --locked poe lint-c-cpp-cpplint --repository=reverse-engineering/hello-c --extensions=c,h --recursive reverse-engineering/hello-c
           uv run --locked poe lint-c-cpp-cpplint --repository=reverse-engineering/hello-cpp --extensions=cpp,hpp --recursive reverse-engineering/hello-cpp
           uv run --locked poe lint-c-cpp-cpplint --repository=robotics/robot-operating-system/src/hm_cpp_package --extensions=cpp,hpp --recursive robotics/robot-operating-system
@@ -589,9 +589,9 @@ jobs:
         run: |
           npm run lint-javascript
 
-  lint-javascript-grafana-hm-panel-plugin:
-    name: JavaScript (grafana-hm-panel-plugin)
-    if: ${{ inputs.workflow || inputs.grafana-hm-panel-plugin }}
+  lint-javascript-grafana-panel-plugin:
+    name: JavaScript (grafana-panel-plugin)
+    if: ${{ inputs.workflow || inputs.grafana-panel-plugin }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -600,15 +600,15 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: data-visualization/grafana/hm-panel-plugin/.node-version
+          node-version-file: data-visualization/grafana/panel-plugin/.node-version
           cache: npm
-          cache-dependency-path: data-visualization/grafana/hm-panel-plugin/package-lock.json
+          cache-dependency-path: data-visualization/grafana/panel-plugin/package-lock.json
       - name: Install dependencies
-        working-directory: data-visualization/grafana/hm-panel-plugin
+        working-directory: data-visualization/grafana/panel-plugin
         run: |
           npm ci
       - name: Lint JavaScript
-        working-directory: data-visualization/grafana/hm-panel-plugin
+        working-directory: data-visualization/grafana/panel-plugin
         run: |
           npm run lint-javascript
 
@@ -1785,7 +1785,7 @@ jobs:
           uv run --locked poe lint-sql --dialect=postgres api/hasura-graphql-engine/migrations
           uv run --locked poe lint-sql --dialect=postgres api/hasura-graphql-engine/seeds
           uv run --locked poe lint-sql --dialect=postgres data-ingestion/airbyte/sources/postgres/production-iot
-          uv run --locked poe lint-sql --dialect=postgres data-storage/hm-pgbackrest/sql
+          uv run --locked poe lint-sql --dialect=postgres data-storage/pgbackrest/sql
           uv run --locked poe lint-sql --dialect=postgres data-storage/timescaledb/dummy_iot/migrations
           uv run --locked poe lint-sql --dialect=postgres data-storage/timescaledb/motor/migrations
           uv run --locked poe lint-sql --dialect=postgres kubernetes/data/postgres/opa_db/migrations

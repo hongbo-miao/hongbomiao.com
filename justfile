@@ -169,7 +169,7 @@ lint-c-cpp-cpplint:
     uv run poe lint-c-cpp-cpplint --repository=matlab/call-c-function-in-matlab --extensions=c,h --recursive matlab/call-c-function-in-matlab
     uv run poe lint-c-cpp-cpplint --repository=matlab/call-c-function-in-matlab --extensions=c,h --recursive matlab/call-c-function-in-matlab
     uv run poe lint-c-cpp-cpplint --repository=parallel-computing/cuda --extensions=cu,cuh --recursive parallel-computing/cuda
-    uv run poe lint-c-cpp-cpplint --repository=parallel-computing/hm-nsight --extensions=cu,cuh --recursive parallel-computing/hm-nsight
+    uv run poe lint-c-cpp-cpplint --repository=parallel-computing/nsight --extensions=cu,cuh --recursive parallel-computing/nsight
     uv run poe lint-c-cpp-cpplint --repository=reverse-engineering/hello-c --extensions=c,h --recursive reverse-engineering/hello-c
     uv run poe lint-c-cpp-cpplint --repository=reverse-engineering/hello-cpp --extensions=cpp,hpp --recursive reverse-engineering/hello-cpp
     uv run poe lint-c-cpp-cpplint --repository=robotics/robot-operating-system/src/hm_cpp_package --extensions=cpp,hpp --recursive robotics/robot-operating-system
@@ -433,7 +433,7 @@ lint-sql:
     uv run poe lint-sql --dialect=postgres api/hasura-graphql-engine/migrations
     uv run poe lint-sql --dialect=postgres api/hasura-graphql-engine/seeds
     uv run poe lint-sql --dialect=postgres data-ingestion/airbyte/sources/postgres/production-iot
-    uv run poe lint-sql --dialect=postgres data-storage/hm-pgbackrest/sql
+    uv run poe lint-sql --dialect=postgres data-storage/pgbackrest/sql
     uv run poe lint-sql --dialect=postgres data-storage/timescaledb/dummy_iot/migrations
     uv run poe lint-sql --dialect=postgres data-storage/timescaledb/motor/migrations
     uv run poe lint-sql --dialect=postgres kubernetes/data/postgres/opa_db/migrations
@@ -452,7 +452,7 @@ lint-sql-fix:
     uv run poe lint-sql-fix --dialect=postgres api/hasura-graphql-engine/migrations
     uv run poe lint-sql-fix --dialect=postgres api/hasura-graphql-engine/seeds
     uv run poe lint-sql-fix --dialect=postgres data-ingestion/airbyte/sources/postgres/production-iot
-    uv run poe lint-sql-fix --dialect=postgres data-storage/hm-pgbackrest/sql
+    uv run poe lint-sql-fix --dialect=postgres data-storage/pgbackrest/sql
     uv run poe lint-sql-fix --dialect=postgres data-storage/timescaledb/dummy_iot/migrations
     uv run poe lint-sql-fix --dialect=postgres data-storage/timescaledb/motor/migrations
     uv run poe lint-sql-fix --dialect=postgres kubernetes/data/postgres/opa_db/migrations
@@ -739,7 +739,7 @@ static-type-check-python:
 static-type-check-typescript:
     cd api/api-node && just static-type-check-typescript
     cd ethereum && just static-type-check-typescript
-    cd data-visualization/grafana/hm-panel-plugin && just static-type-check-typescript
+    cd data-visualization/grafana/panel-plugin && just static-type-check-typescript
     cd mobile/mobile-react-native && just static-type-check-typescript
     cd web && just static-type-check-typescript
     cd web/playwright && just static-type-check-typescript
