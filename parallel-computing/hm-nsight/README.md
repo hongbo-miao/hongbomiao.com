@@ -21,14 +21,14 @@ Think of the GPU as a very fast factory:
 1. **Copy**: is it faster to send 256 MiB to the GPU from pageable memory or from pinned memory?
 2. **Kernel**: is it faster to transpose a matrix (turn its rows into columns) the naive way or the tiled way?
 
-It runs these four steps, one after another:
+Each question has two options. The program tries all four, one after another, so you can compare them:
 
 ```mermaid
 flowchart TD
-  pageable["Step 1: pageable copy"] --> input["input (on the GPU)"]
-  pinned["Step 2: pinned copy"] --> input
-  input --> naive["Step 3: naive transpose"]
-  input --> tiled["Step 4: tiled transpose"]
+  pageable["Copy option A: pageable"] --> input["input (on the GPU)"]
+  pinned["Copy option B: pinned"] --> input
+  input --> naive["Kernel option A: naive"]
+  input --> tiled["Kernel option B: tiled"]
   naive --> output["output (on the GPU)"]
   tiled --> output
 ```
