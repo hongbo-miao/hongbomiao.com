@@ -42,7 +42,10 @@ class TestSplitQuestions:
 
 class TestRunSql:
     def test_cannot_change_the_database(self) -> None:
-        result = shop.run_sql(shop.build_database(), "DELETE FROM orders")
+        connection = shop.build_database()
+
+        shop.run_sql(connection, "PRAGMA query_only = OFF")
+        result = shop.run_sql(connection, "DELETE FROM orders")
 
         assert result == "Error: attempt to write a readonly database"
 

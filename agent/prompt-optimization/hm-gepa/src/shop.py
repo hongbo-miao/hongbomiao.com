@@ -87,7 +87,6 @@ def build_database(seed: int = 0) -> sqlite3.Connection:
     connection.executemany("INSERT INTO products VALUES (?, ?, ?, ?)", products)
     connection.executemany("INSERT INTO orders VALUES (?, ?, ?, ?, ?, ?)", orders)
     connection.commit()
-    connection.execute("PRAGMA query_only = ON")
     return connection
 
 
@@ -102,6 +101,7 @@ def run_sql(connection: sqlite3.Connection, query: str) -> str:
 
     try:
         with DATABASE_LOCK:
+            connection.execute("PRAGMA query_only = ON")
             connection.set_progress_handler(stop_long_query, 1000)
             cursor = connection.execute(query)
             rows = cursor.fetchmany(MAX_RESULT_ROWS + 1)
