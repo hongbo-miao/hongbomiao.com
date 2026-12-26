@@ -1,0 +1,9 @@
+engine := "/Users/Shared/Epic Games/UE_5.9/Engine"
+project := justfile_directory() / "UnrealRenderer.uproject"
+
+# Without -NoHotReload, an open Unreal Editor makes the build produce a library that is never loaded
+build:
+    "{{ engine }}/Build/BatchFiles/Mac/Build.sh" UnrealRendererEditor Mac Development -project="{{ project }}" -waitmutex -NoHotReload
+
+dev: build
+    "{{ engine }}/Binaries/Mac/UnrealEditor.app/Contents/MacOS/UnrealEditor" "{{ project }}" -game -windowed -ResX=1280 -ResY=720 -nosplash
