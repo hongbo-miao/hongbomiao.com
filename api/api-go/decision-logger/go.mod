@@ -3,7 +3,7 @@ module github.com/hongbo-miao/lab/api/api-go/decision-logger
 go 1.26.12
 
 require (
-	github.com/gin-contrib/gzip v1.2.10
+	github.com/gin-contrib/gzip v1.2.11
 	github.com/gin-contrib/logger v1.2.13
 	github.com/gin-gonic/gin v1.12.0
 	github.com/joho/godotenv v1.5.1
