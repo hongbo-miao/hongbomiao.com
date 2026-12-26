@@ -1,10 +1,9 @@
 import math
 
+from shared.constants.vehicle import REAR_AXLE_OFFSET_M, WHEELBASE_M
 from tracking.types.lane_state import LaneState
 from tracking.utils.get_lane_point import get_lane_point
 
-WHEELBASE_M = 2.47
-REAR_AXLE_OFFSET_M = 1.42
 MIN_LOOKAHEAD_M = 5.0
 LOOKAHEAD_TIME_S = 0.7
 

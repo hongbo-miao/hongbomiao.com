@@ -10,7 +10,9 @@ def find_lane_line_points(
     max_distance_m: float = 30.0,
 ) -> np.ndarray:
     """Return the road positions of the lane lines, with one point per line in each image row."""
-    is_line = np.pad(labels == SemanticClass.LANE_LINE, ((0, 0), (1, 1))).astype(np.int8)
+    is_line = np.pad(labels == SemanticClass.LANE_LINE, ((0, 0), (1, 1))).astype(
+        np.int8,
+    )
     changes = np.diff(is_line, axis=1)
     # Both lists are ordered by row and then by column, so the starts and ends match
     rows, starts = np.nonzero(changes == 1)

@@ -2,6 +2,7 @@ import logging
 
 from metadrive.component.sensors.rgb_camera import RGBCamera
 from metadrive.component.sensors.semantic_camera import SemanticCamera
+from metadrive.constants import TerrainProperty
 from metadrive.envs.metadrive_env import MetaDriveEnv
 from metadrive.obs.observation_base import DummyObservation
 from simulation.types.camera_config import CameraConfig
@@ -10,6 +11,8 @@ from simulation.types.camera_config import CameraConfig
 ROAD_BLOCKS = "SCCSC"
 STEP_DURATION_S = 0.1
 MAX_STEP_COUNT = 1200
+MAP_SIZE_M = 1024
+MAP_PIXELS_PER_METER = 16
 
 
 def create_environment(
@@ -29,8 +32,11 @@ def create_environment(
     if chase_camera_size is not None:
         sensors["chase_camera"] = (RGBCamera, *chase_camera_size)
 
+    # The map is one texture. If it is wider than the GPU limit, often 16384, lane lines disappear
+    TerrainProperty.get_semantic_map_pixel_per_meter = lambda: MAP_PIXELS_PER_METER
     environment = MetaDriveEnv(
         {
+            "map_region_size": MAP_SIZE_M,
             "map": ROAD_BLOCKS,
             "start_seed": seed,
             "num_scenarios": 1,

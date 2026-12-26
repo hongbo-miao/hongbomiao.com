@@ -1,11 +1,14 @@
 import numpy as np
+from shared.constants.vehicle import REAR_AXLE_OFFSET_M
+from shared.types.odometry import Odometry
 from tracking.types.lane_state import LaneState
 from tracking.utils.calculate_lane_distances import calculate_lane_distances
 
 LANE_WIDTH_M = 3.5
-MAX_LINE_RESIDUAL_M = 0.6
 MIN_POINT_COUNT = 8
-UPDATE_ITERATION_COUNT = 3
+# How far ahead to match lines, and how far a point may be from its line. Start near the car,
+# because a small heading error can put far points on the wrong line
+MATCHING_STAGES_M = ((12.0, 1.2), (20.0, 0.9), (30.0, 0.6))
 # How much the offset, heading and curvature can change in one second beyond the prediction
 PROCESS_NOISE_PER_S = np.array([0.1, 0.05, 0.03])
 
@@ -26,14 +29,22 @@ class LaneTracker:
     def lane(self) -> LaneState:
         return LaneState(*self.state.tolist())
 
-    def predict(self, speed_mps: float, yaw_rate_radps: float, duration_s: float) -> None:
-        """Move the lane backward by the distance that the car drove forward."""
-        distance_m = speed_mps * duration_s
+    def predict(self, odometry: Odometry, duration_s: float) -> None:
+        """
+        Move the lane backward by the distance that the car drove forward.
+
+        A car turns around its rear axle, so turning also moves its center sideways.
+        """
+        distance_m = odometry.speed_mps * duration_s
+        turned_rad = odometry.yaw_rate_radps * duration_s
         offset_m, heading_rad, curvature_per_m = self.state
         self.state = np.array(
             [
-                offset_m + heading_rad * distance_m + curvature_per_m * distance_m**2 / 2,
-                heading_rad + curvature_per_m * distance_m - yaw_rate_radps * duration_s,
+                offset_m
+                + heading_rad * distance_m
+                + curvature_per_m * distance_m**2 / 2
+                - REAR_AXLE_OFFSET_M * turned_rad,
+                heading_rad + curvature_per_m * distance_m - turned_rad,
                 curvature_per_m,
             ],
         )
@@ -52,17 +63,20 @@ class LaneTracker:
         """Correct the lane so that its lines pass through the points."""
         prior_state = self.state
         prior_information = np.linalg.inv(self.covariance)
-        for _ in range(UPDATE_ITERATION_COUNT):
-            distances_m = calculate_lane_distances(line_points, self.lane)
+        information = prior_information
+        for range_m, max_residual_m in MATCHING_STAGES_M:
+            points = line_points[line_points[:, 0] < range_m]
+            distances_m = calculate_lane_distances(points, self.lane)
             # Lines are half a lane from the center, then one full lane apart
-            nearest_lines_m = (np.floor(distances_m / LANE_WIDTH_M) + 0.5) * LANE_WIDTH_M
+            nearest_lines_m = (
+                np.floor(distances_m / LANE_WIDTH_M) + 0.5
+            ) * LANE_WIDTH_M
             residuals_m = nearest_lines_m - distances_m
-            is_inlier = np.abs(residuals_m) < MAX_LINE_RESIDUAL_M
+            is_inlier = np.abs(residuals_m) < max_residual_m
             if is_inlier.sum() < MIN_POINT_COUNT:
-                self.state = prior_state
-                return
+                continue
 
-            points = line_points[is_inlier]
+            points = points[is_inlier]
             jacobian = self._calculate_jacobian(points)
             # Far points are less certain, because each pixel covers more road there
             weights = 1 / (0.1 + 0.02 * points[:, 0]) ** 2
@@ -81,7 +95,11 @@ class LaneTracker:
         for index in range(len(self.state)):
             change = np.zeros(3)
             change[index] = step
-            distances_after = calculate_lane_distances(points, LaneState(*(self.state + change)))
-            distances_before = calculate_lane_distances(points, LaneState(*(self.state - change)))
+            distances_after = calculate_lane_distances(
+                points, LaneState(*(self.state + change)),
+            )
+            distances_before = calculate_lane_distances(
+                points, LaneState(*(self.state - change)),
+            )
             columns.append((distances_after - distances_before) / (2 * step))
         return np.stack(columns, axis=-1)

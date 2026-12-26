@@ -19,7 +19,8 @@ def find_obstacle_points(
     rows = labels.shape[0] - 1 - is_vehicle[::-1, columns].argmax(axis=0)
     is_below_horizon = rows > camera_config.height_px // 2
     return project_pixels_to_road(
-        rows[is_below_horizon],
+        # The bottom edge of the pixel, half a pixel below its center
+        rows[is_below_horizon] + 0.5,
         columns[is_below_horizon],
         camera_config,
     )

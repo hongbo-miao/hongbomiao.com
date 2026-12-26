@@ -1,11 +1,12 @@
 import numpy as np
+from shared.constants.vehicle import FRONT_BUMPER_OFFSET_M
 from tracking.types.lane_state import LaneState
 from tracking.types.lead_vehicle import LeadVehicle
 from tracking.utils.calculate_lane_distances import calculate_lane_distances
 
-FRONT_BUMPER_OFFSET_M = 2.26
 LANE_HALF_WIDTH_M = 1.2
 MIN_POINT_COUNT = 3
+TIRE_TO_BUMPER_M = 0.8
 MAX_GAP_JUMP_M = 8.0
 MAX_MISSED_DURATION_S = 1.0
 ACCELERATION_NOISE_MPS2 = 3.0
@@ -76,5 +77,6 @@ class LeadVehicleTracker:
         distances_m = obstacle_points[np.abs(lane_distances_m) < LANE_HALF_WIDTH_M, 0]
         if len(distances_m) < MIN_POINT_COUNT:
             return None
-        # The closest points, without trusting a single wrong pixel
-        return float(np.quantile(distances_m, 0.2)) - FRONT_BUMPER_OFFSET_M
+        # Only the tires touch the road, so use the closest points. The bumper is behind the tires
+        tire_distance_m = float(np.quantile(distances_m, 0.1))
+        return tire_distance_m - TIRE_TO_BUMPER_M - FRONT_BUMPER_OFFSET_M
