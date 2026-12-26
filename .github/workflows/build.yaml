@@ -73,7 +73,7 @@ jobs:
               - '.github/workflows/build.yaml'
               - 'kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/**'
             hm-dash-parquet-visualizer:
-              - 'data-visualization/hm-dash/parquet-visualizer/**'
+              - 'data-visualization/dash/parquet-visualizer/**'
             hm-kafka-iot-kafka-connect:
               - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
@@ -123,17 +123,17 @@ jobs:
               - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
-              - 'data-processing/hm-spark/applications/find-retired-people-python/**'
+              - 'data-processing/spark/applications/find-retired-people-python/**'
             hm-spark-find-retired-people-scala:
               - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
-              - 'data-processing/hm-spark/applications/find-retired-people-scala/**'
+              - 'data-processing/spark/applications/find-retired-people-scala/**'
             hm-spark-ingest-from-s3-to-kafka:
               - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
-              - 'data-processing/hm-spark/applications/ingest-from-s3-to-kafka/**'
+              - 'data-processing/spark/applications/ingest-from-s3-to-kafka/**'
             hm-traefik:
               - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
@@ -301,7 +301,7 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-spark-find-retired-people-python
-      file: ./data-processing/hm-spark/applications/find-retired-people-python/Dockerfile
+      file: ./data-processing/spark/applications/find-retired-people-python/Dockerfile
       push: true
 
   build-hm-spark-find-retired-people-scala:
@@ -311,7 +311,7 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-spark-find-retired-people-scala
-      file: ./data-processing/hm-spark/applications/find-retired-people-scala/Dockerfile
+      file: ./data-processing/spark/applications/find-retired-people-scala/Dockerfile
       push: true
 
   build-hm-spark-ingest-from-s3-to-kafka:
@@ -321,7 +321,7 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-spark-ingest-from-s3-to-kafka
-      file: ./data-processing/hm-spark/applications/ingest-from-s3-to-kafka/Dockerfile
+      file: ./data-processing/spark/applications/ingest-from-s3-to-kafka/Dockerfile
       push: true
 
   build-hm-kafka-iot-kafka-connect:
@@ -371,8 +371,8 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-dash-parquet-visualizer
-      context: ./data-visualization/hm-dash/parquet-visualizer
-      file: ./data-visualization/hm-dash/parquet-visualizer/Dockerfile
+      context: ./data-visualization/dash/parquet-visualizer
+      file: ./data-visualization/dash/parquet-visualizer/Dockerfile
       push: true
 
   build-hm-opal-client:

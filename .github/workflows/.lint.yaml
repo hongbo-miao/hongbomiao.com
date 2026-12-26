@@ -130,10 +130,7 @@ name: . Lint
       grafana-hm-panel-plugin:
         required: true
         type: boolean
-      hm-spark-find-retired-people-scala:
-        required: true
-        type: boolean
-      hm-spark-ingest-from-s3-to-kafka:
+      spark-find-retired-people-scala:
         required: true
         type: boolean
       hm-text-processing-rs:
@@ -191,6 +188,9 @@ name: . Lint
         required: true
         type: boolean
       relate:
+        required: true
+        type: boolean
+      spark-ingest-from-s3-to-kafka:
         required: true
         type: boolean
       temporal-api-server:
@@ -1673,8 +1673,8 @@ jobs:
           cargo clippy --locked
 
   lint-scala-hm-spark-find-retired-people-scala:
-    name: Scala (hm-spark-find-retired-people-scala)
-    if: ${{ inputs.workflow || inputs.hm-spark-find-retired-people-scala }}
+    name: Scala (spark-find-retired-people-scala)
+    if: ${{ inputs.workflow || inputs.spark-find-retired-people-scala }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1685,21 +1685,21 @@ jobs:
         with:
           distribution: corretto
           cache: sbt
-          java-version-file: data-processing/hm-spark/applications/find-retired-people-scala/.java-version
+          java-version-file: data-processing/spark/applications/find-retired-people-scala/.java-version
       - name: Set up sbt
         uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895 # v1.6.1
       - name: Lint Scala (Scalafmt)
-        working-directory: data-processing/hm-spark/applications/find-retired-people-scala
+        working-directory: data-processing/spark/applications/find-retired-people-scala
         run: |
           sbt scalafmtCheckAll
       - name: Lint Scala (Scalafix)
-        working-directory: data-processing/hm-spark/applications/find-retired-people-scala
+        working-directory: data-processing/spark/applications/find-retired-people-scala
         run: |
           sbt 'scalafixAll --check'
 
   lint-scala-hm-spark-ingest-from-s3-to-kafka:
-    name: Scala (hm-spark-ingest-from-s3-to-kafka)
-    if: ${{ inputs.workflow || inputs.hm-spark-ingest-from-s3-to-kafka }}
+    name: Scala (spark-ingest-from-s3-to-kafka)
+    if: ${{ inputs.workflow || inputs.spark-ingest-from-s3-to-kafka }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -1710,15 +1710,15 @@ jobs:
         with:
           distribution: corretto
           cache: sbt
-          java-version-file: data-processing/hm-spark/applications/ingest-from-s3-to-kafka/.java-version
+          java-version-file: data-processing/spark/applications/ingest-from-s3-to-kafka/.java-version
       - name: Set up sbt
         uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895 # v1.6.1
       - name: Lint Scala (Scalafmt)
-        working-directory: data-processing/hm-spark/applications/ingest-from-s3-to-kafka
+        working-directory: data-processing/spark/applications/ingest-from-s3-to-kafka
         run: |
           sbt scalafmtCheckAll
       - name: Lint Scala (Scalafix)
-        working-directory: data-processing/hm-spark/applications/ingest-from-s3-to-kafka
+        working-directory: data-processing/spark/applications/ingest-from-s3-to-kafka
         run: |
           sbt 'scalafixAll --check'
 

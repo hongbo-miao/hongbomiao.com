@@ -43,16 +43,16 @@ name: . Test Computing
       hm-ray:
         required: true
         type: boolean
-      hm-ray-calculate:
-        required: true
-        type: boolean
-      hm-ray-daft-analysis:
-        required: true
-        type: boolean
-      hm-ray-process-flight-data:
-        required: true
-        type: boolean
       hm-skypilot:
+        required: true
+        type: boolean
+      ray-calculate:
+        required: true
+        type: boolean
+      ray-daft-analysis:
+        required: true
+        type: boolean
+      ray-process-flight-data:
         required: true
         type: boolean
 
@@ -175,13 +175,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: parallel-computing/hm-taichi/count-primes/.python-version
+          python-version-file: parallel-computing/taichi/count-primes/.python-version
       - name: Install dependencies
-        working-directory: parallel-computing/hm-taichi/count-primes
+        working-directory: parallel-computing/taichi/count-primes
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: parallel-computing/hm-taichi/count-primes
+        working-directory: parallel-computing/taichi/count-primes
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -189,7 +189,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: parallel-computing/hm-taichi/count-primes
+          directory: parallel-computing/taichi/count-primes
           flags: ${{ github.job }}
 
   taichi-fluid-solver-test:
@@ -208,13 +208,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: parallel-computing/hm-taichi/fluid-solver/.python-version
+          python-version-file: parallel-computing/taichi/fluid-solver/.python-version
       - name: Install dependencies
-        working-directory: parallel-computing/hm-taichi/fluid-solver
+        working-directory: parallel-computing/taichi/fluid-solver
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: parallel-computing/hm-taichi/fluid-solver
+        working-directory: parallel-computing/taichi/fluid-solver
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -222,7 +222,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: parallel-computing/hm-taichi/fluid-solver
+          directory: parallel-computing/taichi/fluid-solver
           flags: ${{ github.job }}
 
   triton-test:
@@ -343,13 +343,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: cloud-computing/hm-ray/hm-ray/.python-version
+          python-version-file: cloud-computing/ray/hm-ray/.python-version
       - name: Install dependencies
-        working-directory: cloud-computing/hm-ray/hm-ray
+        working-directory: cloud-computing/ray/hm-ray
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: cloud-computing/hm-ray/hm-ray
+        working-directory: cloud-computing/ray/hm-ray
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -357,12 +357,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: cloud-computing/hm-ray/hm-ray
+          directory: cloud-computing/ray/hm-ray
           flags: ${{ github.job }}
 
   ray-calculate-test:
     name: Ray (calculate) | Test
-    if: ${{ inputs.workflow || inputs.hm-ray-calculate }}
+    if: ${{ inputs.workflow || inputs.ray-calculate }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -376,13 +376,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: cloud-computing/hm-ray/applications/calculate/.python-version
+          python-version-file: cloud-computing/ray/applications/calculate/.python-version
       - name: Install dependencies
-        working-directory: cloud-computing/hm-ray/applications/calculate
+        working-directory: cloud-computing/ray/applications/calculate
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: cloud-computing/hm-ray/applications/calculate
+        working-directory: cloud-computing/ray/applications/calculate
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -390,12 +390,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: cloud-computing/hm-ray/applications/calculate
+          directory: cloud-computing/ray/applications/calculate
           flags: ${{ github.job }}
 
   ray-daft-analysis-test:
     name: Ray (daft-analysis) | Test
-    if: ${{ inputs.workflow || inputs.hm-ray-daft-analysis }}
+    if: ${{ inputs.workflow || inputs.ray-daft-analysis }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -409,13 +409,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: cloud-computing/hm-ray/applications/daft-analysis/.python-version
+          python-version-file: cloud-computing/ray/applications/daft-analysis/.python-version
       - name: Install dependencies
-        working-directory: cloud-computing/hm-ray/applications/daft-analysis
+        working-directory: cloud-computing/ray/applications/daft-analysis
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: cloud-computing/hm-ray/applications/daft-analysis
+        working-directory: cloud-computing/ray/applications/daft-analysis
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -423,12 +423,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: cloud-computing/hm-ray/applications/daft-analysis
+          directory: cloud-computing/ray/applications/daft-analysis
           flags: ${{ github.job }}
 
   ray-process-flight-data-test:
     name: Ray (process-flight-data) | Test
-    if: ${{ inputs.workflow || inputs.hm-ray-process-flight-data }}
+    if: ${{ inputs.workflow || inputs.ray-process-flight-data }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -442,13 +442,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: cloud-computing/hm-ray/applications/process-flight-data/.python-version
+          python-version-file: cloud-computing/ray/applications/process-flight-data/.python-version
       - name: Install dependencies
-        working-directory: cloud-computing/hm-ray/applications/process-flight-data
+        working-directory: cloud-computing/ray/applications/process-flight-data
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: cloud-computing/hm-ray/applications/process-flight-data
+        working-directory: cloud-computing/ray/applications/process-flight-data
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -456,7 +456,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: cloud-computing/hm-ray/applications/process-flight-data
+          directory: cloud-computing/ray/applications/process-flight-data
           flags: ${{ github.job }}
 
   skypilot-test:

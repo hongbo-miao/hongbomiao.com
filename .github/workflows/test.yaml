@@ -376,6 +376,8 @@ jobs:
               - 'autonomy/camera-radar-fusion/**'
             camera-radar-lidar-fusion:
               - 'autonomy/camera-radar-lidar-fusion/**'
+            cocoindex-embed-markdown-to-postgres:
+              - 'data-processing/cocoindex/flows/embed-markdown-to-postgres/**'
             convert-lerobot-to-lance:
               - 'data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance/**'
               - 'data-processing/convert-robot-data-to-lance/recording-lance/**'
@@ -387,6 +389,14 @@ jobs:
             convert-rrd-to-lance:
               - 'data-processing/convert-robot-data-to-lance/convert-rrd-to-lance/**'
               - 'data-processing/convert-robot-data-to-lance/recording-lance/**'
+            cudf-analyze-transactions:
+              - 'data-analytics/cudf/analyze-transactions/**'
+            daft-analyze-transactions:
+              - 'data-analytics/daft/analyze-transactions/**'
+            dash-csv-visualizer:
+              - 'data-visualization/dash/csv-visualizer/**'
+            dash-parquet-visualizer:
+              - 'data-visualization/dash/parquet-visualizer/**'
             decode-can-blf-data:
               - 'embedded-system/decode-can-blf-data/**'
             decode-can-mf4-data:
@@ -397,6 +407,16 @@ jobs:
               - 'large-language-model-architecture/dense-transformer/**'
             doris-arrow-flight-sql-client:
               - 'data-storage/doris/storage-compute-decoupled/arrow-flight-sql-client/**'
+            duckdb-query-amazon-s3:
+              - 'data-storage/duckdb/query-amazon-s3/**'
+            duckdb-query-duckdb:
+              - 'data-storage/duckdb/query-duckdb/**'
+            duckdb-query-lance:
+              - 'data-storage/duckdb/query-lance/**'
+            duckdb-query-parquet:
+              - 'data-storage/duckdb/query-parquet/**'
+            duckdb-query-protobuf:
+              - 'data-storage/duckdb/query-protobuf/**'
             dust-dds-publisher:
               - 'data-transport/dust-dds/dust-dds-publisher/**'
             dust-dds-subscriber:
@@ -450,6 +470,8 @@ jobs:
               - 'evolutionary-algorithm/genetic-algorithm/**'
             gnu-radio-receiver:
               - 'wireless/software-defined-radio/gnu-radio-receiver/**'
+            gradio-classify-image:
+              - 'machine-learning/gradio/applications/classify-image/**'
             grafana-hm-dashboard:
               - 'data-visualization/grafana/hm-dashboard/**'
             grafana-hm-panel-plugin:
@@ -478,24 +500,14 @@ jobs:
               - 'data-processing/flink/applications/postgres-to-paimon/flink/**'
             flink-stream-ai-inference:
               - 'data-processing/flink/applications/stream-ai-inference/triage-and-answer-support-ticket/**'
-            hm-cocoindex-embed-markdown-to-postgres:
-              - 'data-processing/hm-cocoindex/flows/embed-markdown-to-postgres/**'
             hm-confluent-schema-registry:
               - 'kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/**'
             hm-crawl4ai:
               - 'data-crawling/hm-crawl4ai/**'
-            hm-cudf-analyze-transactions:
-              - 'data-analytics/hm-cudf/analyze-transactions/**'
             hm-cuml:
               - 'machine-learning/hm-cuml/**'
             hm-cupy:
               - 'data-analytics/hm-cupy/**'
-            hm-daft-analyze-transactions:
-              - 'data-analytics/hm-daft/analyze-transactions/**'
-            hm-dash-csv-visualizer:
-              - 'data-visualization/hm-dash/csv-visualizer/**'
-            hm-dash-parquet-visualizer:
-              - 'data-visualization/hm-dash/parquet-visualizer/**'
             hm-dbos:
               - 'data-orchestration/hm-dbos/**'
             hm-deepspeed:
@@ -504,16 +516,6 @@ jobs:
               - 'audio/speaker-diarization/hm-diart/**'
             hm-docling:
               - 'data-extraction/hm-docling/**'
-            hm-duckdb-query-amazon-s3:
-              - 'data-storage/hm-duckdb/query-amazon-s3/**'
-            hm-duckdb-query-duckdb:
-              - 'data-storage/hm-duckdb/query-duckdb/**'
-            hm-duckdb-query-lance:
-              - 'data-storage/hm-duckdb/query-lance/**'
-            hm-duckdb-query-parquet:
-              - 'data-storage/hm-duckdb/query-parquet/**'
-            hm-duckdb-query-protobuf:
-              - 'data-storage/hm-duckdb/query-protobuf/**'
             hm-deepeval:
               - 'large-language-model-evaluation/hm-deepeval/**'
             hm-faster-whisper:
@@ -530,8 +532,6 @@ jobs:
               - 'agent/prompt-optimization/hm-gepa/**'
             hm-gliner:
               - 'named-entity-recognition/hm-gliner/**'
-            hm-gradio-classify-image:
-              - 'machine-learning/hm-gradio/applications/classify-image/**'
             hm-hydra-zen:
               - 'machine-learning/configuration-management/hm-hydra-zen/**'
             hm-imagebind:
@@ -546,30 +546,28 @@ jobs:
               - 'data-processing/kafka/kafka-connect-cluster/logging-kafka-connect/**'
             hm-kafka-opa-kafka-connect:
               - 'data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/**'
-            hm-kubeflow-calculate:
-              - 'machine-learning/hm-kubeflow/pipelines/calculate/**'
-            hm-kubeflow-classify-mnist:
-              - 'machine-learning/hm-kubeflow/pipelines/classify-mnist/**'
+            kubeflow-calculate:
+              - 'machine-learning/kubeflow/pipelines/calculate/**'
             hm-lancedb:
               - 'data-storage/hm-lancedb/**'
-            hm-langgraph-chat-pdf:
-              - 'large-language-model-application/hm-langgraph/applications/chat-pdf/**'
+            kubeflow-classify-mnist:
+              - 'machine-learning/kubeflow/pipelines/classify-mnist/**'
             hm-librosa:
               - 'audio/audio-signal-analysis/hm-librosa/**'
             hm-lightgbm:
               - 'ensemble-learning/boosting/hm-lightgbm/**'
-            hm-llama-index-chat-pdf:
-              - 'large-language-model-application/hm-llama-index/applications/chat-pdf/**'
+            langgraph-chat-pdf:
+              - 'large-language-model-application/langgraph/applications/chat-pdf/**'
             hm-locust:
               - 'load-testing/hm-locust/**'
             hm-marimo:
               - 'data-analytics/hm-marimo/**'
-            hm-metaflow-greet:
-              - 'machine-learning/hm-metaflow/flows/greet/**'
+            llama-index-chat-pdf:
+              - 'large-language-model-application/llama-index/applications/chat-pdf/**'
             hm-mineru:
               - 'data-extraction/hm-mineru/**'
-            hm-mlflow-classify-mnist:
-              - 'machine-learning/hm-mlflow/experiments/classify-mnist/**'
+            metaflow-greet:
+              - 'machine-learning/metaflow/flows/greet/**'
             hm-mlx-lm:
               - 'large-language-model-inference/hm-mlx-lm/**'
             hm-model2vec:
@@ -596,16 +594,16 @@ jobs:
               - 'large-language-model-inference/hm-optimum/**'
             hm-optuna:
               - 'machine-learning/hyperparameter-optimization/hm-optuna/**'
-            hm-pandas-analyze-transactions:
-              - 'data-analytics/hm-pandas/analyze-transactions/**'
-            hm-pathway-aggregate-hourly-events:
-              - 'data-processing/hm-pathway/pipelines/aggregate-hourly-events/**'
+            mlflow-classify-mnist:
+              - 'machine-learning/mlflow/experiments/classify-mnist/**'
+            pandas-analyze-transactions:
+              - 'data-analytics/pandas/analyze-transactions/**'
             hm-pgbackrest:
               - 'data-storage/hm-pgbackrest/**'
-            hm-polars-analyze-transactions-cpu:
-              - 'data-analytics/hm-polars/analyze-transactions-cpu/**'
-            hm-polars-analyze-transactions-gpu:
-              - 'data-analytics/hm-polars/analyze-transactions-gpu/**'
+            pathway-aggregate-hourly-events:
+              - 'data-processing/pathway/pipelines/aggregate-hourly-events/**'
+            polars-analyze-transactions-cpu:
+              - 'data-analytics/polars/analyze-transactions-cpu/**'
             hm-prefect-calculate:
               - 'data-orchestration/hm-prefect/workflows/calculate/**'
             hm-prefect-daft-analysis:
@@ -626,60 +624,60 @@ jobs:
               - 'security/hm-prowler/**'
             hm-pulumi:
               - 'infrastructure/hm-pulumi/**'
-            hm-pydantic-ai-chat-pdf:
-              - 'large-language-model-application/hm-pydantic-ai/applications/chat-pdf/**'
+            polars-analyze-transactions-gpu:
+              - 'data-analytics/polars/analyze-transactions-gpu/**'
             hm-pygwalker:
               - 'data-visualization/hm-pygwalker/**'
-            hm-pyvista-mount-saint-helens:
-              - 'computer-vision/hm-pyvista/mount-saint-helens/**'
+            pydantic-ai-chat-pdf:
+              - 'large-language-model-application/pydantic-ai/applications/chat-pdf/**'
             hm-ray:
-              - 'cloud-computing/hm-ray/hm-ray/**'
-            hm-ray-calculate:
-              - 'cloud-computing/hm-ray/applications/calculate/**'
-            hm-ray-daft-analysis:
-              - 'cloud-computing/hm-ray/applications/daft-analysis/**'
-            hm-ray-process-flight-data:
-              - 'cloud-computing/hm-ray/applications/process-flight-data/**'
+              - 'cloud-computing/ray/hm-ray/**'
+            pyvista-mount-saint-helens:
+              - 'computer-vision/pyvista/mount-saint-helens/**'
+            ray-calculate:
+              - 'cloud-computing/ray/applications/calculate/**'
+            ray-daft-analysis:
+              - 'cloud-computing/ray/applications/daft-analysis/**'
             hm-scikit-learn:
               - 'machine-learning/hm-scikit-learn/**'
             hm-serial:
               - 'embedded-system/hm-serial/**'
             hm-sglang:
-              - 'large-language-model-inference/hm-sglang/hm-sglang/**'
+              - 'large-language-model-inference/sglang/hm-sglang/**'
             llama-factory:
               - 'large-language-model-post-training/fine-tuning/llama-factory/**'
             national-instruments-veristand:
               - 'hardware-in-the-loop/national-instruments/veristand/veristand/**'
+            ray-process-flight-data:
+              - 'cloud-computing/ray/applications/process-flight-data/**'
+            spark-analyze-coffee-customers:
+              - 'data-processing/spark/applications/analyze-coffee-customers/**'
+            spark-find-retired-people-python:
+              - 'data-processing/spark/applications/find-retired-people-python/**'
+            spark-find-retired-people-scala:
+              - 'data-processing/spark/applications/find-retired-people-scala/**'
+            spark-find-taxi-top-routes:
+              - 'data-processing/spark/applications/find-taxi-top-routes/**'
+            spark-find-taxi-top-routes-sql:
+              - 'data-processing/spark/applications/find-taxi-top-routes-sql/**'
+            spark-ingest-from-s3-to-kafka:
+              - 'data-processing/spark/applications/ingest-from-s3-to-kafka/**'
+            spark-recommend-movies:
+              - 'data-processing/spark/applications/recommend-movies/**'
+            spark-spark-connect:
+              - 'data-processing/spark/applications/spark-connect/**'
             specforge:
               - 'large-language-model-inference/speculative-decoding/specforge/**'
             hm-silero-vad:
               - 'audio/voice-activity-detection/hm-silero-vad/**'
             hm-skypilot:
               - 'cloud-computing/hm-skypilot/**'
-            hm-spark-analyze-coffee-customers:
-              - 'data-processing/hm-spark/applications/analyze-coffee-customers/**'
-            hm-spark-find-retired-people-python:
-              - 'data-processing/hm-spark/applications/find-retired-people-python/**'
-            hm-spark-find-retired-people-scala:
-              - 'data-processing/hm-spark/applications/find-retired-people-scala/**'
-            hm-spark-find-taxi-top-routes:
-              - 'data-processing/hm-spark/applications/find-taxi-top-routes/**'
-            hm-spark-find-taxi-top-routes-sql:
-              - 'data-processing/hm-spark/applications/find-taxi-top-routes-sql/**'
-            hm-spark-ingest-from-s3-to-kafka:
-              - 'data-processing/hm-spark/applications/ingest-from-s3-to-kafka/**'
-            hm-spark-recommend-movies:
-              - 'data-processing/hm-spark/applications/recommend-movies/**'
-            hm-spark-spark-connect:
-              - 'data-processing/hm-spark/applications/spark-connect/**'
-            hm-streamlit-live-line-chart:
-              - 'data-visualization/hm-streamlit/applications/live-line-chart/**'
-            hm-streamlit-map:
-              - 'data-visualization/hm-streamlit/applications/map/**'
+            streamlit-live-line-chart:
+              - 'data-visualization/streamlit/applications/live-line-chart/**'
             hm-sunpy:
               - 'scientific-computing/hm-sunpy/**'
-            hm-supervision-detect-objects:
-              - 'computer-vision/hm-supervision/detect-objects/**'
+            streamlit-map:
+              - 'data-visualization/streamlit/applications/map/**'
             hm-swift:
               - 'large-language-model-post-training/fine-tuning/hm-swift/**'
             hm-text-processing-rs:
@@ -799,7 +797,7 @@ jobs:
             paimon-postgres-to-paimon-flink:
               - 'data-storage/paimon/postgres-to-paimon/flink/**'
             plotly-heatmap:
-              - 'data-visualization/hm-plotly/heatmap/**'
+              - 'data-visualization/plotly/heatmap/**'
             post-training-quantization:
               - 'large-language-model-post-training/post-training-quantization/**'
             production-aws-glue-spark-scripts:
@@ -886,14 +884,16 @@ jobs:
               - 'large-language-model-post-training/fine-tuning/supervised-fine-tuning/low-rank-adaptation/**'
             supervised-fine-tuning-quantized-low-rank-adaptation:
               - 'large-language-model-post-training/fine-tuning/supervised-fine-tuning/quantized-low-rank-adaptation/**'
+            supervision-detect-objects:
+              - 'computer-vision/supervision/detect-objects/**'
             surrogate-model:
               - 'scientific-computing/surrogate-model/**'
             swim-consumer:
               - 'data-ingestion/swim-consumer/**'
             taichi-count-primes:
-              - 'parallel-computing/hm-taichi/count-primes/**'
+              - 'parallel-computing/taichi/count-primes/**'
             taichi-fluid-solver:
-              - 'parallel-computing/hm-taichi/fluid-solver/**'
+              - 'parallel-computing/taichi/fluid-solver/**'
             temporal-api-server:
               - 'data-orchestration/temporal/api-server/**'
             torchaudio-squim:
@@ -1028,12 +1028,17 @@ jobs:
       call-matlab-function-in-python: ${{ steps.filter.outputs.call-matlab-function-in-python }}
       camera-radar-fusion: ${{ steps.filter.outputs.camera-radar-fusion }}
       camera-radar-lidar-fusion: ${{ steps.filter.outputs.camera-radar-lidar-fusion }}
+      cocoindex-embed-markdown-to-postgres: ${{ steps.filter.outputs.cocoindex-embed-markdown-to-postgres }}
       convert-lerobot-to-lance: ${{ steps.filter.outputs.convert-lerobot-to-lance }}
       convert-mcap-to-lance: ${{ steps.filter.outputs.convert-mcap-to-lance }}
       convert-modern-bert-to-core-ml: ${{ steps.filter.outputs.convert-modern-bert-to-core-ml }}
       convert-rrd-to-lance: ${{ steps.filter.outputs.convert-rrd-to-lance }}
       convolutional-neural-network: ${{ steps.filter.outputs.convolutional-neural-network }}
       core-ml-tools: ${{ steps.filter.outputs.core-ml-tools }}
+      cudf-analyze-transactions: ${{ steps.filter.outputs.cudf-analyze-transactions }}
+      daft-analyze-transactions: ${{ steps.filter.outputs.daft-analyze-transactions }}
+      dash-csv-visualizer: ${{ steps.filter.outputs.dash-csv-visualizer }}
+      dash-parquet-visualizer: ${{ steps.filter.outputs.dash-parquet-visualizer }}
       dbt-hm-postgres: ${{ steps.filter.outputs.dbt-hm-postgres }}
       decode-can-blf-data: ${{ steps.filter.outputs.decode-can-blf-data }}
       decode-can-mf4-data: ${{ steps.filter.outputs.decode-can-mf4-data }}
@@ -1048,6 +1053,11 @@ jobs:
       doris-storage-compute-decoupled-flink: ${{ steps.filter.outputs.doris-storage-compute-decoupled-flink }}
       doris-storage-compute-decoupled-foundationdb: ${{ steps.filter.outputs.doris-storage-compute-decoupled-foundationdb }}
       doris-storage-compute-decoupled-ranger: ${{ steps.filter.outputs.doris-storage-compute-decoupled-ranger }}
+      duckdb-query-amazon-s3: ${{ steps.filter.outputs.duckdb-query-amazon-s3 }}
+      duckdb-query-duckdb: ${{ steps.filter.outputs.duckdb-query-duckdb }}
+      duckdb-query-lance: ${{ steps.filter.outputs.duckdb-query-lance }}
+      duckdb-query-parquet: ${{ steps.filter.outputs.duckdb-query-parquet }}
+      duckdb-query-protobuf: ${{ steps.filter.outputs.duckdb-query-protobuf }}
       dust-dds-publisher: ${{ steps.filter.outputs.dust-dds-publisher }}
       dust-dds-subscriber: ${{ steps.filter.outputs.dust-dds-subscriber }}
       embassy-stm32: ${{ steps.filter.outputs.embassy-stm32 }}
@@ -1063,6 +1073,7 @@ jobs:
       gemma: ${{ steps.filter.outputs.gemma }}
       genetic-algorithm: ${{ steps.filter.outputs.genetic-algorithm }}
       gnu-radio-receiver: ${{ steps.filter.outputs.gnu-radio-receiver }}
+      gradio-classify-image: ${{ steps.filter.outputs.gradio-classify-image }}
       grafana-hm-dashboard: ${{ steps.filter.outputs.grafana-hm-dashboard }}
       grafana-hm-panel-plugin: ${{ steps.filter.outputs.grafana-hm-panel-plugin }}
       graph-neural-network: ${{ steps.filter.outputs.graph-neural-network }}
@@ -1077,25 +1088,15 @@ jobs:
       hm-catboost: ${{ steps.filter.outputs.hm-catboost }}
       flink-postgres-to-paimon: ${{ steps.filter.outputs.flink-postgres-to-paimon }}
       flink-stream-ai-inference: ${{ steps.filter.outputs.flink-stream-ai-inference }}
-      hm-cocoindex-embed-markdown-to-postgres: ${{ steps.filter.outputs.hm-cocoindex-embed-markdown-to-postgres }}
       hm-confluent-schema-registry: ${{ steps.filter.outputs.hm-confluent-schema-registry }}
       hm-crawl4ai: ${{ steps.filter.outputs.hm-crawl4ai }}
-      hm-cudf-analyze-transactions: ${{ steps.filter.outputs.hm-cudf-analyze-transactions }}
       hm-cuml: ${{ steps.filter.outputs.hm-cuml }}
       hm-cupy: ${{ steps.filter.outputs.hm-cupy }}
-      hm-daft-analyze-transactions: ${{ steps.filter.outputs.hm-daft-analyze-transactions }}
-      hm-dash-csv-visualizer: ${{ steps.filter.outputs.hm-dash-csv-visualizer }}
-      hm-dash-parquet-visualizer: ${{ steps.filter.outputs.hm-dash-parquet-visualizer }}
       hm-dbos: ${{ steps.filter.outputs.hm-dbos }}
       hm-deepeval: ${{ steps.filter.outputs.hm-deepeval }}
       hm-deepspeed: ${{ steps.filter.outputs.hm-deepspeed }}
       hm-diart: ${{ steps.filter.outputs.hm-diart }}
       hm-docling: ${{ steps.filter.outputs.hm-docling }}
-      hm-duckdb-query-amazon-s3: ${{ steps.filter.outputs.hm-duckdb-query-amazon-s3 }}
-      hm-duckdb-query-duckdb: ${{ steps.filter.outputs.hm-duckdb-query-duckdb }}
-      hm-duckdb-query-lance: ${{ steps.filter.outputs.hm-duckdb-query-lance }}
-      hm-duckdb-query-parquet: ${{ steps.filter.outputs.hm-duckdb-query-parquet }}
-      hm-duckdb-query-protobuf: ${{ steps.filter.outputs.hm-duckdb-query-protobuf }}
       hm-faster-whisper: ${{ steps.filter.outputs.hm-faster-whisper }}
       hm-firecrawl: ${{ steps.filter.outputs.hm-firecrawl }}
       hm-flax: ${{ steps.filter.outputs.hm-flax }}
@@ -1103,7 +1104,6 @@ jobs:
       hm-geopandas: ${{ steps.filter.outputs.hm-geopandas }}
       hm-gepa: ${{ steps.filter.outputs.hm-gepa }}
       hm-gliner: ${{ steps.filter.outputs.hm-gliner }}
-      hm-gradio-classify-image: ${{ steps.filter.outputs.hm-gradio-classify-image }}
       hm-hydra-zen: ${{ steps.filter.outputs.hm-hydra-zen }}
       hm-imagebind: ${{ steps.filter.outputs.hm-imagebind }}
       hm-jax: ${{ steps.filter.outputs.hm-jax }}
@@ -1111,18 +1111,17 @@ jobs:
       hm-kafka-iot-kafka-connect: ${{ steps.filter.outputs.hm-kafka-iot-kafka-connect }}
       hm-kafka-logging-kafka-connect: ${{ steps.filter.outputs.hm-kafka-logging-kafka-connect }}
       hm-kafka-opa-kafka-connect: ${{ steps.filter.outputs.hm-kafka-opa-kafka-connect }}
-      hm-kubeflow-calculate: ${{ steps.filter.outputs.hm-kubeflow-calculate }}
-      hm-kubeflow-classify-mnist: ${{ steps.filter.outputs.hm-kubeflow-classify-mnist }}
+      kubeflow-calculate: ${{ steps.filter.outputs.kubeflow-calculate }}
       hm-lancedb: ${{ steps.filter.outputs.hm-lancedb }}
-      hm-langgraph-chat-pdf: ${{ steps.filter.outputs.hm-langgraph-chat-pdf }}
+      kubeflow-classify-mnist: ${{ steps.filter.outputs.kubeflow-classify-mnist }}
       hm-librosa: ${{ steps.filter.outputs.hm-librosa }}
       hm-lightgbm: ${{ steps.filter.outputs.hm-lightgbm }}
-      hm-llama-index-chat-pdf: ${{ steps.filter.outputs.hm-llama-index-chat-pdf }}
+      langgraph-chat-pdf: ${{ steps.filter.outputs.langgraph-chat-pdf }}
       hm-locust: ${{ steps.filter.outputs.hm-locust }}
       hm-marimo: ${{ steps.filter.outputs.hm-marimo }}
-      hm-metaflow-greet: ${{ steps.filter.outputs.hm-metaflow-greet }}
+      llama-index-chat-pdf: ${{ steps.filter.outputs.llama-index-chat-pdf }}
       hm-mineru: ${{ steps.filter.outputs.hm-mineru }}
-      hm-mlflow-classify-mnist: ${{ steps.filter.outputs.hm-mlflow-classify-mnist }}
+      metaflow-greet: ${{ steps.filter.outputs.metaflow-greet }}
       hm-mlx-lm: ${{ steps.filter.outputs.hm-mlx-lm }}
       hm-model2vec: ${{ steps.filter.outputs.hm-model2vec }}
       hm-narwhals: ${{ steps.filter.outputs.hm-narwhals }}
@@ -1136,11 +1135,11 @@ jobs:
       hm-openpi: ${{ steps.filter.outputs.hm-openpi }}
       hm-optimum: ${{ steps.filter.outputs.hm-optimum }}
       hm-optuna: ${{ steps.filter.outputs.hm-optuna }}
-      hm-pandas-analyze-transactions: ${{ steps.filter.outputs.hm-pandas-analyze-transactions }}
-      hm-pathway-aggregate-hourly-events: ${{ steps.filter.outputs.hm-pathway-aggregate-hourly-events }}
+      mlflow-classify-mnist: ${{ steps.filter.outputs.mlflow-classify-mnist }}
+      pandas-analyze-transactions: ${{ steps.filter.outputs.pandas-analyze-transactions }}
       hm-pgbackrest: ${{ steps.filter.outputs.hm-pgbackrest }}
-      hm-polars-analyze-transactions-cpu: ${{ steps.filter.outputs.hm-polars-analyze-transactions-cpu }}
-      hm-polars-analyze-transactions-gpu: ${{ steps.filter.outputs.hm-polars-analyze-transactions-gpu }}
+      pathway-aggregate-hourly-events: ${{ steps.filter.outputs.pathway-aggregate-hourly-events }}
+      polars-analyze-transactions-cpu: ${{ steps.filter.outputs.polars-analyze-transactions-cpu }}
       hm-prefect-calculate: ${{ steps.filter.outputs.hm-prefect-calculate }}
       hm-prefect-daft-analysis: ${{ steps.filter.outputs.hm-prefect-daft-analysis }}
       hm-prefect-greet: ${{ steps.filter.outputs.hm-prefect-greet }}
@@ -1148,33 +1147,33 @@ jobs:
       hm-protobuf: ${{ steps.filter.outputs.hm-protobuf }}
       hm-prowler: ${{ steps.filter.outputs.hm-prowler }}
       hm-pulumi: ${{ steps.filter.outputs.hm-pulumi }}
-      hm-pydantic-ai-chat-pdf: ${{ steps.filter.outputs.hm-pydantic-ai-chat-pdf }}
+      polars-analyze-transactions-gpu: ${{ steps.filter.outputs.polars-analyze-transactions-gpu }}
       hm-pygwalker: ${{ steps.filter.outputs.hm-pygwalker }}
-      hm-pyvista-mount-saint-helens: ${{ steps.filter.outputs.hm-pyvista-mount-saint-helens }}
-      hm-ray-calculate: ${{ steps.filter.outputs.hm-ray-calculate }}
-      hm-ray-daft-analysis: ${{ steps.filter.outputs.hm-ray-daft-analysis }}
-      hm-ray-process-flight-data: ${{ steps.filter.outputs.hm-ray-process-flight-data }}
+      pydantic-ai-chat-pdf: ${{ steps.filter.outputs.pydantic-ai-chat-pdf }}
+      pyvista-mount-saint-helens: ${{ steps.filter.outputs.pyvista-mount-saint-helens }}
+      ray-calculate: ${{ steps.filter.outputs.ray-calculate }}
+      ray-daft-analysis: ${{ steps.filter.outputs.ray-daft-analysis }}
       hm-ray: ${{ steps.filter.outputs.hm-ray }}
       hm-scikit-learn: ${{ steps.filter.outputs.hm-scikit-learn }}
       hm-serial: ${{ steps.filter.outputs.hm-serial }}
       hm-sglang: ${{ steps.filter.outputs.hm-sglang }}
       llama-factory: ${{ steps.filter.outputs.llama-factory }}
       national-instruments-veristand: ${{ steps.filter.outputs.national-instruments-veristand }}
+      ray-process-flight-data: ${{ steps.filter.outputs.ray-process-flight-data }}
+      spark-analyze-coffee-customers: ${{ steps.filter.outputs.spark-analyze-coffee-customers }}
+      spark-find-retired-people-python: ${{ steps.filter.outputs.spark-find-retired-people-python }}
+      spark-find-retired-people-scala: ${{ steps.filter.outputs.spark-find-retired-people-scala }}
+      spark-find-taxi-top-routes: ${{ steps.filter.outputs.spark-find-taxi-top-routes }}
+      spark-find-taxi-top-routes-sql: ${{ steps.filter.outputs.spark-find-taxi-top-routes-sql }}
+      spark-ingest-from-s3-to-kafka: ${{ steps.filter.outputs.spark-ingest-from-s3-to-kafka }}
+      spark-recommend-movies: ${{ steps.filter.outputs.spark-recommend-movies }}
+      spark-spark-connect: ${{ steps.filter.outputs.spark-spark-connect }}
       specforge: ${{ steps.filter.outputs.specforge }}
       hm-silero-vad: ${{ steps.filter.outputs.hm-silero-vad }}
       hm-skypilot: ${{ steps.filter.outputs.hm-skypilot }}
-      hm-spark-analyze-coffee-customers: ${{ steps.filter.outputs.hm-spark-analyze-coffee-customers }}
-      hm-spark-find-retired-people-python: ${{ steps.filter.outputs.hm-spark-find-retired-people-python }}
-      hm-spark-find-retired-people-scala: ${{ steps.filter.outputs.hm-spark-find-retired-people-scala }}
-      hm-spark-find-taxi-top-routes-sql: ${{ steps.filter.outputs.hm-spark-find-taxi-top-routes-sql }}
-      hm-spark-find-taxi-top-routes: ${{ steps.filter.outputs.hm-spark-find-taxi-top-routes }}
-      hm-spark-ingest-from-s3-to-kafka: ${{ steps.filter.outputs.hm-spark-ingest-from-s3-to-kafka }}
-      hm-spark-recommend-movies: ${{ steps.filter.outputs.hm-spark-recommend-movies }}
-      hm-spark-spark-connect: ${{ steps.filter.outputs.hm-spark-spark-connect }}
-      hm-streamlit-live-line-chart: ${{ steps.filter.outputs.hm-streamlit-live-line-chart }}
-      hm-streamlit-map: ${{ steps.filter.outputs.hm-streamlit-map }}
+      streamlit-live-line-chart: ${{ steps.filter.outputs.streamlit-live-line-chart }}
       hm-sunpy: ${{ steps.filter.outputs.hm-sunpy }}
-      hm-supervision-detect-objects: ${{ steps.filter.outputs.hm-supervision-detect-objects }}
+      streamlit-map: ${{ steps.filter.outputs.streamlit-map }}
       hm-swift: ${{ steps.filter.outputs.hm-swift }}
       hm-text-processing-rs: ${{ steps.filter.outputs.hm-text-processing-rs }}
       hm-tinker: ${{ steps.filter.outputs.hm-tinker }}
@@ -1276,6 +1275,7 @@ jobs:
       super-mario-bros: ${{ steps.filter.outputs.super-mario-bros }}
       supervised-fine-tuning-low-rank-adaptation: ${{ steps.filter.outputs.supervised-fine-tuning-low-rank-adaptation }}
       supervised-fine-tuning-quantized-low-rank-adaptation: ${{ steps.filter.outputs.supervised-fine-tuning-quantized-low-rank-adaptation }}
+      supervision-detect-objects: ${{ steps.filter.outputs.supervision-detect-objects }}
       surrogate-model: ${{ steps.filter.outputs.surrogate-model }}
       swim-consumer: ${{ steps.filter.outputs.swim-consumer }}
       taichi-count-primes: ${{ steps.filter.outputs.taichi-count-primes }}
@@ -1347,8 +1347,8 @@ jobs:
       ethereum: ${{ needs.detect-changes.outputs.ethereum == 'true' }}
       ffi-rust-calculator: ${{ needs.detect-changes.outputs.ffi-rust-calculator == 'true' }}
       grafana-hm-panel-plugin: ${{ needs.detect-changes.outputs.grafana-hm-panel-plugin == 'true' }}
-      hm-spark-find-retired-people-scala: ${{ needs.detect-changes.outputs.hm-spark-find-retired-people-scala == 'true' }}
-      hm-spark-ingest-from-s3-to-kafka: ${{ needs.detect-changes.outputs.hm-spark-ingest-from-s3-to-kafka == 'true' }}
+      spark-find-retired-people-scala: ${{ needs.detect-changes.outputs.spark-find-retired-people-scala == 'true' }}
+      spark-ingest-from-s3-to-kafka: ${{ needs.detect-changes.outputs.spark-ingest-from-s3-to-kafka == 'true' }}
       hm-text-processing-rs: ${{ needs.detect-changes.outputs.hm-text-processing-rs == 'true' }}
       iads-data-producer: ${{ needs.detect-changes.outputs.iads-data-producer == 'true' }}
       kafka-rust-proto-consumer: ${{ needs.detect-changes.outputs.kafka-rust-proto-consumer == 'true' }}
@@ -1490,26 +1490,25 @@ jobs:
       # Workflows
       workflow: ${{ needs.detect-changes.outputs.workflow-test-data-processing == 'true' }}
       # Applications
+      cocoindex-embed-markdown-to-postgres: ${{ needs.detect-changes.outputs.cocoindex-embed-markdown-to-postgres == 'true' }}
       convert-lerobot-to-lance: ${{ needs.detect-changes.outputs.convert-lerobot-to-lance == 'true' }}
       convert-mcap-to-lance: ${{ needs.detect-changes.outputs.convert-mcap-to-lance == 'true' }}
       convert-rrd-to-lance: ${{ needs.detect-changes.outputs.convert-rrd-to-lance == 'true' }}
       flink-postgres-to-paimon: ${{ needs.detect-changes.outputs.flink-postgres-to-paimon == 'true' }}
       flink-stream-ai-inference: ${{ needs.detect-changes.outputs.flink-stream-ai-inference == 'true' }}
-      hm-cocoindex-embed-markdown-to-postgres: ${{ needs.detect-changes.outputs.hm-cocoindex-embed-markdown-to-postgres == 'true' }}
       hm-crawl4ai: ${{ needs.detect-changes.outputs.hm-crawl4ai == 'true' }}
       hm-docling: ${{ needs.detect-changes.outputs.hm-docling == 'true' }}
       hm-firecrawl: ${{ needs.detect-changes.outputs.hm-firecrawl == 'true' }}
       hm-mineru: ${{ needs.detect-changes.outputs.hm-mineru == 'true' }}
       hm-olmocr: ${{ needs.detect-changes.outputs.hm-olmocr == 'true' }}
-      hm-pathway-aggregate-hourly-events: ${{ needs.detect-changes.outputs.hm-pathway-aggregate-hourly-events == 'true' }}
-      hm-spark-analyze-coffee-customers: ${{ needs.detect-changes.outputs.hm-spark-analyze-coffee-customers == 'true' }}
-      hm-spark-find-retired-people-python: ${{ needs.detect-changes.outputs.hm-spark-find-retired-people-python == 'true' }}
-      hm-spark-find-retired-people-scala: ${{ needs.detect-changes.outputs.hm-spark-find-retired-people-scala == 'true' }}
-      hm-spark-find-taxi-top-routes-sql: ${{ needs.detect-changes.outputs.hm-spark-find-taxi-top-routes-sql == 'true' }}
-      hm-spark-find-taxi-top-routes: ${{ needs.detect-changes.outputs.hm-spark-find-taxi-top-routes == 'true' }}
-      hm-spark-ingest-from-s3-to-kafka: ${{ needs.detect-changes.outputs.hm-spark-ingest-from-s3-to-kafka == 'true' }}
-      hm-spark-recommend-movies: ${{ needs.detect-changes.outputs.hm-spark-recommend-movies == 'true' }}
-      hm-spark-spark-connect: ${{ needs.detect-changes.outputs.hm-spark-spark-connect == 'true' }}
+      pathway-aggregate-hourly-events: ${{ needs.detect-changes.outputs.pathway-aggregate-hourly-events == 'true' }}
+      spark-analyze-coffee-customers: ${{ needs.detect-changes.outputs.spark-analyze-coffee-customers == 'true' }}
+      spark-find-retired-people-python: ${{ needs.detect-changes.outputs.spark-find-retired-people-python == 'true' }}
+      spark-find-retired-people-scala: ${{ needs.detect-changes.outputs.spark-find-retired-people-scala == 'true' }}
+      spark-find-taxi-top-routes: ${{ needs.detect-changes.outputs.spark-find-taxi-top-routes == 'true' }}
+      spark-find-taxi-top-routes-sql: ${{ needs.detect-changes.outputs.spark-find-taxi-top-routes-sql == 'true' }}
+      spark-ingest-from-s3-to-kafka: ${{ needs.detect-changes.outputs.spark-ingest-from-s3-to-kafka == 'true' }}
+      spark-recommend-movies: ${{ needs.detect-changes.outputs.spark-recommend-movies == 'true' }}
       ingest-flac-to-parquet: ${{ needs.detect-changes.outputs.ingest-flac-to-parquet == 'true' }}
       kafka-rust-proto-consumer: ${{ needs.detect-changes.outputs.kafka-rust-proto-consumer == 'true' }}
       kafka-rust-proto-producer: ${{ needs.detect-changes.outputs.kafka-rust-proto-producer == 'true' }}
@@ -1537,6 +1536,7 @@ jobs:
       pulsar-sticky-telemetry-stream-subscriber: ${{ needs.detect-changes.outputs.pulsar-sticky-telemetry-stream-subscriber == 'true' }}
       pulsar-sticky-telemetry-stream-validate-function: ${{ needs.detect-changes.outputs.pulsar-sticky-telemetry-stream-validate-function == 'true' }}
       recording-lance: ${{ needs.detect-changes.outputs.recording-lance == 'true' }}
+      spark-spark-connect: ${{ needs.detect-changes.outputs.spark-spark-connect == 'true' }}
       swim-consumer: ${{ needs.detect-changes.outputs.swim-consumer == 'true' }}
 
   test-data-transformation:
@@ -1566,12 +1566,12 @@ jobs:
       doris-storage-compute-decoupled-flink: ${{ needs.detect-changes.outputs.doris-storage-compute-decoupled-flink == 'true' }}
       doris-storage-compute-decoupled-foundationdb: ${{ needs.detect-changes.outputs.doris-storage-compute-decoupled-foundationdb == 'true' }}
       doris-storage-compute-decoupled-ranger: ${{ needs.detect-changes.outputs.doris-storage-compute-decoupled-ranger == 'true' }}
+      duckdb-query-amazon-s3: ${{ needs.detect-changes.outputs.duckdb-query-amazon-s3 == 'true' }}
+      duckdb-query-duckdb: ${{ needs.detect-changes.outputs.duckdb-query-duckdb == 'true' }}
+      duckdb-query-lance: ${{ needs.detect-changes.outputs.duckdb-query-lance == 'true' }}
+      duckdb-query-parquet: ${{ needs.detect-changes.outputs.duckdb-query-parquet == 'true' }}
+      duckdb-query-protobuf: ${{ needs.detect-changes.outputs.duckdb-query-protobuf == 'true' }}
       hdf5: ${{ needs.detect-changes.outputs.hdf5 == 'true' }}
-      hm-duckdb-query-amazon-s3: ${{ needs.detect-changes.outputs.hm-duckdb-query-amazon-s3 == 'true' }}
-      hm-duckdb-query-duckdb: ${{ needs.detect-changes.outputs.hm-duckdb-query-duckdb == 'true' }}
-      hm-duckdb-query-lance: ${{ needs.detect-changes.outputs.hm-duckdb-query-lance == 'true' }}
-      hm-duckdb-query-parquet: ${{ needs.detect-changes.outputs.hm-duckdb-query-parquet == 'true' }}
-      hm-duckdb-query-protobuf: ${{ needs.detect-changes.outputs.hm-duckdb-query-protobuf == 'true' }}
       hm-lancedb: ${{ needs.detect-changes.outputs.hm-lancedb == 'true' }}
       hm-protobuf: ${{ needs.detect-changes.outputs.hm-protobuf == 'true' }}
       hm-vortex: ${{ needs.detect-changes.outputs.hm-vortex == 'true' }}
@@ -1593,17 +1593,17 @@ jobs:
       # Workflows
       workflow: ${{ needs.detect-changes.outputs.workflow-test-data-analytics == 'true' }}
       # Applications
-      hm-cudf-analyze-transactions: ${{ needs.detect-changes.outputs.hm-cudf-analyze-transactions == 'true' }}
+      cudf-analyze-transactions: ${{ needs.detect-changes.outputs.cudf-analyze-transactions == 'true' }}
+      daft-analyze-transactions: ${{ needs.detect-changes.outputs.daft-analyze-transactions == 'true' }}
       hm-cupy: ${{ needs.detect-changes.outputs.hm-cupy == 'true' }}
-      hm-daft-analyze-transactions: ${{ needs.detect-changes.outputs.hm-daft-analyze-transactions == 'true' }}
       hm-geopandas: ${{ needs.detect-changes.outputs.hm-geopandas == 'true' }}
       hm-marimo: ${{ needs.detect-changes.outputs.hm-marimo == 'true' }}
       hm-narwhals: ${{ needs.detect-changes.outputs.hm-narwhals == 'true' }}
       hm-networkx: ${{ needs.detect-changes.outputs.hm-networkx == 'true' }}
       hm-numba: ${{ needs.detect-changes.outputs.hm-numba == 'true' }}
-      hm-pandas-analyze-transactions: ${{ needs.detect-changes.outputs.hm-pandas-analyze-transactions == 'true' }}
-      hm-polars-analyze-transactions-cpu: ${{ needs.detect-changes.outputs.hm-polars-analyze-transactions-cpu == 'true' }}
-      hm-polars-analyze-transactions-gpu: ${{ needs.detect-changes.outputs.hm-polars-analyze-transactions-gpu == 'true' }}
+      pandas-analyze-transactions: ${{ needs.detect-changes.outputs.pandas-analyze-transactions == 'true' }}
+      polars-analyze-transactions-cpu: ${{ needs.detect-changes.outputs.polars-analyze-transactions-cpu == 'true' }}
+      polars-analyze-transactions-gpu: ${{ needs.detect-changes.outputs.polars-analyze-transactions-gpu == 'true' }}
 
   test-data-visualization:
     name: Test Data Visualization
@@ -1614,17 +1614,17 @@ jobs:
       # Workflows
       workflow: ${{ needs.detect-changes.outputs.workflow-test-data-visualization == 'true' }}
       # Applications
+      dash-csv-visualizer: ${{ needs.detect-changes.outputs.dash-csv-visualizer == 'true' }}
+      dash-parquet-visualizer: ${{ needs.detect-changes.outputs.dash-parquet-visualizer == 'true' }}
       grafana-hm-dashboard: ${{ needs.detect-changes.outputs.grafana-hm-dashboard == 'true' }}
       grafana-hm-panel-plugin: ${{ needs.detect-changes.outputs.grafana-hm-panel-plugin == 'true' }}
-      hm-dash-csv-visualizer: ${{ needs.detect-changes.outputs.hm-dash-csv-visualizer == 'true' }}
-      hm-dash-parquet-visualizer: ${{ needs.detect-changes.outputs.hm-dash-parquet-visualizer == 'true' }}
       hm-pygwalker: ${{ needs.detect-changes.outputs.hm-pygwalker == 'true' }}
-      hm-streamlit-live-line-chart: ${{ needs.detect-changes.outputs.hm-streamlit-live-line-chart == 'true' }}
-      hm-streamlit-map: ${{ needs.detect-changes.outputs.hm-streamlit-map == 'true' }}
       iads-config-reader: ${{ needs.detect-changes.outputs.iads-config-reader == 'true' }}
       iads-data-producer: ${{ needs.detect-changes.outputs.iads-data-producer == 'true' }}
       iads-data-reader: ${{ needs.detect-changes.outputs.iads-data-reader == 'true' }}
       plotly-heatmap: ${{ needs.detect-changes.outputs.plotly-heatmap == 'true' }}
+      streamlit-live-line-chart: ${{ needs.detect-changes.outputs.streamlit-live-line-chart == 'true' }}
+      streamlit-map: ${{ needs.detect-changes.outputs.streamlit-map == 'true' }}
       zeromq-iads-bridge: ${{ needs.detect-changes.outputs.zeromq-iads-bridge == 'true' }}
 
   test-computing:
@@ -1651,10 +1651,10 @@ jobs:
       quantum-computing: ${{ needs.detect-changes.outputs.quantum-computing == 'true' }}
       # Cloud Computing
       hm-ray: ${{ needs.detect-changes.outputs.hm-ray == 'true' }}
-      hm-ray-calculate: ${{ needs.detect-changes.outputs.hm-ray-calculate == 'true' }}
-      hm-ray-daft-analysis: ${{ needs.detect-changes.outputs.hm-ray-daft-analysis == 'true' }}
-      hm-ray-process-flight-data: ${{ needs.detect-changes.outputs.hm-ray-process-flight-data == 'true' }}
       hm-skypilot: ${{ needs.detect-changes.outputs.hm-skypilot == 'true' }}
+      ray-calculate: ${{ needs.detect-changes.outputs.ray-calculate == 'true' }}
+      ray-daft-analysis: ${{ needs.detect-changes.outputs.ray-daft-analysis == 'true' }}
+      ray-process-flight-data: ${{ needs.detect-changes.outputs.ray-process-flight-data == 'true' }}
 
   test-cloud:
     name: Test Cloud
@@ -1715,6 +1715,7 @@ jobs:
       feature-store: ${{ needs.detect-changes.outputs.feature-store == 'true' }}
       flow-matching: ${{ needs.detect-changes.outputs.flow-matching == 'true' }}
       gemma: ${{ needs.detect-changes.outputs.gemma == 'true' }}
+      gradio-classify-image: ${{ needs.detect-changes.outputs.gradio-classify-image == 'true' }}
       graph-neural-network: ${{ needs.detect-changes.outputs.graph-neural-network == 'true' }}
       group-relative-policy-optimization-low-rank-adaptation: ${{ needs.detect-changes.outputs.group-relative-policy-optimization-low-rank-adaptation == 'true' }}
       hm-autogluon: ${{ needs.detect-changes.outputs.hm-autogluon == 'true' }}
@@ -1725,26 +1726,25 @@ jobs:
       hm-deepspeed: ${{ needs.detect-changes.outputs.hm-deepspeed == 'true' }}
       hm-flax: ${{ needs.detect-changes.outputs.hm-flax == 'true' }}
       hm-gliner: ${{ needs.detect-changes.outputs.hm-gliner == 'true' }}
-      hm-gradio-classify-image: ${{ needs.detect-changes.outputs.hm-gradio-classify-image == 'true' }}
       hm-hydra-zen: ${{ needs.detect-changes.outputs.hm-hydra-zen == 'true' }}
       hm-imagebind: ${{ needs.detect-changes.outputs.hm-imagebind == 'true' }}
-      hm-kubeflow-calculate: ${{ needs.detect-changes.outputs.hm-kubeflow-calculate == 'true' }}
-      hm-kubeflow-classify-mnist: ${{ needs.detect-changes.outputs.hm-kubeflow-classify-mnist == 'true' }}
-      hm-langgraph-chat-pdf: ${{ needs.detect-changes.outputs.hm-langgraph-chat-pdf == 'true' }}
+      kubeflow-calculate: ${{ needs.detect-changes.outputs.kubeflow-calculate == 'true' }}
+      kubeflow-classify-mnist: ${{ needs.detect-changes.outputs.kubeflow-classify-mnist == 'true' }}
       hm-lightgbm: ${{ needs.detect-changes.outputs.hm-lightgbm == 'true' }}
-      hm-llama-index-chat-pdf: ${{ needs.detect-changes.outputs.hm-llama-index-chat-pdf == 'true' }}
-      hm-metaflow-greet: ${{ needs.detect-changes.outputs.hm-metaflow-greet == 'true' }}
-      hm-mlflow-classify-mnist: ${{ needs.detect-changes.outputs.hm-mlflow-classify-mnist == 'true' }}
+      langgraph-chat-pdf: ${{ needs.detect-changes.outputs.langgraph-chat-pdf == 'true' }}
+      llama-index-chat-pdf: ${{ needs.detect-changes.outputs.llama-index-chat-pdf == 'true' }}
+      metaflow-greet: ${{ needs.detect-changes.outputs.metaflow-greet == 'true' }}
       hm-mlx-lm: ${{ needs.detect-changes.outputs.hm-mlx-lm == 'true' }}
       hm-model2vec: ${{ needs.detect-changes.outputs.hm-model2vec == 'true' }}
       hm-nvidia-modulus: ${{ needs.detect-changes.outputs.hm-nvidia-modulus == 'true' }}
       hm-openpi: ${{ needs.detect-changes.outputs.hm-openpi == 'true' }}
       hm-optimum: ${{ needs.detect-changes.outputs.hm-optimum == 'true' }}
       hm-optuna: ${{ needs.detect-changes.outputs.hm-optuna == 'true' }}
-      hm-pydantic-ai-chat-pdf: ${{ needs.detect-changes.outputs.hm-pydantic-ai-chat-pdf == 'true' }}
+      mlflow-classify-mnist: ${{ needs.detect-changes.outputs.mlflow-classify-mnist == 'true' }}
       hm-scikit-learn: ${{ needs.detect-changes.outputs.hm-scikit-learn == 'true' }}
       hm-sglang: ${{ needs.detect-changes.outputs.hm-sglang == 'true' }}
       llama-factory: ${{ needs.detect-changes.outputs.llama-factory == 'true' }}
+      pydantic-ai-chat-pdf: ${{ needs.detect-changes.outputs.pydantic-ai-chat-pdf == 'true' }}
       specforge: ${{ needs.detect-changes.outputs.specforge == 'true' }}
       hm-swift: ${{ needs.detect-changes.outputs.hm-swift == 'true' }}
       hm-tinker: ${{ needs.detect-changes.outputs.hm-tinker == 'true' }}
@@ -1816,8 +1816,8 @@ jobs:
       export-yolo-to-onnx: ${{ needs.detect-changes.outputs.export-yolo-to-onnx == 'true' }}
       gaussian-splatting: ${{ needs.detect-changes.outputs.gaussian-splatting == 'true' }}
       hm-open3d: ${{ needs.detect-changes.outputs.hm-open3d == 'true' }}
-      hm-pyvista-mount-saint-helens: ${{ needs.detect-changes.outputs.hm-pyvista-mount-saint-helens == 'true' }}
-      hm-supervision-detect-objects: ${{ needs.detect-changes.outputs.hm-supervision-detect-objects == 'true' }}
+      pyvista-mount-saint-helens: ${{ needs.detect-changes.outputs.pyvista-mount-saint-helens == 'true' }}
+      supervision-detect-objects: ${{ needs.detect-changes.outputs.supervision-detect-objects == 'true' }}
 
   test-network:
     name: Test Network
@@ -1940,9 +1940,9 @@ jobs:
       api-node: ${{ needs.detect-changes.outputs.api-node == 'true' }}
       api-python: ${{ needs.detect-changes.outputs.api-python == 'true' }}
       api-rust: ${{ needs.detect-changes.outputs.api-rust == 'true' }}
+      dash-parquet-visualizer: ${{ needs.detect-changes.outputs.dash-parquet-visualizer == 'true' }}
       hm-alpine: ${{ needs.detect-changes.outputs.hm-alpine == 'true' }}
       hm-confluent-schema-registry: ${{ needs.detect-changes.outputs.hm-confluent-schema-registry == 'true' }}
-      hm-dash-parquet-visualizer: ${{ needs.detect-changes.outputs.hm-dash-parquet-visualizer == 'true' }}
       hm-kafka-iot-kafka-connect: ${{ needs.detect-changes.outputs.hm-kafka-iot-kafka-connect == 'true' }}
       hm-kafka-logging-kafka-connect: ${{ needs.detect-changes.outputs.hm-kafka-logging-kafka-connect == 'true' }}
       hm-kafka-opa-kafka-connect: ${{ needs.detect-changes.outputs.hm-kafka-opa-kafka-connect == 'true' }}
@@ -1952,10 +1952,10 @@ jobs:
       hm-prefect-daft-analysis: ${{ needs.detect-changes.outputs.hm-prefect-daft-analysis == 'true' }}
       hm-prefect-greet: ${{ needs.detect-changes.outputs.hm-prefect-greet == 'true' }}
       hm-prefect-ingest-parquet-to-iceberg: ${{ needs.detect-changes.outputs.hm-prefect-ingest-parquet-to-iceberg == 'true' }}
-      hm-spark-find-retired-people-python: ${{ needs.detect-changes.outputs.hm-spark-find-retired-people-python == 'true' }}
-      hm-spark-find-retired-people-scala: ${{ needs.detect-changes.outputs.hm-spark-find-retired-people-scala == 'true' }}
-      hm-spark-ingest-from-s3-to-kafka: ${{ needs.detect-changes.outputs.hm-spark-ingest-from-s3-to-kafka == 'true' }}
       hm-traefik: ${{ needs.detect-changes.outputs.hm-traefik == 'true' }}
+      spark-find-retired-people-python: ${{ needs.detect-changes.outputs.spark-find-retired-people-python == 'true' }}
+      spark-find-retired-people-scala: ${{ needs.detect-changes.outputs.spark-find-retired-people-scala == 'true' }}
+      spark-ingest-from-s3-to-kafka: ${{ needs.detect-changes.outputs.spark-ingest-from-s3-to-kafka == 'true' }}
       web: ${{ needs.detect-changes.outputs.web == 'true' }}
 
   result:

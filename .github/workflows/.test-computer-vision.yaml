@@ -24,17 +24,17 @@ name: . Test Computer Vision
       hm-open3d:
         required: true
         type: boolean
-      hm-pyvista-mount-saint-helens:
+      pyvista-mount-saint-helens:
         required: true
         type: boolean
-      hm-supervision-detect-objects:
+      supervision-detect-objects:
         required: true
         type: boolean
 
 jobs:
   supervision-detect-objects-test:
     name: supervision (detect-objects) | Test
-    if: ${{ inputs.workflow || inputs.hm-supervision-detect-objects }}
+    if: ${{ inputs.workflow || inputs.supervision-detect-objects }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -48,13 +48,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: computer-vision/hm-supervision/detect-objects/.python-version
+          python-version-file: computer-vision/supervision/detect-objects/.python-version
       - name: Install dependencies
-        working-directory: computer-vision/hm-supervision/detect-objects
+        working-directory: computer-vision/supervision/detect-objects
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: computer-vision/hm-supervision/detect-objects
+        working-directory: computer-vision/supervision/detect-objects
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -62,7 +62,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: computer-vision/hm-supervision/detect-objects
+          directory: computer-vision/supervision/detect-objects
           flags: ${{ github.job }}
 
   anyup-test:
@@ -238,7 +238,7 @@ jobs:
 
   pyvista-mount-saint-helens-test:
     name: PyVista (mount-saint-helens) | Test
-    if: ${{ inputs.workflow || inputs.hm-pyvista-mount-saint-helens }}
+    if: ${{ inputs.workflow || inputs.pyvista-mount-saint-helens }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -252,13 +252,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: computer-vision/hm-pyvista/mount-saint-helens/.python-version
+          python-version-file: computer-vision/pyvista/mount-saint-helens/.python-version
       - name: Install dependencies
-        working-directory: computer-vision/hm-pyvista/mount-saint-helens
+        working-directory: computer-vision/pyvista/mount-saint-helens
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: computer-vision/hm-pyvista/mount-saint-helens
+        working-directory: computer-vision/pyvista/mount-saint-helens
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -266,5 +266,5 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: computer-vision/hm-pyvista/mount-saint-helens
+          directory: computer-vision/pyvista/mount-saint-helens
           flags: ${{ github.job }}

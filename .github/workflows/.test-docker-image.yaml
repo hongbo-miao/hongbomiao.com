@@ -34,13 +34,13 @@ name: . Test Docker Image
       api-rust:
         required: true
         type: boolean
+      dash-parquet-visualizer:
+        required: true
+        type: boolean
       hm-alpine:
         required: true
         type: boolean
       hm-confluent-schema-registry:
-        required: true
-        type: boolean
-      hm-dash-parquet-visualizer:
         required: true
         type: boolean
       hm-kafka-iot-kafka-connect:
@@ -70,16 +70,16 @@ name: . Test Docker Image
       hm-prefect-ingest-parquet-to-iceberg:
         required: true
         type: boolean
-      hm-spark-find-retired-people-python:
-        required: true
-        type: boolean
-      hm-spark-find-retired-people-scala:
-        required: true
-        type: boolean
-      hm-spark-ingest-from-s3-to-kafka:
-        required: true
-        type: boolean
       hm-traefik:
+        required: true
+        type: boolean
+      spark-find-retired-people-python:
+        required: true
+        type: boolean
+      spark-find-retired-people-scala:
+        required: true
+        type: boolean
+      spark-ingest-from-s3-to-kafka:
         required: true
         type: boolean
       web:
@@ -157,14 +157,14 @@ jobs:
 
   hm-dash-parquet-visualizer-build:
     name: hm-dash-parquet-visualizer | Build
-    if: ${{ inputs.hm-dash-parquet-visualizer }}
+    if: ${{ inputs.dash-parquet-visualizer }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-dash-parquet-visualizer
-      context: ./data-visualization/hm-dash/parquet-visualizer
-      file: ./data-visualization/hm-dash/parquet-visualizer/Dockerfile
+      context: ./data-visualization/dash/parquet-visualizer
+      file: ./data-visualization/dash/parquet-visualizer/Dockerfile
       push: false
 
   hm-decision-logger-build:
@@ -257,35 +257,35 @@ jobs:
 
   hm-spark-find-retired-people-python-build:
     name: hm-spark-find-retired-people-python | Build
-    if: ${{ inputs.dockerignore || inputs.hm-spark-find-retired-people-python }}
+    if: ${{ inputs.dockerignore || inputs.spark-find-retired-people-python }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-spark-find-retired-people-python
-      file: ./data-processing/hm-spark/applications/find-retired-people-python/Dockerfile
+      file: ./data-processing/spark/applications/find-retired-people-python/Dockerfile
       push: false
 
   hm-spark-find-retired-people-scala-build:
     name: hm-spark-find-retired-people-scala | Build
-    if: ${{ inputs.dockerignore || inputs.hm-spark-find-retired-people-scala }}
+    if: ${{ inputs.dockerignore || inputs.spark-find-retired-people-scala }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-spark-find-retired-people-scala
-      file: ./data-processing/hm-spark/applications/find-retired-people-scala/Dockerfile
+      file: ./data-processing/spark/applications/find-retired-people-scala/Dockerfile
       push: false
 
   hm-spark-ingest-from-s3-to-kafka-build:
     name: hm-spark-ingest-from-s3-to-kafka | Build
-    if: ${{ inputs.dockerignore || inputs.hm-spark-ingest-from-s3-to-kafka }}
+    if: ${{ inputs.dockerignore || inputs.spark-ingest-from-s3-to-kafka }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-spark-ingest-from-s3-to-kafka
-      file: ./data-processing/hm-spark/applications/ingest-from-s3-to-kafka/Dockerfile
+      file: ./data-processing/spark/applications/ingest-from-s3-to-kafka/Dockerfile
       push: false
 
   hm-traefik-build:

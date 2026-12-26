@@ -408,12 +408,12 @@ lint-rust-clippy-fix:
     cd wireless/software-defined-radio/radio-streamer && just lint-rust-clippy-fix
 
 lint-scala:
-    cd data-processing/hm-spark/applications/find-retired-people-scala && just lint-scala
-    cd data-processing/hm-spark/applications/ingest-from-s3-to-kafka && just lint-scala
+    cd data-processing/spark/applications/find-retired-people-scala && just lint-scala
+    cd data-processing/spark/applications/ingest-from-s3-to-kafka && just lint-scala
 
 lint-scala-fix:
-    cd data-processing/hm-spark/applications/find-retired-people-scala && just lint-scala-fix
-    cd data-processing/hm-spark/applications/ingest-from-s3-to-kafka && just lint-scala-fix
+    cd data-processing/spark/applications/find-retired-people-scala && just lint-scala-fix
+    cd data-processing/spark/applications/ingest-from-s3-to-kafka && just lint-scala-fix
 
 lint-shell:
     shellcheck $(git ls-files '**/*.sh')
@@ -557,28 +557,28 @@ static-type-check-python:
     uv run poe static-type-check-python --project=audio/voice-activity-detection/webrtc-vad
     uv run poe static-type-check-python --project=autonomy/camera-radar-fusion
     uv run poe static-type-check-python --project=autonomy/vision-based-driving
-    uv run poe static-type-check-python --project=cloud-computing/hm-ray/applications/calculate
-    uv run poe static-type-check-python --project=cloud-computing/hm-ray/applications/process-flight-data
-    uv run poe static-type-check-python --project=cloud-computing/hm-ray/hm-ray
+    uv run poe static-type-check-python --project=cloud-computing/ray/applications/calculate
+    uv run poe static-type-check-python --project=cloud-computing/ray/applications/process-flight-data
+    uv run poe static-type-check-python --project=cloud-computing/ray/hm-ray
     uv run poe static-type-check-python --project=cloud-platform/aws/amazon-sagemaker/pytorch-mnist
     uv run poe static-type-check-python --project=cloud-platform/aws/aws-parallelcluster/pcluster
     uv run poe static-type-check-python --project=computer-vision/anyup
     uv run poe static-type-check-python --project=computer-vision/gaussian-splatting
     uv run poe static-type-check-python --project=computer-vision/hm-open3d
-    uv run poe static-type-check-python --project=computer-vision/hm-pyvista/mount-saint-helens
-    uv run poe static-type-check-python --project=computer-vision/hm-supervision/detect-objects
+    uv run poe static-type-check-python --project=computer-vision/pyvista/mount-saint-helens
+    uv run poe static-type-check-python --project=computer-vision/supervision/detect-objects
     uv run poe static-type-check-python --project=computer-vision/vision-transformer/dinov3
     uv run poe static-type-check-python --project=convolutional-neural-network
-    uv run poe static-type-check-python --project=data-analytics/hm-cudf/analyze-transactions
+    uv run poe static-type-check-python --project=data-analytics/cudf/analyze-transactions
+    uv run poe static-type-check-python --project=data-analytics/daft/analyze-transactions
     uv run poe static-type-check-python --project=data-analytics/hm-cupy
-    uv run poe static-type-check-python --project=data-analytics/hm-daft/analyze-transactions
     uv run poe static-type-check-python --project=data-analytics/hm-geopandas
     uv run poe static-type-check-python --project=data-analytics/hm-marimo
     uv run poe static-type-check-python --project=data-analytics/hm-narwhals
     uv run poe static-type-check-python --project=data-analytics/hm-numba
-    uv run poe static-type-check-python --project=data-analytics/hm-pandas/analyze-transactions
-    uv run poe static-type-check-python --project=data-analytics/hm-polars/analyze-transactions-cpu
-    uv run poe static-type-check-python --project=data-analytics/hm-polars/analyze-transactions-gpu
+    uv run poe static-type-check-python --project=data-analytics/pandas/analyze-transactions
+    uv run poe static-type-check-python --project=data-analytics/polars/analyze-transactions-cpu
+    uv run poe static-type-check-python --project=data-analytics/polars/analyze-transactions-gpu
     uv run poe static-type-check-python --project=data-crawling/hm-crawl4ai
     uv run poe static-type-check-python --project=data-crawling/hm-firecrawl
     uv run poe static-type-check-python --project=data-extraction/hm-docling
@@ -590,18 +590,17 @@ static-type-check-python:
     uv run poe static-type-check-python --project=data-orchestration/hm-prefect/workflows/daft-analysis
     uv run poe static-type-check-python --project=data-orchestration/hm-prefect/workflows/greet
     uv run poe static-type-check-python --project=data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg
+    uv run poe static-type-check-python --project=data-processing/cocoindex/flows/embed-markdown-to-postgres
     uv run poe static-type-check-python --project=data-processing/convert-robot-data-to-lance/convert-lerobot-to-lance
     uv run poe static-type-check-python --project=data-processing/convert-robot-data-to-lance/convert-mcap-to-lance
     uv run poe static-type-check-python --project=data-processing/convert-robot-data-to-lance/convert-rrd-to-lance
     uv run poe static-type-check-python --project=data-processing/convert-robot-data-to-lance/recording-lance
-    uv run poe static-type-check-python --project=data-processing/hm-cocoindex/flows/embed-markdown-to-postgres
-    uv run poe static-type-check-python --project=data-processing/hm-pathway/pipelines/aggregate-hourly-events
-    uv run poe static-type-check-python --project=data-processing/hm-spark/applications/analyze-coffee-customers
-    uv run poe static-type-check-python --project=data-processing/hm-spark/applications/find-retired-people-python
-    uv run poe static-type-check-python --project=data-processing/hm-spark/applications/find-taxi-top-routes
-    uv run poe static-type-check-python --project=data-processing/hm-spark/applications/find-taxi-top-routes-sql
-    uv run poe static-type-check-python --project=data-processing/hm-spark/applications/recommend-movies
-    uv run poe static-type-check-python --project=data-processing/hm-spark/applications/spark-connect
+    uv run poe static-type-check-python --project=data-processing/pathway/pipelines/aggregate-hourly-events
+    uv run poe static-type-check-python --project=data-processing/spark/applications/analyze-coffee-customers
+    uv run poe static-type-check-python --project=data-processing/spark/applications/find-retired-people-python
+    uv run poe static-type-check-python --project=data-processing/spark/applications/find-taxi-top-routes
+    uv run poe static-type-check-python --project=data-processing/spark/applications/find-taxi-top-routes-sql
+    uv run poe static-type-check-python --project=data-processing/spark/applications/recommend-movies
     uv run poe static-type-check-python --project=data-processing/ingest-flac-to-parquet
     uv run poe static-type-check-python --project=data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-publisher
     uv run poe static-type-check-python --project=data-processing/kafka/kafka-client/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
@@ -615,14 +614,15 @@ static-type-check-python:
     uv run poe static-type-check-python --project=data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-pulsar-publisher
     uv run poe static-type-check-python --project=data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-subscriber
     uv run poe static-type-check-python --project=data-processing/pulsar/sticky-telemetry-stream/sticky-telemetry-stream-validate-function
+    uv run poe static-type-check-python --project=data-processing/spark/applications/spark-connect
     uv run poe static-type-check-python --project=data-storage/delta-lake/read-delta-lake-by-amazon-athena
     uv run poe static-type-check-python --project=data-storage/delta-lake/read-delta-lake-by-trino
     uv run poe static-type-check-python --project=data-storage/delta-lake/write-to-delta-lake
+    uv run poe static-type-check-python --project=data-storage/duckdb/query-duckdb
+    uv run poe static-type-check-python --project=data-storage/duckdb/query-lance
+    uv run poe static-type-check-python --project=data-storage/duckdb/query-parquet
+    uv run poe static-type-check-python --project=data-storage/duckdb/query-protobuf
     uv run poe static-type-check-python --project=data-storage/hdf5
-    uv run poe static-type-check-python --project=data-storage/hm-duckdb/query-duckdb
-    uv run poe static-type-check-python --project=data-storage/hm-duckdb/query-lance
-    uv run poe static-type-check-python --project=data-storage/hm-duckdb/query-parquet
-    uv run poe static-type-check-python --project=data-storage/hm-duckdb/query-protobuf
     uv run poe static-type-check-python --project=data-storage/hm-lancedb
     uv run poe static-type-check-python --project=data-storage/hm-protobuf
     uv run poe static-type-check-python --project=data-storage/hm-vortex
@@ -630,15 +630,15 @@ static-type-check-python:
     uv run poe static-type-check-python --project=data-storage/lance
     uv run poe static-type-check-python --project=data-storage/turso
     uv run poe static-type-check-python --project=data-transport/arrow-flight/arrow-flight-client
+    uv run poe static-type-check-python --project=data-visualization/dash/csv-visualizer
+    uv run poe static-type-check-python --project=data-visualization/dash/parquet-visualizer
     uv run poe static-type-check-python --project=data-visualization/grafana/hm-dashboard
-    uv run poe static-type-check-python --project=data-visualization/hm-dash/csv-visualizer
-    uv run poe static-type-check-python --project=data-visualization/hm-dash/parquet-visualizer
-    uv run poe static-type-check-python --project=data-visualization/hm-plotly/heatmap
     uv run poe static-type-check-python --project=data-visualization/hm-pygwalker
-    uv run poe static-type-check-python --project=data-visualization/hm-streamlit/applications/live-line-chart
-    uv run poe static-type-check-python --project=data-visualization/hm-streamlit/applications/map
+    uv run poe static-type-check-python --project=data-visualization/plotly/heatmap
+    uv run poe static-type-check-python --project=data-visualization/streamlit/applications/live-line-chart
     uv run poe static-type-check-python --project=data-visualization/iads/iads-data-manager/iads-config-reader
     uv run poe static-type-check-python --project=data-visualization/iads/iads-data-manager/iads-data-reader
+    uv run poe static-type-check-python --project=data-visualization/streamlit/applications/map
     uv run poe static-type-check-python --project=embedded-system/decode-can-blf-data
     uv run poe static-type-check-python --project=embedded-system/decode-can-mf4-data
     uv run poe static-type-check-python --project=embedded-system/decode-can-trc-data
@@ -659,17 +659,17 @@ static-type-check-python:
     uv run poe static-type-check-python --project=hardware-in-the-loop/national-instruments/hm-pyvisa
     uv run poe static-type-check-python --project=hardware-in-the-loop/national-instruments/hm-tdms
     uv run poe static-type-check-python --project=hardware-in-the-loop/national-instruments/veristand/veristand
-    uv run poe static-type-check-python --project=large-language-model-application/hm-langgraph/applications/chat-pdf
-    uv run poe static-type-check-python --project=large-language-model-application/hm-llama-index/applications/chat-pdf
-    uv run poe static-type-check-python --project=large-language-model-application/hm-pydantic-ai/applications/chat-pdf
+    uv run poe static-type-check-python --project=large-language-model-application/langgraph/applications/chat-pdf
+    uv run poe static-type-check-python --project=large-language-model-application/llama-index/applications/chat-pdf
+    uv run poe static-type-check-python --project=large-language-model-application/pydantic-ai/applications/chat-pdf
     uv run poe static-type-check-python --project=large-language-model-architecture/dense-transformer
     uv run poe static-type-check-python --project=large-language-model-architecture/mixture-of-experts
     uv run poe static-type-check-python --project=large-language-model-evaluation/hm-deepeval
     uv run poe static-type-check-python --project=large-language-model-inference/hm-mlx-lm
     uv run poe static-type-check-python --project=large-language-model-inference/hm-optimum
-    uv run poe static-type-check-python --project=large-language-model-inference/hm-sglang/hm-sglang
     uv run poe static-type-check-python --project=large-language-model-inference/hm-transformers
     uv run poe static-type-check-python --project=large-language-model-inference/kv-caching
+    uv run poe static-type-check-python --project=large-language-model-inference/sglang/hm-sglang
     uv run poe static-type-check-python --project=large-language-model-inference/speculative-decoding/specforge
     uv run poe static-type-check-python --project=large-language-model-inference/speculative-decoding/transformers
     uv run poe static-type-check-python --project=large-language-model-post-training/fine-tuning/direct-preference-optimization/low-rank-adaptation
@@ -694,15 +694,15 @@ static-type-check-python:
     uv run poe static-type-check-python --project=machine-learning/configuration-management/hm-hydra-zen
     uv run poe static-type-check-python --project=machine-learning/core-ml-tools
     uv run poe static-type-check-python --project=machine-learning/feature-store
+    uv run poe static-type-check-python --project=machine-learning/gradio/applications/classify-image
     uv run poe static-type-check-python --project=machine-learning/hm-cuml
-    uv run poe static-type-check-python --project=machine-learning/hm-gradio/applications/classify-image
-    uv run poe static-type-check-python --project=machine-learning/hm-kubeflow/pipelines/calculate
-    uv run poe static-type-check-python --project=machine-learning/hm-kubeflow/pipelines/classify-mnist
-    uv run poe static-type-check-python --project=machine-learning/hm-metaflow/flows/greet
-    uv run poe static-type-check-python --project=machine-learning/hm-mlflow/experiments/classify-mnist
+    uv run poe static-type-check-python --project=machine-learning/kubeflow/pipelines/calculate
+    uv run poe static-type-check-python --project=machine-learning/kubeflow/pipelines/classify-mnist
+    uv run poe static-type-check-python --project=machine-learning/metaflow/flows/greet
     uv run poe static-type-check-python --project=machine-learning/hm-nvidia-modulus
     uv run poe static-type-check-python --project=machine-learning/hm-scikit-learn
     uv run poe static-type-check-python --project=machine-learning/hyperparameter-optimization/hm-optuna
+    uv run poe static-type-check-python --project=machine-learning/mlflow/experiments/classify-mnist
     uv run poe static-type-check-python --project=machine-learning/neural-forecasting/forecast-air-passenger-number
     uv run poe static-type-check-python --project=machine-learning/nvidia-dali
     uv run poe static-type-check-python --project=machine-learning/nvidia-triton-inference-server/amazon-sagemaker-triton-resnet-50/deploy
@@ -715,9 +715,9 @@ static-type-check-python:
     uv run poe static-type-check-python --project=multimodal-model/vision-language-action-model/vision-language-action/train
     uv run poe static-type-check-python --project=named-entity-recognition/bert
     uv run poe static-type-check-python --project=named-entity-recognition/hm-gliner
-    uv run poe static-type-check-python --project=parallel-computing/hm-taichi/count-primes
-    uv run poe static-type-check-python --project=parallel-computing/hm-taichi/fluid-solver
+    uv run poe static-type-check-python --project=parallel-computing/taichi/count-primes
     uv run poe static-type-check-python --project=parallel-computing/hm-triton
+    uv run poe static-type-check-python --project=parallel-computing/taichi/fluid-solver
     uv run poe static-type-check-python --project=quantum-computing
     uv run poe static-type-check-python --project=reinforcement-learning/q-learning
     uv run poe static-type-check-python --project=reinforcement-learning/super-mario-bros

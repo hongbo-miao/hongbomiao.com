@@ -9,13 +9,13 @@ name: . Test Data Analytics
         required: true
         type: boolean
       # Applications
-      hm-cudf-analyze-transactions:
+      cudf-analyze-transactions:
+        required: true
+        type: boolean
+      daft-analyze-transactions:
         required: true
         type: boolean
       hm-cupy:
-        required: true
-        type: boolean
-      hm-daft-analyze-transactions:
         required: true
         type: boolean
       hm-geopandas:
@@ -33,13 +33,13 @@ name: . Test Data Analytics
       hm-numba:
         required: true
         type: boolean
-      hm-pandas-analyze-transactions:
+      pandas-analyze-transactions:
         required: true
         type: boolean
-      hm-polars-analyze-transactions-cpu:
+      polars-analyze-transactions-cpu:
         required: true
         type: boolean
-      hm-polars-analyze-transactions-gpu:
+      polars-analyze-transactions-gpu:
         required: true
         type: boolean
 
@@ -112,7 +112,7 @@ jobs:
 
   pandas-analyze-transactions-test:
     name: pandas (analyze-transactions) | Test
-    if: ${{ inputs.workflow || inputs.hm-pandas-analyze-transactions }}
+    if: ${{ inputs.workflow || inputs.pandas-analyze-transactions }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -126,13 +126,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-analytics/hm-pandas/analyze-transactions/.python-version
+          python-version-file: data-analytics/pandas/analyze-transactions/.python-version
       - name: Install dependencies
-        working-directory: data-analytics/hm-pandas/analyze-transactions
+        working-directory: data-analytics/pandas/analyze-transactions
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-analytics/hm-pandas/analyze-transactions
+        working-directory: data-analytics/pandas/analyze-transactions
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -140,12 +140,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-analytics/hm-pandas/analyze-transactions
+          directory: data-analytics/pandas/analyze-transactions
           flags: ${{ github.job }}
 
   cudf-analyze-transactions-test:
     name: cuDF (analyze-transactions) | Test
-    if: ${{ inputs.workflow || inputs.hm-cudf-analyze-transactions }}
+    if: ${{ inputs.workflow || inputs.cudf-analyze-transactions }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -159,13 +159,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-analytics/hm-cudf/analyze-transactions/.python-version
+          python-version-file: data-analytics/cudf/analyze-transactions/.python-version
       - name: Install dependencies
-        working-directory: data-analytics/hm-cudf/analyze-transactions
+        working-directory: data-analytics/cudf/analyze-transactions
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-analytics/hm-cudf/analyze-transactions
+        working-directory: data-analytics/cudf/analyze-transactions
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -173,12 +173,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-analytics/hm-cudf/analyze-transactions
+          directory: data-analytics/cudf/analyze-transactions
           flags: ${{ github.job }}
 
   daft-analyze-transactions-test:
     name: Daft (analyze-transactions) | Test
-    if: ${{ inputs.workflow || inputs.hm-daft-analyze-transactions }}
+    if: ${{ inputs.workflow || inputs.daft-analyze-transactions }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -192,13 +192,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-analytics/hm-daft/analyze-transactions/.python-version
+          python-version-file: data-analytics/daft/analyze-transactions/.python-version
       - name: Install dependencies
-        working-directory: data-analytics/hm-daft/analyze-transactions
+        working-directory: data-analytics/daft/analyze-transactions
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-analytics/hm-daft/analyze-transactions
+        working-directory: data-analytics/daft/analyze-transactions
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -206,12 +206,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-analytics/hm-daft/analyze-transactions
+          directory: data-analytics/daft/analyze-transactions
           flags: ${{ github.job }}
 
   polars-analyze-transactions-cpu-test:
     name: Polars (analyze-transactions-cpu) | Test
-    if: ${{ inputs.workflow || inputs.hm-polars-analyze-transactions-cpu }}
+    if: ${{ inputs.workflow || inputs.polars-analyze-transactions-cpu }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -225,13 +225,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-analytics/hm-polars/analyze-transactions-cpu/.python-version
+          python-version-file: data-analytics/polars/analyze-transactions-cpu/.python-version
       - name: Install dependencies
-        working-directory: data-analytics/hm-polars/analyze-transactions-cpu
+        working-directory: data-analytics/polars/analyze-transactions-cpu
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-analytics/hm-polars/analyze-transactions-cpu
+        working-directory: data-analytics/polars/analyze-transactions-cpu
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -239,12 +239,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-analytics/hm-polars/analyze-transactions-cpu
+          directory: data-analytics/polars/analyze-transactions-cpu
           flags: ${{ github.job }}
 
   polars-analyze-transactions-gpu-test:
     name: Polars (analyze-transactions-gpu) | Test
-    if: ${{ inputs.workflow || inputs.hm-polars-analyze-transactions-gpu }}
+    if: ${{ inputs.workflow || inputs.polars-analyze-transactions-gpu }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -258,13 +258,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-analytics/hm-polars/analyze-transactions-gpu/.python-version
+          python-version-file: data-analytics/polars/analyze-transactions-gpu/.python-version
       - name: Install dependencies
-        working-directory: data-analytics/hm-polars/analyze-transactions-gpu
+        working-directory: data-analytics/polars/analyze-transactions-gpu
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-analytics/hm-polars/analyze-transactions-gpu
+        working-directory: data-analytics/polars/analyze-transactions-gpu
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -272,7 +272,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-analytics/hm-polars/analyze-transactions-gpu
+          directory: data-analytics/polars/analyze-transactions-gpu
           flags: ${{ github.job }}
 
   geopandas-test:

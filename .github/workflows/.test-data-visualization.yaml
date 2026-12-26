@@ -9,25 +9,19 @@ name: . Test Data Visualization
         required: true
         type: boolean
       # Applications
+      dash-csv-visualizer:
+        required: true
+        type: boolean
+      dash-parquet-visualizer:
+        required: true
+        type: boolean
       grafana-hm-dashboard:
         required: true
         type: boolean
       grafana-hm-panel-plugin:
         required: true
         type: boolean
-      hm-dash-csv-visualizer:
-        required: true
-        type: boolean
-      hm-dash-parquet-visualizer:
-        required: true
-        type: boolean
       hm-pygwalker:
-        required: true
-        type: boolean
-      hm-streamlit-live-line-chart:
-        required: true
-        type: boolean
-      hm-streamlit-map:
         required: true
         type: boolean
       iads-config-reader:
@@ -40,6 +34,12 @@ name: . Test Data Visualization
         required: true
         type: boolean
       plotly-heatmap:
+        required: true
+        type: boolean
+      streamlit-live-line-chart:
+        required: true
+        type: boolean
+      streamlit-map:
         required: true
         type: boolean
       zeromq-iads-bridge:
@@ -205,13 +205,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-visualization/hm-plotly/heatmap/.python-version
+          python-version-file: data-visualization/plotly/heatmap/.python-version
       - name: Install dependencies
-        working-directory: data-visualization/hm-plotly/heatmap
+        working-directory: data-visualization/plotly/heatmap
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-visualization/hm-plotly/heatmap
+        working-directory: data-visualization/plotly/heatmap
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -219,12 +219,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-visualization/hm-plotly/heatmap
+          directory: data-visualization/plotly/heatmap
           flags: ${{ github.job }}
 
   dash-csv-visualizer-test:
     name: Dash (csv-visualizer) | Test
-    if: ${{ inputs.workflow || inputs.hm-dash-csv-visualizer }}
+    if: ${{ inputs.workflow || inputs.dash-csv-visualizer }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -238,13 +238,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-visualization/hm-dash/csv-visualizer/.python-version
+          python-version-file: data-visualization/dash/csv-visualizer/.python-version
       - name: Install dependencies
-        working-directory: data-visualization/hm-dash/csv-visualizer
+        working-directory: data-visualization/dash/csv-visualizer
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-visualization/hm-dash/csv-visualizer
+        working-directory: data-visualization/dash/csv-visualizer
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -252,12 +252,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-visualization/hm-dash/csv-visualizer
+          directory: data-visualization/dash/csv-visualizer
           flags: ${{ github.job }}
 
   dash-parquet-visualizer-test:
     name: Dash (parquet-visualizer) | Test
-    if: ${{ inputs.workflow || inputs.hm-dash-parquet-visualizer }}
+    if: ${{ inputs.workflow || inputs.dash-parquet-visualizer }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -271,13 +271,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-visualization/hm-dash/parquet-visualizer/.python-version
+          python-version-file: data-visualization/dash/parquet-visualizer/.python-version
       - name: Install dependencies
-        working-directory: data-visualization/hm-dash/parquet-visualizer
+        working-directory: data-visualization/dash/parquet-visualizer
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-visualization/hm-dash/parquet-visualizer
+        working-directory: data-visualization/dash/parquet-visualizer
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -285,12 +285,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-visualization/hm-dash/parquet-visualizer
+          directory: data-visualization/dash/parquet-visualizer
           flags: ${{ github.job }}
 
   streamlit-live-line-chart-test:
     name: Streamlit (live-line-chart) | Test
-    if: ${{ inputs.workflow || inputs.hm-streamlit-live-line-chart }}
+    if: ${{ inputs.workflow || inputs.streamlit-live-line-chart }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -304,13 +304,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-visualization/hm-streamlit/applications/live-line-chart/.python-version
+          python-version-file: data-visualization/streamlit/applications/live-line-chart/.python-version
       - name: Install dependencies
-        working-directory: data-visualization/hm-streamlit/applications/live-line-chart
+        working-directory: data-visualization/streamlit/applications/live-line-chart
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-visualization/hm-streamlit/applications/live-line-chart
+        working-directory: data-visualization/streamlit/applications/live-line-chart
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -318,12 +318,12 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-visualization/hm-streamlit/applications/live-line-chart
+          directory: data-visualization/streamlit/applications/live-line-chart
           flags: ${{ github.job }}
 
   streamlit-map-test:
     name: Streamlit (map) | Test
-    if: ${{ inputs.workflow || inputs.hm-streamlit-map }}
+    if: ${{ inputs.workflow || inputs.streamlit-map }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -337,13 +337,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-visualization/hm-streamlit/applications/map/.python-version
+          python-version-file: data-visualization/streamlit/applications/map/.python-version
       - name: Install dependencies
-        working-directory: data-visualization/hm-streamlit/applications/map
+        working-directory: data-visualization/streamlit/applications/map
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-visualization/hm-streamlit/applications/map
+        working-directory: data-visualization/streamlit/applications/map
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -351,7 +351,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-visualization/hm-streamlit/applications/map
+          directory: data-visualization/streamlit/applications/map
           flags: ${{ github.job }}
 
   iads-config-reader-test:
