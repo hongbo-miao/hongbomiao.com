@@ -5,7 +5,7 @@ A Franka arm picks up a cube and puts it in a tray. MuJoCo computes the physics,
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
   controller["Controller (Rust)"] <-- joints --> physics["MuJoCo (Rust)"]
   physics -- poses --> renderer[Unreal Engine]
   physics -- joints --> recorder["Recorder (Rust)"]
