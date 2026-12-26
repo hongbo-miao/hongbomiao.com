@@ -91,7 +91,7 @@ def build_feedback(attempt: Attempt) -> str:
     if attempt.score:
         return "Correct."
     return (
-        f"Wrong. The correct answer is {attempt.question.answer:g}. "
+        f"Wrong. The correct answer is {attempt.question.answer:.10g}. "
         f"A query that gives it: {attempt.question.sql}"
     )
 
