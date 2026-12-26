@@ -37,11 +37,13 @@ The recording goes to `client/output`. `just test` checks the physics and the co
 
 ## Replay a run
 
-Each run is recorded to `client/output/pick.mcap`, about 4 MB for 8 seconds. [MCAP](https://mcap.dev) is a common format for robot logs, and [Foxglove](https://foxglove.dev) and [Rerun](https://rerun.io) can open it. The times are simulation times, so a recording starts at zero.
+Each run is recorded to `client/output/pick.mcap`, about 6 MB for 8 seconds. [MCAP](https://mcap.dev) is a common format for robot logs, and [Foxglove](https://foxglove.dev) and [Rerun](https://rerun.io) can open it. The times are simulation times, so a recording starts at zero.
 
 | Topic | Rate | Content |
 | --- | --- | --- |
 | `/camera/overview/video`, `/camera/wrist/video` | 30 Hz | AV1 video, with a full image every second |
+| `/camera/wrist/depth` | 30 Hz | 16-bit PNG, in millimetres along the viewing direction, or 0 where nothing is in range |
+| `/camera/overview/calibration`, `/camera/wrist/calibration` | Once | What turns a pixel and its depth into a 3D point |
 | `/joint_states` | 500 Hz | Position, velocity and effort of the arm joints and fingers |
 | `/joint_targets` | 500 Hz | Positions that the controller asks for |
 | `/cube/pose` | 30 Hz | True pose of the cube |
@@ -50,13 +52,13 @@ A new run replaces the file. Streaming does not record. On x86-64 machines, buil
 
 ## Recording formats
 
-Colour is stored as AV1 video, and depth should be stored as 16-bit PNG. The renderer has no depth camera yet, so the depth row is the choice for when it gets one.
+Colour is stored as AV1 video, and depth as 16-bit PNG.
 
 | Data | Size | Rate | Format | Settings |
 | --- | --- | --- | --- | --- |
 | Overview camera | 1280×720 | 30 Hz | AV1 video | Quantizer 60, speed 10, a full image every second |
 | Wrist camera | 640×480 | 30 Hz | AV1 video | The same |
-| Depth camera (planned) | 640×480 | 30 Hz | 16-bit PNG | Whole millimetres, plus the camera calibration |
+| Wrist depth | 640×480 | 30 Hz | 16-bit PNG | Whole millimetres, plus the camera calibration |
 | Joints | 9 joints | 500 Hz | Protobuf | Nothing left out |
 
 ### Colour: which format is smallest without visible loss?
@@ -66,13 +68,13 @@ Both cameras of one 8-second pick, 480 images. The sizes of the still image form
 | Format | One pick | One hour | PSNR, overview | PSNR, wrist |
 | --- | --- | --- | --- | --- |
 | PNG | 227 MB | 102 GB | Lossless | Lossless |
-| WebP, lossless | 156 MB | 70 GB | Lossless | Lossless |
-| JPEG, quality 90 | 19.0 MB | 8.6 GB | 44.6 dB | 41.7 dB |
-| WebP, quality 90 | 9.2 MB | 4.1 GB | 46.0 dB | 42.4 dB |
-| AVIF, quality 80 | 8.5 MB | 3.8 GB | 45.5 dB | 42.7 dB |
-| **AV1 video** | **3.0 MB** | **1.4 GB** | 43.0 dB | 40.1 dB |
+| WebP, lossless | 157 MB | 71 GB | Lossless | Lossless |
+| JPEG, quality 90 | 19.2 MB | 8.6 GB | 44.6 dB | 41.5 dB |
+| WebP, quality 90 | 9.5 MB | 4.3 GB | 46.0 dB | 42.2 dB |
+| AVIF, quality 80 | 8.7 MB | 3.9 GB | 45.5 dB | 42.7 dB |
+| **AV1 video** | **3.3 MB** | **1.5 GB** | 43.0 dB | 40.1 dB |
 
-AV1 video is 75 times smaller than PNG, because each image is similar to the one before. It scores 2 to 3 dB lower than the other lossy formats, which is hard to see by eye. The cost is time: encoding makes the 8-second pick take 14 seconds.
+AV1 video is 69 times smaller than PNG, because each image is similar to the one before. It scores 1 to 3 dB lower than the other lossy formats, which is hard to see by eye. The cost is time: encoding makes the 8-second pick take 14 seconds.
 
 ### Depth: does the same answer hold?
 
@@ -96,6 +98,8 @@ No. MuJoCo rendered the depth of this scene from the overview position while the
 - Rounding to whole millimetres moves a point by at most 0.6 mm, much less than the sensor noise.
 - AV1 is far smaller and even smooths the noise. But it blends distances at the edges of objects, and a gripper needs those edges.
 - JPEG and WebP hold only 8 bits per pixel, and AVIF holds 12, which covers 4 m in millimetres.
+
+The recorded wrist depth has no sensor noise, so it is much smaller: 11 KB per image, or 1.1 GB per hour. Compared with MuJoCo's own depth at the same poses, 99% of the pixels differ by about 0.5 mm or less, which is the rounding.
 
 ## Watch live from another computer
 
@@ -147,12 +151,12 @@ The client connects to TCP port 5555 on the same machine. Messages are [Cap'n Pr
 | Scene | Client | Triangles, colours and camera sizes, sent once |
 | Scene ready | Renderer | Nothing |
 | Render | Client | Frame number, simulation time, and a pose per part and camera |
-| Images | Renderer | The frame number and time from the request, and the pixels per camera |
+| Images | Renderer | The frame number and time from the request, and the pixels and depth per camera |
 
 Both sides read the messages in place, without a decoding step. TCP still copies the images between the two programs.
 
 ## Limits
 
 - The controller gets the cube's position from the simulation, not from the images.
-- The renderer draws plain colours. It has no textures, depth images or camera noise.
+- The renderer draws plain colours. It has no textures or camera noise, and depth is perfect, unlike from a real sensor.
 - The Rust bindings support MuJoCo 3.17.0, not 4.

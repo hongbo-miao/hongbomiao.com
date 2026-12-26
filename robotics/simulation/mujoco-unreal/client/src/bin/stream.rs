@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 
 use anyhow::{Context, Result};
 use mujoco_unreal_client::live_stream::{LiveStream, viewer_pass};
-use mujoco_unreal_client::{CAMERAS, connect, run_pick};
+use mujoco_unreal_client::{CAMERAS, Camera, connect, run_pick};
 
 fn main() -> Result<()> {
     if let Ok(name) = env::var("VIEWER_NAME") {
@@ -19,8 +19,12 @@ fn main() -> Result<()> {
         .parse()
         .context("CAMERA_FPS must be a whole number above zero")?;
     let fps = f64::from(fps.get());
-    let (model, mut renderer) = connect()?;
-    let stream = LiveStream::connect(&CAMERAS, fps)?;
+    let cameras = CAMERAS.map(|camera| Camera {
+        depth: false,
+        ..camera
+    });
+    let (model, mut renderer) = connect(&cameras)?;
+    let stream = LiveStream::connect(&cameras, fps)?;
     println!("Streaming, press Ctrl-C to stop");
     let frame_time = Duration::from_secs_f64(1.0 / fps);
     let start = Instant::now();

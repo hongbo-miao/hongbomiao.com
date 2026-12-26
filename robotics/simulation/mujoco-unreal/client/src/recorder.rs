@@ -1,20 +1,21 @@
 //! Records a run to an MCAP file with the Foxglove message types.
 
 use std::fs::File;
-use std::io::BufWriter;
+use std::io::{BufWriter, Cursor};
 use std::path::Path;
 use std::sync::Arc;
 
 use anyhow::{Context as _, Result};
 use foxglove::messages::{
-    CompressedVideo, JointState, JointStates, Pose, PoseInFrame, Quaternion, Timestamp, Vector3,
+    CameraCalibration, CompressedImage, CompressedVideo, JointState, JointStates, Pose,
+    PoseInFrame, Quaternion, Timestamp, Vector3,
 };
 use foxglove::{Channel, Context, McapWriter, McapWriterHandle};
-use image::RgbImage;
+use image::ImageFormat;
 use mujoco_rs::prelude::*;
 use rayon::prelude::*;
 
-use crate::unreal_renderer::Camera;
+use crate::unreal_renderer::{Camera, CameraImage, DepthImage};
 use crate::video_encoder::{VideoEncoder, VideoFrame};
 
 /// The arm joints and both fingers. They come first in MuJoCo's state.
@@ -27,7 +28,7 @@ pub struct Recorder {
     /// The channels only keep a weak reference, and record nothing once this is gone.
     _context: Arc<Context>,
     file: McapWriterHandle<BufWriter<File>>,
-    videos: Vec<Video>,
+    cameras: Vec<CameraRecorder>,
     /// When each image was taken.
     frame_times: Vec<u64>,
     joint_states: Channel<JointStates>,
@@ -37,10 +38,11 @@ pub struct Recorder {
     cube: usize,
 }
 
-struct Video {
-    camera: &'static str,
+struct CameraRecorder {
+    name: &'static str,
     encoder: VideoEncoder,
-    channel: Channel<CompressedVideo>,
+    video: Channel<CompressedVideo>,
+    depth: Channel<CompressedImage>,
 }
 
 impl Recorder {
@@ -58,14 +60,19 @@ impl Recorder {
             .collect::<Result<_>>()?;
         Ok(Self {
             file,
-            videos: cameras
+            cameras: cameras
                 .iter()
                 .map(|camera| {
-                    let topic = format!("/camera/{}/video", camera.name);
-                    Ok(Video {
-                        camera: camera.name,
+                    let topic = |kind| format!("/camera/{}/{kind}", camera.name);
+                    context
+                        .channel_builder(topic("calibration"))
+                        .build()
+                        .log_with_time(&calibration(model, camera)?, 0u64);
+                    Ok(CameraRecorder {
+                        name: camera.name,
                         encoder: VideoEncoder::new(camera, fps)?,
-                        channel: context.channel_builder(topic).build(),
+                        video: context.channel_builder(topic("video")).build(),
+                        depth: context.channel_builder(topic("depth")).build(),
                     })
                 })
                 .collect::<Result<_>>()?,
@@ -113,15 +120,18 @@ impl Recorder {
     }
 
     /// Records an image per camera, in the order given to `create`, and the cube's pose.
-    pub fn record_frame(&mut self, data: &MjData<&MjModel>, images: &[RgbImage]) -> Result<()> {
+    pub fn record_frame(&mut self, data: &MjData<&MjModel>, images: &[CameraImage]) -> Result<()> {
         let (timestamp, nanoseconds) = timestamp(data);
         self.frame_times.push(nanoseconds);
-        self.videos
+        self.cameras
             .par_iter_mut()
             .zip(images)
-            .try_for_each(|(video, image)| -> Result<()> {
-                let frames = video.encoder.encode(image)?;
-                video.write(frames, &self.frame_times);
+            .try_for_each(|(camera, image)| -> Result<()> {
+                if let Some(depth) = &image.depth {
+                    camera.write_depth(depth, nanoseconds)?;
+                }
+                let frames = camera.encoder.encode(&image.color)?;
+                camera.write_video(frames, &self.frame_times);
                 Ok(())
             })?;
         let [x, y, z] = data.xpos()[self.cube];
@@ -142,28 +152,63 @@ impl Recorder {
 
     /// Completes the videos and the file.
     pub fn close(mut self) -> Result<()> {
-        for video in &mut self.videos {
-            let frames = video.encoder.finish()?;
-            video.write(frames, &self.frame_times);
+        for camera in &mut self.cameras {
+            let frames = camera.encoder.finish()?;
+            camera.write_video(frames, &self.frame_times);
         }
         self.file.close()?.into_inner()?.sync_all()?;
         Ok(())
     }
 }
 
-impl Video {
-    fn write(&self, frames: Vec<VideoFrame>, times: &[u64]) {
+impl CameraRecorder {
+    fn write_video(&self, frames: Vec<VideoFrame>, times: &[u64]) {
         for frame in frames {
             let nanoseconds = times[frame.index as usize];
             let message = CompressedVideo {
                 timestamp: Some(to_timestamp(nanoseconds)),
-                frame_id: self.camera.to_owned(),
+                frame_id: self.name.to_owned(),
                 data: frame.data.into(),
                 format: "av1".to_owned(),
             };
-            self.channel.log_with_time(&message, nanoseconds);
+            self.video.log_with_time(&message, nanoseconds);
         }
     }
+
+    fn write_depth(&self, depth: &DepthImage, nanoseconds: u64) -> Result<()> {
+        let mut png = Cursor::new(Vec::new());
+        depth.write_to(&mut png, ImageFormat::Png)?;
+        let message = CompressedImage {
+            timestamp: Some(to_timestamp(nanoseconds)),
+            frame_id: self.name.to_owned(),
+            data: png.into_inner().into(),
+            format: "png".to_owned(),
+        };
+        self.depth.log_with_time(&message, nanoseconds);
+        Ok(())
+    }
+}
+
+/// The numbers that turn a pixel and its depth into a 3D point. Unreal's lens has no distortion.
+fn calibration(model: &MjModel, camera: &Camera) -> Result<CameraCalibration> {
+    let id = model
+        .name_to_id(MjtObjBase::mjOBJ_CAMERA, camera.name)
+        .context("No camera")?;
+    let (width, height) = (f64::from(camera.width), f64::from(camera.height));
+    let focal = height / 2.0 / (model.cam_fovy()[id].to_radians() / 2.0).tan();
+    // The center of the first pixel is at 0.
+    let (x, y) = ((width - 1.0) / 2.0, (height - 1.0) / 2.0);
+    Ok(CameraCalibration {
+        timestamp: Some(to_timestamp(0)),
+        frame_id: camera.name.to_owned(),
+        width: camera.width,
+        height: camera.height,
+        distortion_model: "plumb_bob".to_owned(),
+        d: vec![0.0; 5],
+        k: vec![focal, 0.0, x, 0.0, focal, y, 0.0, 0.0, 1.0],
+        r: vec![1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0],
+        p: vec![focal, 0.0, x, 0.0, 0.0, focal, y, 0.0, 0.0, 0.0, 1.0, 0.0],
+    })
 }
 
 /// Simulation time, so the recording starts at zero.
