@@ -39,6 +39,9 @@ name: . Test API
       hm-locust:
         required: true
         type: boolean
+      hm-opal-client:
+        required: true
+        type: boolean
       k6:
         required: true
         type: boolean
@@ -159,6 +162,19 @@ jobs:
       - name: Test
         run: |
           opa test api/api-go/graphql-server/internal/policies/*.rego -v
+
+  opal-client-integration-test:
+    name: OPAL Client | Integration Test
+    if: ${{ inputs.workflow || inputs.hm-opal-client }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Integration Test
+        working-directory: security/hm-opal-client
+        run: |
+          docker compose --file=docker-compose.integration-test.yaml up --build --exit-code-from=integration-test
 
   api-node-test:
     name: API - Node.js | Test
