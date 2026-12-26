@@ -1,9 +1,13 @@
 [project]
-name = "hm-veristand"
+name = "fast-rua"
 version = "1.0.0"
 requires-python = "==3.15.3"
 dependencies = [
-  "niveristand==4.0.1",
+  "mlx-vlm==0.8.5",
+  "mujoco==4.2.0",
+  "numpy==2.5.5",
+  "pillow==13.0.0",
+  "scipy==1.18.1",
 ]
 
 [dependency-groups]
@@ -19,5 +23,6 @@ required-version = ">=0.11.0"
 
 [tool.poe.tasks]
 dev = "python src/main.py"
+dev-expert = "python src/main.py --policy=expert"
 test = "pytest --verbose --verbose"
 test-coverage = "pytest --cov=. --cov-report=xml"

@@ -144,17 +144,17 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: agent/robot-use-agent/hm-fast-rua/.python-version
+          python-version-file: agent/robot-use-agent/fast-rua/.python-version
       - name: Install OSMesa
         run: |
           sudo apt-get update
           sudo apt-get install --yes libosmesa6
       - name: Install dependencies
-        working-directory: agent/robot-use-agent/hm-fast-rua
+        working-directory: agent/robot-use-agent/fast-rua
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: agent/robot-use-agent/hm-fast-rua
+        working-directory: agent/robot-use-agent/fast-rua
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -162,7 +162,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: agent/robot-use-agent/hm-fast-rua
+          directory: agent/robot-use-agent/fast-rua
           flags: ${{ github.job }}
 
   robot-use-agent-uni-robot-agent-test:

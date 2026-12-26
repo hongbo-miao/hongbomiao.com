@@ -29,7 +29,7 @@ def task_card(instruction: str, max_steps: int, max_turns: int) -> str:
     return (
         "# Task card\n\n"
         f"Instruction (from the benchmark; it is authoritative): '{instruction}'\n"
-        "Task: red_cube_on_plate (hm-fast-rua MuJoCo tabletop, LIBERO style)\n"
+        "Task: red_cube_on_plate (fast-rua MuJoCo tabletop, LIBERO style)\n"
         f"Step budget: {max_steps} steps ({max_steps * 0.05:.0f} s of simulated time) for the whole episode "
         "(used so far: 0). The episode ends by itself the moment the task is done.\n"
         "Start pose of the hand (robot.home() returns to it): "

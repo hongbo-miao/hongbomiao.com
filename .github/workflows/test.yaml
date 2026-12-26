@@ -456,6 +456,8 @@ jobs:
               - 'graph-neural-network/**'
             group-relative-policy-optimization-low-rank-adaptation:
               - 'large-language-model-post-training/fine-tuning/group-relative-policy-optimization/low-rank-adaptation/**'
+            hdf5:
+              - 'data-storage/hdf5/**'
             hm-aerosandbox:
               - 'aerospace/hm-aerosandbox/**'
             hm-airflow:
@@ -528,8 +530,6 @@ jobs:
               - 'named-entity-recognition/hm-gliner/**'
             hm-gradio-classify-image:
               - 'machine-learning/hm-gradio/applications/classify-image/**'
-            hm-hdf5:
-              - 'data-storage/hm-hdf5/**'
             hm-hydra-zen:
               - 'machine-learning/configuration-management/hm-hydra-zen/**'
             hm-imagebind:
@@ -556,8 +556,6 @@ jobs:
               - 'audio/audio-signal-analysis/hm-librosa/**'
             hm-lightgbm:
               - 'ensemble-learning/boosting/hm-lightgbm/**'
-            hm-llama-factory:
-              - 'large-language-model-post-training/fine-tuning/hm-llama-factory/**'
             hm-llama-index-chat-pdf:
               - 'large-language-model-application/hm-llama-index/applications/chat-pdf/**'
             hm-locust:
@@ -646,6 +644,10 @@ jobs:
               - 'embedded-system/hm-serial/**'
             hm-sglang:
               - 'large-language-model-inference/hm-sglang/hm-sglang/**'
+            llama-factory:
+              - 'large-language-model-post-training/fine-tuning/llama-factory/**'
+            national-instruments-veristand:
+              - 'hardware-in-the-loop/national-instruments/veristand/veristand/**'
             specforge:
               - 'large-language-model-inference/speculative-decoding/specforge/**'
             hm-silero-vad:
@@ -749,8 +751,6 @@ jobs:
               - 'hardware-in-the-loop/national-instruments/hm-pyvisa/**'
             national-instruments-hm-tdms:
               - 'hardware-in-the-loop/national-instruments/hm-tdms/**'
-            national-instruments-hm-veristand:
-              - 'hardware-in-the-loop/national-instruments/veristand/hm-veristand/**'
             national-instruments-veristand-zeromq-bridge:
               - 'hardware-in-the-loop/national-instruments/veristand/VeriStandZeroMQBridge/**'
             nats-audio-stream-publisher:
@@ -867,7 +867,7 @@ jobs:
               - 'robotics/simulation/robot-simulators/rerun-server/**'
               - 'robotics/simulation/robot-simulators/shared/**'
             robot-use-agent-fast-rua:
-              - 'agent/robot-use-agent/hm-fast-rua/**'
+              - 'agent/robot-use-agent/fast-rua/**'
             robot-use-agent-uni-robot-agent:
               - 'agent/robot-use-agent/hm-uni-robot-agent/**'
             speculative-decoding:
@@ -1064,6 +1064,7 @@ jobs:
       grafana-hm-panel-plugin: ${{ steps.filter.outputs.grafana-hm-panel-plugin }}
       graph-neural-network: ${{ steps.filter.outputs.graph-neural-network }}
       group-relative-policy-optimization-low-rank-adaptation: ${{ steps.filter.outputs.group-relative-policy-optimization-low-rank-adaptation }}
+      hdf5: ${{ steps.filter.outputs.hdf5 }}
       hm-aerosandbox: ${{ steps.filter.outputs.hm-aerosandbox }}
       hm-airflow: ${{ steps.filter.outputs.hm-airflow }}
       hm-alpine: ${{ steps.filter.outputs.hm-alpine }}
@@ -1100,7 +1101,6 @@ jobs:
       hm-gepa: ${{ steps.filter.outputs.hm-gepa }}
       hm-gliner: ${{ steps.filter.outputs.hm-gliner }}
       hm-gradio-classify-image: ${{ steps.filter.outputs.hm-gradio-classify-image }}
-      hm-hdf5: ${{ steps.filter.outputs.hm-hdf5 }}
       hm-hydra-zen: ${{ steps.filter.outputs.hm-hydra-zen }}
       hm-imagebind: ${{ steps.filter.outputs.hm-imagebind }}
       hm-jax: ${{ steps.filter.outputs.hm-jax }}
@@ -1114,7 +1114,6 @@ jobs:
       hm-langgraph-chat-pdf: ${{ steps.filter.outputs.hm-langgraph-chat-pdf }}
       hm-librosa: ${{ steps.filter.outputs.hm-librosa }}
       hm-lightgbm: ${{ steps.filter.outputs.hm-lightgbm }}
-      hm-llama-factory: ${{ steps.filter.outputs.hm-llama-factory }}
       hm-llama-index-chat-pdf: ${{ steps.filter.outputs.hm-llama-index-chat-pdf }}
       hm-locust: ${{ steps.filter.outputs.hm-locust }}
       hm-marimo: ${{ steps.filter.outputs.hm-marimo }}
@@ -1156,6 +1155,8 @@ jobs:
       hm-scikit-learn: ${{ steps.filter.outputs.hm-scikit-learn }}
       hm-serial: ${{ steps.filter.outputs.hm-serial }}
       hm-sglang: ${{ steps.filter.outputs.hm-sglang }}
+      llama-factory: ${{ steps.filter.outputs.llama-factory }}
+      national-instruments-veristand: ${{ steps.filter.outputs.national-instruments-veristand }}
       specforge: ${{ steps.filter.outputs.specforge }}
       hm-silero-vad: ${{ steps.filter.outputs.hm-silero-vad }}
       hm-skypilot: ${{ steps.filter.outputs.hm-skypilot }}
@@ -1210,7 +1211,6 @@ jobs:
       multimedia-publisher: ${{ steps.filter.outputs.multimedia-publisher }}
       national-instruments-hm-pyvisa: ${{ steps.filter.outputs.national-instruments-hm-pyvisa }}
       national-instruments-hm-tdms: ${{ steps.filter.outputs.national-instruments-hm-tdms }}
-      national-instruments-hm-veristand: ${{ steps.filter.outputs.national-instruments-hm-veristand }}
       national-instruments-veristand-zeromq-bridge: ${{ steps.filter.outputs.national-instruments-veristand-zeromq-bridge }}
       nats-audio-stream-publisher: ${{ steps.filter.outputs.nats-audio-stream-publisher }}
       nats-audio-stream-sinker: ${{ steps.filter.outputs.nats-audio-stream-sinker }}
@@ -1563,12 +1563,12 @@ jobs:
       doris-storage-compute-decoupled-flink: ${{ needs.detect-changes.outputs.doris-storage-compute-decoupled-flink == 'true' }}
       doris-storage-compute-decoupled-foundationdb: ${{ needs.detect-changes.outputs.doris-storage-compute-decoupled-foundationdb == 'true' }}
       doris-storage-compute-decoupled-ranger: ${{ needs.detect-changes.outputs.doris-storage-compute-decoupled-ranger == 'true' }}
+      hdf5: ${{ needs.detect-changes.outputs.hdf5 == 'true' }}
       hm-duckdb-query-amazon-s3: ${{ needs.detect-changes.outputs.hm-duckdb-query-amazon-s3 == 'true' }}
       hm-duckdb-query-duckdb: ${{ needs.detect-changes.outputs.hm-duckdb-query-duckdb == 'true' }}
       hm-duckdb-query-lance: ${{ needs.detect-changes.outputs.hm-duckdb-query-lance == 'true' }}
       hm-duckdb-query-parquet: ${{ needs.detect-changes.outputs.hm-duckdb-query-parquet == 'true' }}
       hm-duckdb-query-protobuf: ${{ needs.detect-changes.outputs.hm-duckdb-query-protobuf == 'true' }}
-      hm-hdf5: ${{ needs.detect-changes.outputs.hm-hdf5 == 'true' }}
       hm-lancedb: ${{ needs.detect-changes.outputs.hm-lancedb == 'true' }}
       hm-protobuf: ${{ needs.detect-changes.outputs.hm-protobuf == 'true' }}
       hm-vortex: ${{ needs.detect-changes.outputs.hm-vortex == 'true' }}
@@ -1728,7 +1728,6 @@ jobs:
       hm-kubeflow-classify-mnist: ${{ needs.detect-changes.outputs.hm-kubeflow-classify-mnist == 'true' }}
       hm-langgraph-chat-pdf: ${{ needs.detect-changes.outputs.hm-langgraph-chat-pdf == 'true' }}
       hm-lightgbm: ${{ needs.detect-changes.outputs.hm-lightgbm == 'true' }}
-      hm-llama-factory: ${{ needs.detect-changes.outputs.hm-llama-factory == 'true' }}
       hm-llama-index-chat-pdf: ${{ needs.detect-changes.outputs.hm-llama-index-chat-pdf == 'true' }}
       hm-metaflow-greet: ${{ needs.detect-changes.outputs.hm-metaflow-greet == 'true' }}
       hm-mlflow-classify-mnist: ${{ needs.detect-changes.outputs.hm-mlflow-classify-mnist == 'true' }}
@@ -1741,6 +1740,7 @@ jobs:
       hm-pydantic-ai-chat-pdf: ${{ needs.detect-changes.outputs.hm-pydantic-ai-chat-pdf == 'true' }}
       hm-scikit-learn: ${{ needs.detect-changes.outputs.hm-scikit-learn == 'true' }}
       hm-sglang: ${{ needs.detect-changes.outputs.hm-sglang == 'true' }}
+      llama-factory: ${{ needs.detect-changes.outputs.llama-factory == 'true' }}
       specforge: ${{ needs.detect-changes.outputs.specforge == 'true' }}
       hm-swift: ${{ needs.detect-changes.outputs.hm-swift == 'true' }}
       hm-tinker: ${{ needs.detect-changes.outputs.hm-tinker == 'true' }}
@@ -1877,7 +1877,7 @@ jobs:
       # Applications
       national-instruments-hm-pyvisa: ${{ needs.detect-changes.outputs.national-instruments-hm-pyvisa == 'true' }}
       national-instruments-hm-tdms: ${{ needs.detect-changes.outputs.national-instruments-hm-tdms == 'true' }}
-      national-instruments-hm-veristand: ${{ needs.detect-changes.outputs.national-instruments-hm-veristand == 'true' }}
+      national-instruments-veristand: ${{ needs.detect-changes.outputs.national-instruments-veristand == 'true' }}
 
   test-robotics-and-autonomy:
     name: Test Robotics and Autonomy

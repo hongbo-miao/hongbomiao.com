@@ -30,6 +30,9 @@ name: . Test Data Storage
       doris-storage-compute-decoupled-ranger:
         required: true
         type: boolean
+      hdf5:
+        required: true
+        type: boolean
       hm-duckdb-query-amazon-s3:
         required: true
         type: boolean
@@ -43,9 +46,6 @@ name: . Test Data Storage
         required: true
         type: boolean
       hm-duckdb-query-protobuf:
-        required: true
-        type: boolean
-      hm-hdf5:
         required: true
         type: boolean
       hm-lancedb:
@@ -548,7 +548,7 @@ jobs:
 
   hdf5-test:
     name: HDF5 | Test
-    if: ${{ inputs.workflow || inputs.hm-hdf5 }}
+    if: ${{ inputs.workflow || inputs.hdf5 }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 30
     steps:
@@ -562,13 +562,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version-file: data-storage/hm-hdf5/.python-version
+          python-version-file: data-storage/hdf5/.python-version
       - name: Install dependencies
-        working-directory: data-storage/hm-hdf5
+        working-directory: data-storage/hdf5
         run: |
           uv sync --locked --dev
       - name: Test
-        working-directory: data-storage/hm-hdf5
+        working-directory: data-storage/hdf5
         run: |
           uv run --locked poe test-coverage
       - name: Upload coverage to Codecov
@@ -576,7 +576,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: hongbo-miao/lab
-          directory: data-storage/hm-hdf5
+          directory: data-storage/hdf5
           flags: ${{ github.job }}
 
   doris-arrow-flight-sql-client-test:
