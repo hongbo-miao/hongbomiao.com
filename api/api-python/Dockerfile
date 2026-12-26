@@ -13,6 +13,7 @@ COPY ["api/api-python/pyproject.toml", "api/api-python/uv.lock", "api/api-python
 RUN uv sync --frozen --no-dev
 
 FROM base AS release
+ENV PATH="/venv/bin:$PATH"
 # Home folder is for downloaded models
 RUN useradd --create-home --uid=65532 nonroot
 COPY --from=builder /venv/ /venv/
