@@ -57,6 +57,7 @@ jobs:
         env:
           LOG_LEVEL: debug
           RENOVATE_REPOSITORIES: ${{ github.repository }}
+          RENOVATE_REPOSITORY_CACHE: enabled
           # Refresh lock files on any day, skip other updates, and keep their open pull requests
           RENOVATE_FORCE: >-
             ${{ inputs.task == 'Refresh lock files' && '{

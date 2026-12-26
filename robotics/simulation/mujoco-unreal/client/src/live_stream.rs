@@ -4,7 +4,7 @@ use std::env;
 use std::time::Duration;
 
 use anyhow::{Context, Result};
-use image::{DynamicImage, RgbImage};
+use image::DynamicImage;
 use livekit::options::{TrackPublishOptions, VideoEncoding};
 use livekit::prelude::*;
 use livekit::webrtc::native::yuv_helper::abgr_to_i420;
@@ -14,7 +14,7 @@ use livekit::webrtc::video_source::{RtcVideoSource, VideoResolution};
 use livekit_api::access_token::{AccessToken, VideoGrants};
 use tokio::runtime::Runtime;
 
-use crate::unreal_renderer::Camera;
+use crate::unreal_renderer::{Camera, CameraImage};
 
 const ROOM: &str = "mujoco-unreal";
 /// Enough for a clear picture of a moving arm.
@@ -72,10 +72,10 @@ impl LiveStream {
     }
 
     /// Takes an image per camera, in the order given to `connect`.
-    pub fn publish(&self, images: &[RgbImage], time: Duration) {
+    pub fn publish(&self, images: &[CameraImage], time: Duration) {
         for (source, image) in self.sources.iter().zip(images) {
-            let (width, height) = image.dimensions();
-            let rgba = DynamicImage::ImageRgb8(image.clone()).into_rgba8();
+            let (width, height) = image.color.dimensions();
+            let rgba = DynamicImage::ImageRgb8(image.color.clone()).into_rgba8();
             let mut buffer = I420Buffer::new(width, height);
             let (stride_y, stride_u, stride_v) = buffer.strides();
             let (y, u, v) = buffer.data_mut();
