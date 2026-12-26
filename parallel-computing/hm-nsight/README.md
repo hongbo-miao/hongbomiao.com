@@ -23,10 +23,14 @@ Think of the GPU as a very fast factory:
 
 It runs these four steps, one after another:
 
-```text
-1. pageable copy ─┐
-                  ├─> input (on the GPU) ─┬─> 3. naive transpose ─┐
-2. pinned copy  ──┘                       └─> 4. tiled transpose ─┴─> output
+```mermaid
+flowchart TD
+  pageable["Step 1: pageable copy"] --> input["input (on the GPU)"]
+  pinned["Step 2: pinned copy"] --> input
+  input --> naive["Step 3: naive transpose"]
+  input --> tiled["Step 4: tiled transpose"]
+  naive --> output["output (on the GPU)"]
+  tiled --> output
 ```
 
 - Both copies send the same numbers to the same place, so the second one replaces the first.
