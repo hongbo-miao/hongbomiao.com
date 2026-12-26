@@ -45,9 +45,6 @@ name: . Test API
       multimedia-publisher:
         required: true
         type: boolean
-      real-time-ai-agent:
-        required: true
-        type: boolean
 
 jobs:
   api-go-config-loader-test:
@@ -387,35 +384,6 @@ jobs:
           slug: hongbo-miao/lab
           directory: load-testing/hm-locust
           flags: ${{ github.job }}
-
-  real-time-ai-agent-test:
-    name: API - Real-Time AI Agent | Test
-    if: ${{ inputs.workflow || inputs.real-time-ai-agent }}
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # protoc is for fluss-rs
-      - name: Install protoc
-        uses: arduino/setup-protoc@c65c819552d16ad3c9b72d9dfd5ba5237b9c906b # v3.0.0
-        with:
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
-          version: 34.1
-      - name: Set up Rust
-        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
-        with:
-          cache: true
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
-          rust-src-dir: agent/real-time-ai-agent/agent
-      - name: Install dependencies
-        working-directory: agent/real-time-ai-agent/agent
-        run: |
-          cargo build --locked
-      - name: Test
-        working-directory: agent/real-time-ai-agent/agent
-        run: |
-          cargo test --all-features
 
   multimedia-publisher-test:
     name: API - Multimedia Publisher | Test
