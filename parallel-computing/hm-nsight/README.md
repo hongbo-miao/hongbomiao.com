@@ -92,7 +92,7 @@ transpose tiled   0.5 ms  #
 
 Here is the whole run in the Nsight Systems app. Time goes from left to right:
 
-![Nsight Systems timeline with the CUDA HW, NVTX and CUDA API rows](https://github.com/user-attachments/assets/97f85497-aa13-45dc-8949-669fbcf0c15c)
+![The whole Nsight Systems app with the CUDA HW, NVTX and CUDA API rows](https://github.com/user-attachments/assets/05310b8f-4690-47ca-89b3-25436e1845f1)
 
 - **CUDA HW** is the GPU. The green block is the two copies. The thin blue marks after it are the two kernels.
 - **NVTX** shows the names we gave our four steps.
