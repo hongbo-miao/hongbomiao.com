@@ -13,8 +13,9 @@ use crate::evaluation::FormOptions;
 use crate::form::{Form, SUBMIT, SUBMIT_LABEL};
 use crate::live_test::{Session, with_session};
 use crate::peer::Outgoing;
+use crate::question::Question;
 use crate::video::NewestFrame;
-use crate::vision_model::{Question, VisionModel};
+use crate::vision_model::VisionModel;
 
 pub const INSTRUCTIONS: &str = "<|im_start|>user\n";
 const MAX_LOOK_COUNT: usize = 8;
