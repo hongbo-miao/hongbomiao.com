@@ -7,9 +7,11 @@ flowchart LR
   subgraph client [Rust client]
     controller[Arm controller] -- joint targets --> physics[MuJoCo, 500 Hz]
     physics -- state --> controller
+    physics -- joints, cube pose --> recorder[Recorder]
   end
-  physics -- poses and time --> renderer[Unreal Engine]
-  renderer -- camera images, 30 Hz --> client
+  physics -- poses, time --> renderer[Unreal Engine, 30 Hz]
+  renderer -- colour, depth --> recorder
+  recorder -- AV1, PNG, joints --> file[(MCAP file)]
 ```
 
 - The client owns the clock. Physics waits for the images, so each image shows exactly the state it was requested for.
