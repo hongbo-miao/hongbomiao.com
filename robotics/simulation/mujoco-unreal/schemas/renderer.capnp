@@ -36,6 +36,8 @@ struct Camera {
   height @1 :UInt32;
   # Vertical field of view in degrees
   fovY @2 :Float64;
+  # Whether to send depth as well
+  depth @3 :Bool;
 }
 
 struct Pose {
@@ -63,4 +65,7 @@ struct Images {
   time @1 :Float64;
   # BGRA per camera
   pixels @2 :List(Data);
+  # Little-endian uint16 millimetres per camera, measured along its viewing direction.
+  # A pixel is 0 where nothing is in range, and the data is empty for a camera without depth.
+  depths @3 :List(Data);
 }

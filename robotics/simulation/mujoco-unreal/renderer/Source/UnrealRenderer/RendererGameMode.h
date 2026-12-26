@@ -26,8 +26,10 @@ class ARendererGameMode : public AGameModeBase {
   bool LoadScene(Scene::Reader Scene);
   bool AddGeom(Geom::Reader Geom, const TArray<FSceneMesh>& Meshes);
   bool AddCamera(Camera::Reader Camera);
+  void AddDepthCamera(USceneCaptureComponent2D* Camera);
   bool Render(Render::Reader Request);
   void WarmUp();
+  void CaptureImages();
   bool SendImages();
 
   UPROPERTY()
@@ -36,6 +38,9 @@ class ARendererGameMode : public AGameModeBase {
   TArray<TObjectPtr<UProceduralMeshComponent>> Geoms;
   UPROPERTY()
   TArray<TObjectPtr<USceneCaptureComponent2D>> Cameras;
+  // Per camera, null for a camera without depth
+  UPROPERTY()
+  TArray<TObjectPtr<USceneCaptureComponent2D>> DepthCameras;
 
   FRenderServer Server;
   uint64 Frame = 0;
