@@ -28,6 +28,8 @@ namespace {
 constexpr int32 WarmupTicks = 30;
 constexpr int32 MaxCameras = 8;
 constexpr uint32 MaxImageSide = 4096;
+// In centimetres. The default of 10 cuts holes in the fingers and the cube in the wrist camera.
+constexpr float NearClippingPlane = 1.0f;
 
 // MuJoCo is right-handed in metres and Unreal is left-handed in centimetres,
 // both Z-up, so mirror Y.
@@ -146,6 +148,7 @@ bool ARendererGameMode::LoadScene(Scene::Reader Scene) {
   }
   Geoms.Reset();
   Cameras.Reset();
+  DepthCameras.Reset();
   bFirstFrame = true;
   SceneActor = GetWorld()->SpawnActor<AActor>();
   SceneActor->SetRootComponent(NewObject<USceneComponent>(SceneActor));
@@ -206,6 +209,8 @@ bool ARendererGameMode::AddCamera(Camera::Reader Camera) {
   Capture->bCaptureOnMovement = false;
   Capture->bAlwaysPersistRenderingState = true;  // Lumen needs history
   Capture->CaptureSource = ESceneCaptureSource::SCS_FinalColorLDR;
+  Capture->bOverride_CustomNearClippingPlane = true;
+  Capture->CustomNearClippingPlane = NearClippingPlane;
   Capture->FOVAngle =
       FMath::RadiansToDegrees(2 * FMath::Atan(FMath::Tan(HalfFovY) * Width / Height));
   // Fixed exposure and no blur, so the same state gives the same brightness.
@@ -220,7 +225,30 @@ bool ARendererGameMode::AddCamera(Camera::Reader Camera) {
   Capture->TextureTarget->InitCustomFormat(Width, Height, PF_B8G8R8A8, false);
   Capture->RegisterComponent();
   Cameras.Add(Capture);
+  DepthCameras.Add(nullptr);
+  if (Camera.getDepth()) {
+    AddDepthCamera(Capture);
+  }
   return true;
+}
+
+void ARendererGameMode::AddDepthCamera(USceneCaptureComponent2D* Camera) {
+  USceneCaptureComponent2D* Capture = NewObject<USceneCaptureComponent2D>(SceneActor);
+  Capture->SetupAttachment(Camera);
+  Capture->bCaptureEveryFrame = false;
+  Capture->bCaptureOnMovement = false;
+  Capture->CaptureSource = ESceneCaptureSource::SCS_SceneDepth;
+  Capture->bOverride_CustomNearClippingPlane = true;
+  Capture->CustomNearClippingPlane = NearClippingPlane;
+  Capture->FOVAngle = Camera->FOVAngle;
+  // Smoothing would mix the distances at the edges of objects.
+  Capture->ShowFlags.SetAntiAliasing(false);
+  Capture->ShowFlags.SetLighting(false);
+  Capture->TextureTarget = NewObject<UTextureRenderTarget2D>(Capture);
+  Capture->TextureTarget->InitCustomFormat(Camera->TextureTarget->SizeX,
+                                           Camera->TextureTarget->SizeY, PF_R32_FLOAT, true);
+  Capture->RegisterComponent();
+  DepthCameras.Last() = Capture;
 }
 
 bool ARendererGameMode::Render(Render::Reader Request) {
@@ -257,9 +285,7 @@ bool ARendererGameMode::Render(Render::Reader Request) {
 // Materials compile when first drawn, and the sky light and Lumen need some frames
 // to settle, so the first images are only sent after that.
 void ARendererGameMode::WarmUp() {
-  for (USceneCaptureComponent2D* Camera : Cameras) {
-    Camera->CaptureScene();
-  }
+  CaptureImages();
 #if WITH_EDITOR
   if (GShaderCompilingManager) {
     GShaderCompilingManager->FinishAllCompilation();
@@ -270,10 +296,19 @@ void ARendererGameMode::WarmUp() {
   }
 }
 
-bool ARendererGameMode::SendImages() {
+void ARendererGameMode::CaptureImages() {
   for (USceneCaptureComponent2D* Camera : Cameras) {
     Camera->CaptureScene();
   }
+  for (USceneCaptureComponent2D* Camera : DepthCameras) {
+    if (Camera) {
+      Camera->CaptureScene();
+    }
+  }
+}
+
+bool ARendererGameMode::SendImages() {
+  CaptureImages();
   capnp::MallocMessageBuilder Reply;
   Images::Builder Images = Reply.initRoot<Message>().initImages();
   Images.setFrame(Frame);
@@ -286,6 +321,23 @@ bool ARendererGameMode::SendImages() {
     if (!Cameras[I]->TextureTarget->GameThread_GetRenderTargetResource()->ReadPixelsPtr(
             reinterpret_cast<FColor*>(Image.begin()))) {
       return false;
+    }
+  }
+  capnp::List<capnp::Data>::Builder Depths = Images.initDepths(Cameras.Num());
+  for (int32 I = 0; I < DepthCameras.Num(); ++I) {
+    if (!DepthCameras[I]) {
+      continue;
+    }
+    UTextureRenderTarget2D* Target = DepthCameras[I]->TextureTarget;
+    TArray<FLinearColor> Centimetres;
+    if (!Target->GameThread_GetRenderTargetResource()->ReadLinearColorPixels(Centimetres)) {
+      return false;
+    }
+    capnp::Data::Builder Depth = Depths.init(I, Centimetres.Num() * sizeof(uint16));
+    uint16* Millimetres = reinterpret_cast<uint16*>(Depth.begin());
+    for (const FLinearColor& Pixel : Centimetres) {
+      const float Value = FMath::RoundToFloat(Pixel.R * 10.0f);
+      *Millimetres++ = Value <= MAX_uint16 ? static_cast<uint16>(Value) : 0;
     }
   }
   Server.Send(Reply);
