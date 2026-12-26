@@ -6,17 +6,16 @@ A Franka arm picks up a cube and puts it in a tray. MuJoCo computes the physics,
 
 ```mermaid
 flowchart TB
-  controller["Controller (Rust)"] <-- joints --> physics["MuJoCo (Rust)"]
-  physics -- poses --> renderer[Unreal Engine]
-  physics -- joints --> recorder["Recorder (Rust)"]
-  renderer -- colour, depth --> recorder
-  renderer -. colour .-> streamer["Streamer (Rust)"]
-  recorder --> file[(MCAP file)]
-  streamer -. video .-> livekit[LiveKit]
-  livekit -. video .-> browser[Remote browser]
+  client["`**Rust client**
+  controller, MuJoCo, recorder or streamer`"]
+  client -- poses --> renderer[Unreal Engine]
+  renderer -- colour, depth --> client
+  client -- recording --> file[(MCAP file)]
+  client -. live video .-> livekit[LiveKit]
+  livekit -. live video .-> browser[Remote browser]
 ```
 
-- **Rust client:** the parts marked Rust. One command records, and another streams (dotted lines).
+- **Rust client:** one process that moves the arm and runs the physics. One command records, and another streams (dotted lines).
 - **Unreal Engine:** only draws. It gets the shapes once, then the poses for each frame.
 - **In step:** physics waits for the images, so each image shows exactly the state it was requested for.
 
