@@ -1,5 +1,5 @@
 FROM docker.io/prom/prometheus:v3.17.0
 WORKDIR /usr/src/app
 
-COPY ["data-storage/prometheus/alerting-rules/*.yml", "./"]
-RUN promtool test rules ./*.test.yml
+COPY ["data-storage/prometheus/alerting-rules/*.yaml", "./"]
+RUN promtool test rules ./*.test.yaml
