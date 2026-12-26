@@ -2,5 +2,5 @@
 #include "CapnProto.h"
 
 THIRD_PARTY_INCLUDES_START
-#include "schemas/renderer.capnp.c++"
+#include "schemas/renderer.capnp.c++"  // NOLINT(build/include)
 THIRD_PARTY_INCLUDES_END
