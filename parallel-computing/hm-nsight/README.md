@@ -118,7 +118,13 @@ Time (smaller is better)  0.79 ms   0.45 ms
 - **The biggest number is the busiest part.** The rest of the GPU has to wait for it.
 - **Then ask: is it busy with useful work?** In the naive kernel, L2 is busy moving mostly empty boxes, which is waste. In the tiled kernel, DRAM is busy moving full boxes, which is the real job.
 
-But why is L2 so busy? Search `reports/compute-details.txt` for `OPT`, which marks tips from `ncu`:
+Here is the same report in the Nsight Compute app:
+
+![Nsight Compute showing transposeNaive, transposeTiled and a tip about uncoalesced global accesses](images/nsight-compute.png)
+
+The times differ a little from the ones above, which come from `nsys`. Trust `nsys` for time.
+
+But why is L2 so busy? The tip at the bottom of the picture says why. In the text report, `reports/compute-details.txt`, search for `OPT` to find it:
 
 ```text
 58720256 excessive sectors (78% of the total 75497472 sectors)
