@@ -28,22 +28,18 @@ jobs:
         with:
           filters: |
             api-go-config-loader:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'api/api-go/config-loader/**'
             api-go-decision-logger:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'api/api-go/decision-logger/**'
             api-go-graphql-server:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'api/api-go/graphql-server/**'
             api-go-grpc-server:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'api/api-go/grpc-server/**'
@@ -53,94 +49,76 @@ jobs:
               - '.github/workflows/build.yaml'
               - 'api/api-node/**'
             api-python:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'api/api-python/**'
             api-rust:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'api/api-rust/**'
             hm-alpine:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'kubernetes/hm-alpine/**'
             hm-confluent-schema-registry:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/**'
             hm-dash-parquet-visualizer:
               - 'data-visualization/dash/parquet-visualizer/**'
             hm-kafka-iot-kafka-connect:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'data-processing/kafka/kafka-connect-cluster/iot-kafka-connect/**'
             hm-kafka-logging-kafka-connect:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'data-processing/kafka/kafka-connect-cluster/logging-kafka-connect/**'
             hm-kafka-opa-kafka-connect:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/**'
             hm-opal-client:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'security/hm-opal-client/**'
             hm-pgbackrest:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'data-storage/hm-pgbackrest/**'
             hm-prefect-calculate:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'data-orchestration/hm-prefect/workflows/calculate/**'
             hm-prefect-daft-analysis:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'data-orchestration/hm-prefect/workflows/daft-analysis/**'
             hm-prefect-greet:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'data-orchestration/hm-prefect/workflows/greet/**'
             hm-prefect-ingest-parquet-to-iceberg:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'data-orchestration/hm-prefect/workflows/ingest-parquet-to-iceberg/**'
             hm-spark-find-retired-people-python:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'data-processing/spark/applications/find-retired-people-python/**'
             hm-spark-find-retired-people-scala:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'data-processing/spark/applications/find-retired-people-scala/**'
             hm-spark-ingest-from-s3-to-kafka:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'data-processing/spark/applications/ingest-from-s3-to-kafka/**'
             hm-traefik:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'kubernetes/hm-traefik/**'
             web:
-              - '.dockerignore'
               - '.github/workflows/.build-docker-image.yaml'
               - '.github/workflows/build.yaml'
               - 'web/**'
@@ -177,6 +155,7 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-web
+      context: ./web
       file: ./web/Dockerfile
       push: true
 
@@ -197,6 +176,7 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-api-python
+      context: ./api/api-python
       file: ./api/api-python/Dockerfile
       push: true
 
@@ -207,6 +187,7 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-api-rust
+      context: ./api/api-rust
       file: ./api/api-rust/Dockerfile
       push: true
 
@@ -217,6 +198,7 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-graphql-server
+      context: ./api/api-go/graphql-server
       file: ./api/api-go/graphql-server/Dockerfile
       push: true
 
@@ -227,6 +209,7 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-grpc-server
+      context: ./api/api-go/grpc-server
       file: ./api/api-go/grpc-server/Dockerfile
       push: true
 
@@ -237,6 +220,7 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-config-loader
+      context: ./api/api-go/config-loader
       file: ./api/api-go/config-loader/Dockerfile
       push: true
 
@@ -247,6 +231,7 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-decision-logger
+      context: ./api/api-go/decision-logger
       file: ./api/api-go/decision-logger/Dockerfile
       push: true
 
@@ -301,6 +286,7 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-spark-find-retired-people-python
+      context: ./data-processing/spark/applications/find-retired-people-python
       file: ./data-processing/spark/applications/find-retired-people-python/Dockerfile
       push: true
 
@@ -311,6 +297,7 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-spark-find-retired-people-scala
+      context: ./data-processing/spark/applications/find-retired-people-scala
       file: ./data-processing/spark/applications/find-retired-people-scala/Dockerfile
       push: true
 
@@ -321,6 +308,7 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-spark-ingest-from-s3-to-kafka
+      context: ./data-processing/spark/applications/ingest-from-s3-to-kafka
       file: ./data-processing/spark/applications/ingest-from-s3-to-kafka/Dockerfile
       push: true
 
@@ -331,6 +319,7 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-kafka-iot-kafka-connect
+      context: ./data-processing/kafka/kafka-connect-cluster/iot-kafka-connect
       file: ./data-processing/kafka/kafka-connect-cluster/iot-kafka-connect/Dockerfile
       push: true
 
@@ -341,6 +330,7 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-kafka-logging-kafka-connect
+      context: ./data-processing/kafka/kafka-connect-cluster/logging-kafka-connect
       file: ./data-processing/kafka/kafka-connect-cluster/logging-kafka-connect/Dockerfile
       push: true
 
@@ -351,6 +341,7 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-kafka-opa-kafka-connect
+      context: ./data-processing/kafka/kafka-connect-cluster/opa-kafka-connect
       file: ./data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/Dockerfile
       push: true
 
@@ -361,6 +352,7 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-confluent-schema-registry
+      context: ./kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image
       file: ./kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/Dockerfile
       push: true
 
@@ -382,6 +374,7 @@ jobs:
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-opal-client
+      context: ./security/hm-opal-client
       file: ./security/hm-opal-client/Dockerfile
       push: true
 
@@ -419,7 +412,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Build pgbackrest
         run: |
-          docker build --file=data-storage/hm-pgbackrest/Dockerfile --tag=ghcr.io/hongbo-miao/hm-pgbackrest:latest .
+          docker build --tag=ghcr.io/hongbo-miao/hm-pgbackrest:latest data-storage/hm-pgbackrest
       - name: Extract pgbackrest
         run: |
           docker create --name=hm-pgbackrest ghcr.io/hongbo-miao/hm-pgbackrest:latest

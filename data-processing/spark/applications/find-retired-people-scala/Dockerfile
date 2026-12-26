@@ -1,9 +1,9 @@
 FROM docker.io/sbtscala/scala-sbt:eclipse-temurin-jammy-17.0.5_8_1.9.0_2.12.17 AS builder
 WORKDIR /usr/src/app/
-COPY data-processing/spark/applications/find-retired-people-scala/.jvmopts ./
-COPY data-processing/spark/applications/find-retired-people-scala/build.sbt ./
-COPY data-processing/spark/applications/find-retired-people-scala/project/plugins.sbt ./project/
-COPY data-processing/spark/applications/find-retired-people-scala/src/ ./src/
+COPY .jvmopts ./
+COPY build.sbt ./
+COPY project/plugins.sbt ./project/
+COPY src/ ./src/
 RUN sbt compile assembly
 
 FROM docker.io/apache/spark:4.3.0-scala2.13-java21-python3-ubuntu

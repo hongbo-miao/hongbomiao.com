@@ -105,8 +105,7 @@ timescaledb-table-truncate:
     psql postgresql://admin:passw0rd@localhost:25495/production_hm_iot_db --command="truncate table motor;"
 
 docker-build:
-    cd ../../../.. && \
-    docker build --file=data-processing/spark/applications/ingest-from-s3-to-kafka/Dockerfile --tag=ghcr.io/hongbo-miao/hm-spark-ingest-from-s3-to-kafka:latest .
+    docker build --tag=ghcr.io/hongbo-miao/hm-spark-ingest-from-s3-to-kafka:latest .
 
 docker-push:
     docker push ghcr.io/hongbo-miao/hm-spark-ingest-from-s3-to-kafka:latest

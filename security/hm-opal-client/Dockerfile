@@ -2,8 +2,8 @@ FROM docker.io/permitio/opal-client:0.9.9
 USER root
 WORKDIR /opal
 
-COPY ["security/hm-opal-client/requirements.txt", "./"]
+COPY ["requirements.txt", "./"]
 RUN pip install --no-cache-dir --requirement=requirements.txt
 
-COPY ["security/hm-opal-client/", "./"]
+COPY . .
 USER opal

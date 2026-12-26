@@ -43,8 +43,7 @@ lint-rust-rustfmt-fix:
     cargo fmt --all
 
 docker-build:
-    cd ../.. && \
-    docker build --file=api/api-rust/Dockerfile --tag=ghcr.io/hongbo-miao/hm-api-rust:latest .
+    docker build --tag=ghcr.io/hongbo-miao/hm-api-rust:latest .
 
 docker-push:
     docker push ghcr.io/hongbo-miao/hm-api-rust:latest

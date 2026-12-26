@@ -19,8 +19,7 @@ test-coverage:
     uv run poe test-coverage
 
 docker-build:
-    cd ../.. && \
-    docker build --file=api/api-python/Dockerfile --tag="{{ PRODUCTION_DOCKER_IMAGE_TAG }}" .
+    docker build --tag="{{ PRODUCTION_DOCKER_IMAGE_TAG }}" .
 
 docker-push:
     docker push "{{ PRODUCTION_DOCKER_IMAGE_TAG }}"

@@ -113,45 +113,49 @@ jobs:
 
   hm-api-python-build:
     name: hm-api-python | Build
-    if: ${{ inputs.dockerignore || inputs.api-python }}
+    if: ${{ inputs.api-python }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-api-python
+      context: ./api/api-python
       file: ./api/api-python/Dockerfile
       push: false
 
   hm-api-rust-build:
     name: hm-api-rust | Build
-    if: ${{ inputs.dockerignore || inputs.api-rust }}
+    if: ${{ inputs.api-rust }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-api-rust
+      context: ./api/api-rust
       file: ./api/api-rust/Dockerfile
       push: false
 
   hm-config-loader-build:
     name: hm-config-loader | Build
-    if: ${{ inputs.dockerignore || inputs.api-go-config-loader }}
+    if: ${{ inputs.api-go-config-loader }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-config-loader
+      context: ./api/api-go/config-loader
       file: ./api/api-go/config-loader/Dockerfile
       push: false
 
   hm-confluent-schema-registry-build:
     name: hm-confluent-schema-registry | Build
-    if: ${{ inputs.dockerignore || inputs.hm-confluent-schema-registry }}
+    if: ${{ inputs.hm-confluent-schema-registry }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-confluent-schema-registry
+      context: ./kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image
       file: ./kubernetes/argo-cd/projects/aws/production-hm/confluent-schema-registry/environments/production/image/Dockerfile
       push: false
 
@@ -169,122 +173,133 @@ jobs:
 
   hm-decision-logger-build:
     name: hm-decision-logger | Build
-    if: ${{ inputs.dockerignore || inputs.api-go-decision-logger }}
+    if: ${{ inputs.api-go-decision-logger }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-decision-logger
+      context: ./api/api-go/decision-logger
       file: ./api/api-go/decision-logger/Dockerfile
       push: false
 
   hm-graphql-server-build:
     name: hm-graphql-server | Build
-    if: ${{ inputs.dockerignore || inputs.api-go-graphql-server }}
+    if: ${{ inputs.api-go-graphql-server }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-graphql-server
+      context: ./api/api-go/graphql-server
       file: ./api/api-go/graphql-server/Dockerfile
       push: false
 
   hm-grpc-server-build:
     name: hm-grpc-server | Build
-    if: ${{ inputs.dockerignore || inputs.api-go-grpc-server }}
+    if: ${{ inputs.api-go-grpc-server }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-grpc-server
+      context: ./api/api-go/grpc-server
       file: ./api/api-go/grpc-server/Dockerfile
       push: false
 
   hm-kafka-iot-kafka-connect-build:
     name: hm-kafka-iot-kafka-connect | Build
-    if: ${{ inputs.dockerignore || inputs.hm-kafka-iot-kafka-connect }}
+    if: ${{ inputs.hm-kafka-iot-kafka-connect }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-kafka-iot-kafka-connect
+      context: ./data-processing/kafka/kafka-connect-cluster/iot-kafka-connect
       file: ./data-processing/kafka/kafka-connect-cluster/iot-kafka-connect/Dockerfile
       push: false
 
   hm-kafka-logging-kafka-connect-build:
     name: hm-kafka-logging-kafka-connect | Build
-    if: ${{ inputs.dockerignore || inputs.hm-kafka-logging-kafka-connect }}
+    if: ${{ inputs.hm-kafka-logging-kafka-connect }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-kafka-logging-kafka-connect
+      context: ./data-processing/kafka/kafka-connect-cluster/logging-kafka-connect
       file: ./data-processing/kafka/kafka-connect-cluster/logging-kafka-connect/Dockerfile
       push: false
 
   hm-kafka-opa-kafka-connect-build:
     name: hm-kafka-opa-kafka-connect | Build
-    if: ${{ inputs.dockerignore || inputs.hm-kafka-opa-kafka-connect }}
+    if: ${{ inputs.hm-kafka-opa-kafka-connect }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-kafka-opa-kafka-connect
+      context: ./data-processing/kafka/kafka-connect-cluster/opa-kafka-connect
       file: ./data-processing/kafka/kafka-connect-cluster/opa-kafka-connect/Dockerfile
       push: false
 
   hm-opal-client-build:
     name: hm-opal-client | Build
-    if: ${{ inputs.dockerignore || inputs.hm-opal-client }}
+    if: ${{ inputs.hm-opal-client }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-opal-client
+      context: ./security/hm-opal-client
       file: ./security/hm-opal-client/Dockerfile
       push: false
 
   hm-pgbackrest-build:
     name: hm-pgbackrest | Build
-    if: ${{ inputs.dockerignore || inputs.hm-pgbackrest }}
+    if: ${{ inputs.hm-pgbackrest }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-pgbackrest
+      context: ./data-storage/hm-pgbackrest
       file: ./data-storage/hm-pgbackrest/Dockerfile
       push: false
 
   hm-spark-find-retired-people-python-build:
     name: hm-spark-find-retired-people-python | Build
-    if: ${{ inputs.dockerignore || inputs.spark-find-retired-people-python }}
+    if: ${{ inputs.spark-find-retired-people-python }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-spark-find-retired-people-python
+      context: ./data-processing/spark/applications/find-retired-people-python
       file: ./data-processing/spark/applications/find-retired-people-python/Dockerfile
       push: false
 
   hm-spark-find-retired-people-scala-build:
     name: hm-spark-find-retired-people-scala | Build
-    if: ${{ inputs.dockerignore || inputs.spark-find-retired-people-scala }}
+    if: ${{ inputs.spark-find-retired-people-scala }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-spark-find-retired-people-scala
+      context: ./data-processing/spark/applications/find-retired-people-scala
       file: ./data-processing/spark/applications/find-retired-people-scala/Dockerfile
       push: false
 
   hm-spark-ingest-from-s3-to-kafka-build:
     name: hm-spark-ingest-from-s3-to-kafka | Build
-    if: ${{ inputs.dockerignore || inputs.spark-ingest-from-s3-to-kafka }}
+    if: ${{ inputs.spark-ingest-from-s3-to-kafka }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-spark-ingest-from-s3-to-kafka
+      context: ./data-processing/spark/applications/ingest-from-s3-to-kafka
       file: ./data-processing/spark/applications/ingest-from-s3-to-kafka/Dockerfile
       push: false
 
@@ -302,12 +317,13 @@ jobs:
 
   hm-web-build:
     name: hm-web | Build
-    if: ${{ inputs.dockerignore || inputs.web }}
+    if: ${{ inputs.web }}
     permissions:
       contents: read
     uses: ./.github/workflows/.build-docker-image.yaml
     with:
       image: hm-web
+      context: ./web
       file: ./web/Dockerfile
       push: false
 

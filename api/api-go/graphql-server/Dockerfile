@@ -1,10 +1,10 @@
 FROM docker.io/golang:1.27.5-alpine AS builder
 WORKDIR /usr/src/app
 
-COPY ["api/api-go/graphql-server/go.mod", "api/api-go/graphql-server/go.sum", "./"]
+COPY ["go.mod", "go.sum", "./"]
 RUN go mod download
 
-COPY api/api-go/graphql-server ./
+COPY . .
 # CGO_ENABLED=0: static binary, -trimpath: no local paths, -s -w: no debug symbols
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o ./out/main ./main.go
 

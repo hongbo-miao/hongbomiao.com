@@ -19,7 +19,6 @@ services:
       - http://opal-client:8181/health
   opal-client:
     build:
-      context: ../..
-      dockerfile: security/hm-opal-client/Dockerfile
+      context: .
     environment:
       OPAL_FETCH_PROVIDER_MODULES: opal_common.fetcher.providers,opal_fetcher_postgres.provider
