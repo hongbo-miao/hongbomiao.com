@@ -1,4 +1,4 @@
-FROM docker.io/node:26.15.0-trixie-slim AS builder
+FROM docker.io/node:26.15.1-trixie-slim AS builder
 WORKDIR /app
 COPY audio-stream-web/package.json audio-stream-web/package-lock.json audio-stream-web/.npmrc ./
 RUN npm ci
