@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MuJoCo and Unreal live cameras</title>
+    <script
+      src="https://cdn.jsdelivr.net/npm/livekit-client@2.26.3/dist/livekit-client.umd.js"
+      integrity="sha384-g+JnYDMRw2v8aUuqGfwPsYxX6Zm+G0OyBebeLZJV60vNdvpbiNvrywpMOVpM5j0b"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+      body {
+        margin: 1rem;
+        font-family: system-ui, sans-serif;
+        color: #eee;
+        background: #111;
+      }
+
+      #cameras {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      figure {
+        margin: 0;
+      }
+
+      video {
+        display: block;
+        max-width: 100%;
+        height: 480px;
+      }
+    </style>
+  </head>
+  <body>
+    <p id="status" role="status">Connecting</p>
+    <div id="cameras"></div>
+    <script>
+      const status = document.getElementById('status');
+      const cameras = document.getElementById('cameras');
+      const { Room, RoomEvent } = LivekitClient;
+      const room = new Room();
+
+      room.on(RoomEvent.TrackSubscribed, (track, publication) => {
+        const caption = document.createElement('figcaption');
+        caption.textContent = publication.trackName;
+        const figure = document.createElement('figure');
+        figure.id = track.sid;
+        figure.append(track.attach(), caption);
+        cameras.append(figure);
+        status.textContent = 'Live';
+      });
+      room.on(RoomEvent.TrackUnsubscribed, (track) => {
+        track.detach();
+        document.getElementById(track.sid)?.remove();
+        if (!cameras.children.length) {
+          status.textContent = 'Waiting for the simulation';
+        }
+      });
+      room.on(RoomEvent.Disconnected, () => {
+        status.textContent = 'Disconnected';
+      });
+
+      // The pass is after the #, so the browser never sends it to the web server.
+      const link = new URLSearchParams(location.hash.slice(1));
+      room
+        .connect(link.get('url'), link.get('pass'))
+        .then(() => {
+          if (!cameras.children.length) {
+            status.textContent = 'Waiting for the simulation';
+          }
+        })
+        .catch((error) => {
+          status.textContent = `Cannot connect: ${error.message}`;
+        });
+    </script>
+  </body>
+</html>

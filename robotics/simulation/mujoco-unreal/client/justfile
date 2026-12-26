@@ -10,6 +10,22 @@ export PATH := justfile_directory() / "../target/capnproto/bin:" + env("PATH")
 dev: prepare-capnproto prepare-mujoco prepare-robot
     cargo run --release
 
+# Stream to the LiveKit server on this machine
+dev-stream host="127.0.0.1" fps="30": prepare-capnproto prepare-mujoco prepare-robot
+    #!/usr/bin/env bash
+    set -euo pipefail
+    just ../prepare-livekit
+    set -a
+    source ../target/livekit.env
+    CAMERA_FPS="{{ fps }}" LIVEKIT_URL="ws://{{ host }}:7880" cargo run --release --features=stream --bin=stream
+
+viewer-pass name: prepare-capnproto prepare-mujoco
+    #!/usr/bin/env bash
+    set -euo pipefail
+    set -a
+    source ../target/livekit.env
+    VIEWER_NAME="{{ name }}" cargo run --quiet --release --features=stream --bin=stream
+
 test: prepare-capnproto prepare-mujoco prepare-robot
     cargo test
 
@@ -53,7 +69,7 @@ prepare-robot:
     touch "${directory}/{{ menagerie_commit }}"
 
 lint-rust-clippy: prepare-capnproto prepare-mujoco
-    cargo clippy --all-targets -- --deny=warnings
+    cargo clippy --all-targets --all-features -- --deny=warnings
 
 lint-rust-rustfmt:
     cargo fmt --all -- --check

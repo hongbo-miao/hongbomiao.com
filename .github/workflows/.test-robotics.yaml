@@ -118,8 +118,8 @@ jobs:
       - name: Install system dependencies
         uses: awalsh128/cache-apt-pkgs-action@e2386ded6683564b40299d8b8e2ecd74275cd899 # v2.1.0
         with:
-          # capnproto is for capnp
-          packages: capnproto
+          # capnproto is for capnp, libglib2.0-dev is for livekit
+          packages: capnproto libglib2.0-dev
           version: 2.0
       - name: Install dependencies
         working-directory: robotics/simulation/mujoco-unreal/client

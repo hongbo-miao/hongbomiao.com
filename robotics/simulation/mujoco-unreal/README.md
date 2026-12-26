@@ -35,6 +35,47 @@ just dev
 
 The images go to `client/output`. `just test` checks the physics and the controller without Unreal Engine.
 
+## Watch live from another computer
+
+The client can send the camera images to a [LiveKit](https://livekit.io) server, which passes them on to browsers as compressed video. Unreal Engine does not change, and a real robot could publish its cameras the same way.
+
+```mermaid
+flowchart LR
+  subgraph cloud [Simulation machine]
+    client[Rust client] <-- raw images --> renderer[Unreal Engine]
+    client -- video --> livekit[LiveKit]
+  end
+  livekit -- video --> browser1[Browser]
+  livekit -- video --> browser2[Browser]
+```
+
+This also needs Docker. With the renderer running, start each of these in its own terminal:
+
+```shell
+just dev-livekit
+just dev-viewer
+just client/dev-stream
+```
+
+Then print a private link. It lets one person watch, but not publish. It must be opened within 12 hours, but does not cut off someone who is already watching.
+
+```shell
+just viewer-link alice
+```
+
+The cameras run at 30 images per second. `just client/dev-stream 127.0.0.1 60` asks for 60, and reaches about 58 on an Apple M5 Pro.
+
+By default, only the same machine can watch. To watch from elsewhere, connect both machines to a private network such as Tailscale and give the simulation machine's address there:
+
+```shell
+just host=100.64.0.1 dev-livekit
+just host=100.64.0.1 dev-viewer
+just client/dev-stream 100.64.0.1
+just host=100.64.0.1 viewer-link alice
+```
+
+Do not open these ports to the internet. The page and the passes are sent without TLS, so they rely on the private network for encryption.
+
 ## Protocol
 
 The client connects to TCP port 5555 on the same machine. Messages are [Cap'n Proto](https://capnproto.org), defined in [renderer.capnp](schemas/renderer.capnp), and each one follows its size in bytes as a little-endian `uint32`.

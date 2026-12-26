@@ -2,13 +2,28 @@
 name = "mujoco-unreal-client"
 version = "1.0.0"
 edition = "2024"
+default-run = "mujoco-unreal-client"
 
 [dependencies]
 anyhow = "=1.0.105"
 capnp = "=0.28.8"
 image = { version = "=0.25.10", default-features = false, features = ["png"] }
+livekit = { version = "=0.15.0", optional = true, features = [
+  "rustls-tls-native-roots",
+] }
+livekit-api = { version = "=0.12.3", optional = true, default-features = false, features = [
+  "access-token",
+] }
 mujoco-rs = "=7.2.1"
 nalgebra = "=0.35.0"
+tokio = { version = "=1.54.2", optional = true, features = ["rt-multi-thread"] }
 
 [build-dependencies]
 capnpc = "=0.28.5"
+
+[features]
+stream = ["dep:livekit", "dep:livekit-api", "dep:tokio"]
+
+[[bin]]
+name = "stream"
+required-features = ["stream"]

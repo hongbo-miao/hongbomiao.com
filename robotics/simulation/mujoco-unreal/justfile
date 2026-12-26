@@ -1,5 +1,11 @@
 capnproto_version := "1.6.1"
 capnproto_commit := "354f098fb7c927abedfcf5cc1b913bbe3abc28db"
+livekit_version := "v1.14.1"
+livekit_env := justfile_directory() / "target/livekit.env"
+
+# The address that viewers use. Only this machine can watch by default.
+
+host := "127.0.0.1"
 
 # Compile the static libraries for Unreal Engine and the schema compiler, which takes about 20 seconds
 prepare-capnproto:
@@ -17,3 +23,38 @@ prepare-capnproto:
         -DBUILD_SHARED_LIBS=OFF -DBUILD_TESTING=OFF -DWITH_OPENSSL=OFF -DWITH_ZLIB=OFF
     cmake --build "${build_directory}/build" --parallel --target=install > /dev/null
     touch "${directory}/{{ capnproto_version }}"
+
+# Create the key that signs the passes of the publisher and the viewers
+prepare-livekit:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ -f "{{ livekit_env }}" ]]; then
+        exit
+    fi
+    mkdir -p "$(dirname "{{ livekit_env }}")"
+    umask 077
+    secret="$(openssl rand -hex 32)"
+    new_env="$(mktemp "{{ livekit_env }}.XXXXXX")"
+    printf 'LIVEKIT_API_KEY=simulation\nLIVEKIT_API_SECRET=%s\n' "${secret}" > "${new_env}"
+    # The server and the client may both get here, so keep whichever file is first.
+    ln "${new_env}" "{{ livekit_env }}" 2> /dev/null || true
+    rm "${new_env}"
+
+dev-livekit: prepare-livekit
+    #!/usr/bin/env bash
+    set -euo pipefail
+    source "{{ livekit_env }}"
+    export LIVEKIT_KEYS="${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}"
+    docker run --rm --name=mujoco-unreal-livekit --env=LIVEKIT_KEYS \
+        --publish={{ host }}:7880:7880 --publish={{ host }}:7881:7881 --publish={{ host }}:7882:7882/udp \
+        livekit/livekit-server:{{ livekit_version }} --bind=0.0.0.0 --node-ip={{ host }} --udp-port=7882
+
+dev-viewer:
+    uv run --no-project --python=3.14 python -m http.server 8080 --bind={{ host }} --directory=viewer
+
+# Print a private link that one person can use to join within 12 hours
+viewer-link name: prepare-livekit
+    #!/usr/bin/env bash
+    set -euo pipefail
+    pass="$(just client/viewer-pass "{{ name }}")"
+    echo "http://{{ host }}:8080/#url=ws://{{ host }}:7880&pass=${pass}"
